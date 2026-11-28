@@ -283,6 +283,20 @@ $$\boxed{\ \Longrightarrow\ a_n\Delta_{a_n}\le-\ln R(a_n)\to0\qquad\textbf{`[T]$
 
 ---
 
+## §6.13 **谱表示下的第三条 `[U]$`（R52）**
+
+$$\boxed{\ R(a)=\big\langle e^{-Ea}\big\rangle_{w}=\frac{\sum_{n\ge1}|c_n|^{2}e^{-E_na}}{\sum_{n\ge1}|c_n|^{2}}\qquad\textbf{`[T]$`（OS2 谱表示）}}$$
+
+$$\boxed{\ 1-R(a)\ \le\ a^{1/2}+\frac{W_{\rm high}(a)}{W},\qquad W_{\rm high}(a):=\sum_{E_n\gt a^{-1/2}}|c_n|^{2}\ }$$
+
+$$\boxed{\ R(a)\to1\ \Longleftarrow\ \frac{W_{\rm high}(a)}{W}\to0\quad(\textbf{局部算符的高能谱权衰减})\ }$$
+
+**→ 第三条 `[U]$` 现为：`W_{\rm high}/W\to0$`——**只涉及} \mathcal O \textbf{ 的 form factor（UV）**，**不涉及低能谱**（那是 IR）。**
+
+**⚠\ufe0f 与 R19 同族但弱得多：R19 要**全阶 Borel**，本文只要谱权的 `o(1)$`。**
+
+---
+
 ## §7 **剩余 `[U]$（两条）**
 
 $$\boxed{\ \text{(H-rot) 的非微扰部分}:\quad c_{\rm art}(a)=O\big(a^{-2+\varepsilon}\big)\ \textbf{（无幂律型非微扰增强）}}$$
