@@ -344,7 +344,7 @@ $$\boxed{\ \exists\delta\gt0:\quad \frac{W_{\le\varepsilon/a}(a)}{\mathrm{Var}(\
 
 ---
 
-## §8 更正台账（**26 条**）
+## §8 更正台账（**27 条**）
 
 | 轮 | 更正 |
 |---|---|
@@ -373,6 +373,7 @@ $$\boxed{\ \exists\delta\gt0:\quad \frac{W_{\le\varepsilon/a}(a)}{\mathrm{Var}(\
 `R56` | **撤回 R56 的 `a_n\Delta_{a_n}\to0$`**：`W_{>\varepsilon/a}/\mathrm{Var}\to0$` 不成立（自由标量给 `3/4$`）；第三条 `[U]$` 仍开、但弱化为 `W_{\le\varepsilon/a}/\mathrm{Var}\ge\delta$ |
 `R58` | **恢复 R56**：R56 的论证在 `\mathrm{Var}\lt\infty$` 时正确（规范理论 `\mathrm{Var}\le1$`）；R57 的反例（自由标量）是 `\mathrm{Var}=\infty$`、超出范围 |
 `R59` | **撤回 R58 的 `a_n\Delta_{a_n}\to0$`**：`\mathrm{Var}\lt\infty$` 只给逐 `a$` 的 `W_{\le\Lambda}/\mathrm{Var}\to1$`，不给对 `a$` 一致；需 `W_{\gt\varepsilon/a}/\mathrm{Var}\to0$`（一致） |
+`R62` | **撤回 R61 的 `\bar E=O(a)$`**：`\sum E_nw_n=O(a^{3})$`（非 `O(a^{7})$`）⇒ `\bar E\sim a^{-5}$` 发散 ⇒ Markov 上界无意义；7.3 回到弱形式 |
 `R60` | **澄清：R59 的撤回只针对强形式**（`\to1$`/`\to0$`）；R57 的**弱形式**（`W_{\le\varepsilon/a}/\mathrm{Var}\ge\delta$`）是正确且足够的，且与 R59 的反例相容 |
 
 ## §9 距离 Clay（用户要求）

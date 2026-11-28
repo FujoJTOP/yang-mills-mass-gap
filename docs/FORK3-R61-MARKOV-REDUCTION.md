@@ -1,5 +1,8 @@
 # 分叉3 · 第 71 轮：**★ 7.3 用 Markov 化为一阶矩条件** —— 只需 `\bar E:=\frac{\sum E_nw_n}{\mathrm{Var}}=O(a)$`
 
+> **⚠️ 状态：已撤回。** 本文的 `\bar E=O(a)$` 是**错的**：`\sum E_nw_n=O(a^{3})$`（非 `O(a^{7})$`）⇒ `\bar E\sim a^{-5}$` 发散，Markov 上界无意义。见 `FORK3-R62-CORRECT-R61.md`。
+
+
 > goal `goal-d3cebe0c` · 第 71 轮 · 2026-11-28
 > 状态: `[T]$`（归约）+ `[U]$`（一阶矩） · 前置: `FORK3-R60-CLARIFY-CHAIN.md`
 > 若本文件推翻了某结论：无（本文把 7.3 再降一级）
