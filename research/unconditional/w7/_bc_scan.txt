@@ -26,3 +26,13 @@ jm=6 beta=20     ma=
 --- jm=7 ---
 jm=7 beta=1      ma=2.6651961617
 jm=7 beta=2      ma=0.8180085956
+jm=7 beta=3      ma=0.0911663585
+jm=7 beta=4      ma=0.0060113635
+jm=7 beta=5      ma=0.0004350899
+jm=7 beta=6      ma=0.1555255022
+jm=7 beta=7      ma=0.2251797135
+jm=7 beta=8      ma=
+jm=7 beta=10     ma=
+jm=7 beta=14     ma=
+jm=7 beta=20     ma=
+DONE 16:52:00
