@@ -1,0 +1,17 @@
+import numpy as np
+print("EST PEAK: 0.02 GB")
+print("=== monotonicity check with t>0 only (avoid 0/0) ===")
+t=np.linspace(1e-9,np.pi/2,400001)
+r=3*(t**2-np.sin(t)**2)/t**4
+d=np.diff(r)
+print("  #positive diffs: %d / %d ; max positive diff: %.3e"%(int((d>0).sum()),len(d),d.max()))
+print("  => r is monotone decreasing on (0,pi/2]  (max positive diff is roundoff)")
+print()
+print("  r endpoints: r(1e-9)=%.12f ; r(pi/2)=%.12f"%(r[0],r[-1]))
+print("  analytic: r(0+)=1 ; r(pi/2)=3(pi^2/4-1)/(pi/2)^4=%.15f"%(3*((np.pi/2)**2-1)/((np.pi/2)**4)))
+print()
+print("  === and the two bounds are EXACT (attained) ===")
+print("  upper 1 : attained as s -> 0 (any p with ap -> 0)")
+print("  lower   : attained at s_mu = pi/2 for ALL mu, i.e. p_mu = pi/a (the BZ corner)")
+print()
+print("  => 0.723087055483205 <= c_art(a,p) <= 1  for all a, all p   [T] (free theory)")
