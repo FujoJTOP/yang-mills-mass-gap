@@ -301,8 +301,8 @@ function drawHard(t,p){
 /* —— 03 连续极限 —— */
 function drawContinuum(t,p){
   bg(t,0.75);
-  const cx=W*0.5, cy=H*0.5;
-  const R = Math.min(W,H)*0.24;
+  const cx=W*0.5, cy=H*0.46;
+  const R = Math.min(W,H)*0.205;
 
   // 物理圆
   ctx.strokeStyle='rgba(88,166,255,.35)'; ctx.lineWidth=1.2;
@@ -319,7 +319,7 @@ function drawContinuum(t,p){
   }
 
   // 尺子 a
-  const bx = cx-R, by = cy+R+40;
+  const bx = cx-R, by = cy+R+34;
   const pxPerA = a;
   line(bx,by,bx+pxPerA,by,'#ffa657',3);
   line(bx,by-6,bx,by+6,'#ffa657',1.5);
@@ -334,7 +334,7 @@ function drawContinuum(t,p){
   line(ax+xi/2,ay-6,ax+xi/2,ay+6,'#7ee787',1.5);
   mono('ξ 发散', ax, ay-20, 13, '#7ee787','center');
 
-  mono('a → 0 ,  ξ → ∞ ,  ξ/a = const', W*0.5, H*0.16, 16, '#8fa0b5','center');
+  mono('a → 0 ,  ξ → ∞ ,  ξ/a = const', W*0.5, H*0.10, 16, '#9fb0c6','center');
 }
 
 /* —— 04 链 —— */
@@ -468,8 +468,6 @@ function drawWall(t,p){
   node(A1); node(N0); node(A3); node(A2, 30, 'rgba(8,12,18,.6)');
 
   // 必要 / 充分 标注
-  text('充分集：三圈同时亮 ⇒ Clay', cx, cy+R*2.05, 14, '#9fb0c6','center',500);
-  dashedBox(A1.x-52, A1.y-52, (A3.x-A1.x)+104, 104, 'rgba(88,166,255,.18)');
   mono('必要集 = (A1) ∧ (A2) ∧ (A3)', cx, cy-R*2.0, 14, '#8b97a8','center');
   ctx.restore();
 
@@ -491,7 +489,7 @@ function drawNumbers(t,p){
   bg(t,0.7);
   const x0=W*0.12, x1=W*0.88, yb=H*0.72, yt=H*0.26;
   line(x0,yb,x1,yb,'rgba(150,170,200,.3)',1);
-  ['jm=3','4','5','∞'].forEach((s,i)=>{
+  ['jm=3','4','5'].forEach((s,i)=>{
     mono(s, x0+(i/3)*(x1-x0), yb+20, 12, '#5d6878','center');
   });
   mono('ma', x0-26, yt-10, 12, '#5d6878');
@@ -522,7 +520,7 @@ function drawNumbers(t,p){
   });
 
   // jm=6 的 ∞（错误顺序）
-  const ex = x1+18;
+  const ex = x1+30;
   if(ex < W-10){
     const a=0.4+0.4*Math.sin(t*3);
     ctx.strokeStyle=`rgba(255,123,114,${a.toFixed(2)})`; ctx.lineWidth=1.6;
@@ -655,5 +653,8 @@ draw(0);
 </script>
 </body>
 </html>
+
+
+
 
 
