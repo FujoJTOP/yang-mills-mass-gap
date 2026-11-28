@@ -1,0 +1,28 @@
+import numpy as np, time
+t0=time.time(); print("EST PEAK: 0.02 GB")
+print("=== G'(S)>0  <=>  S^2 h'(S) > h(S)^2   with h(S)=arcsin^2(sqrt S) ===")
+print()
+print("  substitute S = sin^2 a ,  a in (0,pi/2):   h = a^2 ,  dS/da = sin 2a")
+print("  h'(S) = 2a/sin 2a  =>  S^2 h' = sin^4 a * 2a/(2 sin a cos a) = a sin^3 a / cos a")
+print("  condition  S^2 h' > h^2   <=>   a sin^3 a / cos a > a^4")
+print()
+print("  =>  (sin a / a)^3 > cos a        <-- ONE-VARIABLE INEQUALITY")
+print()
+a=np.linspace(1e-9,np.pi/2-1e-12,400001)
+lhs=(np.sin(a)/a)**3
+rhs=np.cos(a)
+d=lhs-rhs
+print("  numeric check over 400001 points in (0,pi/2):")
+print("    min of [ (sin a/a)^3 - cos a ] = %.6e"%d.min())
+print("    at a = %.6f"%a[np.argmin(d)])
+print("    values: a=0.1  %.10f vs %.10f  (diff %+.3e)"%(lhs[np.argmin(np.abs(a-0.1))],rhs[np.argmin(np.abs(a-0.1))],d[np.argmin(np.abs(a-0.1))]))
+print("            a=1.0  %.10f vs %.10f  (diff %+.3e)"%(lhs[np.argmin(np.abs(a-1.0))],rhs[np.argmin(np.abs(a-1.0))],d[np.argmin(np.abs(a-1.0))]))
+print("            a=pi/2 %.10f vs %.10f  (diff %+.3e)"%(lhs[-1],rhs[-1],d[-1]))
+print()
+print("  small-a expansion of the difference:")
+for k in [1e-6,1e-5,1e-4,1e-3]:
+    i=np.argmin(np.abs(a-k))
+    print("    a=%-9.1e  diff = %+.6e   diff/a^4 = %.6f"%(k,d[i],d[i]/k**4))
+print("    (predicted a^4 coefficient = 1/40 + 1/12 - 1/24 = %.6f)"%(1/40+1/12-1/24))
+print()
+print("  elapsed %.1fs"%(time.time()-t0))
