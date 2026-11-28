@@ -66,7 +66,12 @@ $$\boxed{\ \textbf{不塌缩}\iff a\Delta_a\to0\ (\textbf{UV})\ \textbf{且}\ \D
 
 **UV 侧给出（全 `[T]$`）：`H_a\ge0$`、`\|T_a\|=1$`、矩阵元收敛（定理 A）、`O(4)$`-协变性（R45）。**
 **UV 侧不能给出 `\Delta_a\to m$`（属 `(C2)$`）。**
-**剩一条纯 UV 陈述：`\sup_a a\Delta_a\lt\infty$`。**
+**★ R51 已降级（变分原理）：取去均值 plaquette `\psi\perp\Omega$`，**
+
+$$\lambda_1\ge R(a)=\frac{\langle\mathcal O(0)\mathcal O(a)\rangle_a-\langle\mathcal O\rangle^{2}}{\langle\mathcal O^{2}\rangle-\langle\mathcal O\rangle^{2}}\to1\ \Longrightarrow\ a_n\Delta_{a_n}\le-\ln R(a_n)\to0$$
+
+**→ 第三条 `[U]$` = **短距两点函数连续（归一化，`C^{0}$`）**。**
+
 
 ---
 
