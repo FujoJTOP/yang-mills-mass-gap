@@ -235,11 +235,11 @@ $$\boxed{\ \Delta c_{\rm dyn}\ =\ -2\lambda^{2}c_4(m,N)\qquad\textbf{对每个 }
 **⇒ 收敛的 `m\ge1$` 上 `c_4\gt0$`、`\Delta c_{\rm dyn}\lt0$`（动力学修正使 `c_{\rm dyn}$` 减小）。**
 
 ---
-## §6.11 **各向异性常数 `A_\infty=\frac18$`（R41–R48）**
+## §6.11 **各向异性常数 `A_\infty=\frac18$`（R41–R49，全 `[T]$`）**
 
 $$\boxed{\ A_\infty:=\lim_{a\to0}\max_{\lvert p\rvert=\lvert p'\rvert}\frac{\big\lvert G_a(p)-G_a(p')\big\rvert}{a^{2}}=\frac18\ }$$
 
-**七步链（全 `[T]$`）：**
+**八步链（全 `[T]$`）：**
 
 1. **换元 `x=ap/2$` ⇒ `\frac{\lvert G_a(p)-G_a(p')\rvert}{a^{2}}\to\frac{\lvert S-S'\rvert}{4SS'}$**（`\lvert x\rvert=\lvert x'\rvert=r$`）
 2. **`A_\infty=\max_r\frac{\lvert S_{\max}-S_{\min}\rvert}{4S_{\max}S_{\min}}$**
