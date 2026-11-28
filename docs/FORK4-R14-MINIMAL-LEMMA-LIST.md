@@ -31,6 +31,12 @@ $$\Gamma(t,\vec x)=\int_{[m,\infty)}e^{-s|t|}d\nu_{\vec x}(s),\qquad \nu_{\vec x
 $$\boxed{\ m\ \le\ \frac{a_k}{k}\ \le\ S:=\sup{\rm supp}\,\nu,\qquad \frac{a_k}{k}\ \Big\downarrow\ m\ (k\to\infty)\ }$$
 
 **⇒ `m=\inf_{k\ge1}a_k/k$`。**
+
+**⚠️ 定义内联（第 21 轮补写，回应分叉2 的核对）**：本文的 `a_k` **始终**是 §0 记号栏那个**归一化**定义 `a_k:=-\ln(\Gamma(k)/\Gamma(0))`，**不是** `-\ln\Gamma(k)`。
+**⇒ 因 `\Gamma(0)=\int d\nu=\|\nu\|`，`\|\nu\|$` 在比值中**抵消**：`\Gamma(k)\le e^{-km}\Gamma(0)$` ⇒ `a_k/k\ge m$`；`\Gamma(k)\ge e^{-kS}\Gamma(0)$` ⇒ `a_k/k\le S$`。**两边对**任意**有限正测度成立，**无需** `\|\nu\|=1$`。**
+**数值（`research/fork4/_L2_check.py`）**：分叉2 的反例 `d\nu=\delta_0+e^{-(s-1)}ds$`（`\|\nu\|=2$`、`m=0$`）在我的定义下给 `a_1/1=0.5243$`、`a_2/2=0.3245$`、`a_5/5=0.1384$`、`a_{10}/10=0.0693$`（全部 `\ge m$` ✓）；**2000 个未归一化测度（`\|\nu\|$` 到 `~3$`）零违反**。**
+**（若改用未归一化的 `-\ln\Gamma(k)$`，则才需要 `\|\nu\|=1$`。）**
+
 **依赖**：无（`\Gamma(k)=\int e^{-ks}d\nu$` 的初等性质 + Laplace 法）。
 **检验**：4 个测度 × 7 个 `k$` 零违反（`research/fork4/_effective_mass_form.py`）。
 
@@ -195,3 +201,4 @@ $$\boxed{\ \textbf{十条全部不能推出 (I3)};\qquad \textbf{(I3) 有六种 
 **⇒ 本轮把 13 轮的形态工作压缩成**十条可引用引理**，并证明它们**都不足以**给出质量隙 —— 这把 (I3) 精确地隔离成**一条独立的新物理输入**。**
 
 $$\boxed{\ \text{Clay 未证。缺口：}\ [(H\text{-rot})]+[\text{非平凡性}]+[(I3)]\ \text{（R13 定理 20）。}\ }$$
+
