@@ -1,5 +1,8 @@
 # 分叉3 · 第 89 轮：**⚠️ 更正 R72** —— `(G)$` **可以**弱化到任意 `\sigma\gt0$`（分叉2 的更正成立）
 
+> **⚠️ 状态：部分撤回。** 本文 §2.2 的 `a^{2}c_{\rm dyn}=O(a^{2}(\ln)^{1/\sigma})$ 是用松界 `n_*+1$` 得的；改用 `S\le1+n_*u$`（分叉 2 的界）得 `O(a^{2})$`、**速率不退化**。见 `FORK3-R79-CORRECT-R75-RATE.md`。
+
+
 > goal `goal-b6167876-5205-414e-8bfa-8c7aec1e6b92` · 第 9 轮（goal 内）· 2026-11-28
 > 状态: `[T]$`（更正后的定理） · 前置: `FORK3-R72-CORRECT-R71.md`、分叉2 的 `docs/R72-CORRECTION-GEVREY-SIGMA-ANY.md`（commit `b4a1cc8`）
 > **撤回** `FORK3-R72` 的「`\sigma\gt1$` 时 `S_\sigma(N)\to\infty$`」，依据 §1–§2
