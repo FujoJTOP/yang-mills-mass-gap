@@ -1,0 +1,35 @@
+import numpy as np
+from scipy.special import iv, ive
+print("EST PEAK: 0.01 GB")
+print("=== Single-plaquette exact expectation for SU(2) Wilson ===")
+print("    Z = int exp(beta tr(U)/2) dU = fhat_0 = 2 I_1(beta)/beta")
+print("    <chi_{1/2}> = (1/Z) int chi_{1/2} exp(beta tr/2) dU = fhat_{1/2}/fhat_0 = I_2(beta)/I_1(beta)")
+print("    => <1 - (1/2)tr U_p> = 1 - I_2(beta)/I_1(beta)")
+print()
+print("%-8s %-18s %-18s %-18s %-14s"%("beta","1-I2/I1","3/(2 beta)","ratio","in [0,1]?"))
+for beta in (0.1,0.5,1.0,2.0,3.0,5.0,10.0,50.0,200.0):
+    r=iv(2,beta)/iv(1,beta)
+    val=1-r
+    pred=3.0/(2*beta)
+    print("%-8.1f %-18.12e %-18.12e %-18.6f %-14s"%(beta,val,pred,val/pred,"OK" if 0<=val<=1 else "NO"))
+print()
+print("=== asymptotic expansion: 1-I2/I1 = 3/(2b) - ? ===")
+print("%-10s %-18s %-18s %-18s"%("beta","1-I2/I1","3/(2b)","diff * b^2"))
+for beta in (10.0,50.0,200.0,1000.0,5000.0):
+    r=iv(2,beta)/iv(1,beta); val=1-r; pred=3.0/(2*beta)
+    print("%-10.1f %-18.12e %-18.12e %-18.10f"%(beta,val,pred,(val-pred)*beta*beta))
+print()
+print("=== monotonicity and bounds ===")
+bs=np.array([0.01,0.05,0.1,0.3,0.5,1,2,3,5,10,50,200])
+vals=[1-iv(2,b)/iv(1,b) for b in bs]
+print("  beta:",list(bs))
+print("  value:",[f"{v:.6f}" for v in vals])
+print("  strictly decreasing?",all(vals[i+1]<vals[i] for i in range(len(vals)-1)))
+print("  max = %.10f at beta=%.2f ; min = %.3e at beta=%.0f"%(max(vals),bs[int(np.argmax(vals))],min(vals),bs[int(np.argmin(vals))]))
+print()
+print("=== consequence for GAP-1 (energy bound for tightness) ===")
+print("  single plaquette: <1-(1/2)tr U_p> = 1 - I2/I1 = 3/(2 beta) + O(1/beta^2)")
+print("  => the ACTION DENSITY on a single plaquette is O(1/beta) -> 0 as beta -> infinity")
+print("  => measure concentrates on flat connections (action density -> 0)")
+print("  (for the full lattice, ferromagnetic/Ginibre inequalities bound the lattice expectation by the")
+print("   single-plaquette one -- that step is the standard 'plaquette bound', [C] literature)")
