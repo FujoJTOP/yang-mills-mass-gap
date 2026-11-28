@@ -112,7 +112,17 @@ fn main(){
     let mut e0=vec![0.0f64;n];
     // (0,0,0,0) : i0=i1=i2=i3=0 -> a=0,k=0
     e0[0]=1.0;
-    let mk= |v:&[f64]| -> Vec<f64> { let w=expm_apply(&s,0.5*betas,v); let mut z=vec![0.0;n]; for i in 0..n { z[i]=s.kg[i]*w[i]; } expm_apply(&s,0.5*betas,&z) };
+    // --- diagnostics ---
+    {
+        let w=mv(&s,&e0);
+        let mut nnz=0usize; for i in 0..n { if w[i].abs()>1e-14 { nnz+=1; } }
+        eprintln!("[DIAG norm(Ve0)={:.10e}  <e0,Ve0>={:.10e}  nnz={}]",nrm(&w),dot(&e0,&w),nnz);
+        let ones=vec![1.0f64;n];
+        let w1=mv(&s,&ones);
+        eprintln!("[DIAG sym <1,Ve0>={:.10e}  <V1,e0>={:.10e}]",dot(&ones,&w),dot(&w1,&e0));
+        let mut mx=0.0f64; for i in 0..n { if w[i].abs()>mx { mx=w[i].abs(); } }
+        eprintln!("[DIAG max|Ve0|={:.10e}]",mx);
+    }    let mk= |v:&[f64]| -> Vec<f64> { let w=expm_apply(&s,0.5*betas,v); let mut z=vec![0.0;n]; for i in 0..n { z[i]=s.kg[i]*w[i]; } expm_apply(&s,0.5*betas,&z) };
     // scale
     let w0=mk(&e0);
     // <e0| K |e0> * e^{...} : scale = <e0| M K M |e0> evaluated on e0
@@ -133,7 +143,7 @@ fn main(){
     let mut al=vec![0.0f64;kv+5]; let mut be=vec![0.0f64;kv+5];
     for j in 0..kv {
         let wv=mk(&q[j]); let av:Vec<f64>=wv.iter().map(|x|x/scale).collect();
-        let mut a=dot(&q[j],&av); for i in 0..n { a-=be[j]*qprev[i]; }
+        let a=dot(&q[j],&av);   // q[j] is orthogonal to qprev, so no correction needed
         al[j]=a;
         let mut r:Vec<f64>=av.iter().enumerate().map(|(i,x)|x-al[j]*q[j][i]-if j>0 {be[j]*qprev[i]} else {0.0}).collect();
         for p in 0..q.len() { let c=dot(&r,&q[p]); if c!=0.0 { for i in 0..n { r[i]-=c*q[p][i]; } } }
@@ -173,6 +183,8 @@ fn jacobi_eig(mut a:Vec<Vec<f64>>, n:usize)->Vec<f64>{
     }
     (0..n).map(|i|a[i][i]).collect()
 }
+
+
 
 
 
