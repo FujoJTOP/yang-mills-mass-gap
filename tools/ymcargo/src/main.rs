@@ -10,9 +10,9 @@ fn read_f64(p:&str)->Vec<f64>{ let mut b=Vec::new(); fs::File::open(p).unwrap().
 struct Sys { dl:i64, indptr:Vec<i32>, indices:Vec<i32>, data:Vec<f64>,
              offset:Vec<i64>, cnt:Vec<i32>, buf:Vec<i16>, n:usize,
              i0:Vec<i16>, i1:Vec<i16>, i2:Vec<i16>, i3:Vec<i16>, kg:Vec<f64>,
-             koff:Vec<i8>, kbase:Vec<i32>, klen:Vec<u16>, stride:usize }
+             koff:Vec<i8>, kbase:Vec<i32>, klen:Vec<u16>, stride:usize, use_koff:bool, nsplit:usize }
 
-fn build(dir:&str, tj:&[f64]) -> Sys {
+fn build(dir:&str, tj:&[f64], use_koff:bool, nsplit:usize) -> Sys {
     let indptr=read_i32(&format!("{}/indptr.i32",dir));
     let indices=read_i32(&format!("{}/indices.i32",dir));
     let data=read_f64(&format!("{}/data.f64",dir));
@@ -50,7 +50,11 @@ fn build(dir:&str, tj:&[f64]) -> Sys {
     let mut maxl=0usize; for r in 0..dl as usize { let l=(indptr[r+1]-indptr[r]) as usize; if l>maxl { maxl=l; } }
     eprintln!("[maxl(P2 row nnz)={}]",maxl);
     let stride=maxl+1;
-    let mut koff=vec![0i8;6*n*stride]; let mut kbase=vec![0i32;6*n]; let mut klen=vec![0u16;6*n];
+    let big = 6usize.saturating_mul(n).saturating_mul(stride);
+    let use_koff2 = use_koff && big < 2_000_000_000usize;
+    eprintln!("[koff would be {:.2} GB -> use_koff={}]", (big as f64)*1e-9, use_koff2);
+    let mut koff:Vec<i8> = if use_koff2 { vec![0i8;6*n*stride] } else { Vec::new() };
+    let mut kbase=vec![0i32;6*n]; let mut klen=vec![0u16;6*n];
     for t in 0..6 { let (mu,nu)=pairs6[t];
         for st in 0..n {
             let ii0=i0v[st] as i64; let ii1=i1v[st] as i64; let ii2=i2v[st] as i64; let ii3=i3v[st] as i64;
@@ -72,49 +76,66 @@ fn build(dir:&str, tj:&[f64]) -> Sys {
                 let o=offset[ap] as usize; let c=cnt[ap] as usize;
                 let mut kk = -1i8;
                 for q in 0..c { if buf[o+q]==b3 as i16 { kk=q as i8; break; } }
-                koff[(t*n+st)*stride+j]=kk;
+                if use_koff2 { koff[(t*n+st)*stride+j]=kk; }
             }
         }
     }
-    Sys{dl,indptr,indices,data,offset,cnt,buf,n,i0:i0v,i1:i1v,i2:i2v,i3:i3v,kg,koff,kbase,klen,stride}
+    Sys{dl,indptr,indices,data,offset,cnt,buf,n,i0:i0v,i1:i1v,i2:i2v,i3:i3v,kg,koff,kbase,klen,stride,use_koff:use_koff2,nsplit}
 }
 
 fn mv(s:&Sys, x:&[f64]) -> Vec<f64> {
     let n=s.n; let dl=s.dl; let a3=dl*dl;
     let pairs:[(usize,usize);6]=[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)];
+    let ns=s.nsplit;
     let mut out=vec![0.0f64;n];
     thread::scope(|sc|{
         let mut handles=Vec::new();
         for t in 0..6 {
             let (mu,nu)=pairs[t];
-            let xr=x;
-            let h=sc.spawn(move||{
-                let mut loc=vec![0.0f64;n];
-                let tn=t*n;
-                for st in 0..n {
-                    let v=xr[st];
-                    if v==0.0 { continue; }
-                    let ii0=s.i0[st] as i64; let ii1=s.i1[st] as i64; let ii2=s.i2[st] as i64; let ii3=s.i3[st] as i64;
-                    let (a1,a2)=match (mu,nu) { (0,1)=>(ii0,ii1),(0,2)=>(ii0,ii2),(0,3)=>(ii0,ii3),(1,2)=>(ii1,ii2),(1,3)=>(ii1,ii3),_=>(ii2,ii3) };
-                    let row=(a1*dl+a2) as usize;
-                    let off0=s.kbase[tn+st] as usize;
-                    let l=s.klen[tn+st] as usize;
-                    for j in 0..l {
-                        let ptr=off0+j;
-                        let sa=s.indices[ptr] as i64; let na1=sa/dl; let na2=sa%dl;
-                        let mut b0=ii0; let mut b1=ii1; let mut b2=ii2; let mut b3=ii3;
-                        match mu {0=>b0=na1,1=>b1=na1,2=>b2=na1,_=>b3=na1}
-                        match nu {0=>b0=na2,1=>b1=na2,2=>b2=na2,_=>b3=na2}
-                        let ap=(b0*a3+b1*dl+b2) as usize;
-                        let o=s.offset[ap] as usize;
-                        let kk=s.koff[(tn+st)*s.stride+j];
-                        if kk>=0 { loc[o+(kk as usize)]+=s.data[ptr]*v; }
+            for chunk in 0..ns {
+                let lo = n*chunk/ns; let hi = n*(chunk+1)/ns;
+                let xr=x;
+                let h=sc.spawn(move||{
+                    let mut loc=vec![0.0f64;n];
+                    let tn=t*n;
+                    for st in lo..hi {
+                        let v=xr[st];
+                        if v==0.0 { continue; }
+                        let ii0=s.i0[st] as i64; let ii1=s.i1[st] as i64; let ii2=s.i2[st] as i64; let ii3=s.i3[st] as i64;
+                        let (a1,a2)=match (mu,nu) { (0,1)=>(ii0,ii1),(0,2)=>(ii0,ii2),(0,3)=>(ii0,ii3),(1,2)=>(ii1,ii2),(1,3)=>(ii1,ii3),_=>(ii2,ii3) };
+                        let row=(a1*dl+a2) as usize;
+                        if s.use_koff {
+                            let off0=s.kbase[tn+st] as usize;
+                            let l=s.klen[tn+st] as usize;
+                            for j in 0..l {
+                                let ptr=off0+j;
+                                let sa=s.indices[ptr] as i64; let na1=sa/dl; let na2=sa%dl;
+                                let mut b0=ii0; let mut b1=ii1; let mut b2=ii2; let mut b3=ii3;
+                                match mu {0=>b0=na1,1=>b1=na1,2=>b2=na1,_=>b3=na1}
+                                match nu {0=>b0=na2,1=>b1=na2,2=>b2=na2,_=>b3=na2}
+                                let ap=(b0*a3+b1*dl+b2) as usize;
+                                let o=s.offset[ap] as usize;
+                                let kk=s.koff[(tn+st)*s.stride+j];
+                                if kk>=0 { loc[o+(kk as usize)]+=s.data[ptr]*v; }
+                            }
+                        } else {
+                            let off0=s.indptr[row] as usize;
+                            let off1=s.indptr[row+1] as usize;
+                            for ptr in off0..off1 {
+                                let sa=s.indices[ptr] as i64; let na1=sa/dl; let na2=sa%dl;
+                                let mut b0=ii0; let mut b1=ii1; let mut b2=ii2; let mut b3=ii3;
+                                match mu {0=>b0=na1,1=>b1=na1,2=>b2=na1,_=>b3=na1}
+                                match nu {0=>b0=na2,1=>b1=na2,2=>b2=na2,_=>b3=na2}
+                                let ap=(b0*a3+b1*dl+b2) as usize;
+                                let o=s.offset[ap] as usize; let c=s.cnt[ap] as usize;
+                                for q in 0..c { if s.buf[o+q]==b3 as i16 { loc[o+q]+=s.data[ptr]*v; break; } }
+                            }
+                        }
                     }
-                    let _=row;
-                }
-                loc
-            });
-            handles.push(h);
+                    loc
+                });
+                handles.push(h);
+            }
         }
         let mut acc=vec![0.0f64;n];
         for h in handles { let loc=h.join().unwrap(); for i in 0..n { acc[i]+=loc[i]; } }
@@ -164,7 +185,9 @@ fn main(){
     let t0=std::time::Instant::now();
     let mut tj=read_f64(&format!("{}/tj.f64",dir));
     if args.len()>5 { let bt:f64=args[5].parse().unwrap(); let jmax=tj.len()-1; tj=tj_of(bt,jmax); eprintln!("[using beta_t={} (recomputed tj)]",bt); }
-    let s=build(dir,&tj);
+    let use_koff = args.len()<=6 || args[6]!="nokoff";
+    let nsplit:usize = if args.len()>7 { args[7].parse().unwrap() } else { 1 };
+    let s=build(dir,&tj,use_koff,nsplit);
     eprintln!("[dimG={} built {:.1}s]",s.n,t0.elapsed().as_secs_f64());
     let n=s.n;
     // vacuum state e0
@@ -245,6 +268,7 @@ fn jacobi_eig(mut a:Vec<Vec<f64>>, n:usize)->Vec<f64>{
     }
     (0..n).map(|i|a[i][i]).collect()
 }
+
 
 
 
