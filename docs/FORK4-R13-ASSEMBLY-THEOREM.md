@@ -33,7 +33,7 @@ $$\boxed{\ \inf\big({\rm spec}\,H\setminus\{0\}\big)\ =\ C\Lambda\ \gt\ 0\ }$$
 **S4** | `S$` 满足 OS0（temperedness） | 有界观测 + 概率测度 | **`[T]$**（分叉3 R1 定理 1） |
 **S5** | `S$` 满足 OS0（非重合点解析性） | **OS2 转移矩阵（⇒ 时间序管域解析，`n`-点**全部**）+ (I1)（`O(4)` ⇒ 全方向）** | **`[T]$（给定 I1）**（第 26 轮更正；原写「谱表示 + 一致指数聚类」，那是**2-点**依据、不足以给 `n`-点） |
 **S5′（第 27 轮补）** | **`(E0')$` 线性增长** `|S_n(f)|\le\sigma_n|f|_{Cn}$`、`\sigma_n\le A(n!)^B$` | **`n$`-点逐点界 `\le2^n$` + `\|f\|_{L^1}\le C_{4n}|f|_{4n+1}$`、`C_{4n}\sim2\pi^{2n}/\Gamma(2n)$`** | **`[T]$`**（**第 30 轮精确常数：`A=33,B=1$`**；`C_{4n}=2\pi^{2n}/(4n\Gamma(2n))$`） |
-**S6** | `S$` 满足 OS4（聚类） | 谱分解 + `m_{\rm lattice}\ge m_0a$` | **`[T]$（给定 I3）**（分叉2 §1(c)） |
+**S6** | `S$` 满足 OS4（**`n$`-点**聚类） | **`T$`-谱展开 + Cauchy–Schwarz**（R28 定理 30：`|\langle A T^{|a|}B\rangle-\langle A|\Omega\rangle\langle\Omega|B\rangle|\le\|A\|\|B\|e^{-m|a|}$`；**不需 `\nu$` 在 `m$` 处有原子、不需第二隙**）+ (I1) 取全方向 | **`[T]$（给定 I3）**（第 28 轮依据写清；原写「谱分解 + `m\ge m_0a$`」未说明 `n$`-点如何得） |
 **S7** | **(I2)$** ⇒ 极限理论非平凡 | — | **给定** |
 **S8** | OS0–OS4 + 非平凡 ⇒ 存在非平凡 Wightman QFT | **OS 重构定理**（标准，`[T]$` 文献） | **`[T]$** |
 **S9** | 该 QFT 的 `H$` 满足 `\inf({\rm spec}H\setminus\{0\})=C\Lambda$`（`C\in(0,\infty)$`） | **`T=e^{-aH}$` + `(I3)$` 的**两侧**：`\liminf$` 保 `\gt0$`、`\limsup$` 排除 `C=\infty$` 的**平凡**情形（`m=\infty\Rightarrow{\rm spec}H=\{0\}\Rightarrow$ 只有真空 ⇒ 平凡）** | **`[T]$（给定 I3）** |
@@ -112,6 +112,7 @@ $$\boxed{\ \textbf{装配定理 20}:\ \text{三输入}\ \Longrightarrow\ \text{�
 **⇒ 这是本 goal 的**结构性收口**：GAP-2 的形态工作 + 全链条装配 + 缺口最小性，三者齐备。**
 
 $$\boxed{\ \text{Clay 未证。下一手 = 为 (I3) 写最小引理清单，供最终装配与论文引用。}\ }$$
+
 
 
 

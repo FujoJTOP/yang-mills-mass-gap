@@ -86,7 +86,7 @@ $$\boxed{\ \textbf{⇒ 两条独立路线（分叉2 机制枚举、分叉4 窗�
 
 $$\boxed{\ \textbf{Clay}(SU(2))\ \Longleftarrow\ \underbrace{(H\text{-UV})}_{\text{分叉3}\ [U]}\ \wedge\ \underbrace{(I3f)}_{\text{分叉4}\ [U]}\ }$$
 
-**装配链 S1–S9（`FORK4-R13`）：**
+**装配链 S1–S9 + S5′（`FORK4-R13` + R27/R28/R30/R31 的修订）：**
 
 | 步 | 结论 | 依据 | 状态 |
 |---|---|---|---|
@@ -96,12 +96,12 @@ $$\boxed{\ \textbf{Clay}(SU(2))\ \Longleftarrow\ \underbrace{(H\text{-UV})}_{\te
 **S4** | OS0-temperedness | 有界观测 | **`[T]$`** |
 **S5** | OS0-解析性 | **OS2 转移矩阵（时间序管域，`n`-点）+ (I1)（全方向）** | **`[T]$`（给定 (I1)）** |
 **S5′** | **`(E0')` 线性增长** | **`n`-点逐点界 `\le2^n$` + `\|f\|_{L^1}\le C_{4n}\|f\|_{4n+1}$`** | **`[T]$`（**第 30 轮精确常数：`A=33,B=1$`**；`C_{4n}=2\pi^{2n}/(4n\Gamma(2n))$`） |
-**S6** | OS4 | 谱分解 + `m\ge m_0a$` | **`[T]$`（给定 I3f）** |
+**S6** | OS4（`n`-点聚类） | **`T$`-谱展开 + Cauchy–Schwarz**（R28 定理 30：`|\langle A T^{|a|}B\rangle-\langle A\rangle\langle B\rangle|\le\|A\|\|B\|e^{-m|a|}$`；**不需原子/第二隙**）+ (I1) 取全方向 | **`[T]$`（给定 I3f）** |
 **S7** | 非平凡 | **面积律**（`(I3f)\Rightarrow$ 面积律） | **`[T]$`（R16 定理 21/24）** |
 **S8** | 非平凡 Wightman QFT | OS 重构 | **`[T]$`（文献）** |
 **S9** | `\inf({\rm spec}H\setminus\{0\})=C\Lambda$`（`C\in(0,\infty)$`） | `T=e^{-aH}$` + **`(I3f)$` 的**两侧****（`\liminf$` 保 `\gt0$`、`\limsup$` 排除 `C=\infty$` 的平凡情形） | **`[T]$（给定 I3f）** |
 
-$$\boxed{\ \textbf{⇒ 两条 }[U]\ \textbf{输入，九步全部 }[T]\ \textbf{（或明标给定）。}\ }$$
+$$\boxed{\ \textbf{⇒ 两条 }[U]\ \textbf{输入，十步（S1–S4、S5、S5′、S6–S9）全部 }[T]\ \textbf{（或明标给定）。}\ }$$
 
 ---
 
@@ -167,6 +167,7 @@ $$\boxed{\ \textbf{十条 }[T]\textbf{ 引理固定 (I3f) 的形状；六类工�
 **⇒ 缺口清单最终形态：两条 `[U]$`（一 UV、一 IR），**都只能由 RG 型多尺度界给出**（四条独立路线一致）。**
 
 $$\boxed{\ \text{Clay 未证。两条缺口同属 RG 框架，超出本项目当前工具。}\ }$$
+
 
 
 
