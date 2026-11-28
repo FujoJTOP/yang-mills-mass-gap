@@ -182,3 +182,34 @@ def guard():
 5. **超时被 kill ⇒ 记为「超时」而不是「无结果」**；不得原样重试，必须**减小规模**。
 
 **判据：任何超过 5 分钟仍未返回的计算 ⇒ 违规。**
+
+### §7.6 【强制】内存紧急机制：`tools/mem_guard.ps1`（2026-11-28 第三次警告后新增）
+
+**用户明确指令：硬上限 5 分钟，并确定内存紧急机制。**
+
+**工具**：`tools/mem_guard.ps1`（已自测通过）
+
+```powershell
+pwsh -NoProfile -File tools/mem_guard.ps1 -Script <script.py> -MaxMB 2048 -TimeoutSec 280
+```
+
+**机制：**
+1. 用**直连解释器**（`tools/python_path.txt` 记录的 `python.exe`，**不用** `py` 启动器——否则读到的是启动器内存）。
+2. 每 200 ms 轮询 `WorkingSet64`。
+3. 超 `MaxMB` ⇒ **立即 `Stop-Process -Force`**，verdict = `MEMORY-KILL`，退出码 9。
+4. 超 `TimeoutSec` ⇒ 同样强杀，verdict = `TIMEOUT-KILL`。
+5. 打印 peak / limit / elapsed / verdict。
+
+**自测记录（2026-11-28）：**
+
+| 测试 | 结果 |
+|---|---|
+| 正常 80 MB / limit 512 | `peak=0MB`（太快未采样）`verdict=OK` ✓ |
+| 分配 720 MB / limit 256 | `peak=713MB` **`verdict=MEMORY-KILL`** ✓ |
+| `sleep 10` / `TimeoutSec 3` | `verdict=TIMEOUT-KILL(3s > 3s)` ✓ |
+
+**规则：**
+1. **所有 `py -3.12 -I` 调用一律改为通过 `mem_guard.ps1`**（后台作业同样）。
+2. **默认 `-MaxMB 2048 -TimeoutSec 280`**；更小的任务用更紧的限（`P_2` 类用 `-MaxMB 512 -TimeoutSec 120`）。
+3. **`MEMORY-KILL` / `TIMEOUT-KILL` ⇒ 记「被杀」，不得原样重试**，必须减小规模或换算法。
+4. **`pwsh` 的 `timeoutMs` 仍须 ≤ 240000**（§7.5），作为第二道保险。
