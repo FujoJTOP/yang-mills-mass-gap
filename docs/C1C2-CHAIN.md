@@ -122,11 +122,13 @@ $$\boxed{\ \textbf{(C2) 不是一个「谱」命题，而是一个「一致指�
 
 ## §6 唯一缺的**一条**引理（把它钉死）
 
-$$\boxed{\ \textbf{引理 (UG).}\quad \exists\,m_0\gt0:\quad \lambda_2(a,\beta(a))\ \le\ e^{-m_0}\quad\text{对一切充分小的 }a\ .\ }$$
+$$\boxed{\ \textbf{引理 (UG).}\quad \exists\,m_0\gt0:\quad \lambda_2(a,\beta(a))\ \le\ e^{-m_0\,a}\quad\text{对一切充分小的 }a\ .\ }$$
 
-**等价形式（由 §4.1）：**
+**⚠️ 【第 6 轮修正】** **原写法漏了 `1/a$` 的量纲因子。由 OS 约定 `T=e^{-aH}$`，`m_{\rm phys}=m_{\rm lattice}/a$`；故正确形式是 `m_{\rm lattice}\ge m_0\,a$`，**不是** `m_{\rm lattice}\ge m_0$`。详见 [CORRECTION-C2-DIMENSIONS.md](CORRECTION-C2-DIMENSIONS.md)。**
 
-$$\boxed{\ \textbf{引理 (UG').}\quad \exists\,m_0\gt0,\ C\lt\infty:\quad \big|\Gamma_O(x)\big|\ \le\ C\,\|O\|^2\,e^{-m_0 x}\quad\text{对一切 }a,\ O,\ x\ .\ }$$
+**等价形式（由 §4.1，格点单位）：**
+
+$$\boxed{\ \textbf{引理 (UG').}\quad \exists\,m_0\gt0,\ C\lt\infty:\quad \big|\Gamma_O(x)\big|\ \le\ C\,\|O\|^2\,e^{-m_0\,a\,x}\quad\text{对一切 }a,\ O,\ x\ .\ }$$
 
 **⇒ **(C1)+(C2) = 「OS0–OS3 + 紧性」 + 「(UG)」。**
 

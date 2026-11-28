@@ -46,3 +46,5 @@
 - **（本分叉，goal-7ad12799 第 4 轮）** 新增 `docs/TAU-VACUOUS-TRANSLATION-INVARIANT.md`：**定理**——平移不变 + Perron 单重 ⇒ Perron 向量平移不变 ⇒ `\tau\ge` 半周期平移差 `\to1$` ⇒ `\tau$` 对 Wilson 理论 vacuous。1D Ising 数值确认：`\tau$` 随 `L$` 增大趋向 1（`\beta=1$`：`0.9215,0.9215,0.9719$`）而 `\lambda_2/\lambda_1=0.7616$` 与 `L$` 无关。**`\tau$` 路线关闭**；换到 Poincaré 常数（谱型）。
 
 - **（本分叉，goal-7ad12799 第 5 轮）★ 撤回 + 修正**：`P=D^{-1}TD/\lambda_1$` 的可逆权重**不是** `\pi=v$`（第 2 轮写错），正确是 `\pi=v^2$`（= Born 规则/基态测度）。修正后 `\|\Pi P-P^T\Pi\|_{\max}=1.4\times10^{-17}$`、平稳性 `2.8\times10^{-16}$`、Poincaré 恒等式 `40/40$` 精确（`\le2.2\times10^{-16}$`）。`2\tau$` 界结论不变但证明必须用 `\pi=v^2$`。详见 `docs/CORRECTION-PI-V-SQUARED.md`。
+
+- **（本分叉，goal-7ad12799 第 6 轮）★★ 重大概念修正**：`C1C2-CHAIN.md` §6 的 (UG) 漏了量纲因子。OS 约定 `T=e^{-aH}` ⇒ `m_phys = m_lattice/a`，故正确引理是 **`m_lattice ≥ m_0·a`**（格点隙须与格距同步缩小）、**不是** `m_lattice ≥ m_0`。并加非平凡性上界 ⇒ 正确判据 `c_1·a ≤ m_lattice ≤ c_2·a`。详见 `docs/CORRECTION-C2-DIMENSIONS.md`。
