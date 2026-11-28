@@ -168,3 +168,23 @@ $$\boxed{\ \textbf{(C1)}\iff\big[\textbf{OS0–OS3 封闭}\big]+\big[\textbf{紧
 - `docs/CONGRUENCE-BOUND-AND-OBSTRUCTION.md`、`docs/CORRECTION-RANGE-V-ARTIFACT.md`
 - `docs/RETRACT-CHAR-EXP-AND-DIAMETER.md`、`docs/RETRACT-MK-FACTOR-4.md`
 - `docs/ROUND331–333`（分叉 2）、`docs/ROUND334`（`goal-a3fca033`）
+
+---
+
+## ★★ 第 38 轮更正（分叉 3 指正，`FORK3-R2-OS1-INDEPENDENCE.md` 定理 5）
+
+**本文此前把 **OS1（欧氏 `O(4)` 不变性）** 标为 `[T]`（"在极限下封闭"）。**那是错的。**
+
+**分叉 3 的定理 5（`[T]`）**：存在满足 OS0+OS2+OS3+OS4 且 `H_4`-不变的欧氏理论，但**不满足 OS1**。**
+
+**反例：广义自由场，`\omega^2=\vec k^2+m^2+\frac{\lambda}{m^2}\sum_i k_i^4`**（`\lambda\gt0`）。数值：`t^2+|\vec x|^2=1` 上的三点，`\lambda=0.5$` 给比值 `1.000,\ 1.5211,\ 2.0851$`（`O(4)` 应全为 `1`）；`\lambda=0$` 给 `1.000,\ 0.9933,\ 1.0055$`（对照成立）。`
+
+$$\boxed{\ \textbf{⇒ OS1 不是其余公理 + 格点超立方对称性的推论 ⇒ 必须单列}\ }$$
+
+**正确的缺口清单（三缺口，替换本文旧版）：**
+
+$$\boxed{\ \big[(H\text{-rot})\big]\ \textbf{（即 } c_\mu(a)\to0\big)\ +\ \big[\text{非平凡性}\big]\ +\ \big[(C2)\big]\ }$$
+
+**其中 `c_\mu(a)$` 是**破坏 `O(4)` 的 `\dim`-6 Symanzik artifact** 的系数（`S_W=S_{\rm cont}+a^2\sum_i c_i\int\mathcal O_i+O(a^4)$）。**
+
+**⚠️ 本文其余部分（OS2/OS3/OS4 的封闭性）不受影响；受影响的只有 OS1 那一行。**
