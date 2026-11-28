@@ -16,6 +16,7 @@
 `5$` | `\int_{\Lambda/2}^{\Lambda}\frac{d^4k}{(2\pi)^4}\frac{1}{k^4}$` | `\frac{\ln2}{8\pi^{2}}=0.008778811597$` | R11（定理 18） |
 `6$` | `a^{2}c_{\rm art}$`（`\kappa=0.0088$`，`k=8/16/32/64$`） | `1.64\times10^{-5}$`/`2.56\times10^{-10}$`/`6.10\times10^{-20}$`/`3.39\times10^{-39}$` | R12（定理 19） |
 `7$` | `\varphi^{4}$` 单圈 artifact `c_4$` | `4.4183\times10^{-5}$`（比树级 `-5.30\times10^{-4}$`） | R13 |
+`8$` | tadpole `O(4)$`-不变 / U(1) 单圈 artifact `=0$` | 结构 + 零结果 | R14 |
 
 ---
 
@@ -80,6 +81,36 @@ $$\kappa=\frac{\ln2}{8\pi^{2}}=0.0087788116\qquad(\textbf{sharp-cutoff 版；对
 
 ---
 
+## §6.5 定理 20（`[T]`，R14）：单圈 artifact 只来自 **setting-sun**
+
+$$\boxed{\ \Pi^{(1)}_{\rm tadpole}=c_0\sum_{\mu\lt\nu}\theta_{\mu\nu}^{2}\ \textbf{是 }O(4)\textbf{-不变的}\ \Longrightarrow\ \textbf{tadpole 不产生 artifact}\ }$$
+
+**证明要点：`\langle\theta_{\mu\nu}^{2}\rangle$` 与 `(\mu,\nu)$` 无关（`H_4$` 在 6 个 plaquette 型上传递），故 `\Pi^{(1)}\propto\sum\theta_{\mu\nu}^{2}$` = 格点 `\sum F^{2}$`（无偏好方向）⇒ `O(4)$`-不变。∎**
+
+**推论（`[T]$`）：**
+
+| 理论 | 三次顶点 | 单圈 artifact |
+|---|---|---|
+**U(1) Wilson** | **无**（`\cos$` 偶） | **`=0$`** |
+**SU(2) Wilson** | **有**（交换子项） | **`\ne0$`，由 3-胶子 setting-sun 给出** |
+
+**⇒ 「SU(2) 的 `\kappa$` 怎么算」现在**精确**：**
+
+$$\delta_{\rm art}\ \propto\ g^{2}\int_{\rm BZ}\frac{d^{4}k}{(2\pi)^{4}}\ D(k)\,D(k+p)\ \Gamma_3^{\mu\nu\rho}(k,-k-p,p)\,\Gamma_3^{\mu'\nu'\rho'}(-k,k+p,-p)$$
+
+**其中 `\Gamma_3$` 是格点 3-胶子顶点的动量结构（本项目**未实现**）。**
+
+---
+
+## §6.6 手交配方：SU(2) 的 `\kappa$` 计算步骤（未做，可直接执行）
+
+1. **格点 3-胶子顶点**：把 `S_W=\beta\sum_p(1-\tfrac12\tr U_p)$` 展到 `A^3$` 阶（用 `U=e^{iA}$` 的 BCH），得 `\Gamma_3^{\mu\nu\rho}(p,q,r)$` 的显式式（含 `\hat p_\mu=2\sin(p_\mu/2)$`）。
+2. **传播子**：Feynman 规范 `D_{\mu\nu}(k)=\delta_{\mu\nu}/(\hat k^{2}+m^{2})$`（`m$` 作 IR 调节）。
+3. **setting-sun 积分**：BZ 上数值求和（`N=32^4$` 或更高）。
+4. **提取 artifact**：对若干 `p$`（轴/对角）算 `\Pi(p)$`，拟合 `b_2p^{2}+b_4(p^{2})^{2}+c_4\sum p_\mu^{4}$`，取 `c_4$`。
+5. **`\kappa$`**：`\kappa=\big\lvert c_4\big\rvert/\big(\tfrac1{12}\big)$`（一阶相对修正）。
+
+**⚠️ 与 R14 的一致性检查：U(1) 版（去掉 `f^{abc}$`）应给 `c_4=0$`。**
 ## §7 **剩余 `[U]$（两条）**
 
 $$\boxed{\ \text{(H-rot) 的非微扰部分}:\quad c_{\rm art}(a)=O\big(a^{-2+\varepsilon}\big)\ \textbf{（无幂律型非微扰增强）}}$$
@@ -126,3 +157,5 @@ $$\boxed{\ \textbf{GAP-1}\ =\ \underbrace{\text{定理 A}}_{[T],\ \text{无条�
 **攻非平凡性** | 需证 `\langle W_\gamma\rangle$` 或连通 4-点函数在极限中非平凡 |
 **引用我的结论** | 定理 A/B/9/14/18/19；`docs/FORK3-R{1,4,8,11,12}.md` |
 **不要重复** | 分叉2 的 OS 封闭性/`\beta`-渐近；分叉1 的 `jm=1,2$` 精确解；主对话的 `jm`-扫描 |
+
+
