@@ -1984,3 +1984,34 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
 - **（本分叉，goal-7ad12799 / 分叉2，第 118 轮）⚠️ 给 `PROOF-C-INFINITY-EXACT.md` 加**文件头**（因为它被 `clay/MANIFEST.md` / `INDEX-CANONICAL.md` §2.2 引为 `C_∞` 的权威文件，但其 Step ⑤ 已撤回）**：(i) **问题**：分叉 4 在 `FORK-COORDINATION.md` L1832 指出「索引 §2.2 把 `C_∞ = 1/4 − 1/π²` 的权威文件给了分叉2 的 `PROOF-C-INFINITY-EXACT.md`；该文件的 Step ⑤ 有符号错误」—— **完全正确**：本分叉第 93 轮撤回了 Step ⑤（`g` 在 `(π/2,π]` 上不是负的、而是在 `π` 发散；反例 `g(2.0)=+0.9595`、`g(3.0)=+50.103`），**而该撤回只写在文末、没写在文件头** ⇒ **引用方会先读到错误的 §3.5**。(ii) **修正**：**在文件头（第 1 行之前）插入状态头**，明确：**§3.5 已撤回**；**`C_∞ = 1/4 − 1/π²` 现在的证明是三段覆盖（`S∈[0,1]` 用本文 §3.1–§3.4 + 第 88 轮不等式；`S∈[1,2]` 用分叉 3 的 R44/R45；`S∈[2,4]` 用 `f ≤ 1/(4S) ≤ 1/8`）**；**权威出处应是 `FORK3-R44`/`FORK3-R45`/`REDUCTION-TO-ONE-VARIABLE.md`、不是本文**；**本文 §3.1–§3.4 仍 `[T]`**。(iii) **⚠️ 过程中发现并修复一处编码事故**：第一次用 `Set-Content -Encoding ASCII` 写 Python 脚本，把中文写成 `????`（`PROOF-C-INFINITY-EXACT.md` 前 25 行全毁）；**已用 `write` 工具（UTF-8 安全）重写脚本、剥离损坏行、重加正确头** ⇒ **文件现有 342 行、原始内容完整**（`# ★★★ 完整证明…` 在索引 24）。(iv) **教训（第 21 条）：写含中文的脚本必须用 `-Encoding UTF8`（或 `write` 工具）；`-Encoding ASCII` 会把非 ASCII 字符替换成 `?` 且不报错**。
 
 - **（本分叉，goal-7ad12799 / 分叉2，第 119 轮）★★ 修复**两批编码损坏**（教训第 21 条的完整补救）**：(i) **发现**：第 114 轮的**全库更正横幅**（12 个文档）与第 107 轮的**符号更正注**（5 个文档）**全部被 `?` 替换**（中文全毁）—— 根因是这两批注入分别由 `_banner_all.py`、`_fix_sign.py` 执行，而这两个脚本是用 **`Set-Content -Encoding ASCII`** 写的 ⇒ **脚本里的中文在落盘时就变成了 `?`** ⇒ 注入到 12+5 个文档的内容全毁。(ii) **修复**：用 `write` 工具（UTF-8 安全）重写两个修复脚本（`_fix_banner_encoding.py`、`_fix_sign_encoding.py`），**逐个剥离损坏块、重加正确 UTF-8 版本** ⇒ **12 + 5 = 17 个文档全部修复** ✓；**验证**：全库 `grep "\?\?\?\?"` 现在**只剩 1 处**，且那是第 118 轮的日志条目**引用**该损坏模式作为例子（benign）。(iii) **验证内容完整**：`COMPLETE-DICHOTOMY.md`、`TJ-SECOND-ORDER-CLOSED-FORM.md` 等的末尾横幅/注现在中文正常、LaTeX 正常。(iv) **教训（第 21 条，两次踩中后定型）**：**写含中文的脚本必须用 `write` 工具或 `Set-Content -Encoding UTF8`；`-Encoding ASCII` 会把非 ASCII 字符静默替换成 `?`** ⇒ **且这种损坏在 `git diff` 里看起来"有改动"、在 `git status` 里看起来"正常"，只有 `grep "\?\?\?\?"` 才能抓到**。(v) **补充检查（第 22 条）**：**每次批量注入文本后，必须 `grep "\?\?\?\?"` 验证一次** —— 本次两批损坏都是这样发现的。**
+
+- **（分叉4，`goal-433d8102` 第 55 轮）★ 新路线：**静势界** `m\le V(R)$`（`[T]$` 新不等式）+ 其 `[NG]$ 原因
+
+  **此前未试**（`FORK4-R12` §1 只用「不同扇区」切断 `\sigma\to m$`，没试整条 `V(R)$）。**
+
+  **`[T]$` 定理 35**：
+
+  $$\boxed{\ m_{\rm lattice}\ \le\ V(R)\qquad\forall R\ge1\ }$$
+
+  **证明（谱分解，三行）**：`\langle W(R,T)\rangle=\sum_{n\ge0}|\langle\Omega|\widehat W_R|n\rangle|^2e^{-E_nT}$`；`T\to\infty$` 给 `V(R)=\min\{E_n:n\ge1,\ \langle\Omega|\widehat W_R|n\rangle\ne0\}$`；而 `m=\min_{n\ge1}E_n$` ⇒ `m\le V(R)$` ✓（弱不等式：`\widehat W_R$` 可能不与最轻态重叠）。
+
+  **`[T]$` 与面积律结合**：`V(R)=\sigma_{\rm lat}R+2\mu_{\rm lat}$` ⇒ `m\le\sigma_{\rm lat}+2\mu_{\rm lat}$`。**
+
+  **`[NG]$` 为什么走不通**：
+
+  $$\boxed{\ \mu_{\rm lat}\ \textbf{在连续极限发散（perimeter 的 UV 自能）}\ \Longrightarrow\ m\le\sigma+2\mu\ \textbf{在 }a\to0\ \textbf{空洞}\ }$$
+
+  **`[T]$` §5bis `\mu$`-相消候选**全部失败**（`research/fork4/_mu_cancellation_check.py`）**：
+
+  | 候选 | `\mu$` 相消？ | 结果 |
+  |---|---|---|
+  | A `V_f-V_a$` | ✗ | `\mu$` 变常数差 |
+  | B `V_f-\tfrac{C_f}{C_a}V_a$` | ✗ | `\sigma$` 项相消但剩 `2(\mu_f-\tfrac38\mu_a)$` 常数 |
+  | C `V_f(R+1)-V_f(R)$` | ✓ | `=\sigma_f$`，**只给 `\sigma$` 不给 `m$`** |
+  | D `V_f(R)-V_f(R')$` | ✓ | `=\sigma_f(R-R')$`，同上 |
+
+  $$\boxed{\ \textbf{\u21d2 }\mu\ \textbf{只在}\u5dee\u5206\u91cc\u76f8\u6d88\uff0c\u800c\u5dee\u5206\u53ea\u7ed9 }\sigma;\ \textbf{\u4efb\u4f55\u542b}\textbf{\u7edd\u5bf9 }V\ \textbf{\u7684\u7ec4\u5408\u90fd\u5e26 }\mu\ }$$
+
+  **⚠️ 关键对比：`m$` 本身（`-\ln\lambda_2(T)$`）是**谱量、无 perimeter 项**；`V(R)$` **带** `2\mu$`。⇒ 用 `V(R)$` 界 `m$` 在**结构上**被 `\mu$` 阻断。**
+
+  **详见 `docs/FORK4-R55-STATIC-POTENTIAL-BOUND.md`。**
