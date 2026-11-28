@@ -320,11 +320,27 @@ $$\boxed{\ R(a)\ \ge\ c\ \gt\ 0\qquad(\textbf{一致于 } a) }$$
 
 ## §7 **剩余 `[U]$（**三条**，均已降到最弱形式）**
 
-$$\boxed{\ \text{(H-rot) 的非微扰部分}:\quad c_{\rm art}(a)=O\big(a^{-2+\varepsilon}\big)\ \textbf{（无幂律型非微扰增强）}}$$
+### 7.1 `(H-rot)$` 的非微扰部分
 
-$$\boxed{\ \text{非平凡性}:\quad S\ne S^{\rm free}\ \text{（或等价的可观测量非平凡）}}$$
+$$\boxed{\ a^{2}c_{\rm dyn}(a)\ \xrightarrow[a\to0]{}\ 0\qquad\Big(\textbf{等价于 } c_{\rm dyn}(a)=O(a^{-2+\varepsilon})\Big) }$$
 
-**其中 (H-rot) 的非微扰部分，在树级（`c_art^(0)=+1$`，`[T]$`；R22）、对数 running（`[T]$`）、单圈有限性（`[T]$`/数值）三层都已确认；只剩「非微扰不出幂律」。**
+**已确认三层：树级（`c_{\rm art}^{(0)}=+1$`，R22）、对数 running（R19 定理 19，对**任何** `\kappa$`）、单圈有限性（R14）。**
+
+### 7.2 非平凡性
+
+$$\boxed{\ S\ne S^{\rm free}\qquad(\textbf{或等价的可观测量非平凡}) }$$
+
+**候选机制已枚举并逐项排掉：tadpole（R14 定理 20）、均匀 twist（`H_4$` 对称性）、renormalon（R16）、瞬子带幂律前因子（R18）。**
+
+### 7.3 谱不塌缩的弱形式
+
+$$\boxed{\ \exists\delta\gt0:\quad \frac{W_{\le\varepsilon/a}(a)}{\mathrm{Var}(\mathcal O)(a)}\ \ge\ \delta\qquad(\textbf{一致于 } a) }$$
+
+**其中 `W_{\le\Lambda}:=\sum_{E_n\le\Lambda}w_n$`、`w_n=|\langle n|\mathcal O|\Omega\rangle|^{2}$`、`\mathcal O=\tfrac12\mathop{\rm tr}U_p$`。**
+
+**已证（`[T]$`）：这一条 ⇒ `R(a)\ge e^{-\varepsilon}\delta\gt0$` ⇒ `a\Delta_a\le\varepsilon-\ln\delta\lt\infty$` ⇒ `\sup_{a\le a_0}a\Delta_a\lt\infty$`（R57/R60）。**
+
+**⚠\ufe0f 不需要它趋于 1（R58 的错误）也不需要它趋于 0（R59 的过强）——只需**正的固定下界**。**
 
 ---
 
