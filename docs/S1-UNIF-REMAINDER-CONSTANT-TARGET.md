@@ -1,3 +1,17 @@
+> **⚠️⚠️ 已被取代（第 135 轮）**
+>
+> 本文计算的「扑素展开的剩余常数 `e^{cL^{2}}`」是**逐图展开**的常数，
+> **它不是 `\Phi` 自身的余项**。
+>
+> 第 135 轮证明：**`c_{\rm dyn}` 是自能差的 `p\to0` 系数 ⇒ 局部量 ⇒ 与 `L` 无关**（体积修正 `O(e^{-c/a})`），
+> 故 **`(A)_{\rm unif}` 不需要任何体积估计**。
+>
+> **⇒ 本文的 `e^{o(L)}` 目标不再是瓶颈；请以 `docs/S1-UNIF-REDUCES-TO-LOCALITY.md` 为准。**
+>
+> （本文的 `{\rm coef}_k(n)\sim n^{k}/k!` 仍然成立，且是「逐图展开容易爆炸」的有效说明。）
+
+---
+
 > goal `goal-83274130-7261-4148-a4ab-ba57fb131c0a` · 第 134 轮 · 2026-11-28
 > 状态: `[T]`（定量刻画 + 目标常数） · 前置: `docs/S1-ASYMPTOTICITY-SPLIT-AND-RELATION-TO-FORK3.md`、`docs/S1-GROWTH-CONDITION-IS-NEARLY-VACUOUS.md`
 > 若本文件推翻了某结论：无（新增定量刻画）
