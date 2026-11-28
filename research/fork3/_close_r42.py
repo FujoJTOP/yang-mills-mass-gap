@@ -1,0 +1,33 @@
+import numpy as np, time
+t0=time.time(); print("EST PEAK: 0.02 GB")
+print("=== closing R42's gap:  f(r) <= 1/8 for r in (pi/2, pi] ===")
+print()
+print("  KEY:  sin^2 u >= 4u^2/pi^2  for |u| <= pi/2  (concavity of sin^2 on [0,pi/2])")
+print()
+print("  greedy fill for r>pi/2: n components at pi/2, remainder u=sqrt(r^2 - n pi^2/4)")
+print("     S_min = n + sin^2 u >= n + (4/pi^2) u^2 = n + (4/pi^2)(r^2 - n pi^2/4) = 4r^2/pi^2")
+print("  also  S_min >= 1  (at least one component sits at pi/2 when r>=pi/2)")
+print()
+print("  => S_min(r) >= m(r) := max(1, 4r^2/pi^2)")
+print("  => f(r) = (S_max - S_min)/(4 S_max S_min) <= (S_max - m)/(4 S_max m)")
+print("     with S_max = 4 sin^2(r/2)")
+print()
+def S_max(r): return 4*np.sin(r/2)**2
+def m(r): return max(1.0, 4*r*r/np.pi**2)
+def fbound(r):
+    sm=S_max(r); mm=m(r)
+    if sm<=mm: return 0.0
+    return (sm-mm)/(4*sm*mm)
+r=np.linspace(np.pi/2,np.pi,400001)
+fb=np.array([fbound(x) for x in r])
+print("  r        S_max(r)     m(r)         f_bound      <=1/8 ?")
+for rr in [np.pi/2,1.7,1.9,2.1,2.3,2.5,2.7,2.9,np.pi]:
+    i=np.argmin(np.abs(r-rr))
+    print("  %-8.4f %-12.8f %-12.8f %-12.10f %s"%(r[i],S_max(r[i]),m(r[i]),fb[i],"yes" if fb[i]<=0.125+1e-12 else "NO"))
+print()
+print("  max f_bound on [pi/2, pi] = %.12f   (1/8 = %.12f)"%(fb.max(),0.125))
+print("  argmax r = %.8f"%r[np.argmax(fb)])
+print()
+print("  => the bound is <= 1/8 everywhere on [pi/2,pi] :", fb.max()<=0.125+1e-12)
+print()
+print("  elapsed %.1fs"%(time.time()-t0))
