@@ -178,18 +178,18 @@
     <div class="stage" id="wrapBand" style="height:300px"><canvas id="cBand" style="height:300px"></canvas></div>
     <div>
       <div class="hud" id="hudBand" style="position:static;margin-bottom:.6rem"></div>
-      <div class="eq">(SCALE)　c₁ ≤ m_lat(β,L)/a(β) ≤ c₂　∀β ≥ β₀, ∀L ≥ L₀</div>
-      <p class="note">带的位置只作示意：<code>c₁, c₂</code> 目前在仓里是<b>未定的</b>——这正是 <code>(A1)</code>、<code>(A2)</code> 两条 <code>[U]</code> 的内容。</p>
+      <div class="eq">(SCALE)　c₁ ≤ m_lat(β,L)/a(β) ≤ c₂　∀β ≥ β₀, ∀L ≥ L₀<br>　　　　　（必要集；(N₀): ∃δ liminf |⟨O(0)O(R₀)⟩| ≥ δ 才是充分侧）</div>
+      <p class="note">带的位置只作示意：<code>c₁, c₂</code> 在仓里是<b>未定的</b>。要注意：证出这两条只给<b>必要性</b>；充分性还需要残数 <code>(N₀)</code>——这是第 367 轮起草论文时暴露的修正。</p>
     </div>
   </div>
 </section>
 
 <!-- ============ 5 · 链 ============ -->
 <section class="panel">
-  <div class="head"><h2>5　链：16 步，两个断口</h2>
+  <div class="head"><h2>5　链：17 步，三个断口（第 367 轮修正）</h2>
     <button class="btn" id="replay">重放</button>
   </div>
-  <p class="cap">按顺序点亮；绿色 = 已证，灰色脉动 = 未证。第 7、8、12 步是链上仅有的三个未证输入，其余每一步都能单独锚定到文件与行。</p>
+  <p class="cap">按顺序点亮；绿色 = 已证，灰色脉动 = 未证。S7 / S8 / S8b / S12 是四个未证输入——其中 S8b (N₀) 是第 367 轮起草论文时补上的充分侧条件。</p>
   <div class="chain" id="chain"></div>
 </section>
 
@@ -697,16 +697,17 @@ const CHAIN = [
   ['S4','∃(ℋ, T = e^{−H})：0 ≤ T ≤ 1, H ≥ 0','T'],
   ['S5','m_lat := −ln λ₁(T) = inf spec H∖{0}','T'],
   ['S6','m_phys = m_lat / a(β)','T'],
-  ['S7','(A1)  ∃c₁ ∀β∀L：m_lat/a ≥ c₁','U'],
-  ['S8','(A2)  ∃c₂ ∀β∀L：m_lat/a ≤ c₂','U'],
-  ['S9','(SCALE) := (A1) ∧ (A2)','T'],
+  ['S7','(A1)  ∃c₁ ∀β∀L：m_lat/a ≥ c₁（必要 ∧ 充分）','U'],
+  ['S8','(A2)  ∃c₂ ∀β∀L：m_lat/a ≤ c₂（仅必要）','U'],
+  ['S8b','(N₀)  ∃O,R₀,δ：liminf |⟨O(0)O(R₀)⟩| ≥ δ（充分侧）','U'],
+  ['S9','(SCALE) := (A1) ∧ (A2)（必要集）','T'],
   ['S10','(A1) ∧ (A3) ⟹ (C2)','T'],
-  ['S11','(A2) ∧ (A3) ⟹ 非平凡','T'],
+  ['S11','(N₀) ∧ (A3) ⟹ 非平凡','T'],
   ['S12','(A3)  Sₙ → S∞ 且满足 OS','U'],
-  ['S13','(A1)∧(A2)∧(A3) ⟹ Clay','T'],
-  ['S14','Clay ⟸ (A3) ∧ (SCALE)','T'],
-  ['S15','Clay ⟹ m_lat/a → m_phys ∈ (0,∞)','T'],
-  ['S16','Clay ⟺ (A3) ∧ (SCALE)','T'],
+  ['S13','(A1)∧(N₀)∧(A3) ⟹ Clay','T'],
+  ['S14','Clay ⟸ (A1)∧(N₀)∧(A3)','T'],
+  ['S15','Clay ⟹ (A1)∧(A2)∧(A3)','T'],
+  ['S16','(N₀) ⟹ (A2) ⇒ 三环夹逼','T'],
 ];
 const chainEl = document.getElementById('chain');
 chainEl.innerHTML = CHAIN.map(([k,f,g])=>`
@@ -769,6 +770,7 @@ io.observe(chainSec);
 </script>
 </body>
 </html>
+
 
 
 

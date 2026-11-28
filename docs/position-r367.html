@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>位置图 · 第 367 轮（三环夹逼：必要 / 充分 / 缝）</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans CJK SC",sans-serif;
+      max-width:1040px;margin:2rem auto;padding:0 1.2rem 3rem;line-height:1.68;color:#1a1a1a}
+ h1{font-size:1.42rem;border-bottom:2px solid #333;padding-bottom:.4rem}
+ h2{font-size:1.1rem;margin-top:2rem;border-left:4px solid #2b5f9e;padding-left:.6rem}
+ table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.9rem}
+ th,td{border:1px solid #c9d0d8;padding:.36rem .55rem;text-align:left;vertical-align:top}
+ th{background:#eef2f6}
+ code{background:#eef0f3;padding:.05rem .25rem;border-radius:3px;font-size:.9em;font-family:ui-monospace,Consolas,monospace}
+ .t{background:#e6f4ea;font-weight:600;color:#1a7f37}
+ .c{background:#fdf6e3;font-weight:600;color:#8a6100}
+ .u{background:#eceef1;font-weight:600;color:#5b6470}
+ .box{background:#eef5fd;border-left:4px solid #2b5f9e;padding:.7rem 1rem;margin:1rem 0}
+ .warn{background:#fff8e6;border-left:4px solid #c79a2e;padding:.7rem 1rem;margin:1rem 0}
+ a{color:#2b5f9e;text-decoration:none}
+ pre{background:#f4f6f9;border:1px solid #d8dde4;padding:.7rem .9rem;overflow-x:auto;font-size:.86rem}
+</style>
+</head>
+<body>
+
+<h1>4D 纯 SU(2) Yang–Mills 质量隙 · 位置图</h1>
+<p><b>第 367 轮</b>（起草论文后修正） · 快照 <code>position-r367.html</code> · 上一份：第 272 轮</p>
+
+<div class="box">
+<b>本轮唯一的结构变化：</b>起草论文时发现 <code>(A1)∧(A2)∧(A3) ⟹ Clay</code> <b>不成立</b>——
+<code>(A2)</code> 只保证相关长度有界，不保证振幅不塌（高斯场固定质量 + <code>Z→0</code> 就是反例）。
+于是充分条件换成残数下界 <code>(N₀)</code>，<code>(A2)</code> 降为必要条件。Clay 现在被<b>两集夹住</b>。
+</div>
+
+<h2>1. Clay 的三环夹逼</h2>
+<pre>必要：  Clay ⟹ (A1) ∧ (A2) ∧ (A3)
+充分：  (A1) ∧ (N₀) ∧ (A3) ⟹ Clay
+推论：  (N₀) ⟹ (A2)，故充分集蕴含必要集
+
+缝 = 「两界 (A1)∧(A2) 是否强迫残数 (N₀)」—— 未知。</pre>
+<table>
+<tr><th>命题</th><th>内容</th><th>判</th></tr>
+<tr><td>(A1)</td><td><code>∃c₁ ∀β≥β₀ ∀L≥L₀: m_lat/a ≥ c₁</code></td><td class="u">[U]</td></tr>
+<tr><td>(A2)</td><td><code>∃c₂ ∀β ∀L: m_lat/a ≤ c₂</code>（仅必要）</td><td class="u">[U]</td></tr>
+<tr><td>(N₀)</td><td><code>∃O,R₀,δ: liminf |⟨O(0)O(R₀)⟩_c| ≥ δ</code>（充分侧）</td><td class="u">[U]</td></tr>
+<tr><td>(A3)</td><td>沿 AF 轨迹的 OS 紧性 + 收敛</td><td class="u">[U]（Balaban 部分）</td></tr>
+</table>
+
+<h2>2. 五环 / 五洞</h2>
+<table>
+<tr><th>环</th><th>内容</th><th>判</th><th>洞</th></tr>
+<tr><td>R1</td><td>测度存在 + OS 重构 ⇒ <code>(ℋ,T,H≥0)</code></td><td class="t">[T]</td><td>—</td></tr>
+<tr><td>R2</td><td>隙 = 谱隙；<code>m_phys = m_lat/a</code></td><td class="t">[T]</td><td>—</td></tr>
+<tr><td>R3</td><td>下界 <code>(A1)</code></td><td class="u">[U]</td><td>D1：方向定理封死 χ 类</td></tr>
+<tr><td>R4</td><td>上界 <code>(A2)</code></td><td class="u">[U]</td><td>D2：只保长度，不保振幅</td></tr>
+<tr><td>R4′</td><td>残数 <code>(N₀)</code></td><td class="u">[U]</td><td>D2′：求和规则给 <code>f₁² ≤ m₁/6</code>，方向相反</td></tr>
+<tr><td>R5</td><td><code>(A3)</code> 连续极限</td><td class="u">[U]</td><td>D3：Balaban 部分</td></tr>
+</table>
+
+<h2>3. 已证（本轮新增 / 修正）</h2>
+<table>
+<tr><th>命题</th><th>判</th><th>出处</th></tr>
+<tr><td>必要性 <code>Clay ⟹ (A1)∧(A2)∧(A3)</code></td><td class="t">[T]</td><td>论文 Thm 1.7</td></tr>
+<tr><td>充分性 <code>(A1)∧(N₀)∧(A3) ⟹ Clay</code></td><td class="t">[T]</td><td>论文 Thm 1.8</td></tr>
+<tr><td><code>(N₀) ⟹ (A2)</code></td><td class="t">[T]</td><td>论文 Cor 1.9</td></tr>
+<tr><td>方向定理 <code>λ_min ≤ ‖ν‖/Ĉ</code> + 锐性例</td><td class="t">[T]</td><td>论文 Thm 3.1 / Prop 3.3</td></tr>
+<tr><td>求和规则 <code>∫χ dβ = 1/6</code>；<code>χ ≤ 1/6</code>；<code>f₁² ≤ m₁/6</code></td><td class="t">[T]</td><td>论文 Thm 3.4 / Cor 3.5</td></tr>
+<tr><td>m·a 极限顺序修正（第 295 轮）：三 β 双向单调，外推 β_s≈2.47 归零</td><td class="c">[C]</td><td><code>ROUND295-LIMIT-ORDER.md</code></td></tr>
+</table>
+
+<h2>4. 未证（四条）</h2>
+<p><code>(A1)</code>、<code>(A2)</code>、<code>(N₀)</code>、<code>(A3)</code>。<b>Clay 未证。</b></p>
+
+<h2>5. 指向</h2>
+<table>
+<tr><th>件</th><th>路径</th></tr>
+<tr><td>论文草稿（含补全协议与标题协议）</td><td><a href="paper-ym-chain/YM-conditional-reduction.pdf">paper-ym-chain/YM-conditional-reduction.pdf</a></td></tr>
+<tr><td>链的完整公式版</td><td><a href="CHAIN-TO-CLAY.html">CHAIN-TO-CLAY.html</a></td></tr>
+<tr><td>链上机器 / 工具台账</td><td><a href="CHAIN-INVENTORY.md">CHAIN-INVENTORY.md</a></td></tr>
+<tr><td>公式动画画廊</td><td><a href="VIS-FORMULAS.html">VIS-FORMULAS.html</a></td></tr>
+<tr><td>场景版可视化</td><td><a href="VIS-yang-mills.html">VIS-yang-mills.html</a></td></tr>
+</table>
+
+<div class="warn">
+<b>报告纪律。</b>不以百分比度量 Clay。可报告的只有：哪些环 <code>[T]</code>、缺哪一环、缺的那一环差什么（带量词与数）。
+本轮：R1–R2 与三环夹逼的蕴含 <code>[T]</code>；R3–R5 与 <code>(N₀)</code> <code>[U]</code>。
+</div>
+
+</body>
+</html>

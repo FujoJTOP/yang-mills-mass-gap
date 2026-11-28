@@ -91,7 +91,7 @@
 <div class="abstract">
   <p><span class="lbl">摘要。</span>本文把本项目中全部已证结论按“因为 — 那么 — 所以 — 得到 — 设”接成一条公式链，终点是 Clay 命题的等价两环形式
   \[ \mathrm{Clay}\iff(\mathrm{A3})\wedge(\mathrm{SCALE}), \]
-  其中 $(\mathrm{A1})$ 是质量比 $m_{\mathrm{lat}}/a(\beta)$ 的一致下界，$(\mathrm{A2})$ 是其一致上界，$(\mathrm{A3})$ 是沿渐近自由轨迹的 Osterwalder–Schrader 收敛性。链上除这三条外每一环均为已证。文中另给出两段反证：$\chi$ 类界只能给出质量的上界（方向定理，<b>[T]</b>），以及单链结果到格点的桥（<b>等级冲突</b>：旧读数 $r=0.692$ 与第 365 轮的两链截断不收敛互相矛盾，现按 [U] 记，见 <code>docs/CHAIN-INVENTORY.md</code> §6-1）。</p>
+  其中 $(\mathrm{A1})$ 是质量比的一致下界，$(\mathrm{A2})$ 是其一致上界，$(\mathrm{N_0})$ 是残数（非平凡性）下界，$(\mathrm{A3})$ 是沿渐近自由轨迹的 Osterwalder–Schrader 收敛性。<b>充分条件是 $(\mathrm{A1})\wedge(\mathrm{N_0})\wedge(\mathrm{A3})$；$(\mathrm{A2})$ 只是必要条件</b>——这一修正在起草论文时发现（见 §6）。文中另给出两段反证：$\chi$ 类界只能给出质量的上界（方向定理，<b>[T]</b>），以及单链结果到格点的桥（<b>等级冲突</b>：旧读数 $r=0.692$ 与第 365 轮的两链截断不收敛互相矛盾，现按 [U] 记，见 <code>docs/CHAIN-INVENTORY.md</code> §6-1）。</p>
 </div>
 
 <p class="grades">
@@ -148,6 +148,9 @@
 <div class="step"><span class="conn">设</span><span class="tag">上界 · <span class="chip gU">[U]</span></span></div>
 <div class="eqwrap">\[ (\mathrm{A2})\quad \exists\,c_2<\infty,\ \beta_0:\quad \forall\beta\ge\beta_0,\ \forall L\ge L_0:\quad \frac{m_{\mathrm{lat}}}{a(\beta)}\le c_2 \]<span class="no">(14)</span></div>
 
+<div class="step"><span class="conn">设</span><span class="tag">残数（非平凡）· <span class="chip gU">[U]</span></span></div>
+<div class="eqwrap">\[ (\mathrm{N_0})\quad \exists\,O,\ R_0>0,\ \delta>0:\quad \liminf_{\beta\to\infty}\bigl|\langle O(0)O(R_0)\rangle^{\mathrm c}\bigr|\ \ge\ \delta \]</div>
+
 <div class="step"><span class="conn">那么</span><span class="tag">同一比值的两头夹 · <span class="chip gT">[T]</span></span></div>
 <div class="eqwrap">\[ (\mathrm{SCALE}):=(\mathrm{A1})\wedge(\mathrm{A2}):\qquad c_1\le\frac{m_{\mathrm{lat}}(\beta,L)}{a(\beta)}\le c_2 \]<span class="no">(15)</span></div>
 
@@ -155,22 +158,22 @@
 <div class="eqwrap">\[ (\mathrm{A1})\wedge(\mathrm{A3})\ \Longrightarrow\ (\mathrm{C2}):\quad \text{取}\ \Delta:=c_1,\quad \operatorname{spec}H\subset\{0\}\cup[c_1,\infty) \]<span class="no">(16)</span></div>
 
 <div class="step"><span class="conn">所以</span><span class="tag">非平凡 · <span class="chip gT">[T]</span></span></div>
-<div class="eqwrap">\[ (\mathrm{A2})\wedge(\mathrm{A3})\ \Longrightarrow\ \exists\,O,\ R_0:\quad \lim_{R\to\infty}\bigl\langle O(0)O(R)\bigr\rangle_c\neq0 \]<span class="no">(17)</span></div>
+<div class="eqwrap">\[ (\mathrm{N_0})\wedge(\mathrm{A3})\ \Longrightarrow\ \exists\,O,\ R_0:\quad \lim_{R\to\infty}\bigl\langle O(0)O(R)\bigr\rangle_c\neq0 \]<span class="no">(17)</span></div>
 
 <div class="step"><span class="conn">设</span><span class="tag">Balaban 部分 · <span class="chip gU">[U]</span> + <span class="chip gU">[E]</span></span></div>
 <div class="eqwrap">\[ (\mathrm{A3})\quad \text{沿}\ \beta_n\to\infty,\ a_n\to0,\ L_n\to\infty:\quad S_n\to S_\infty,\quad S_\infty\ \text{满足 OS} \]<span class="no">(18)</span></div>
 
 <div class="step"><span class="conn">那么</span><span class="tag"><span class="chip gT">[T]</span></span></div>
-<div class="eqwrap">\[ (\mathrm{A1})\wedge(\mathrm{A2})\wedge(\mathrm{A3})\ \Longrightarrow\ (\mathrm{C1})\wedge(\mathrm{C2})=\mathrm{Clay} \]<span class="no">(19)</span></div>
+<div class="eqwrap">\[ (\mathrm{A1})\wedge(\mathrm{N_0})\wedge(\mathrm{A3})\ \Longrightarrow\ (\mathrm{C1})\wedge(\mathrm{C2})=\mathrm{Clay} \]<span class="no">(19)</span></div>
 
 <div class="step"><span class="conn">得到</span><span class="tag"><span class="chip gT">[T]</span></span></div>
-<div class="eqwrap">\[ \mathrm{Clay}\ \Longleftarrow\ (\mathrm{A3})\wedge(\mathrm{SCALE}) \]<span class="no">(20)</span></div>
+<div class="eqwrap">\[ \mathrm{Clay}\ \Longleftarrow\ (\mathrm{A1})\wedge(\mathrm{N_0})\wedge(\mathrm{A3}) \]<span class="no">(20)</span></div>
 
 <div class="step"><span class="conn">因为</span><span class="tag">谱的收敛 · <span class="chip gT">[T]</span></span></div>
-<div class="eqwrap">\[ \mathrm{Clay}\ \Longrightarrow\ \text{沿子列}\ \ \frac{m_{\mathrm{lat}}}{a}\to m_{\mathrm{phys}}\in(0,\infty) \]<span class="no">(21)</span></div>
+<div class="eqwrap">\[ \mathrm{Clay}\ \Longrightarrow\ (\mathrm{A1})\wedge(\mathrm{A2})\wedge(\mathrm{A3}) \]<span class="no">(21)</span></div>
 
-<div class="step"><span class="conn">所以</span><span class="tag">等价两环形式 · <span class="chip gT">[T]</span></span></div>
-<div class="eqwrap">\[ \mathrm{Clay}\ \Longleftrightarrow\ (\mathrm{A3})\wedge(\mathrm{SCALE}) \]<span class="no">(22)</span></div>
+<div class="step"><span class="conn">所以</span><span class="tag">三环夹逼 · <span class="chip gT">[T]</span></span></div>
+<div class="eqwrap">\[ (\mathrm{N_0})\ \Longrightarrow\ (\mathrm{A2})\qquad\text{故充分集蕴含必要集} \]<span class="no">(22)</span></div>
 
 <h2>3　输入引理：已证的那一半</h2>
 
@@ -262,16 +265,18 @@
 <div class="step"><span class="conn">所以</span><span class="tag"><span class="chip gU">[U]</span> + <span class="chip gT">[T]</span></span></div>
 <div class="eqwrap">\[ \text{转移矩阵线}:\quad\text{只到}\ L_s=1\qquad\Longrightarrow\qquad\text{不进 }(\mathrm{A1}),\ \text{不进 }(\mathrm{A2}) \]<span class="no">(48)</span></div>
 
-<h2>6　Clay 的等价形式</h2>
+<h2>6　Clay 的三环夹逼（第 367 轮修正）</h2>
 
 <div class="thm">
-  <p><span class="k">定理 1.</span> $\mathrm{Clay}\iff(\mathrm{A3})\wedge(\mathrm{SCALE})$，其中 $(\mathrm{A3})$ 与 $(\mathrm{SCALE})$ 如上。</p>
-  <div class="eqwrap">\[ \mathrm{Clay}\qquad\Longleftrightarrow\qquad(\mathrm{A3})\wedge(\mathrm{SCALE}) \]<span class="no">(49)</span></div>
-  <p>“$\Longleftarrow$”由 $(\mathrm{A1})\wedge(\mathrm{A2})\wedge(\mathrm{A3})\Rightarrow\mathrm{Clay}$ 给出；“$\Longrightarrow$”由 $\mathrm{Clay}\Rightarrow$ 沿子列 $m_{\mathrm{lat}}/a\to m_{\mathrm{phys}}\in(0,\infty)$ 给出。</p>
+  <p><span class="k">定理 1（必要）.</span> $\mathrm{Clay}\Longrightarrow(\mathrm{A1})\wedge(\mathrm{A2})\wedge(\mathrm{A3})$。</p>
+  <div class="eqwrap">\[ \mathrm{Clay}\ \Longrightarrow\ (\mathrm{A1})\wedge(\mathrm{A2})\wedge(\mathrm{A3}) \]<span class="no">(49)</span></div>
+  <p><span class="k">定理 2（充分）.</span> $(\mathrm{A1})\wedge(\mathrm{N_0})\wedge(\mathrm{A3})\Longrightarrow\mathrm{Clay}$。</p>
+  <div class="eqwrap">\[ (\mathrm{A1})\wedge(\mathrm{N_0})\wedge(\mathrm{A3})\ \Longrightarrow\ \mathrm{Clay} \]</div>
+  <p><span class="k">推论.</span> $(\mathrm{N_0})\Rightarrow(\mathrm{A2})$，故充分集蕴含必要集。两集之间的缝正是：<b>两界 $(\mathrm{A1})\wedge(\mathrm{A2})$ 是否强迫残数 $(\mathrm{N_0})$</b>——未知。</p>
 </div>
 
-<p><b>已证。</b>测度与 OS 重构、隙 $=$ 谱隙、四条蕴含 $(\mathrm{A1})\wedge(\mathrm{A3})\Rightarrow(\mathrm{C2})$、$(\mathrm{A2})\wedge(\mathrm{A3})\Rightarrow$ 非平凡、以及等价性；另有两段反证（方向定理与锐性例；桥的反例）。</p>
-<p><b>未证。</b>$(\mathrm{A1})$、$(\mathrm{A2})$、$(\mathrm{A3})$ 三条。<b>Clay 未证。</b></p>
+<p><b>已证。</b>测度与 OS 重构、隙 $=$ 谱隙、$(\mathrm{A1})\wedge(\mathrm{A3})\Rightarrow(\mathrm{C2})$、$(\mathrm{N_0})\wedge(\mathrm{A3})\Rightarrow$ 非平凡、必要性与充分性、$(\mathrm{N_0})\Rightarrow(\mathrm{A2})$；另有两段反证（方向定理与锐性例；桥的反例）。</p>
+<p><b>未证。</b>$(\mathrm{A1})$、$(\mathrm{A2})$、$(\mathrm{N_0})$、$(\mathrm{A3})$ 四条。<b>Clay 未证。</b></p>
 
 <h2>7　五环与五洞</h2>
 
@@ -283,10 +288,11 @@
     <tr><td>R1</td><td>$\mu_{\beta,L}\to(\mathcal{H},T=e^{-H}),\ H\ge0$</td><td class="gT">[T]</td><td>—</td></tr>
     <tr><td>R2</td><td>$m_{\mathrm{lat}}=-\ln\lambda_1(T)=\inf\operatorname{spec}H\setminus\{0\}$</td><td class="gT">[T]</td><td>—</td></tr>
     <tr><td>R3</td><td>$\exists c_1\,\forall\beta\,\forall L:\ m_{\mathrm{lat}}/a\ge c_1$</td><td class="gU">[U]</td><td>D1：方向定理封 $\chi$ 类</td></tr>
-    <tr><td>R4</td><td>$\exists c_2\,\forall\beta\,\forall L:\ m_{\mathrm{lat}}/a\le c_2$</td><td class="gU">[U]</td><td>D2：相关长度上界</td></tr>
+    <tr><td>R4</td><td>$\exists c_2\,\forall\beta\,\forall L:\ m_{\mathrm{lat}}/a\le c_2$（必要性）</td><td class="gU">[U]</td><td>D2：只保长度有界，不保振幅</td></tr>
+    <tr><td>R4′</td><td>$\exists O,R_0,\delta:\ \liminf|\langle O(0)O(R_0)\rangle_c|\ge\delta$（充分性）</td><td class="gU">[U]</td><td>D2′：无残数下界；求和规则给 $f_1^2\le m_1/6$，方向相反</td></tr>
     <tr><td>R5</td><td>$S_n\to S_\infty$ 且满足 OS</td><td class="gU">[U]</td><td>D3：Balaban 部分</td></tr>
   </tbody>
-  <caption>表 1　五环。$0^{++}$ 是最低道，故其隙只是上界（[T]）；D5（模型 $\to$ 格点的桥）等级冲突，记 [U]。</caption>
+  <caption>表 1　五环。$0^{++}$ 是最低道，故其隙只是上界（[T]）；D5（模型 $\to$ 格点的桥）等级冲突，记 [U]。R4 与 R4′ 分别是必要侧与充分侧，二者之间的缝是本轮修正暴露出来的。</caption>
 </table>
 
 <h2>8　死路台账</h2>
@@ -337,4 +343,7 @@
 
 </body>
 </html>
+
+
+
 
