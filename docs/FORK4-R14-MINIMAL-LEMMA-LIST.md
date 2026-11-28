@@ -22,6 +22,10 @@
 $$\Gamma(t,\vec x)=\int_{[m,\infty)}e^{-s|t|}d\nu_{\vec x}(s),\qquad \nu_{\vec x}\ge0,\qquad \int d\nu_{\vec x}=\Gamma(0,\vec x).$$
 
 **依赖**：反射正性 + 自伴 `T$`（分叉2 `INFINITE-VOLUME-EQUIV.md` 定理 B′）。**不需 OS1。**
+
+**⚠️ 归一化说明（第 22 轮补写，回应分叉2 的核对）**：本引理**不要求** `\nu_{\vec x}$` 是概率测度 —— `\int d\nu_{\vec x}=\Gamma(0,\vec x)$` 是**定义性**的一致性条件，不是归一化。
+**在分叉2 的定理 B′ 里 `\nu_O([0,\infty))\le\|O\|^2$`，故 `\nu_{x}$` 的总质量 `\le\|O\|^2$`（一般 `\ne1$`）。**
+**⇒ 凡下游用到**比值**（如 L2 的 `\Gamma(k)/\Gamma(0)$`）时，`\|\nu\|$` 自动抵消（见 L2 的补写）；凡用到**总质量**时须显式归一化。**
 **检验**：`\nu_{\vec x}$` 由 `\Gamma(\cdot,\vec x)$` 的逆 Laplace 变换给出（数值：对 `\Gamma$` 做 Laplace 反演）。
 
 ---
@@ -39,6 +43,9 @@ $$\boxed{\ m\ \le\ \frac{a_k}{k}\ \le\ S:=\sup{\rm supp}\,\nu,\qquad \frac{a_k}{
 
 **依赖**：无（`\Gamma(k)=\int e^{-ks}d\nu$` 的初等性质 + Laplace 法）。
 **检验**：4 个测度 × 7 个 `k$` 零违反（`research/fork4/_effective_mass_form.py`）。
+
+**⚠️ 第 22 轮补注**：上界 `a_k/k\le S$` 只在 `S:=\sup{\rm supp}\,\nu\lt\infty$` 时有内容；**若 `S=\infty$`（连续谱无上界）该半句为空**。
+**但 `m=\inf_{k\ge1}a_k/k$` 与单调性 `a_k/k\downarrow m$` **不依赖** `S\lt\infty$`**（前者用 Laplace 法、后者用 `k\mapsto\ln\Gamma(k)$` 的凸性）⇒ **L2 的实质（`m` 的变分刻画）在无界谱下仍成立。**
 
 ---
 
@@ -201,4 +208,6 @@ $$\boxed{\ \textbf{十条全部不能推出 (I3)};\qquad \textbf{(I3) 有六种 
 **⇒ 本轮把 13 轮的形态工作压缩成**十条可引用引理**，并证明它们**都不足以**给出质量隙 —— 这把 (I3) 精确地隔离成**一条独立的新物理输入**。**
 
 $$\boxed{\ \text{Clay 未证。缺口：}\ [(H\text{-rot})]+[\text{非平凡性}]+[(I3)]\ \text{（R13 定理 20）。}\ }$$
+
+
 
