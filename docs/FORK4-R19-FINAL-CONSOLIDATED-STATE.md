@@ -99,7 +99,7 @@ $$\boxed{\ \textbf{Clay}(SU(2))\ \Longleftarrow\ \underbrace{(H\text{-UV})}_{\te
 **S6** | OS4 | 谱分解 + `m\ge m_0a$` | **`[T]$`（给定 I3f）** |
 **S7** | 非平凡 | **面积律**（`(I3f)\Rightarrow$ 面积律） | **`[T]$`（R16 定理 21/24）** |
 **S8** | 非平凡 Wightman QFT | OS 重构 | **`[T]$`（文献）** |
-**S9** | `\inf({\rm spec}H\setminus\{0\})=C\Lambda$` | `T=e^{-aH}$` + `m/a\to C$` | **`[T]$（给定 I3f）** |
+**S9** | `\inf({\rm spec}H\setminus\{0\})=C\Lambda$`（`C\in(0,\infty)$`） | `T=e^{-aH}$` + **`(I3f)$` 的**两侧****（`\liminf$` 保 `\gt0$`、`\limsup$` 排除 `C=\infty$` 的平凡情形） | **`[T]$（给定 I3f）** |
 
 $$\boxed{\ \textbf{⇒ 两条 }[U]\ \textbf{输入，九步全部 }[T]\ \textbf{（或明标给定）。}\ }$$
 
@@ -167,6 +167,7 @@ $$\boxed{\ \textbf{十条 }[T]\textbf{ 引理固定 (I3f) 的形状；六类工�
 **⇒ 缺口清单最终形态：两条 `[U]$`（一 UV、一 IR），**都只能由 RG 型多尺度界给出**（四条独立路线一致）。**
 
 $$\boxed{\ \text{Clay 未证。两条缺口同属 RG 框架，超出本项目当前工具。}\ }$$
+
 
 
 

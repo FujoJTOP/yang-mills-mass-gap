@@ -36,7 +36,7 @@ $$\boxed{\ \inf\big({\rm spec}\,H\setminus\{0\}\big)\ =\ C\Lambda\ \gt\ 0\ }$$
 **S6** | `S$` 满足 OS4（聚类） | 谱分解 + `m_{\rm lattice}\ge m_0a$` | **`[T]$（给定 I3）**（分叉2 §1(c)） |
 **S7** | **(I2)$** ⇒ 极限理论非平凡 | — | **给定** |
 **S8** | OS0–OS4 + 非平凡 ⇒ 存在非平凡 Wightman QFT | **OS 重构定理**（标准，`[T]$` 文献） | **`[T]$** |
-**S9** | 该 QFT 的 `H$` 满足 `\inf({\rm spec}H\setminus\{0\})=C\Lambda$` | **(I3)** `m_{\rm lattice}/a\to C$` 与 `T=e^{-aH}$` | **`[T]$（给定 I3）** |
+**S9** | 该 QFT 的 `H$` 满足 `\inf({\rm spec}H\setminus\{0\})=C\Lambda$`（`C\in(0,\infty)$`） | **`T=e^{-aH}$` + `(I3)$` 的**两侧**：`\liminf$` 保 `\gt0$`、`\limsup$` 排除 `C=\infty$` 的**平凡**情形（`m=\infty\Rightarrow{\rm spec}H=\{0\}\Rightarrow$ 只有真空 ⇒ 平凡）** | **`[T]$（给定 I3）** |
 
 $$\boxed{\ \textbf{S1--S9 全部 }[T]\ \textbf{（除三个给定输入）。定理 20 成立。}\ }$$
 
@@ -112,6 +112,7 @@ $$\boxed{\ \textbf{装配定理 20}:\ \text{三输入}\ \Longrightarrow\ \text{�
 **⇒ 这是本 goal 的**结构性收口**：GAP-2 的形态工作 + 全链条装配 + 缺口最小性，三者齐备。**
 
 $$\boxed{\ \text{Clay 未证。下一手 = 为 (I3) 写最小引理清单，供最终装配与论文引用。}\ }$$
+
 
 
 
