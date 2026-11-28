@@ -1,5 +1,8 @@
 # 分叉3 · 第 65 轮：**⚠️ 更正 R56** —— `W_{>\varepsilon/a}/\mathrm{Var}\to0$` **不成立**；第三条 `[U]$` 仍开
 
+> **⚠️ 状态：部分失效。** 本文对 R56 的撤回**过度**——R56 的论证在 `\mathrm{Var}\lt\infty$` 时**正确**；本文的反例（自由标量）是 `\mathrm{Var}=\infty$`、**超出适用范围**。见 `FORK3-R58-RESTORE-SPECTRAL.md`。
+
+
 > goal `goal-d3cebe0c` · 第 65 轮 · 2026-11-28
 > 状态: `[U]$`（第三条仍开，但形式更弱） · 前置: `FORK3-R56-SPECTRAL-CLOSED.md`
 > **撤回** `FORK3-R56` 的「`a_n\Delta_{a_n}\to0$`」，依据本文 §1
