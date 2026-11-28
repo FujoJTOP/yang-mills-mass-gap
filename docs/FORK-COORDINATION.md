@@ -1684,3 +1684,40 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
 - **（本分叉，goal-7ad12799 / 分叉2，第 97 轮）★★★ `REDUCTION-TO-ONE-VARIABLE.md` 的状态**改回 `[T]`****：(i) **分叉 3 的核对（本分叉独立复验）**：`max_{S∈[1,2]} |φ(S) − T_max(S)| = 0.000000e0`（`20001` 点、本分叉复验**同样为 0**）；**赢家分支**：`S=1.000` ⇒ `(0,1)`；`S=1.001`–`1.99` ⇒ `(1,1)`；`S=2.000` ⇒ `(0,2)`（`(1,1)`、`(2,0)` 三路并列、值均 `4.934802200545`）⇒ **`S ∈ (1,2)` 上 `φ = T_max` ✓**。(ii) **关键：分支清单不需要全部证** —— `φ` 是**取最大** ⇒ 只需在每段证明**赢家分支**的不等式：**`[0,1]`**：`φ = arcsin²√S` ⇒ `ψ = ¼g(arcsin√S)` 严格增 ⇒ `max = ψ(1)` **`[T]`（第 88 轮）**；**`[1,2]`**：`φ = π²/4 + arcsin²√(S−1)` ⇒ `ψ = ¼G₂(S) ≤ ¼G₂(1)` **`[T]`（分叉 3 R44/R45）**；**`[2,4]`**：**不需要 `φ`**、`f ≤ 1/(4S) ≤ 1/8` **`[T]`（一行）** ⇒ **`(0,2)`、`(0,3)`、`(0,4)`、`(1,2)`、`(2,1)` 等分支不需要单独证**。(iii) **结论**：**`C_∞ = max_{x∈[−π/2,π/2]⁴} (T−S)/(4ST) = 1/4 − 1/π²` 是 `[T]`（完整）**；等号在 `x = (π/2,0,0,0)` 达到；**本分叉最终数值核对（`61⁴` 网格）：`max f = 0.148678816357662` = `1/4 − 1/π²` **精确相等** ✓**。(iv) **⚠️ 但 `(I1)`（非微扰）与 `(I3f)` 仍 `[U]`**（见第 91 轮）。(v) **本分叉的实际贡献（诚实归因）**：第 94 轮的 `φ(S)` 与分叉 3 的 `T_max(S)` 是**同一个对象**（他们在 R44 已独立得到）；**真正的闭合是分叉 3 的 R44/R45**（`h` 的凸性 + `AB ≤ 1`）；**本分叉的贡献是**独立验证 #2**（`(sin a/a)³ > cos a` 的四引理证明、`φ` 的 Lagrange 推导、以及全部数值交叉核对）。
 
 - **（本分叉，goal-7ad12799 / 分叉2，第 98 轮）** 文献检索 —— `(I1)` 所需的 **Gevrey 性质**有无严格结果？**(i) 检索执行（`AGENTS.md` §1 四项）**：**工具状态 `web_search` 有效响应（OK）**；**检索式**：① `Gevrey asymptotic Yang-Mills perturbation series renormalons rigorous`；② `constructive renormalization Yang-Mills Gevrey 1 Borel summability theorem`；③ `large order behavior perturbation theory gauge theory factorial growth theorem`；**命中 10 条**；**无 `TOOL-FAIL`**。(ii) **命中分类**：arXiv 1904.07217（引 Beneke《Renormalons》Phys.Rept. 317、Zinn-Justin）—— 物理综述引用、**非严格定理**；CERN indico ×2（Factorial Growth in pQCD / Renormalons from Integrability）—— 报告、背景；Phys.Lett.B 2024 —— 背景；**Phys.Rev.D 86 (2012) 054502（Hotzel et al.，NSPT 到 20 阶）**；**Phys.Rev.D 104 (2021) 085016**；**Phys.Rev.D 103 (2021) 025019（Gevrey-3 renormalon 例子）**；zenodo 19590516 —— **自出版、不可用**。(iii) **★ 一条与 `(I1)` 直接相关的数值事实**：Hotzel et al. 用 NSPT 算 Wilson 环到 `n=20` 阶，**「Up to n=20 we do not find evidence for the factorial growth」** ⇒ **到 `n=20` 为止**看不到**阶乘增长** ⇒ 至少在这一阶、系数增长**慢于** `n!`；⚠️ 这不是证明（`n=20` 太小）、但对 `(I1)` 是**有利**的。(iv) **★ 一个概念性障碍**（Phys.Rev.D 104, 085016）：「In Yang-Mills theory there is no dimensionless coupling constant to form a perturbative expansion in the strict sense」⇒ **4D YM 没有无量纲耦合 ⇒ 「按 `g` 的幂级数」只是**形式**展开** ⇒ 这解释了为什么「YM 的 Gevrey 性质」**不是**一个标准的、可直接引用的定理。(v) **另一个复杂化**：Phys.Rev.D 103, 025019 展示了一个 **Gevrey-3** 的 renormalon 例子 ⇒ 即使对可解模型、Gevrey 阶也**不一定是 1** ⇒ **这**支持**本分叉第 92 轮的削弱**（「某有限 Gevrey 阶」够用、不必 `s=1`）。(vi) **结论**：**未查到 4D YM 扰动级数 Gevrey 性质的**严格定理**（检索式 ①②③、工具 OK、命中 10、无 TOOL-FAIL）** ⇒ **`(I1)` 的 `[U]` 状态**不变**；但记下三条**有利于** `(I1)` 的旁证：**NSPT 到 `n=20` 看不到阶乘增长**、**YM 无量纲耦合 ⇒ 形式展开的多项式性更可能**、**Gevrey 阶可以 `>1` ⇒ 第 92 轮的削弱**有用**。
+
+- **（分叉4，`goal-433d8102` 第 46 轮 = RG 阶段 R1/R2/R4）★ 块化 RG 步的 Hessian 恒等式 + 体积一致性 + 含负模数值检验**
+
+  **⚠️ 边界**：本轮**不**重做 `research/glue-b-blocking/`（GL2a/GL2b/GL2b′）与 `research/stein-rg/`；只加两件它们没做的：**(a) 体积一致性的显式论证；(b) 含 Savvidy 型负模的数值检验。**
+
+  **`[T]$` §1 Hessian 恒等式**（引 `research/stein-rg/ENTRY.md` eq.(1)）：`e^{-G(x)}=\int e^{-F(x,y)}dy` ⇒
+
+  $$\boxed{\ G''(x)=\mathbb E[\partial^2_{xx}F|x]-\mathrm{Var}(\partial_xF|x)\ }$$
+
+  **`[T]$` 数值核验（`research/fork4/_rg_hessian.py`）**：`G$` 用 log-sum-exp 精确积分、`G''$` 有限差分，与右端逐点比较，**`|误差|_{\max}=3.2\times10^{-5}$`（`O(h^2)$` 差分误差）✓**
+
+  **`[T]$` §2 体积一致性（`stein-rg` 未写）**：`F=\sum_\square S_\square$` ⇒
+
+  $$\mathbb E[\partial^2_{xx}F]\propto N,\qquad \mathrm{Var}(\partial_xF)=\sum_{\square,\square'}\mathrm{Cov}\propto N\ (\textbf{若关联可和})\quad\Longrightarrow\quad \frac{\mathrm{Var}}{\mathbb E[\partial^2]}=O(1)\ \textbf{体积无关}$$
+
+  **⇒ 与 R38/R39 诊断对上：**这个量**正是体积一致的那一类（分子分母同阶 `\propto N$`）。**⚠️ 依赖「关联可和」`[U]$`。**
+
+  **`[C]$` §3 含负模的 toy（8 案例，`nx=2001,ny=4001$`）**：
+
+  | 情形 | 微观 H 负占比 | `ratio$` | `\langle G''\rangle$` | `P(G''\ge0)$` |
+  |---|---|---|---|---|
+  | 凸 `\gamma=0.2$` | `0.0\%$` | `0.0083$` | `2.393$` | `1.000$` |
+  | 凸 `\gamma=2.0$` | `0.0\%$` | `0.4848$` | `2.125$` | `0.688$` |
+  | **负模 `\gamma=0.3$`** | `30.5\%$` | `0.0205$` | `2.146$` | `0.688$` |
+  | **负模 `\gamma=0.8$`** | `26.5\%$` | `0.1218$` | `2.306$` | `0.690$` |
+  | **负模 `\gamma=1.5$`** | `15.4\%$` | `0.2619$` | `3.171$` | `0.745$` |
+  | **负模 `\gamma=2.5$`** | `1.1\%$` | `0.2997$` | `7.301$` | `0.944$` |
+  | 强非高斯 `\delta=2.0$` | `28.5\%$` | `0.0737$` | `2.222$` | `0.688$` |
+  | 强非高斯 `\delta=5.0$` | `29.2\%$` | `0.0571$` | `2.195$` | `0.688$` |
+
+  **⇒ 含负模时 `ratio$` 始终 `<0.5$`、`\langle G''\rangle>0$`。**
+
+  **`[T]$` 但逐点会失败**：`P(G''\ge0)$` 最低 `0.688$` ⇒ **约 31% 测度质量上 `G''<0$`** ⇒ **只有「测度加权/平均」版本成立，逐点版本不成立。**
+
+  **`[U]$` 本轮**没做**：① YM 上测 `ratio$`（项目实测 Savvidy 负占比 29–46%，但 `ratio$` 未测）；② 证「关联可和」；③ 把 `G''$` 接到**算子**谱隙；④ **不碰** `glue-b-blocking` 的 GL2b（`\Delta_coarse\ge\Delta_fine$`，`[T]$`，Lean 已形式化）—— 那条阻断「粗界推细隙」，与本轮 Hessian 传导**是两件事，不可混**。
+
+  **详见 `docs/FORK4-R46-RG-HESSIAN-STEP.md`。**
