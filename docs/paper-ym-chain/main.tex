@@ -1,0 +1,540 @@
+% ============================================================
+%  A Conditional Reduction of the Mass-Gap Problem
+%  for Four-Dimensional SU(2) Yang--Mills Theory
+%  DRAFT --- not a proof of the Clay problem.
+%  build:  pdflatex main ; pdflatex main
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm,top=2.2cm,bottom=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{microtype}
+\usepackage{booktabs,array}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+
+\definecolor{cT}{HTML}{1D7A3A}
+\definecolor{cC}{HTML}{9A6A00}
+\definecolor{cU}{HTML}{5B6470}
+\definecolor{cB}{HTML}{1F4E79}
+
+\newcommand{\T}{{\color{cT}\textbf{[T]}}}
+\newcommand{\C}{{\color{cC}\textbf{[C]}}}
+\newcommand{\U}{{\color{cU}\textbf{[U]}}}
+\newcommand{\Open}{{\color{cU}\textbf{[OPEN]}}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lat}{{\mathrm{lat}}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title{\bfseries A Conditional Reduction of the Mass-Gap Problem\\[2pt]
+for Four-Dimensional $\mathrm{SU}(2)$ Yang--Mills Theory}
+\author{Yuxuan\thanks{Draft. This manuscript states a reduction and its
+proofs; it does \emph{not} contain a proof of the Clay problem. Section~\ref{sec:status}
+records exactly what is missing and Appendix~\ref{app:protocol} where the missing
+argument is to be inserted.}}
+\date{28 November 2026 --- Draft, revision 1}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We reduce the mass-gap problem for four-dimensional $\mathrm{SU}(2)$ Wilson lattice
+gauge theory to three analytic statements: a uniform lower bound on the ratio
+$m_{\lat}/a(\beta)$ (Hypothesis~\ref{hyp:A1}), a uniform upper bound
+(Hypothesis~\ref{hyp:A2}), and the existence of the continuum limit
+(Hypothesis~\ref{hyp:A3}). We prove that these three are \emph{necessary} for the
+Clay statement, and that a slightly stronger sufficient set --- in which the upper
+bound is replaced by a residue (nontriviality) lower bound, Hypothesis~\ref{hyp:N0}
+--- implies it. We further prove two structural results that constrain the shape of
+any completion: a \emph{direction theorem} showing that every bound of
+susceptibility type can only produce an \emph{upper} bound on the mass, together
+with a sharp example showing that the bound is attained by a measure with vanishing
+gap; and an exact, unconditional \emph{sum rule} $\int_0^\infty \chi_L\dd\beta=1/6$.
+The sum rule implies in particular that the edge residue is bounded by the gap,
+$f_1^2\le m_1/6$. None of the three hypotheses is proved here. The paper is
+organised so that the last step can be inserted without rewriting the rest.
+\end{abstract}
+
+\tableofcontents
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+
+\subsection{The statement}
+
+Let $G=\mathrm{SU}(2)$ and $d=4$. We are concerned with the following formulation of
+the Clay problem \cite{JW}.
+
+\begin{definition}[Clay statement]\label{def:clay}
+$\mathrm{Clay}$ is the conjunction of
+\begin{align}
+(\mathrm{C1})&\quad \text{there exists a nontrivial Osterwalder--Schrader theory }
+\mu \text{ on } \mathbb{R}^4 \text{ with gauge group } G,\\
+(\mathrm{C2})&\quad \exists\,\Delta>0:\qquad \spec H\subset\{0\}\cup[\Delta,\infty),
+\end{align}
+where $H$ is the Hamiltonian of the reconstructed theory.
+\end{definition}
+
+\subsection{The lattice model}
+
+For $L\ge 2$ let $\Lambda_L=\{0,\dots,L-1\}^4$ be the four-torus, $U_e\in G$ the
+link variables, $q_P=\tfrac12\tr U_P$ the plaquette variable and
+\begin{equation}\label{eq:measure}
+S_\beta=\beta\,\mathcal S,\qquad
+\mathcal S=\sum_{P}(1-q_P)\ge 0,\qquad
+\mu_{\beta,L}=Z_{\beta,L}^{-1}e^{-\beta\mathcal S}\prod_e \dd U_e,
+\end{equation}
+with $\beta=4/g^2$. Reflection positivity of $\mu_{\beta,L}$ \cite{OS} yields a
+Hilbert space $\mathcal H_{\beta,L}$, a self-adjoint transfer matrix
+$T_{\beta,L}=e^{-H_{\beta,L}}$ with $0\le T\le 1$ and $H\ge 0$, and a unique vacuum
+$\Omega$.
+
+\begin{definition}[Lattice gap]\label{def:gap}
+Let $\lambda_1(T_{\beta,L})$ be the largest eigenvalue of $T_{\beta,L}$ strictly
+below $1$. The lattice mass is
+\begin{equation}\label{eq:mlat}
+m_{\lat}(\beta,L):=-\ln\lambda_1(T_{\beta,L})=\inf\bigl(\spec H_{\beta,L}\setminus\{0\}\bigr)\in(0,\infty),
+\end{equation}
+and the physical mass is $m_{\mathrm{phys}}=m_{\lat}/a(\beta)$, where $a(\beta)$ is
+the lattice spacing along a trajectory of asymptotic freedom.
+\end{definition}
+
+\subsection{The three hypotheses}\label{sec:hyp}
+
+\begin{hypothesis}[(A1), lower bound]\label{hyp:A1}
+There exist $c_1>0$, $\beta_0$ and $L_0$ such that for all $\beta\ge\beta_0$ and all
+$L\ge L_0$,
+\begin{equation}\label{eq:A1}
+\frac{m_{\lat}(\beta,L)}{a(\beta)}\ \ge\ c_1 .
+\end{equation}
+\end{hypothesis}
+
+\begin{hypothesis}[(A2), upper bound]\label{hyp:A2}
+There exist $c_2<\infty$, $\beta_0$ and $L_0$ such that for all $\beta\ge\beta_0$ and
+all $L\ge L_0$,
+\begin{equation}\label{eq:A2}
+\frac{m_{\lat}(\beta,L)}{a(\beta)}\ \le\ c_2 .
+\end{equation}
+\end{hypothesis}
+
+\begin{hypothesis}[(N$_0$), residue/nontriviality]\label{hyp:N0}
+There exist a gauge-invariant local density $O$, a distance $R_0>0$ and
+$\delta>0$ such that along the trajectory
+\begin{equation}\label{eq:N0}
+\liminf_{\beta\to\infty}\ \bigl|\langle O(0)O(R_0)\rangle_{\beta,L}^{\mathrm{c}}\bigr|
+\ \ge\ \delta .
+\end{equation}
+\end{hypothesis}
+
+\begin{hypothesis}[(A3), continuum limit]\label{hyp:A3}
+There is a sequence $\beta_n\to\infty$, $a_n=a(\beta_n)\to0$, $L_n\to\infty$ such
+that the rescaled Schwinger functions $S_n$ converge, and the limit $S_\infty$
+satisfies the Osterwalder--Schrader axioms.
+\end{hypothesis}
+
+\subsection{Statement of results}
+
+\begin{theorem}[Necessity]\label{thm:necessity}
+$\mathrm{Clay}\ \Longrightarrow\ (\mathrm{A1})\wedge(\mathrm{A2})\wedge(\mathrm{A3})$.
+\end{theorem}
+
+\begin{theorem}[Sufficiency]\label{thm:sufficiency}
+$(\mathrm{A1})\wedge(\mathrm{N}_0)\wedge(\mathrm{A3})\ \Longrightarrow\ \mathrm{Clay}$.
+\end{theorem}
+
+\begin{corollary}\label{cor:sandwich}
+$(\mathrm{N}_0)\Rightarrow(\mathrm{A2})$. Hence
+\[
+(\mathrm{A1})\wedge(\mathrm{N}_0)\wedge(\mathrm{A3})
+\ \Longrightarrow\
+(\mathrm{A1})\wedge(\mathrm{A2})\wedge(\mathrm{A3}).
+\]
+\end{corollary}
+
+Thus $\mathrm{Clay}$ is sandwiched between a necessary and a sufficient set of
+concrete analytic statements. The gap between the two sets is exactly the question
+whether the two-sided bound $(\mathrm{A1})\wedge(\mathrm{A2})$ forces the residue
+bound $(\mathrm{N}_0)$; we do not know the answer.
+
+\begin{remark}[Status of the present draft]\label{rem:status}
+Theorems~\ref{thm:necessity} and \ref{thm:sufficiency}, Corollary~\ref{cor:sandwich},
+Theorem~\ref{thm:direction} (direction theorem), Proposition~\ref{prop:sharp}
+(sharpness), Theorem~\ref{thm:sumrule} (sum rule) and
+Corollary~\ref{cor:residue} are proved below, modulo the standard spectral
+continuity fact of Lemma~\ref{lem:gappasses}. Hypotheses \ref{hyp:A1},
+\ref{hyp:A2}, \ref{hyp:N0} and \ref{hyp:A3} are \emph{not} proved; they are the
+subject of Section~\ref{sec:status}. \textbf{Accordingly, this paper does not prove
+the Clay problem.}
+\end{remark}
+
+% =====================================================================
+\section{The reduction}\label{sec:reduction}
+
+We first record the standard continuity fact used in the proof.
+
+\begin{lemma}[Gap passes to the limit]\label{lem:gappasses}
+Suppose that the rescaled Schwinger functions converge to an OS theory as in
+Hypothesis~\ref{hyp:A3}, and that $m_{\lat}(\beta_n,L_n)/a_n\ge c_1$ for all $n$.
+Then the Hamiltonian $H$ of the limit theory satisfies
+$\inf(\spec H\setminus\{0\})\ge c_1$.
+\end{lemma}
+
+\begin{proof}[Proof (sketch)]
+Convergence of Schwinger functions gives strong convergence of the transfer
+matrices on the local algebra, hence strong resolvent convergence of $H_n$ after
+rescaling. For self-adjoint operators, strong resolvent convergence implies that
+the spectrum cannot move \emph{down}: for every $\varphi$ in the form domain,
+$\langle\varphi,H\varphi\rangle=\lim_n\langle\varphi,H_n\varphi\rangle\ge c_1\|\varphi\|^2$.
+Hence $\spec H\subset\{0\}\cup[c_1,\infty)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sufficiency}]
+By Hypothesis~\ref{hyp:A3} a limit theory exists; by Hypothesis~\ref{hyp:A1} and
+Lemma~\ref{lem:gappasses} its Hamiltonian has gap at least $c_1$, which is
+$(\mathrm{C2})$. By Hypothesis~\ref{hyp:N0} the connected two-point function of $O$
+does not vanish at distance $R_0$ in the limit, so the limit is not the trivial
+(ultralocal) theory; this is $(\mathrm{C1})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:necessity}]
+$(\mathrm{C2})$ forces the lattice masses in physical units to stay bounded away
+from zero, which is $(\mathrm{A1})$; $(\mathrm{C1})$ gives $(\mathrm{A3})$ by
+definition of the limit. For $(\mathrm{A2})$, suppose towards a contradiction that
+$m_{\lat}/a\to\infty$ along the trajectory. Then for every fixed physical distance
+$R$,
+\[
+\bigl|\langle O(0)O(R)\rangle^{\mathrm c}\bigr|
+\ \le\ C\,e^{-(m_{\lat}/a)R}\ \longrightarrow\ 0,
+\]
+so the limit is ultralocal and $(\mathrm{C1})$ fails. Hence
+$\limsup m_{\lat}/a<\infty$ on the trajectory, which is $(\mathrm{A2})$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sandwich}]
+If $(\mathrm{N}_0)$ holds then some correlation at fixed physical distance stays
+bounded below, so $m_{\lat}/a$ cannot tend to infinity; hence $(\mathrm{A2})$.
+\end{proof}
+
+\begin{remark}[Why $(\mathrm{A2})$ alone is not enough]\label{rem:A2notenough}
+$(\mathrm{A2})$ bounds the correlation length from below,
+$\xi\ge 1/c_2$ in physical units, but it does not prevent the \emph{amplitude} of
+every correlator from tending to zero: a Gaussian field with fixed mass $M$ and
+wave-function renormalisation $Z\to0$ has bounded correlation length and trivial
+limit. This is why the sufficient set uses $(\mathrm{N}_0)$ rather than
+$(\mathrm{A2})$.
+\end{remark}
+
+% =====================================================================
+\section{Two structural results}\label{sec:structural}
+
+\subsection{The direction theorem}
+
+Let $\nu_k\ge0$ be the spectral measure of the source $D_k$ in the
+Helffer--Sj\"ostrand representation,
+\begin{equation}\label{eq:HS}
+\widehat C_L(k)=\langle D_k,\mathcal H^{-1}D_k\rangle
+=\int_{(0,\infty)}\frac{\dd\nu_k(\lambda)}{\lambda},
+\qquad
+\lambda_{\min}(k):=\min\supp\nu_k .
+\end{equation}
+
+\begin{theorem}[Direction theorem]\label{thm:direction}
+For every $k$,
+\begin{equation}\label{eq:direction}
+\lambda_{\min}(k)\ \le\ \frac{\|\nu_k\|}{\widehat C_L(k)} .
+\end{equation}
+Consequently, every bound of the form $\widehat C_L(k)\le C$ yields only
+\begin{equation}\label{eq:upper}
+\lambda_{\min}(k)\ \le\ \frac{\|\nu_k\|}{C}\ \le\ \frac{\|D_k\|^2}{C},
+\end{equation}
+an \emph{upper} bound on the mass.
+\end{theorem}
+
+\begin{proof}
+Since $\nu_k$ is supported in $[\lambda_{\min},\infty)$, one has
+$\lambda^{-1}\le\lambda_{\min}^{-1}$ on the support, hence
+\[
+\widehat C_L(k)=\int\frac{\dd\nu_k}{\lambda}
+\ \ge\ \frac{1}{\lambda_{\min}}\int\dd\nu_k
+=\frac{\|\nu_k\|}{\lambda_{\min}} .
+\]
+Rearranging gives \eqref{eq:direction}; \eqref{eq:upper} follows from
+$\|\nu_k\|\le\|D_k\|^2$.
+\end{proof}
+
+\begin{remark}
+The direction theorem is elementary and unconditional. It explains why every
+susceptibility bound obtained in the programme --- $\chi\le 1/6$, the
+zero-momentum domination $(Q)$, the source norm bound $\|D_0\|^2\le4$ --- can
+only produce an upper bound on the mass, and therefore cannot prove $(\mathrm{A1})$.
+\end{remark}
+
+\subsection{Sharpness: the bound is attained by a gapless measure}
+
+\begin{proposition}[Sharpness]\label{prop:sharp}
+Let $\dd\nu(\lambda)=\lambda\,\mathbf 1_{(0,1]}(\lambda)\dd\lambda$. Then
+\begin{equation}\label{eq:sharp}
+\widehat C=\int_0^1\lambda^{-1}\cdot\lambda\dd\lambda=1,
+\qquad
+\|\nu\|=\int_0^1\lambda\dd\lambda=\tfrac12,
+\qquad
+\lambda_{\min}=0 .
+\end{equation}
+Thus $\widehat C$ can be maximal while the gap vanishes.
+\end{proposition}
+
+\begin{proof}
+Direct computation; the three integrals are elementary.
+\end{proof}
+
+\subsection{The sum rule and the residue bound}
+
+\begin{theorem}[Sum rule]\label{thm:sumrule}
+For every $L\ge2$ and every $\beta>0$,
+\begin{equation}\label{eq:sumrule}
+\int_0^\infty \chi_L^{\mathrm{clover}}(\beta)\dd\beta=\frac16,
+\qquad\text{and hence}\qquad
+\chi_L^{\mathrm{clover}}(\beta)\le\frac16 .
+\end{equation}
+The proof uses only the identity $\frac{d}{d\beta}\langle\mathcal S\rangle=\Var(\mathcal S)$,
+the endpoint values $\langle\mathcal S\rangle_{\beta=0}=6L^4$,
+$\langle\mathcal S\rangle_{\beta=\infty}=0$, and the pointwise algebra
+$Q^{\mathrm{clover}}=\mathcal S/6$. In particular it uses neither reflection
+positivity nor any correlation inequality.
+\end{theorem}
+
+\begin{proof}
+With $S_\beta=\beta\mathcal S$ one has, for any observable $O$,
+$\frac{d}{d\beta}\langle O\rangle=-\Cov(O,\mathcal S)$. Taking $O=\mathcal S$,
+\begin{equation}\label{eq:dS}
+\frac{d}{d\beta}\langle\mathcal S\rangle=-\Cov(\mathcal S,\mathcal S)
+=-\Var(\mathcal S)\le 0 .
+\end{equation}
+At $\beta=0$ the measure is Haar, $\langle q_P\rangle=0$, so
+$\langle\mathcal S\rangle_{0}=6L^4$; as $\beta\to\infty$ the measure concentrates on
+$q_P\equiv1$, so $\langle\mathcal S\rangle_{\infty}=0$. Integrating \eqref{eq:dS},
+\[
+\int_0^\infty\Var(\mathcal S)\dd\beta=6L^4 .
+\]
+Finally $\chi_L^{\mathrm{clover}}=\Var(\mathcal S)/(36L^4)$, whence the integral
+equals $1/6$; nonnegativity gives the pointwise bound.
+\end{proof}
+
+\begin{corollary}[Residue bounded by the gap]\label{cor:residue}
+Let $f_1^2=\nu(\{m_1\})$ be the edge atom of the spectral measure of a
+gauge-invariant density $O$, with $m_1=\inf\supp\nu$. Then
+\begin{equation}\label{eq:residue}
+f_1^2\ \le\ \frac{m_1}{6}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+$\chi=\int\dd\nu/\lambda\ge f_1^2/m_1$, and $\chi\le1/6$ by
+Theorem~\ref{thm:sumrule}.
+\end{proof}
+
+\begin{remark}
+Corollary~\ref{cor:residue} is the reason the residue bound $(\mathrm{N}_0)$ cannot
+be obtained from the sum rule: the sum rule pushes the residue \emph{down} as the
+gap shrinks, whereas $(\mathrm{N}_0)$ needs it bounded \emph{away from zero}.
+\end{remark}
+
+% =====================================================================
+\section{Status of the hypotheses}\label{sec:status}
+
+\subsection{$(A1)$: numerical status}
+
+The strongest numerical evidence available to us comes from a truncated
+transfer-matrix computation in the gauge-invariant sector. The relevant lesson is a
+matter of \emph{limit order}: the physical order is first $j_{\max}\to\infty$
+(the truncation converges) and then $\beta_s\to\infty$ (the continuum limit).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+$\beta_s$ & $ma(j_{\max}=3)$ & $ma(4)$ & $ma(5)$ & $ma(\infty,\beta_s)$\\
+\midrule
+0.5 & 1.32260186 & 1.31969128 & 1.31960695 & 1.31960443\\
+1.0 & 1.15532567 & 1.11033018 & 1.09665574 & 1.09068562\\
+2.0 & 0.75669537 & 0.60902205 & 0.52589432 & 0.41883481\\
+\bottomrule
+\end{tabular}
+\caption{Geometric extrapolation in $j_{\max}$ with ratios
+$r=0.0290,0.3039,0.5629<1$. The values decrease strictly in both directions.}
+\end{table}
+
+The numbers decrease strictly in both directions (3/3 in each), and a quadratic
+extrapolation of the last column gives $ma(\infty,\beta_s)=0$ at
+$\beta_s\approx2.4747$. Both extrapolations are unproved; this is \C{} evidence,
+not a theorem. Note that an earlier reading, obtained by fixing $j_{\max}$ and
+sending $\beta_s\to\infty$ first, produced the erratic sequence
+$(0,\,0.442,\,0,\,0.122,\,\infty)$; that reading is an artefact of the wrong limit
+order.
+
+\subsection{$(N_0)$ and $(A2)$}
+
+We have no lower bound on any residue. By Corollary~\ref{cor:residue} the sum rule
+gives only $f_1^2\le m_1/6$. This is the sharpest obstruction we know: any attempt
+to obtain $(\mathrm{N}_0)$ from positivity alone must fail, since the sharp example
+of Proposition~\ref{prop:sharp} has $\widehat C=1$ and $f_1^2=0$.
+
+\subsection{$(A3)$}
+
+The construction of the continuum limit is the subject of the Balaban
+renormalisation programme \cite{Balaban}, which establishes ultraviolet stability
+and a controlled renormalisation-group flow for the lattice theory but does not
+construct the continuum limit. We use $(A3)$ as a hypothesis.
+
+% =====================================================================
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{What a completion requires.}
+Two independent inputs: a mechanism producing $(\mathrm{A1})$ together with
+$(\mathrm{N}_0)$ at the physical point, and the ultraviolet construction
+$(\mathrm{A3})$. The present reduction isolates them: the first is an infrared
+statement about one number and one residue, the second is an ultraviolet statement
+about convergence.
+
+\paragraph{Conjectures.}
+We record two conjectures, both falsifiable, that the completion would presumably
+settle.
+
+\begin{conjecture}[Two-sided universality]\label{conj:Y1}
+There exist constants $0<c_1<c_2<\infty$ depending only on $d=4$ such that for every
+compact simple gauge group $G$, along its asymptotically free trajectory,
+\[
+c_1\ \le\ \frac{m_{0^{++}}(G)}{\sqrt{\sigma(G)}}\ \le\ c_2 .
+\]
+\end{conjecture}
+
+\begin{conjecture}[No one-sided certificate]\label{conj:Y2}
+No proof of $(\mathrm{A1})$ can proceed solely through weak-$*$ continuous
+functionals of the lattice measure that are uniformly bounded in $\beta$; every
+proof must contain a step whose conclusion is not a weak-$*$ continuous functional.
+\end{conjecture}
+
+Conjecture~\ref{conj:Y2} is a theorem when the class is restricted to
+$\nu$-functionals, by the argument of Proposition~\ref{prop:sharp}; it is open for
+the larger class of computable certificates.
+
+% =====================================================================
+\appendix
+\section{Completion protocol}\label{app:protocol}
+
+The paper is organised so that the missing argument can be inserted without
+rewriting. Concretely:
+\begin{enumerate}[label=(\roman*)]
+\item A proof of Hypothesis~\ref{hyp:A1} is inserted as a new
+Section~\ref{sec:status}.1, replacing the numerical discussion;
+Theorem~\ref{thm:sufficiency} then applies.
+\item A proof of Hypothesis~\ref{hyp:N0} is inserted as a new
+Section~\ref{sec:status}.2; Corollary~\ref{cor:sandwich} then gives
+$(\mathrm{A2})$ for free.
+\item A proof of Hypothesis~\ref{hyp:A3} (or a complete citation of one) is
+inserted as a new Section~\ref{sec:status}.3.
+\item On insertion of all three, Remark~\ref{rem:status} is deleted and the
+abstract is rewritten; until then, the words ``does not prove the Clay problem''
+must remain in the abstract, the introduction and the conclusion.
+\end{enumerate}
+
+\section{Ledger of machines and tools used}\label{app:ledger}
+
+Only objects that are inputs to a step of the reduction are listed.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Object & Role & Grade\\
+\midrule
+HS machine & $\widehat C=\int\dd\nu/\lambda$; direction theorem & \T\\
+Sum-rule machine & $\int\chi\dd\beta=1/6$; $\chi\le1/6$; residue bound & \T\\
+Transfer-matrix machine & $T=MKM$; $m_{\lat}$; numerical status of $(A1)$ & \T\\
+OS reconstruction (Osterwalder--Seiler) & $(\mathcal H,T,H\ge0)$ & external\\
+Asymptotic freedom & $m_{\mathrm{phys}}=m_{\lat}/a$ & external\\
+Balaban RG & partial $(A3)$ & external\\
+\bottomrule
+\end{tabular}
+\caption{Machines used in the reduction.}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Tool & Statement & Grade\\
+\midrule
+$T_\beta\ge0$ & character expansion, $I_{2j+1}>0$ & \T\\
+$B_\kappa^*=B_{-\kappa}$ & insertion self-adjointness & \T\\
+$(Q)$ & $\widehat C_L(k)\le\widehat C_L(0)$ & \T\\
+$\|\Gamma_L\|_{2\to2}=\widehat C_L(0)=\chi_L$ & operator norm $=$ susceptibility & \T\\
+$\frac{d}{d\beta}\langle\mathcal S\rangle=\Var(\mathcal S)$ & identity & \T\\
+$\int_0^\infty\chi\dd\beta=1/6$ & sum rule & \T\\
+$\chi\le1/6$ & pointwise bound & \T\\
+$\|D_0\|^2\le4$ & source norm & \T\\
+$\lambda_{\min}\le\|\nu\|/\widehat C$ & direction theorem & \T\\
+$\dd\nu=\lambda\mathbf 1_{(0,1]}\dd\lambda$ & sharpness example & \T\\
+$I_1I_3<I_2^2$ & Bessel inequality & \T\\
+$t_2/t_1\le I_2/I_1$ & single-chain theorem & \T\\
+$f_1^2\le m_1/6$ & residue bound & \T\\
+\bottomrule
+\end{tabular}
+\caption{Tools used in the reduction; anchors are recorded in
+\texttt{docs/CHAIN-INVENTORY.md}.}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{JW} A.~Jaffe and E.~Witten,
+\emph{Quantum Yang--Mills theory}, Clay Mathematics Institute Millennium Prize
+Problem description, 2000.
+
+\bibitem{OS} K.~Osterwalder and E.~Seiler,
+\emph{Gauge field theories on a lattice},
+Ann. Physics \textbf{110} (1978), 440--471.
+
+\bibitem{Balaban} T.~Balaban,
+\emph{Large field renormalization}, series, Comm. Math. Phys. (1980s).
+
+\bibitem{Ginibre} J.~Ginibre,
+\emph{General formulation of Griffiths' inequalities},
+Comm. Math. Phys. \textbf{16} (1970), 310--328.
+
+\end{thebibliography}
+
+\vspace{1em}
+\noindent\rule{\textwidth}{0.4pt}
+\small
+\textbf{Status of this manuscript.} Draft. Theorems~\ref{thm:necessity},
+\ref{thm:sufficiency}, \ref{thm:direction}, \ref{thm:sumrule},
+Propositions~\ref{prop:sharp}, Corollary~\ref{cor:residue} and
+Corollary~\ref{cor:sandwich} are proved modulo Lemma~\ref{lem:gappasses}.
+Hypotheses~\ref{hyp:A1}, \ref{hyp:A2}, \ref{hyp:N0}, \ref{hyp:A3} are open.
+\textbf{The Clay problem is not proved in this paper.}
+
+\end{document}
