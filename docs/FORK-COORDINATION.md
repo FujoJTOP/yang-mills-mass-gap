@@ -980,3 +980,5 @@ $$t_j(\beta)=1-\frac{s_j}{2\beta}+\frac{s_j(s_j-2)}{8\beta^2}-\frac{s_j(s_j^2-8s
   **⇒ 缺口仍两条**：`(I1)\wedge(I3f)`。
 
   **详见 `docs/FORK4-R27-S5PRIME-E0-LINEAR-GROWTH.md`。**
+
+- **（本分叉，goal-7ad12799 / 分叉2，第 75 轮）★ 全链一致性检查 + 标记一篇过时文档**：(i) **全链一致性检查（`[T]`）**：当前缺口清单 `(C1)+(C2) ⟸ [(I1) ≡ (H-UV)]（UV）+ [(I3f)]（IR）`；**OS 公理状态表**：**OS1 `[U]`**（= (H-rot) = (I1) 的内容，分叉 3 定理 5）；OS2 `[T]`；OS3 `[T]`；**OS0(a) tempered `[T]`**（格点观测量一致有界）；**OS0(b) 解析 `[T]` 给定 OS1**（第 73 轮：OS2 转移矩阵）；OS0(c) 增长 `[T]` 给定 (C2)；OS4 `[T]` 给定 (C2)；**`(E0')` 线性增长 `[T]`**（第 71 轮：`σₙ=(2C)ⁿ`）⇒ **恰好两条 `[U]`：OS1(=I1) 与 (I3f)**。**文档一致性**：`FORK2-CLEAN-STATE.md` §1 与 `REVISED-GAP-LIST.md` §74.2 **都写 (I1)+(I3f) ✓**；但 **`INTEGRATED-CHAIN-THREE-GAPS.md`（第 42 轮）仍是旧的三缺口**。 (ii) **已标记该文档为 superseded**：三缺口 → 两缺口（分叉 4 R16–R17：非平凡性被 (I3f) 吸收）；`(H-conv)` → `(I1)≡(H-UV)`（第 71 轮）；`ρ(T)<1` → `(I3f): m/√σ→C'`（分叉 4 R8/R10）⇒ **其 S1–S9 装配逻辑仍有效**（只是缺口名换了）、但 §2 的**缺口计数**已过时；**以 `FORK2-CLEAN-STATE.md` 与 `REVISED-GAP-LIST.md` §74 为准**。

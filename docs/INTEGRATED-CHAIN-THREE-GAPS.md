@@ -121,3 +121,21 @@ $$\boxed{\ \begin{aligned}\textbf{(C1)+(C2)}\ \Longleftarrow\ &\big[\sup_a\|S_{\
 **本分叉可支援：核对分叉 4 的 `\rho(T)\lt1$` 的**算子论证**是否会隐式回到模型类（若是，则被 §5 挡住）。**
 
 **（本文不证 Clay；与各分叉的边界见 `docs/FORK-COORDINATION.md`。）**
+
+---
+
+## ★★ 第 75 轮：本文**已被取代**（superseded）
+
+**本文（第 42 轮）写的三缺口清单 `[(H-conv)] + [非平凡性] + [ρ(T)<1]` 已被后续工作取代：**
+
+| 本文的说法 | **当前（第 74 轮）** | 依据 |
+|---|---|---|
+**三缺口** | **两缺口** | **分叉 4 R16–R17：非平凡性被 (I3f) 吸收（形式 (f) 的良定义性要求 `σ\gt0$`）** |
+**`(H-conv)$`** | **`(I1)\equiv(H\text{-UV})$** | **第 71 轮：`(H-conv)$` 含「子列收敛（`[T]$`）」+ (I1)`[U]` + 非平凡性** |
+**`ρ(T)\lt1$`** | **`(I3f):\ m/\sqrt\sigma\to C'$** | **分叉 4 R8/R10：方案无关形式** |
+
+$$\boxed{\ \textbf{当前链}:\quad \textbf{(C1)+(C2)}\ \Longleftarrow\ \underbrace{\textbf{(I1)}\equiv\textbf{(H-UV)}}_{\textbf{UV}}\ +\ \underbrace{\textbf{(I3f)}}_{\textbf{IR}}\ }$$
+
+**⇒ 本文的 S1–S9 装配逻辑**仍有效**（只是缺口名换了）；但其 §2 的**缺口计数**已过时。**
+
+**⇒ 请以 `docs/FORK2-CLEAN-STATE.md` 与 `docs/REVISED-GAP-LIST.md` §74 为准。**
