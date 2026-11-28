@@ -247,7 +247,7 @@ $$\boxed{\ A_\infty:=\lim_{a\to0}\max_{\lvert p\rvert=\lvert p'\rvert}\frac{\big
 4. **`r\le\pi/2$`：`S_{\min}=\sin^{2}r$` ⇒ `f=\frac{1}{16\cos^{2}(r/2)}$`，递增到 `\frac18$`**（R42）
 5. **`r\gt\pi/2$`：`S_{\min}\ge\max\big(1,\frac{4r^{2}}{\pi^{2}}\big)$`**（`\sin^{2}u\ge\frac{4u^{2}}{\pi^{2}}$`，R46）
 6. **⇒ `f\le h(r)$`；`h'\lt0\iff\Phi(u)\gt1$`（`u=r/2$`）**（R47）
-7. **`\Phi(u)=\frac{\pi^{2}\tan u\sin^{2}u}{4u^{3}}$` 递增：`\frac{d}{du}\ln\Phi=\frac{2}{\sin2u}+2\cot u-\frac{3}{u}\ge4-\frac{12}{\pi}=0.1803\gt0$**（R48）
+7. **`\Phi(u)=\frac{\pi^{2}\tan u\sin^{2}u}{4u^{3}}$` 递增（R48+R49）：令 `t=\tan u\in[1,\infty)$`，`L=\frac{d}{du}\ln\Phi=\frac{t^{2}+3}{t}-\frac{3}{\arctan t}$`，`L\gt0\iff F(t):=(t^{2}+3)\arctan t-3t\gt0$`；**`F''=2\arctan t+\frac{2t(t^{2}-1)}{(1+t^{2})^{2}}\ge\frac{\pi}{2}\gt0$` ⇒ `F'\ge F'(1)=\frac{\pi}{2}-1\gt0$` ⇒ `F\ge F(1)=\pi-3\gt0$`**
 
 $$\boxed{\ \Phi\Big(\frac\pi4\Big)=\frac{8}{\pi}=2.5464790895\gt1\ }$$
 
