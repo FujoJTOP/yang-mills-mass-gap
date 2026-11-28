@@ -28,5 +28,6 @@ b0=22.0/(3*(4*np.pi)**2)
 print("    m_phys = m_lattice/a ~ exp(beta/(8b0))/beta -> INFINITY  => TRIVIAL continuum limit")
 print("    (1/(8b0) = %.6f)"%(1/(8*b0)))
 for beta in (1.0,2.0,3.0):
-    aL=np.exp(-beta/(8*b0))*beta**(-4.485)
+    aL=np.exp(-beta/(8*b0))*beta**(-0.4214876)
     print("    beta=%.1f : m_lattice~1/beta=%.4f, a*Lambda=%.4e, m_phys/Lambda=%.4e"%(beta,1/beta,aL,(1/beta)/aL))
+

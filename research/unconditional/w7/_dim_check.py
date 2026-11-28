@@ -26,5 +26,6 @@ print()
 print("=== numerical illustration: what m_lattice looks like if m_phys is fixed ===")
 print("%-8s %-16s %-16s %-16s"%("beta","a*Lambda (exp form)","m_lattice=a*m0","ratio to beta=1"))
 for beta in (0.5,1.0,1.5,2.0,2.5,3.0):
-    aL=np.exp(-beta/(8*b0))*beta**(-4.485)
-    print("%-8.1f %-16.6e %-16.6e %-16.6f"%(beta,aL,aL,aL/(np.exp(-1.0/(8*b0))*1.0**(-4.485))))
+    aL=np.exp(-beta/(8*b0))*beta**(-0.4214876)
+    print("%-8.1f %-16.6e %-16.6e %-16.6f"%(beta,aL,aL,aL/(np.exp(-1.0/(8*b0))*1.0**(-0.4214876))))
+
