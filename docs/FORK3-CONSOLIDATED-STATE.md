@@ -349,7 +349,7 @@ $$\boxed{\ \exists\delta\gt0:\quad \frac{W_{\le\varepsilon/a}(a)}{\mathrm{Var}(\
 
 ---
 
-## §8 更正台账（**27 条**）
+## §8 更正台账（**28 条**）
 
 | 轮 | 更正 |
 |---|---|
