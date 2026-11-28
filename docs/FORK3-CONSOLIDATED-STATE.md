@@ -332,7 +332,12 @@ $$\boxed{\ S\ne S^{\rm free}\qquad(\textbf{或等价的可观测量非平凡}) }
 
 **候选机制已枚举并逐项排掉：tadpole（R14 定理 20）、均匀 twist（`H_4$` 对称性）、renormalon（R16）、瞬子带幂律前因子（R18）。**
 
+**★ R65：**已由 `(C2)$` 蕴含**（`[T]$`）——若 `\Delta_a\to m\gt0$`，则极限理论有谱隙、**不是自由场**（自由理论谱无隙）。⇒ 7.2 归入 `(C2)$（分叉 2/4）。**
+
 ### 7.3 谱不塌缩的弱形式
+
+> **分叉 3 的独有 `[U]$` 只有 7.1；7.2 与 7.3 已证为 `(C2)$ 的推论（R65）。**
+
 
 $$\boxed{\ \exists\delta\gt0:\quad \frac{W_{\le\varepsilon/a}(a)}{\mathrm{Var}(\mathcal O)(a)}\ \ge\ \delta\qquad(\textbf{一致于 } a) }$$
 
