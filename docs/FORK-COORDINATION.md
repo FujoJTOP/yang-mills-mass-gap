@@ -42,3 +42,5 @@
 - **（本分叉，goal-7ad12799 第 2 轮 续）** 新增 `docs/TAU-EXPONENTIAL-SHARPNESS.md`：2D Ising 转移矩阵（`L=4..6$`、跨 `\beta_c\approx0.4407$`）上 `\lambda_2/\lambda_1\le\tau$` **18/18 成立**，且锐利比 `\rho=(1-\tau)/(1-\lambda_2/\lambda_1)\in[0.52,0.94]$` ⇒ `\tau$` **指数锐利**（不引入额外指数因子）。结论：`\tau$` 是够用的靶；`(C2)\iff\exists c:\ \tau(P(T_\beta))\le1-c\,e^{-\beta/(8b_0)}\beta^{-b_1/(2b_0^2)}$`。
 
 - **（本分叉，goal-7ad12799 第 3 轮）** 新增 `docs/TAU-CIRCULANT-AND-VACUOUSNESS.md`：循环矩阵的 `\tau$` 闭式（`[T]$`，30/30 到 `10^{-16}$`）；结构性警告：局域化循环核上 `1-\tau=0$` 精确 ⇒ `\tau$` vacuous。**待判前置问题 (Q)：`T_\beta$` 的 Perron 向量是否空间平移不变**（若是 ⇒ `\tau$` 路线 vacuous）。
+
+- **（本分叉，goal-7ad12799 第 4 轮）** 新增 `docs/TAU-VACUOUS-TRANSLATION-INVARIANT.md`：**定理**——平移不变 + Perron 单重 ⇒ Perron 向量平移不变 ⇒ `\tau\ge` 半周期平移差 `\to1$` ⇒ `\tau$` 对 Wilson 理论 vacuous。1D Ising 数值确认：`\tau$` 随 `L$` 增大趋向 1（`\beta=1$`：`0.9215,0.9215,0.9719$`）而 `\lambda_2/\lambda_1=0.7616$` 与 `L$` 无关。**`\tau$` 路线关闭**；换到 Poincaré 常数（谱型）。
