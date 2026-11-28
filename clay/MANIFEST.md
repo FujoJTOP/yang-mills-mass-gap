@@ -3,10 +3,18 @@
 > **本目录是 `docs/` 中「通往 Clay 证明链」的 40 个文件的**只读副本**。**
 > **原件未移动、未修改。** 本目录用于：给出唯一权威的链、避免在 814 个文件中迷路、并留下一个可校验的快照。
 >
-> **快照时间**：`2026-11-28 18:20:07`
-> **文件数**：40（+ 本文件 + 2 个哈希文件）
-> **聚合哈希**（SHA256 of 排序后的 `relpath:sha256` 清单）：`8e7f55715dddc2f1ada251abfa8b3ef37785e7617c292eb6426351633fc62aeb`
+> **版本**：`v1.1`（v1.0 = 18:20:07；v1.1 重同步了 8 个被上游改动的文件）
+> **快照时间**：`2026-11-28 18:22:34`
+> **文件数**：40（参与哈希）+ 本文件 + 2 个哈希文件
+> **聚合哈希**（SHA256 of 排序后的 `relpath:sha256` 清单，**排除本文件以免自指**）：`271f6119170e591b8648783ceda24893d8eb4e8ef424472ec74d7ab6a11469c1`
 > 逐文件哈希：`clay/_HASHES.csv`、`clay/_AGGREGATE-SHA256.txt`
+
+### 版本历史
+
+| 版本 | 时间 | 变更 |
+|---|---|---|
+`v1.0` | `18:20:07` | 首次快照（40 文件，聚合 `8e7f5571…`） |
+`v1.1` | `18:22:34` | **上游 8 个文件被分叉更新，已重同步**：`FORK2-CLEAN-STATE`、`FORK2-FINAL-STATE-R67`、`FORK2-FINAL-TECHNICAL-SUMMARY`、`FORK3-CONSOLIDATED-STATE`、`PROOF-C-INFINITY-EXACT`、`REDUCTION-TO-ONE-VARIABLE`、`COMPLETE-DICHOTOMY`、`THEOREM-MODEL-CLASS-CLOSURE`（**后者 16.6 KB → 24.6 KB，新增 §3bis**）；聚合哈希 → `271f6119…`（`INDEX-CANONICAL.md` 追加 §3bis 后） |
 
 ---
 
@@ -86,14 +94,18 @@ $$(I3f):\quad \frac{m_{\rm lattice}}{\sqrt{\sigma_{\rm lattice}}}\ \longrightarr
 
 | 定理 | 内容 | 来源 | 判 |
 |---|---|---|---|
-**模型类终结** | 固定 `V` 的 `T=M_fKM_f` 内，**可达指数率** `c_d\in\{0\}\cup\{2n\pi^2/k\}`，而 `c_{\rm req}=6\pi^2/(11h^\vee)\notin\mathcal C`（**字面命题已被 `ROUND345` 更正为真障碍是 `\rho\lt1`**） | `03-model-class/THEOREM-MODEL-CLASS-CLOSURE.md` | `[T]` |
-**二分** | (A) `V` 顶简单 ⇒ `m=\beta\Delta\to\infty`；(B) `V` 顶重数 `d\ge2` ⇒ `m=\sigma$差/(2\beta)\to0`。**两支都平凡** | `03-model-class/COMPLETE-DICHOTOMY.md` | `[T]`（**仅有限体积**，见下） |
+**可达集（`v1.1` 最新版，k-free）** | `\mathcal C_{\rm phys}=\{0\}\cup[2\pi^2,\infty)`：`|Q|\ge1` ¥⇒ `c_d=S/\beta_W\ge2\pi^2`（Bogomolny）；`Q=0` ⇒ `c_d=0` | `03-model-class/THEOREM-MODEL-CLASS-CLOSURE.md` **§3bis**（分叉2 第 112–113 轮） | `[T]` |
+**所需率落在开区间** | `c_{\rm req}=1/(8b_0)=2.691710291206 \lt 2\pi^2=19.7392088022` ⇒ `c_{\rm req}\in(0,2\pi^2)` ⇒ **`c_{\rm req}\notin\mathcal C_{\rm phys}`** | 同上 §3bis | `[T]` |
+**模型类终结** | `M_fKM_f` 框架内四机制**都不给** `m=\Theta(a)` | `03-model-class/THEOREM-MODEL-CLASS-CLOSURE.md` §4（旧表述，结论不变） | `[T]` |
+**二分** | (A) `V` 顶简单 ⇒ `m=\beta\Delta\to\infty`；(B) `V` 顶重数 `d\ge2` ⇒ `m\to0`。**两支都平凡** | `03-model-class/COMPLETE-DICHOTOMY.md` | `[T]`（**仅有限体积**，见下） |
 **范围更正** | 二分用到 `V` 的**离散谱** ⇒ **只对有限体积（有限 `L` / 有限 `jm`）成立** | `03-model-class/SCOPE-CORRECTION-FINITE-VOLUME.md` | `[T]` |
 **第五机制枚举** | 「`\Delta\sim a`」在 `M_fKM_f` 框架内**结构上不可得** | `03-model-class/FIFTH-MECHANISM-ENUMERATION.md` | `[T]` |
 **逃生条件** | 唯一通道：`\Delta_{\rm eff}(\beta)=\Theta(e^{-c\beta}/\beta)` | `03-model-class/ESCAPE-CONDITION-EXACT.md` | `[T]`（形式） |
 **审计** | 模型类定理的全部定量声明 6/6 通过 | `03-model-class/AUDIT-MODEL-CLASS-THEOREM.md` | `[T]` |
 
 **⇒ 结论：`(I3f)` 必须来自 `M_fKM_f` 框架**之外**。**
+
+**⚠️ `v1.0` 曾写 `\mathcal C=\{0\}\cup\{2n\pi^2/k\}$ 且称「真实障碍是 `\rho\lt1`」。`v1.1` 已更新为上游最新版 `\mathcal C_{\rm phys}=\{0\}\cup[2\pi^2,\infty)` —— **k-free、更强、更简单**。两个版本都给出 `c_{\rm req}\notin\mathcal C`，结论一致。**
 
 ---
 

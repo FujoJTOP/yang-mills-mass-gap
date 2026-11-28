@@ -274,11 +274,15 @@ $$\boxed{\ \textbf{谱不塌缩}\iff a\Delta_a\to0\ (\textbf{UV})\ \textbf{且}\
 
 **★ R51 已把它**降级**（变分原理）：取去均值的 plaquette `\psi=(\mathcal O_x-\langle\mathcal O\rangle)\Omega\perp\Omega$`，**
 
-$$\lambda_1\ \ge\ R(a)=\frac{\langle\mathcal O(0)\mathcal O(a)\rangle_a-\langle\mathcal O\rangle^{2}}{\langle\mathcal O^{2}\rangle-\langle\mathcal O\rangle^{2}}\ \longrightarrow\ 1$$
+$$\lambda_1\ \ge\ R(a)=\frac{\langle\mathcal O(0)\mathcal O(a)\rangle_a-\langle\mathcal O\rangle^{2}}{\langle\mathcal O^{2}\rangle-\langle\mathcal O\rangle^{2}}$$
 
-$$\boxed{\ \Longrightarrow\ a_n\Delta_{a_n}\le-\ln R(a_n)\to0\qquad\textbf{`[T]$`（给定短距连续性）}}$$
+**⚠\ufe0f **R53 更正**：`R(a)\to1$` 是**错的**——自由标量全场给 `R(a)\to0.10876$`。**
 
-**→ 第三条 `[U]$` 降为**短距两点函数连续（`C^{0}$`）**；再降为 §6.13 的 `W_{\rm high}/W\to0$`。**
+**✅ 但结论不变：只需 `R(a)\ge c\gt0$`：**
+
+$$\boxed{\ a\Delta_a\ \le\ -\ln R(a)\ \le\ -\ln c\ \lt\ \infty\qquad(自由标量\ c=0.109,\ -\ln c=2.218)}}$$
+
+**→ 第三条 `[U]$` = **`R(a)\ge c\gt0$`**（比 §6.13 的 `W_{\rm high}/W\to0$` 更弱）。**
 
 
 ---
@@ -289,11 +293,13 @@ $$\boxed{\ R(a)=\big\langle e^{-Ea}\big\rangle_{w}=\frac{\sum_{n\ge1}|c_n|^{2}e^
 
 $$\boxed{\ 1-R(a)\ \le\ a^{1/2}+\frac{W_{\rm high}(a)}{W},\qquad W_{\rm high}(a):=\sum_{E_n\gt a^{-1/2}}|c_n|^{2}\ }$$
 
-$$\boxed{\ R(a)\to1\ \Longleftarrow\ \frac{W_{\rm high}(a)}{W}\to0\quad(\textbf{局部算符的高能谱权衰减})\ }$$
+**⚠\ufe0f **R53 撤回**：`W_{\rm high}/W\to0$` 是**错的**——闸点 `a^{-1/2}$` 落在谱的中段（谱上端 `\sim1/a$`），高能权占 `O(1)$`（自由标量 `0.89$`）。**
 
-**→ 第三条 `[U]$` 现为：`W_{\rm high}/W\to0$`——**只涉及} \mathcal O \textbf{ 的 form factor（UV）**，**不涉及低能谱**（那是 IR）。**
+**✅ 正确的第三条 `[U]$`（见 §6.12）：**
 
-**⚠\ufe0f 与 R19 同族但弱得多：R19 要**全阶 Borel**，本文只要谱权的 `o(1)$`。**
+$$\boxed{\ R(a)\ \ge\ c\ \gt\ 0\qquad(\textbf{一致于 } a) }$$
+
+**即：`\mathcal O$` 的谱权不集中在无穷能量上（**不**需要「高能权消失」）。**
 
 ---
 
@@ -307,27 +313,32 @@ $$\boxed{\ \text{非平凡性}:\quad S\ne S^{\rm free}\ \text{（或等价的可
 
 ---
 
-## §8 更正台账（**14 条**）
+## §8 更正台账（**22 条**）
 
 | 轮 | 更正 |
 |---|---|
-`1$` | 分叉2 的 OS1 `[T]$` → `[U]$`（`H_4$` 有限） |
-`2$` | 反例 `\widehat C(p)=1/(p^{2}+\cdots)$` 反射正性不显然 → 换广义自由场 |
-`5$` | 数值脚本漏 `a^{-2}$` 归一化 |
-`7$` | 澄清 `c_{\rm art}$` 只在 `\beta\to\infty$` 端有定义 |
-`8$` | 分母压 `m^{4}$` 得 `O(a^{-2})$` → 改用 `\widehat p^{2}\ge p^{2}/\pi^{2}$` |
-`10$` | 澄清 R9 的「RG 不变」实为维数论证 |
-`11$` | 澄清 `\kappa=\ln2/(8\pi^{2})$` 是 sharp-cutoff 版 |
-`12$` | **撤回 R10 定理 17 的界**（`\sum_k g^2$` 对数发散）⇒ 换 `a^{2}c_{\rm art}\to0$` |
-`16$` | 更正 R15：renormalon 歧义是 `O(a^{2})$`，不是 `O(1)$` |
-`20$` | 撤回 R13 的「单圈 artifact」解释（**已被 R21 撤销**） |
-`21$` | **撤销 R20 的撤回**（过强）：R13 的 bubble 正是 setting-sun、对象正确；`m$`-依赖是物理的 |
-`22$` | **更正 `c_{\rm art}^{(0)}$：按 R7 定义应为 `+1$`，不是 `-\tfrac1{12}$`**（差因子 `-12$`）；所有结论不受影响 |
-`24$` | **概念拆分：`c_{\rm kin}\equiv1+O(a^{2}p^{2})$（运动学、无内容）vs `c_{\rm dyn}=1+O(g^{2})$（动力学、有内容）** |
-`27$` | **方法注记：三次顶点的数值提取遇符号翻转简并（平面波的偶然抵消）** |
-`28$` | **R27 的「未取得」撤销**：随机场下 SU(2) `a_3\ne0$`、阿贝尔 `a_3\approx0$` 已取得（10 配置、尺度分离 679×） |
-
----
+`R1` | 分叉 2 的 OS1 `[T]$` → `[U]$`（`H_4$` 有限） |
+`R2` | 反例 `\widehat C(p)=1/(p^{2}+\cdots)$` 反射正性不显然 → 换广义自由场 |
+`R5` | 数值脚本漏 `a^{-2}$` 归一化 |
+`R7` | 澄清 `c_{\rm art}$` 只在 `\beta\to\infty$` 端有定义 |
+`R8` | 分母压 `m^{4}$` 得 `O(a^{-2})$` → 改用 `\widehat p^{2}\ge p^{2}/\pi^{2}$` |
+`R10` | 澄清 R9 的「RG 不变」实为维数论证 |
+`R11` | 澄清 `\kappa=\ln2/(8\pi^{2})$` 是 sharp-cutoff 版 |
+`R12` | **撤回 R10 定理 17 的界**（`\sum_k g^2$` 对数发散）⇒ 换 `a^{2}c_{\rm art}\to0$` |
+`R16` | 更正 R15：renormalon 歧义是 `O(a^{2})$`，不是 `O(1)$` |
+`R20` | 撤回 R13 的「单圈 artifact」解释（**已被 R21 撤销**） |
+`R21` | **撤销 R20 的撤回**（过强）：R13 的 bubble 正是 setting-sun、对象正确；`m$`-依赖是物理的 |
+`R22` | **更正 `c_{\rm art}^{(0)}$`：按 R7 定义应为 `+1$`，不是 `-\tfrac1{12}$`**（差因子 `-12$`）；所有结论不受影响 |
+`R24` | **概念拆分：`c_{\rm kin}\equiv1+O(a^{2}p^{2})$`（运动学、无内容）vs `c_{\rm dyn}=1+O(g^{2})$`（动力学、有内容）** |
+`R27` | **方法注记：三次顶点的数值提取遇符号翻转简并（平面波的偶然抵消）** |
+`R28` | **R27 的「未取得」撤销**：随机场下 SU(2) `a_3\ne0$`、阿贝尔 `a_3\approx0$` 已取得（10 配置、尺度分离 679×） |
+`R30` | **方法学更正：变 `a$` 的格点计算必须保持 `Na$` 固定**；R26 的负 `c_4$` 是欠分辨噪声 |
+`R32` | **撤回 R31 的「符号随 `m$` 变」**：那是 `c_4(0.5,N)$` 的有限尺寸未收敛；R25 的公式在每个 `(m,N)$` 上精确 |
+`R36` | **撤回 R35 的 `C_\infty=0.1428578$`**（偏移网格不含 `\pi/2$` 的伪影）；真值 `\frac14-\frac{1}{\pi^{2}}$` |
+`R37` | **修正 R36 的等级**：`C_\infty=\frac14-\frac1{\pi^{2}}$` 的下界 `[T]$`、等式 `[C]$`（不等分量的归约未证） |
+`R41` | **本节初版的 `r=\pi$` 发散是违反约束 `\lvert x_\mu\rvert\le\pi/2$` 的伪影** |
+`R43` | **撤回 R40 的「完整 `[T]$`」**：归约 `T\le h(S)$` 只在 `S\le1$` 有效；`S\in(1,2)$` 只剩 `[C]$` |
+`R53` | **撤回 R51/R52 的 `R(a)\to1$`**：自由标量全场给 `R(a)\to0.10876$`；正确要求是 `R(a)\ge c\gt0$`；`\sup a\Delta_a\lt\infty$` 的结论仍成立 |
 
 ## §9 距离 Clay（用户要求）
 

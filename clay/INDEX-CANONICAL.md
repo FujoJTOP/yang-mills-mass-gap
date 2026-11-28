@@ -160,3 +160,21 @@ Bogomolny/`ρ(G)` 与 `c_d(G)` 推广 | `ROUND345-GENERALIZATION-Bogomolny.md` |
 **任一结论被撤回** | 追加到 §3 |
 **新的 goal 或分叉** | 更新 §2 分组 |
 **`docs/*.md` 增加 >20 个** | 重跑 `research/unconditional/w7/_build_index.py` 刷新 TSV |
+
+---
+
+## §3bis ⚠️ 第 6 条的**更新版**（2026-11-28 18:22，来自分叉2 第 112–113 轮）
+
+**§3 第 6 条写的是「`c_req ∉ C` 字面命题被 `ROUND345` 更正；真实障碍是 `ρ<1`」。**
+
+**分叉2 已在 `THEOREM-MODEL-CLASS-CLOSURE.md` §3bis 给出**更强、更简单、k-free** 的表述，并**核对过本文件 §3 第 6 条**（其 §109 逐字复算 `2·3·π²/22 = 6π²/22 = 2.691710291206 = c_req` 逐位相同）：**
+
+$$\boxed{\ \mathcal C_{\rm phys}=\{0\}\cup[2\pi^2,\infty)\qquad(\textbf{k-free})\ }$$
+
+$$\boxed{\ |Q|\ge1:\ c_d=S/\beta_W\ge2\pi^2\ (\textbf{Bogomolny});\qquad Q=0:\ c_d=0\ }$$
+
+$$\boxed{\ c_{\rm req}=2.691710291206\ \lt\ 2\pi^2=19.7392088022\ \Longrightarrow\ c_{\rm req}\notin\mathcal C_{\rm phys}\ }$$
+
+**⇒ 结论不变（`c_req ∉ C`），但表述升级。** 引用时请用 §3bis 的 `\mathcal C_{\rm phys}` 写法。**
+
+**（`\rho(G)=3\dim f/(22h^\vee)` 是主对话在 `\beta=2\dim f/g^2` 约定下的等价写法；两者对 `SU(2)` 一致。）**
