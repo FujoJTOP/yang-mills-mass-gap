@@ -2043,3 +2043,32 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **详见 `docs/FORK4-R56-THRESHOLD-SOURCE-CLASSIFICATION.md`。**
 
 - **（本分叉，goal-7ad12799 / 分叉2，第 120 轮）★★ 修复第 119 轮的**数据丢失事故**（自伤）**：(i) **事故**：第 119 轮的「修复编码损坏」脚本（`_fix_banner_encoding.py`、`_fix_sign_encoding.py`）用 `txt.rfind("\n---\n", 0, marker)` 定位损坏块，**但损坏块**之后**还有正文**（如 `THEOREM-MODEL-CLASS-CLOSURE.md` 的 §111/§112/§113 是**在第 107 轮注之后**追加的）⇒ **从错误的 `---` 处切，把正文一并删除**。(ii) **损失量化（对比 `6138d24`）**：**`THEOREM-MODEL-CLASS-CLOSURE.md` 286 → 149（丢 137 行、含 §111/§112/§113）**；`FORK2-CLEAN-STATE.md` 280 → 230；`FORK2-FINAL-TECHNICAL-SUMMARY.md` 335 → 286；`CONDITIONAL-THEOREM-FINAL.md` 137 → 96；`TJ-SECOND-ORDER-CLOSED-FORM.md` 69 → 64。(iii) **恢复**：改用**逐行替换**（`_recover_safe.py`）：从 `6138d24` 取出**完整**内容，**只替换以 `> **?? ` 开头的连续 `>` 块**、**不做任何 `---` 切分** ⇒ **5 个文件全部恢复**（`THEOREM-MODEL-CLASS-CLOSURE.md` 现 291 行、`has111=True`、`has113=True` ✓）。(iv) **验证**：`git diff 6138d24 -- docs/FORK2-CLEAN-STATE.md` 显示**只有注块变化**（损坏的 `>` 行 → 正确的 `>` 行）、**无正文损失** ✓；全库 `grep "????"` 只剩 1 处（第 118 轮日志引用，benign）✓。(v) **教训（第 23 条）**：**批量文本手术（注入/剥离/替换）**必须**：(a) 用**行级**操作而非字符串切分；(b) 事后**用 `git diff <基线>` 验证「只有目标块变化、无其他行被删」** —— 本次事故正是被这一步抓到的。**⚠️ 这比编码损坏更危险：编码损坏肉眼可见，而**截断是静默的**。
+
+- **（分叉4，`goal-433d8102` 第 57 轮）★★ 两族分类 + `(I3f)$` 的 `\limsup$` 侧**归约到面积律
+
+  **(A) `[T]$` 第 1 节：Harnack/收缩常数是**体积指数**的**
+
+  $$\operatorname{osc}(K)=\frac{\sup K}{\inf K}=e^{2\beta_tN}\qquad(N=4L^4)$$
+
+  **数值（`research/fork4/_harnack_volume.py`）**：`L=2$`（`N=64$`、`\beta_t=2$`）⇒ `e^{256}=10^{111}$`；`L=3$` ⇒ `10^{563}$`；`L=4$` ⇒ `10^{1779}$`。**⇒ 弱耦合端全部空洞。**
+
+  **(B) `[T]$` 第 2 节：两族分类**
+
+  $$\begin{aligned}
+  &\textbf{A 族：线性泛函/测试对象}&\Longrightarrow\ \textbf{只给 }m\ \textbf{上界}&\textbf{(L14)}\\
+  &\textbf{B 族：正性/收缩范数（Krein–Rutman, Birkhoff, Harnack, Doeblin）}&\Longrightarrow\ \textbf{体积指数 }e^{O(N)}&\textbf{(本轮)}
+  \end{aligned}$$
+
+  **⇒ A 族方向错、B 族量级错，**互补地**失效。**（项目 Q1/Q4/Q7 已从别的角度判过 B 族；本轮给统一体积理由。）**
+
+  **(C) ★ `[T]$` 第 3 节：`(I3f)$` 劈成两半**
+
+  $$\textbf{面积律}\ (\sigma\gt0)\ \xrightarrow{\textbf{L11}}\ \textbf{非平凡}\ \xrightarrow{\textbf{R31}}\ \limsup_{a\to0}\frac{m}{a}\lt\infty$$
+
+  $$\boxed{\ (I3f)\ =\ \underbrace{\big[\sigma\gt0\big]}_{\textbf{面积律},\ [T]\text{（条件）}}\ +\ \underbrace{\Big[\liminf\frac{m}{a}\gt0\Big]}_{\textbf{Clay 质量隙},\ [U]} }$$
+
+  **⇒ `\limsup$` 半边**不是** Clay 级（只差面积律）；`\liminf$` 半边是 Clay 本身。面积律弱耦合端仍 `[U]$`。**
+
+  **⇒ 下一手：试**第三族**（既非线性泛函、也非收缩范数）：算子单调凸/非线性能量，如 `\log\det$`、`{\rm Tr}$` 上的变分。**⚠️ 项目 Q7 的 Fisher–Rao 已给同方向 `Var\ge1/I$`；若再撞同方向则记录「第三族也失效」。**
+
+  **详见 `docs/FORK4-R57-TWO-FAMILIES-AND-LIMSUP-SPLIT.md`。**
