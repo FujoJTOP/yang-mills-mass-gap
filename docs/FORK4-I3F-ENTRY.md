@@ -55,6 +55,18 @@ $$\boxed{\ \textbf{15 条线}\ \Longrightarrow\ \textbf{三类失败}:\ (i)\ \te
 
 ---
 
+## §2bis `[T]$ **三条否定判据**（R72/R73/R74，任一命中必败）
+
+$$\boxed{\ \begin{aligned}
+&\textbf{(i)}\ \textbf{微扰/}\beta\textbf{-展开} &\Longrightarrow\ \textbf{恒为零}\ (m\ \textbf{在 }\beta=\infty\ \textbf{平坦}) &\textbf{(R73)}\\
+&\textbf{(ii)}\ \textbf{逐点/正性界} &\Longrightarrow\ \textbf{体积指数或 }O(V) &\textbf{(R57-B, R74)}\\
+&\textbf{(iii)}\ \textbf{谱量求值} &\Longrightarrow\ \textbf{只给上界（L14）} &\textbf{(R37)}\\
+\end{aligned}\ }$$
+
+**→ 19 条线全部落入其中至少一条。下一手必须**同时避开三条**。**
+
+---
+
 ## §3 `[T]$ 任何成功路线必须满足的条件
 
 $$\boxed{\ \textbf{(N1)}\ \textbf{给 }m\ \textbf{的下界};\qquad \textbf{(N2)}\ \textbf{体积一致};\qquad \textbf{(N3')}\ \textbf{不求值任何谱量，只用结构性质}\ }$$
@@ -116,6 +128,19 @@ $$\boxed{\ \textbf{求 }\gamma(\beta)\gt0\ \textbf{与 }L\ \textbf{无关}:\quad
 **(17) 反射正性的定量版** | OS 正性目前只给 `\lambda_i\ge0$`；其**定量**形式（如 `\langle\Theta A A\rangle\ge c\|A\|^2$` 的一致 `c$`）从未试 |
 **(18) 面积律 + 质量隙的联合** | R12 §1 说两者不同扇区，但**联合**结构（`\sigma$` 与 `m$` 的耦合）从未系统利用 |
 **(19) 无限体积的 `C^*$`-代数直攻** | 不经有限体积（绕过陷阱 1）；用 `H$` 的**形式**而非谱 |
+
+---
+
+## §7bis 第 16–19 条线的结果（已完成）
+
+| 线 | 内容 | 判 |
+|---|---|---|
+| 16 | 公理化（反射正性定量版 / `C^*$`-代数 / 第五条性质） | **`[NG]$`：无质量自由场满足全部公理性质 ⇒ **元判据**（R71） |
+| 17 | Wilson 作用量的具体形式 | **`[NG]$`：W1/W2/W3 不鉴别自由场；逐点界发散（R72） |
+| 18 | Borel 奇点 vs `c_{\rm req}$` | **`[NG]$`**：`m$` 在 `\beta=\infty$` **平坦** ⇒ 微扰级数 `\equiv0$` ⇒ Borel 变换 `=0$`（R73） |
+| 19 | `T$` 核的一致正性率 | **`[NG]$`**：`T\ge e^{-O(V)}$ ⇒ `m\le O(V)$（体积量级）（R74） |
+
+**⇒ 共 **19 条线**，全部失败，且失败模式归为 `§2bis$` 的三条。**
 
 ---
 
