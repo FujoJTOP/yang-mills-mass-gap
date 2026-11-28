@@ -2798,3 +2798,33 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 下一轮（第 30 条线）：**造一个二阶工具**，而不是分析为什么没有。**
 
   **详见 `docs/FORK4-R84-B2-NOGO-AND-CITATION-CHECK.md`。**
+
+- **（分叉4，`goal-433d8102` 第 85 轮）★ 第 30 条线（造二阶工具）—— **它其实存在**；问题不是「阶」、是「极限」
+
+  **`[T]$` §2 二阶对象 = 正算子的第一本征值**：
+
+  $$\boxed{\ 1-\lambda_2=\inf\{\langle\psi,(I-T)\psi\rangle:\psi\perp\Omega\}=\min\operatorname{spec}\big((I-T)\big|_{\Omega^\perp}\big);\qquad I-T\ \ge\ 0\ }$$
+
+  **（`0\le\lambda_k\le1$` 由反射正性 + Perron）**
+
+  **`[T]$` §3 而 `\lambda_2\lt1$` 在**有限体积**已 `[T]$**：`T$` 紧（R68）+ 核**严格正** ⇒ **不可约** ⇒ PF ⇒ `\lambda_1=1$` 单重、`|\lambda_k|\lt1$`（`k\ge2$`）。
+
+  **`[T]$` §3.1 精确等价**：`m\gt0\iff\ker(I-T)={\rm span}\{\Omega\}\wedge\ker(I+T)=\{0\}$`（第二条件排除 `\lambda_2=-1$`）。**
+
+  **`[T]$` §4 ★★ 所以「差一阶」应读作「**差一个极限**」**：
+
+  $$\boxed{\ \textbf{二阶对象可及}（I-T\ \textbf{的正谱}）;\quad \textbf{且在有限体积全部 }[T];\quad \textbf{缺的是 }L\to\infty\ \textbf{的均匀性}\ }$$
+
+  **⚠️ **修正 `FORK4-R84` §4 的读法**：「差一阶」→「差一个极限」。**「差一阶」暗示需要新物种（二阶工具）；但 §2–§3 证明**不需要** —— 二阶工具就是 `I-T$` 的正谱、有限体积已被完全掌握。**
+
+  **`[T]$` §5 与 R68 §5 方向陷阱合并 ⇒ **循环闭合****：
+
+  $$\boxed{\ m(\infty)\le\inf_L m(L)\quad\textbf{且}\quad m(L)\gt0\ \forall L\quad\Longrightarrow\quad m(\infty)=\inf_L m(L)\ }$$
+
+  **⇒ 「`m(\infty)\gt0$`」与「`\inf_L m(L)\gt0$`」是**同一个问题的两种写法**。**
+
+  **`[T]$` §7 下一轮的先验排除**：`L$`-单调性**不会**帮助 —— 若 `m(L)$` 单调递减（趋 `m(\infty)$` 从上方），则 `\inf_L=\lim$`，无新信息；若非单调则 `\inf$` 可能更小（下界更弱）。**⇒ 又一次方向问题。**
+
+  **⇒ 第 31 条线必须**直接证 `\inf_L m(L)\gt0$**，不能通过 `L$`-单调性。**具体候选**：`m(L)=m(1+c\,e^{-mL}+\cdots)$` 的**一致有效性** —— ⚠️ 又回 `(H\text{-UV})_3$`（R82）。
+
+  **详见 `docs/FORK4-R85-SECOND-ORDER-TOOL-EXISTS-LIMIT-ISSUE.md`。**
