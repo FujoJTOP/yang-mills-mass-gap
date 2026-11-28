@@ -2100,3 +2100,31 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **详见 `docs/FORK4-R58-FREDHOLM-ZEROS-7TH-FORM.md`。**
 
 - **（本分叉，goal-7ad12799 / 分叉2，第 123 轮）** 补齐 `AGENTS.md` §8.3 的**元数据头**（本分叉的 9 个新文档）**：(i) **§8.3 要求**：每个新建 `docs/*.md` 开头必须有 `> goal <id> · 第 N 轮 · 日期` + `> 状态: [T]/[C]/[U] · 前置: ...`；**判据：新文件没有这段头 ⇒ 该轮不算完成**。(ii) **审计**：本分叉的 12 个新文档中，**9 个缺状态标记**（`SOURCE-QUALITY-CONTROL`、`OS-AXIOMS-TWO-CONVENTIONS`、`TJ-STRUCTURAL-FORM`、`TJ-LOG-THIRD-ORDER`、`TJ-THIRD-ORDER-CLOSED-FORM`、`TJ-APPROXIMATION-REGIMES`、`FORK2-FINAL-STATE-R67`、`FORK2-CLEAN-STATE`）+ **`PROOF-C-INFINITY-EXACT` 缺 `goal`** ⇒ **`_add_meta_headers.py` 逐个 prepend 五行元数据头**（`prepend` 而非 `append`、**无截断风险**，教训第 23 条）。**✓ 9/9 现在 `header_ok=True`**。(iii) **⚠️ 一个计数陷阱（教训第 25 条）**：`git show <rev>:<file> | Measure-Object -Line` **不计空行**，而 `(Get-Content <file>).Count` **计空行** ⇒ 同文件可差 `130` 行（`PROOF-C-INFINITY-EXACT.md` 的 `217` vs `347`）⇒ **做行数审计必须统一口径**（本次用 Python `splitlines` 复核：`347` 行、非空 `~250`）。(iv) **`FORK-COORDINATION.md` 的 3 处 `????`**：全部是第 118/120/121 轮日志**引用**该损坏模式作为例子（benign）。
+
+- **（分叉4，`goal-433d8102` 第 59 轮）**撤回 R58 §2.3 的错误生成函数**；给出**干净版第 7 形式**；第 4 条线（log-凸性）判 `[NG]$`
+
+  **`[T]$` §1 更正**：R58 §2.3 写 `D(z)=\sum_nZ_nz^n$` —— **错**。`\sum_nZ_nz^n=\sum_k\frac{1}{1-z\lambda_k}={\rm Tr}\frac{1}{1-zT}$`，在 `z_k$` 处是**极点**；而 `D(z)=\det(1-zT)$` 在同样位置是**零点**。**两者不同对象。**
+
+  **`[T]$` 正确生成函数**：
+
+  $$\boxed{\ \det(1-zT)=\exp\Big(-\sum_{n\ge1}\frac{z^nZ_n}{n}\Big)\ }$$
+
+  **数值（`research/fork4/_logconvex_route.py`，`\lambda=\{1,0.5,0.3,0.1\}$`）**：`z=0.2/0.5/0.8$` 三组 `\prod(1-z\lambda_k)$` 与 `\exp(-\sum z^nZ_n/n)$` **相符到 `10^{-12}$`** ✓
+
+  **`[T]$` §2 干净重构（把真空因子提出）**：
+
+  $$\boxed{\ D(z)=(1-z)\,G(z),\qquad G(z)=\exp\Big(-\sum_{n\ge1}\frac{(Z_n-1)z^n}{n}\Big)\ }$$
+
+  $$\boxed{\ \textbf{(I3f)}\iff G\ \textbf{的收敛半径}=e^{C'a}\qquad(\textbf{最近的奇点恰在 }z=e^m)$$
+
+  **数值**：`z=0.3$` 的 `D/(1-z)=0.7502950000$` 与 `\exp(-\sum(Z_n-1)z^n/n)$` **相符** ✓
+
+  **`[T]$` §3 一条真不等式（循环）**：`Z_n-1\ge\lambda_2^n$` ⇒ `G(z)\le1-\lambda_2z$`（实 `z\gt0$`）；数值三组均满足 ✓；**但右边含 `\lambda_2$` ⇒ 循环。**
+
+  **`[T]$`/`[NG]$` §4 第 4 条线（log-凸性）**：`Z_n$` log-凸（Hölder），**但对任何谱都成立**（`1+\lambda^n$` 任意 `\lambda$`；任何混合由 Hölder）⇒ **无鉴别力、不能约束 `\lambda_2$`。**
+
+  **⇒ 保留**：R58 §2.1/§2.2 的第 7 等价形式 `m=\ln z_2$`（那里数值核的是 `D$` 本身，没错）。**撤回**：只有 §2.3 的「`D=\sum Z_nz^n$`」与「slab 配分函数的 Fisher 零点」读法。
+
+  **⇒ 下一手（第 5 条线）**：`G$` 的**函数方程 / 乘积结构**；若无，则转 **`Z_n$` 的矩问题**（`\lambda_2$` 是矩问题的第二支点，经典工具：Hausdorff 矩问题 / Stieltjes 变换 / Padé）。
+
+  **详见 `docs/FORK4-R59-CORRECTION-FREDHOLM-GENERATING.md`。**
