@@ -285,3 +285,57 @@ $$\boxed{\ c_{\rm req}\ \in\ \big(0,\,2\pi^2\big)\ \textbf{（开区间）}\ \Lo
 > ???? `m=-\ln\frac{1-\sigma_{\max}/(2\beta)}{1-\sigma_{\min}/(2\beta)}`
 > ????`T|_P=e^{\beta v_1}(1-\sigma/(2\beta))` ? **`T` ????????**??**? `\sigma`**??
 > **???`m\to0`???**?????? `docs/FORK2-FINAL-STATE-R67.md` ? 106 ??
+
+---
+
+## ★★ 第 109 轮：与 `INDEX-CANONICAL.md` §3 撤回台账**第 6 条**的对账
+
+### 109.1 台账第 6 条写的是什么
+
+> **「`c_{\rm req}\notin\mathcal C$」字面命题 | `ROUND345`（见证 `n=3,\ k=11h^\vee$`）；真实障碍是 `\rho\lt1$` | 11-28**
+
+**核验（`[T]$`，本分叉）：**
+
+$$\frac{2\cdot3\cdot\pi^{2}}{22}=\frac{6\pi^{2}}{22}=2.691710291206=c_{\rm req}\qquad(\textbf{逐位相同})$$
+
+**⇒ `c_{\rm req}=\frac{2n\pi^2}{k}$` 在 `n=3,\ k=11h^\vee=22$` 时成立 ⇒ **字面集合隶属**为真**。**
+
+### 109.2 ⚠️ 但 `k=22$` **不是**物理可达的（`[T]$`）
+
+**有限作用量构型的拓扑荷：**
+
+$$S=\frac{8\pi^{2}}{g^{2}}|Q|\qquad\Longrightarrow\qquad c_d=\frac{S}{\beta_W}=2\pi^{2}|Q|$$
+
+| 情形 | `Q$` | `c_d$` | 最小 |
+|---|---|---|---|
+**`\mathbb R^4$`（有限作用量）** | `\mathbb Z$` | `2\pi^2\mathbb Z$` | **`2\pi^2=19.739$**` |
+**环面 + `Z_m$` twist** | `\frac1m\mathbb Z$` | `\frac{2\pi^2}{m}\mathbb Z$` | **`\frac{2\pi^2}{m}$**` |
+**SU(2)（中心 `Z_2$`）** | `\frac12\mathbb Z$` | `\pi^2\mathbb Z$` | **`\pi^2=9.870$**` |
+
+**⇒ `k=22$` 需 `|Q|=1/22$`；SU(2) 的中心只有 `Z_2$` ⇒ **不可达**。**
+
+$$c_{\rm req}=2.6917\ \lt\ \pi^{2}=9.8696\qquad\Longrightarrow\qquad c_{\rm req}\notin\{0\}\cup\pi^{2}\mathbb Z$$
+
+$$\boxed{\ \textbf{⇒ 物理上 }c_{\rm req}\ \textbf{仍被排除}\ }$$
+
+### 109.3 台账自己的「真实障碍」`\rho\lt1$` **正是我的论证**
+
+$$\rho\ :=\ \frac{S_{\rm req}}{S_{\min}}\ =\ \frac{c_{\rm req}\,\beta_W}{2\pi^{2}\beta_W}\ =\ \frac{c_{\rm req}}{2\pi^{2}}\ =\ \frac{3}{22}=0.13636\ \lt\ 1$$
+
+$$\boxed{\ \textbf{⇒ }S_{\rm req}\lt S_{\min}\ \Longrightarrow\ \textbf{Bogomolny 挡住隧穿}\qquad\textbf{`[T]$`}\ }$$
+
+**⇒ 这与本分叉第 86 轮的 `c_d\in\{0\}\cup[2\pi^2,\infty)$`、`c_{\rm req}\in(0,2\pi^2)$` **完全一致**。**
+
+### 109.4 对账结论
+
+$$\boxed{\ \begin{aligned}&\textbf{被撤回的}:&&\textbf{「}c_{\rm req}\notin\mathcal C\ \textbf{」作为**字面集合陈述**（`\mathcal C=\{2n\pi^2/k\}$`）—— \textbf{真但非物理}\\ &\textbf{仍成立的}:&&\textbf{物理障碍 }S_{\rm req}\lt S_{\min}\ (\rho=3/22\lt1)\ \textbf{—— 本分叉第 86/100 轮的形式}\end{aligned}\ }$$
+
+**⇒ 我的 `THEOREM-MODEL-CLASS-CLOSURE.md` 第 100 轮已改用 `\mathcal C=\{0\}\cup[2\pi^2,\infty)$`（物理形式）⇒ **与台账不冲突**。**
+
+**⚠️ 但本分叉第 40/86 轮之前的文档里若出现 `\{2n\pi^2/k\}$` 形式，应读作「字面（已撤回）」⇒ 以 §3bis（第 100 轮）为准。**
+
+### 109.5 我的自我检查
+
+**⚠️ 我在第 100 轮写「`k$` 是**不必要的假设**」——那句话**部分正确**（物理可达性上 `k$` 应为 `1$`，或 `1/2$` 在 twist 情形），**但**我把「`k$` 不必要」当成了「`k$` 可以任意」的对立面，**没有点明「字面集合隶属」与「物理可达」的区别**。**
+
+**⇒ 教训（第 17 条）：集合隶属（`x\in\mathcal C$`）与物理可达（`\exists$ 构型实现）是**两件事**；前者真不保证后者真。**
