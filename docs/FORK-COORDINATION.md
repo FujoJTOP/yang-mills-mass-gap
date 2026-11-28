@@ -40,3 +40,5 @@
 - **（本分叉，goal-7ad12799 第 2 轮）** 建立本文件。修正上一轮的一个**误诊**（见 `ERGODICITY-COEFFICIENT-GAP.md` §5 更新）：1D Ising 的 `\tau=\tanh\beta\to1$` **不是工具的失效**，而是**该模型确实在 `\beta\to\infty$` 处隙关闭**（铁磁有序）。工具的 `\tau<1$` 与"有隙"是一致的；对 YM 的问题**不是**"`\tau$` 在弱耦合失效"，而是"YM 的 `\tau$` 是否在 `\beta\to\infty$` 时保持 `<1$`"——那是 (C2) 本身。
 
 - **（本分叉，goal-7ad12799 第 2 轮 续）** 新增 `docs/TAU-EXPONENTIAL-SHARPNESS.md`：2D Ising 转移矩阵（`L=4..6$`、跨 `\beta_c\approx0.4407$`）上 `\lambda_2/\lambda_1\le\tau$` **18/18 成立**，且锐利比 `\rho=(1-\tau)/(1-\lambda_2/\lambda_1)\in[0.52,0.94]$` ⇒ `\tau$` **指数锐利**（不引入额外指数因子）。结论：`\tau$` 是够用的靶；`(C2)\iff\exists c:\ \tau(P(T_\beta))\le1-c\,e^{-\beta/(8b_0)}\beta^{-b_1/(2b_0^2)}$`。
+
+- **（本分叉，goal-7ad12799 第 3 轮）** 新增 `docs/TAU-CIRCULANT-AND-VACUOUSNESS.md`：循环矩阵的 `\tau$` 闭式（`[T]$`，30/30 到 `10^{-16}$`）；结构性警告：局域化循环核上 `1-\tau=0$` 精确 ⇒ `\tau$` vacuous。**待判前置问题 (Q)：`T_\beta$` 的 Perron 向量是否空间平移不变**（若是 ⇒ `\tau$` 路线 vacuous）。
