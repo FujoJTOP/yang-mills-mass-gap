@@ -78,6 +78,7 @@ $$\boxed{\ \textbf{GAP-2}\ \Longleftrightarrow\ \exists m_0\gt0:\quad \inf_{k\ge
 **`\chi_L$` 求和规则** | 方向反 | 给 `m$` 上界 `m\le2\chi_{\rm static}/\chi_L$` | R3 |
 **Cheeger / 电导** | 两端无用 | 下端 `Gap\ge Gap^2/8$`、上端 `Gap\ge Gap/c^2$`（`c^2=19.739$`/`315.83$`） | R9–R11 |
 **弦张力** | 不同扇区 | `\sigma$`=静态源、`m$`=零源 | R12 §1 |
+**`{\rm Var}(q)$`（plaquette 方差）** | **只给上界** | **启发式 `m\approx2{\rm Var}/(\chi_L-{\rm Var})$` 的数值比 `m$` 大 `1.72$`–`3.99$` 倍（6 测度）；`m\ge2{\rm Var}$` 被 `\delta_{1.5}$` 否证 | R36 |
 
 $$\boxed{\ \textbf{六类工具全部定量失效。要求的东西被压到一条}:\quad c_d=\frac{1}{8b_0}\ \textbf{的机制}\ }$$
 
@@ -126,4 +127,5 @@ $$\boxed{\ m\ \textbf{(零源扇区) 与}\ \sigma\ \textbf{(静态源扇区) 分
 **⇒ 至此，GAP-2 的**形态工作**已完成：五种等价形式、六类工具定量失效、唯一机制的定位。**
 
 $$\boxed{\ \text{Clay 未证。下一手 = 检查 } \Lambda\ \text{的归一化能否从 } T\ \text{的谱独立读出（决定 } C'\ \text{是否可算）。}\ }$$
+
 
