@@ -1,5 +1,8 @@
 # 分叉3 · 第 51 轮：**★★ 第三条 `[U]$` 闭合** —— `\sup_a a\Delta_a\lt\infty$`（变分原理 + 短距连续性）
 
+> **⚠️ 状态：结论成立、理由部分错误。** 本文的 `R(a)\to1$` 是**错的**（自由标量全场给 `R(a)\to0.10876$`，见 `FORK3-R53`）；**正确要求是 `R(a)\ge c\gt0$`**，它仍给 `a\Delta_a\le-\ln c\lt\infty$` ⇒ `\sup_a a\Delta_a\lt\infty$ **结论不变**。
+
+
 > 分叉3（goal `goal-d3cebe0c`）。R50 留下一条纯 UV 陈述：`\sup_{a\le a_0}a\Delta_a\lt\infty$`（格点隙在格点单位下不发散）。
 > **本轮用**变分原理**把它归到**短距两点函数连续性**（UV 性质）+ **plaquette 方差非零**（有限 `\beta$` 事实）。**
 
