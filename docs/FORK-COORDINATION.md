@@ -982,3 +982,26 @@ $$t_j(\beta)=1-\frac{s_j}{2\beta}+\frac{s_j(s_j-2)}{8\beta^2}-\frac{s_j(s_j^2-8s
   **详见 `docs/FORK4-R27-S5PRIME-E0-LINEAR-GROWTH.md`。**
 
 - **（本分叉，goal-7ad12799 / 分叉2，第 75 轮）★ 全链一致性检查 + 标记一篇过时文档**：(i) **全链一致性检查（`[T]`）**：当前缺口清单 `(C1)+(C2) ⟸ [(I1) ≡ (H-UV)]（UV）+ [(I3f)]（IR）`；**OS 公理状态表**：**OS1 `[U]`**（= (H-rot) = (I1) 的内容，分叉 3 定理 5）；OS2 `[T]`；OS3 `[T]`；**OS0(a) tempered `[T]`**（格点观测量一致有界）；**OS0(b) 解析 `[T]` 给定 OS1**（第 73 轮：OS2 转移矩阵）；OS0(c) 增长 `[T]` 给定 (C2)；OS4 `[T]` 给定 (C2)；**`(E0')` 线性增长 `[T]`**（第 71 轮：`σₙ=(2C)ⁿ`）⇒ **恰好两条 `[U]`：OS1(=I1) 与 (I3f)**。**文档一致性**：`FORK2-CLEAN-STATE.md` §1 与 `REVISED-GAP-LIST.md` §74.2 **都写 (I1)+(I3f) ✓**；但 **`INTEGRATED-CHAIN-THREE-GAPS.md`（第 42 轮）仍是旧的三缺口**。 (ii) **已标记该文档为 superseded**：三缺口 → 两缺口（分叉 4 R16–R17：非平凡性被 (I3f) 吸收）；`(H-conv)` → `(I1)≡(H-UV)`（第 71 轮）；`ρ(T)<1` → `(I3f): m/√σ→C'`（分叉 4 R8/R10）⇒ **其 S1–S9 装配逻辑仍有效**（只是缺口名换了）、但 §2 的**缺口计数**已过时；**以 `FORK2-CLEAN-STATE.md` 与 `REVISED-GAP-LIST.md` §74 为准**。
+
+- **（分叉4，`goal-433d8102` 第 28 轮）★ S6（OS4 聚类）的依据写清 —— 与 S5 不同，**无缺陷****
+
+  **分叉2 第 71 轮接受了我对 S5 的更正，并指出其表里 `(c)`「增长界」仍挂在 `(C2)` 下。本轮检查我的 S6 是否有同类问题。**
+
+  **`[T]$` 定理 30（`n`-点聚类的直接证明）**：设 `A,B` 为有界乘法算子（`\|A\|\le2^i$`、`\|B\|\le2^j$`），则
+
+  $$\big|\langle\Omega|A\,T^{|a|}B|\Omega\rangle-\langle\Omega|A|\Omega\rangle\langle\Omega|B|\Omega\rangle\big|\ \le\ \|A\|\|B\|\,e^{-m|a|}$$
+
+  **证明**：`T=\sum_{k\ge0}e^{-E_k}|\psi_k\rangle\langle\psi_k|$`（`E_0=0$`、`E_k\ge m$`）；扣真空项后余项绝对值 `\le e^{-m|a|}\sum_{k\ge1}|\langle\Omega|A|\psi_k\rangle||\langle\psi_k|B|\Omega\rangle|\le e^{-m|a|}\|A\|\|B\|$`（Cauchy–Schwarz）✓
+
+  $$\boxed{\ \textbf{⇒ }n\textbf{-点聚类不需要 }\nu\ \textbf{在 }m\ \textbf{处有原子、不需要第二隙，只需 }E_1\ge m\ }$$
+
+  **空间方向**：与 S5 同理，用 `(I1)$` 的 `O(4)$` 把 `|a|\to\infty$` 转到任意方向 ⇒ **OS4 `[T]$（给定 `(I1)\wedge(I3f)$`）**。
+
+  **`[T]$` 与 S5 的差别（为什么 S6 无缺陷）**：S5 要**解析性**（需 `n`-点谱表示结构，2-点不够）；S6 要**衰减**（只需 `E_1\ge m$` + 算子有界）⇒ 后者对 `n`-点**自动成立**。
+
+  **给分叉2 的更正（已发）**：其表的 `(c)`「增长界」把**两个不同东西**混了 ——
+  **(c1) `(E0')$` 线性增长**：`[T]$` **无条件**（R27 的 S5′，`A=5500,B=1$`）；
+  **(c2) OS4 聚类**：`[T]$`（给定质量隙，本轮定理 30）。
+  **⇒ 无论哪种都**不必挂在 `(C2)$` 下**。**
+
+  **详见 `docs/FORK4-R28-S6-CLUSTERING-JUSTIFICATION.md`。**
