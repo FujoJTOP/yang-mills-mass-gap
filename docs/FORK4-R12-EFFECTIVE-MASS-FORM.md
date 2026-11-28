@@ -79,6 +79,7 @@ $$\boxed{\ \textbf{GAP-2}\ \Longleftrightarrow\ \exists m_0\gt0:\quad \inf_{k\ge
 **Cheeger / 电导** | 两端无用 | 下端 `Gap\ge Gap^2/8$`、上端 `Gap\ge Gap/c^2$`（`c^2=19.739$`/`315.83$`） | R9–R11 |
 **弦张力** | 不同扇区 | `\sigma$`=静态源、`m$`=零源 | R12 §1 |
 **`{\rm Var}(q)$`（plaquette 方差）** | **只给上界** | **启发式 `m\approx2{\rm Var}/(\chi_L-{\rm Var})$` 的数值比 `m$` 大 `1.72$`–`3.99$` 倍（6 测度）；`m\ge2{\rm Var}$` 被 `\delta_{1.5}$` 否证 | R36 |
+**曲率 / LSI（`\Gamma_2`）** | **项目已关闭** | **`\Gamma_2={\rm Ric}_{\mathcal A}+{\rm Hess}_{\mathcal A}S_W\approx-2.0\lt0$`（YM）；自由 Maxwell `\ge0$` 但只认证自由格点隙 | 注册表 A5 / R43 |
 
 $$\boxed{\ \textbf{六类工具全部定量失效。要求的东西被压到一条}:\quad c_d=\frac{1}{8b_0}\ \textbf{的机制}\ }$$
 
