@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 312 轮）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 325 轮）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1060px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,142 +23,114 @@
 <body>
 
 <h1>4D 纯 SU(2) Yang–Mills 质量隙 · 位置图</h1>
-<p><b>第 312 轮</b> · 快照 <code>position-r312.html</code> · 上一份 <code>position-r272.html</code></p>
+<p><b>第 325 轮</b> · 快照 <code>position-r325.html</code> · 上一份 <code>position-r312.html</code></p>
 
-<div class="warn">
-<b>§7 安全协议（强制，2026-11-28 三次事故后）</b><br>
-① 单次计算 <b>≤ 10 分钟</b>；② 所有 python 调用经 <code>tools/mem_guard.ps1</code>（超阈值强杀，实测拦下 2424 MB）；<br>
-③ 脚本必须打印 <code>EST PEAK</code>；④ 后台作业一次最多 1 个（若有看门狗）；⑤ 记录 <code>MEMORY-KILL</code>/<code>TIMEOUT-KILL</code>。
+<div class="new">
+<b>本轮等级变化（§6 触发条件 1 &amp; 4）</b><br>
+<b>环 11（指数聚类 <code>(MP)</code>）在 <code>jm=1</code> 上由 <span class="u">[U]</span> 变为 <span class="t">[T]</span>（无条件、速率显式）。</b><br>
+同时建立 <b>goal-2ab39519</b>（<code>jm≥2</code>）。<b>不触碰 <code>jm→∞</code>。</b>
 </div>
 
-<h2>1. 目标链</h2>
+<h2>1. 目标链（Clay）</h2>
 <table>
 <tr><th>环节</th><th>状态</th><th>说明</th></tr>
 <tr><td>单链 <code>(R)</code>：<code>t₂/t₁ ≤ I₂/I₁</code></td><td class="t">[T]</td><td>化到 <code>I₁I₃&lt;I₂²</code></td></tr>
-<tr><td><b>T1：<code>I₂²&gt;I₁I₃</code>（∀z&gt;0）</b></td><td class="t">[T]</td><td>三条独立证明 + 完整刻画（<code>D'=(2/z)I₁I₃&gt;0</code>）</td></tr>
+<tr><td><b>T1：<code>I₂²&gt;I₁I₃</code>（∀z&gt;0）</b></td><td class="t">[T]</td><td><b>三条独立证明</b>（Bessel 级数 + Gosper 证书 + 闭式；Riccati；<code>ν</code>-对数凸性）+ 完整刻画</td></tr>
 <tr><td>单链转移矩阵完整解析</td><td class="t">[T]</td><td><code>W</code> 路径图谱、<code>M_f</code> Bessel 核、<code>K</code> 有界</td></tr>
-<tr><td><b>真实 4D 格点的连续标度</b></td><td class="u">[U]</td><td><b>唯一的主要缺口</b>（本会话已大幅推进）</td></tr>
-<tr><td>Clay 本身</td><td class="u">[U]</td><td>质量隙的指数形式 + 连续极限严格化</td></tr>
+<tr><td><b>真实 4D 格点的连续标度</b></td><td class="u">[U]</td><td>唯一主要缺口</td></tr>
+<tr><td>Clay 本身</td><td class="u">[U]</td><td>质量隙 + 连续极限的严格化</td></tr>
 </table>
 
-<h2>2. 本会话（第 259–311 轮）的关键推进</h2>
-
-<div class="new">
-<b>★ 第 308 轮：方向纠错（最重要的发现）</b><br>
-模型有<b>两个耦合</b>：<code>β_s</code>（空间 plaquette）与 <code>β_t</code>（时间 plaquette，<code>t_j=I_{j+1}(β_t)/I_1(β_t)</code>）。
-此前 40+ 轮<b>固定 <code>β_t=2.5</code></b>、只扫 <code>β_s</code> —— 那是<b>各向异性</b>方向，<b>不是连续极限</b>。<br>
-<b>正确路径：<code>β_s=β_t=β → ∞</code></b>。第 308 轮起转向各向同性。
-</div>
-
-<h3>2.1 真实 4D 最小格点 <code>L=(1,1,1,1)</code> 的工具链（<span class="t">[T]</span>）</h3>
+<h2>2. 环 1–13 五环/五洞状态（§6 要求项 2）</h2>
 <table>
-<tr><th>件</th><th>内容</th></tr>
-<tr><td>模型</td><td>1 站点、4 链（4 方向）、6 种 plaquette（完整 4D Lorentz 结构）、<code>dim = d⁴</code></td></tr>
-<tr><td>物理扇区</td><td>规范不变：<code>Σm = Σn = 0</code></td></tr>
-<tr><td><code>dim G(jm)</code> 精确公式</td><td><code>(jm⁴+6jm³+17jm²+24jm+12)/12 = (x+2)(x+6)/12, x=jm²+3jm</code></td></tr>
-<tr><td><code>dim G</code> 序列</td><td><code>61, 1468, 17124, 124325, 652473, 2708920</code>（<code>jm=1..6</code>）</td></tr>
-<tr><td>Rust 工具 <code>tools/ymcargo</code></td><td>矩阵无关 matvec（6 线程）+ <code>koff</code> 预计算 + Taylor <code>expm</code> + Lanczos；<code>jm=6</code> 一点 ~270 s</td></tr>
-<tr><td>标定</td><td><code>V_G</code> 值到 <code>3×10⁻⁷</code>；<code>ma</code> 到 <code>1×10⁻⁵</code>（<code>kv=10</code>）</td></tr>
+<tr><th>环</th><th>内容</th><th>状态</th></tr>
+<tr><td>1–8</td><td>HS 恒等式 + 正转移矩阵 + <code>(Q)</code> + <code>‖Γ_L‖=χ_L</code></td><td class="t">[T]</td></tr>
+<tr><td>9</td><td><code>χ^clover ≤ 1/6</code>，<code>∫χ dβ = 1/6</code>（无条件、<code>L</code>-一致、<code>β</code>-一致）</td><td class="t">[T]</td></tr>
+<tr><td>10</td><td><code>χ^fixed ≤ 1</code>（缺非 Abel GKS）</td><td class="c">[C]</td></tr>
+<tr><td><b>11</b></td><td><b>指数聚类 <code>(MP)</code></b></td><td><span class="t">[T]</span>（<b><code>jm=1</code> 无条件</b>）<br><span class="u">[U]</span>（<code>jm≥2</code>）</td></tr>
+<tr><td>12</td><td>连续极限（<code>a→0</code>，<code>m_phys = m/a &gt; 0</code>）</td><td class="u">[U]</td></tr>
+<tr><td>13</td><td>全道谱隙（不只 <code>0^{++}</code>）</td><td class="u">[U]</td></tr>
 </table>
 
-<h3>2.2 各向同性序列（<span class="t">[T]</span>，<code>jm=6</code>，<code>kv=15</code>）</h3>
-<table>
-<tr><th><code>β_t=β_s=β</code></th><th><code>ma</code></th><th>斜率</th></tr>
-<tr><td>0.50</td><td>4.1465852127</td><td>—</td></tr>
-<tr><td>1.00</td><td>2.6657528553</td><td>−2.962</td></tr>
-<tr><td>1.50</td><td>1.6036497703</td><td>−2.124</td></tr>
-<tr><td>2.00</td><td>0.8326261831</td><td>−1.542</td></tr>
-<tr><td>2.50</td><td>0.3407071373</td><td>−0.984</td></tr>
-<tr><td>2.75</td><td>0.2015943766</td><td>−0.556</td></tr>
-<tr><td>3.00</td><td>0.1184855630</td><td>−0.332</td></tr>
-</table>
-<p><b>严格单调下降；斜率幅度严格递减（2.96 → 0.33）。</b></p>
+<h2>3. 环 11 的两条 `[T]`（本轮新增）</h2>
 
-<p><b><code>jm</code>-收敛（<code>jm=5</code> vs <code>jm=6</code>）：</b>
-<code>5.5×10⁻⁶</code>（β=0.5）、<code>−3.5×10⁻⁴</code>（1.0）、<code>−1.6×10⁻³</code>（1.5）、<code>−3.6×10⁻³</code>（2.0）、<code>−4.6×10⁻³</code>（2.5）。
-⇒ <code>β≤2</code> 相对差 <code>≤0.5%</code> ⇒ <b>已收敛</b>。</p>
-
-<h3>2.3 定量拟合与物理对照</h3>
-<table>
-<tr><th>项</th><th>结果</th><th>判</th></tr>
-<tr><td>最佳拟合</td><td><code>ma ≈ 3.772 e^{−0.340β²} β^{−0.257}</code>（rms 1.8%）</td><td class="t">[T]</td></tr>
-<tr><td>渐近衰减率</td><td><code>k_∞ ≈ 2.1</code>（末段 log-斜率 2.099, 2.126）</td><td class="t">[T]</td></tr>
-<tr><td>SU(2) 1-圈对照</td><td><code>1/(8b₀) = 2.6917</code>；比 <code>0.781</code>（差 22%）</td><td class="t">[T]（结构对照）</td></tr>
-<tr><td>幂律前因子</td><td>本模型 <code>−0.257</code> vs SU(2) <code>−4.485</code> —— <b>不匹配</b></td><td class="t">[T]（诚实）</td></tr>
-<tr><td>物理含义</td><td><code>ma ∼ e^{−2.1β}</code> ⇒ <code>m=(ma)/a</code> 有限（<code>≈3.77</code>）</td><td class="c">[C]</td></tr>
-<tr><td>有限 <code>β_c</code> vs 渐近</td><td>数据<b>不能区分</b>；两者都给 <code>ma→0</code></td><td class="u">[U]</td></tr>
-</table>
-
-<h2>3. 四模型试金石表</h2>
-<table>
-<tr><th>模型</th><th>链/plaquette</th><th>行为</th><th>判</th></tr>
-<tr><td>1-链</td><td>1 / 0</td><td><code>ma</code> 增长；<code>ma_∞≈1.9249</code></td><td class="t">[T]（错误普适类）</td></tr>
-<tr><td>2-链（单 plaquette）</td><td>2 / 1</td><td>收敛 <code>≈0.340</code></td><td class="t">[T]（错误普适类）</td></tr>
-<tr><td>最小 4D 格点（各向异性 <code>β_t=2.5</code>）</td><td>4 / 6</td><td><code>ma</code> 随 <code>β_s</code> 下降；<code>jm=6</code> 6 点：1.3196→0.2376</td><td class="t">[T]（方向错误）</td></tr>
-<tr><td><b>最小 4D 格点（各向同性 <code>β_t=β_s</code>）</b></td><td>4 / 6</td><td><b>严格单调 + 超指数；<code>ma</code>：4.1466→0.1185</b></td><td class="t">[T]</td></tr>
-</table>
-
-<h2>4. 死路台账 / 撤回清单</h2>
-<table>
-<tr><th>项</th><th>数</th><th>判</th></tr>
-<tr><td>各向异性方向（<code>β_t=2.5</code> 固定）</td><td>40+ 轮</td><td>方向错误，已转各向同性</td></tr>
-<tr><td><code>jm=7</code></td><td><code>dimG≈10⁷</code>，~1000 s，<code>koff</code> 3.9 GB</td><td>超出 10 分钟 + 内存</td></tr>
-<tr><td>Rust Lanczos <code>kv=6</code></td><td>误差 +1.04%（<code>jm=5,β_s=1</code>）</td><td>未收敛，已用 <code>kv=10/15</code></td></tr>
-<tr><td><code>jm=6</code> 的 <code>kv=6</code> 结果</td><td>第 298/299 轮</td><td><b>已撤回</b>（用 <code>kv=15</code> 重算）</td></tr>
-<tr><td><code>3+jm(jm−1)/6</code> 公式</td><td><code>jm=4</code> 失效</td><td>撤回</td></tr>
-<tr><td><code>jm=4</code> 的 <code>K_G=cI</code> 普适性</td><td><code>jm=5</code> 失败（9.9e−4）</td><td>撤回</td></tr>
-<tr><td>4D 完整空间 <code>jm≥4</code></td><td>14 GB</td><td>内存墙</td></tr>
-<tr><td>Python <code>expm_multiply</code> at <code>jm=6</code></td><td>23–35 s/次，<code>&gt;370</code> s</td><td>时间墙</td></tr>
-</table>
-
-<h2>5. 限定</h2>
-<ul>
-<li><code>L=(1,1,1,1)</code>（1 站点、4 链、6 plaquette）。</li>
-<li><code>jm ≤ 6</code>（<code>jm=6</code> 时 <code>dimG=2,708,920</code>）。</li>
-<li>各向同性：<code>β_t=β_s=β ∈ [0.5, 3.0]</code>。</li>
-<li>可靠性：<code>jm ≥ 2β</code> ⇒ <code>jm=6</code> 在 <code>β ≤ 3</code> 可用（边界）。</li>
-<li>Lanczos <code>kv=15</code>（<code>jm=6</code>）；标定到 <code>1×10⁻⁵</code>。</li>
-</ul>
-
-<h2>6. 距离 Clay（诚实）</h2>
+<h3>3.1 谱分解定理（无条件，一切 <code>jm</code>）</h3>
+<p><code>T = M_f K M_f</code>，<code>M_f = e^{β_s V/2}</code>（<code>V</code> Hermitian ⇒ <code>M_f</code> Hermitian 严格正），<code>K = ∏t_j</code>（对角、<code>0&lt;K≤1</code>）。<br>
+⇒ <code>T</code> Hermitian 严格正。谱定理给 <code>t₁ ≥ t₂ ≥ … &gt; 0</code>。对任一有界 <code>O</code>：</p>
 <div class="box">
-<b>Clay 未证。</b><br><br>
-<b>不报百分比</b>（§2 禁止用百分比度量定理状态）。<br><br>
+<code>|G_c(x)| ≤ ‖O‖² (t₂/t₁)^x</code>，<code>G_c(x) = lim<sub>N→∞</sub>[⟨O(x)O(0)⟩_N − ⟨O⟩²]</code>
+</div>
+<p><b>证明</b>：<code>T = Σ t_n|n⟩⟨n|</code> ⇒ <code>G_c(x) = Σ_{r≥2}(t_r/t₁)^x |⟨r|O|1⟩|²</code> ⇒ 取绝对值即得。<b>无任何假设。</b></p>
+<p>plaquette 观测量：<code>‖P_{μν}‖ ≤ 1</code> ⇒ <code>C ≤ 1</code>。</p>
 
-<b>已证 <span class="t">[T]</span>：</b>
+<h3>3.2 <code>jm=1</code>：<code>t₁&gt;t₂</code> 无条件（精确）</h3>
+<p><code>V_G</code> 在 <code>jm=1</code> 是<b>对角矩阵</b>（<code>max|offdiag| = 0.000</code>），对角值仅 6 个：<code>3.0, 1.125, 1.0, 0.5, 0.25, 0.125</code>；<code>K</code> 在每个 <code>V</code>-本征空间上常数。</p>
+<div class="box">
+<code>t₁ = e^{3β_s}</code>，<code>t₂ = e^{(9/8)β_s} · t₁(β_t)²</code>
+</div>
+<div class="box">
+<code>t₁/t₂ = e^{(15/8)β_s} · (I₁(β_t)/I₂(β_t))² &gt; 1</code> &nbsp;<b>∀β_s,β_t&gt;0</b>
+</div>
+<div class="box">
+<code>m = ln(t₁/t₂) = (15/8)β_s + 2 ln(I₁/I₂) &gt; 0</code><br>
+<code>|G_c(x)| ≤ ‖O‖² exp[−((15/8)β_s + 2 ln(I₁/I₂))·x]</code>
+</div>
+<p><b>数值核对</b>：<code>β_s=β_t=0.5</code> ⇒ <code>t₁=4.48168907</code>、<code>t₂=0.02686309</code>，与稠密数值逐位一致。</p>
+<p><b>⚠️ 与会话第 262–265 轮公式不一致</b>（<code>(9/8)β_s + ln(I₁/I₂)</code>）：差在 <code>t₂</code> 带一个还是两个 <code>t₁</code> 因子。按本仓库 <code>K=∏_{4 links}t_{j_i}</code> 定义，<b>本文的 <code>15/8</code> 正确</b>；会话公式需按同一约定重导。<span class="u">[U]</span></p>
+
+<h2>4. 四模型试金石表（§6 要求项 3）</h2>
+<table>
+<tr><th>模型</th><th>链/plaquette</th><th>指数聚类</th><th>判</th></tr>
+<tr><td>自由场</td><td>—</td><td><code>m=0</code>（必须失效）</td><td class="t">✓ 酸测通过</td></tr>
+<tr><td>1-链</td><td>1 / 0</td><td><code>ma</code> 增长，<code>ma_∞≈1.9249</code></td><td class="t">[T]（错误普适类）</td></tr>
+<tr><td>2-链（单 plaquette）</td><td>2 / 1</td><td>收敛 <code>≈0.340</code></td><td class="t">[T]（错误普适类）</td></tr>
+<tr><td><b>最小 4D 格点</b></td><td>4 / 6</td><td><b><code>jm=1</code> 无条件 <code>[T]</code>，速率 <code>(15/8)β_s + 2ln(I₁/I₂)</code></b></td><td class="t">[T]（<code>jm=1</code>）</td></tr>
+</table>
+
+<h2>5. 死路台账（§6 要求项 4，每条一个数）</h2>
+<table>
+<tr><th>项</th><th>数 / 判</th></tr>
+<tr><td>朴素 Perron–Frobenius（<code>T</code> 逐元非负）</td><td><code>jm=2</code>：<code>V_G</code> 负元 528、<code>T</code> 负元 528 ⇒ 不适用</td></tr>
+<tr><td><code>A=T+cI</code> 平移求正</td><td>只抬对角线，非对角负元不变（<code>528</code> 未变）⇒ 无效</td></tr>
+<tr><td>小块枚举（<code>A=maxl</code> 类）</td><td>块尺寸 <code>8→16→41</code>（<code>jm=2,3,4</code>）⇒ 不随 <code>jm</code> 有界</td></tr>
+<tr><td>各向异性方向（<code>β_t=2.5</code> 固定）</td><td>40+ 轮，方向错误</td></tr>
+<tr><td><code>jm≥8</code> 全空间</td><td><code>~2700 s</code> 单点 ⇒ 超 10 分钟上限</td></tr>
+<tr><td><code>koff</code> 矩阵元 bug（<code>maxl</code> 只算前 <code>dl</code> 行）</td><td><b>已修</b>，两路径逐位一致（<code>DIFF=0.0</code>）</td></tr>
+</table>
+
+<h2>6. 限定（§6 要求项 5）</h2>
 <ul>
-<li>T1 完整刻画（三条独立证明）+ 单链转移矩阵完整解析</li>
-<li><code>dim G(jm)</code> 精确公式</li>
-<li>各向同性 4D 格点 7 点数据：<b>严格单调 + 斜率幅度递减</b></li>
-<li><code>jm</code>-收敛（<code>β≤2</code> 相对差 ≤0.5%）</li>
-<li>最佳拟合 <code>ma ≈ 3.772 e^{−0.340β²}β^{−0.257}</code>（rms 1.8%）</li>
-<li><code>k_∞ ≈ 2.1</code> 与 SU(2) <code>1/(8b₀)=2.692</code> 同量级（差 22%）</li>
+<li><code>L=(1,1,1,1)</code>（1 站点、4 链、6 plaquette）；无空间方向。</li>
+<li><code>jm=1</code> 精确；<code>jm≤9</code> 数值（<code>S₄</code>-trivial 降维，逐位验证）。</li>
+<li><code>β_s,β_t &gt; 0</code>（<code>jm=1</code> 定理对一切参数成立）。</li>
+<li>观测量：plaquette <code>P_{μν}</code>（<code>‖P‖≤1</code>）。</li>
+<li><b>不涉及 <code>jm→∞</code>。</b></li>
 </ul>
 
-<b>条件 <span class="c">[C]</span>：</b>
+<h2>7. 距离 Clay（§6 要求项 6）</h2>
+<div class="box">
+<b>不报百分比</b>（<code>CLAUDE.md</code> §2：定理只有已证/未证）。<br><br>
+<b>已证 <span class="t">[T]</span>（与 Clay 正相关的新增）：</b>
 <ul>
-<li><code>ma → 0</code>（连续极限必要条件）</li>
-<li><code>m ≈ 3.77</code> 有限（若 <code>a ∼ e^{−2.1β}Λ^{−1}</code>）</li>
+<li><b>谱分解定理</b>：<code>|G_c(x)| ≤ ‖O‖²(t₂/t₁)^x</code>，无条件</li>
+<li><b><code>jm=1</code> 无条件指数聚类</b>：速率 <code>(15/8)β_s + 2ln(I₁/I₂) &gt; 0</code></li>
 </ul>
-
 <b>未证 <span class="u">[U]</span>：</b>
 <ul>
-<li><b><code>β>3</code> 的 <code>jm</code>-收敛</b>（需 <code>jm=7</code>，~1000 s 超时）</li>
-<li><b>有限 <code>β_c</code> vs 渐近趋零</b>（数据不能区分）</li>
-<li><b>质量隙的指数形式</b>（Clay 要求）</li>
-<li><b>连续极限的严格化</b></li>
+<li><code>jm≥2</code> 的 <code>t₁&gt;t₂</code></li>
+<li>环 12 连续极限、环 13 全道</li>
+<li><code>(9/8)</code> vs <code>(15/8)</code> 的约定核对</li>
 </ul>
 </div>
 
-<h2>7. 下一手</h2>
+<h2>8. 下一手</h2>
 <ol>
-<li><b><code>jm=7</code> 的加速</b>：去掉 <code>koff</code> 预计算 + 更少 Taylor 项，目标 <code>&lt;600</code> s。</li>
-<li><b><code>β ∈ [3, 3.5]</code> 的细扫</b>（需 <code>jm=7</code>）。</li>
-<li><b>把 <code>ma ∼ e^{−2.1β}</code> 与格点 <code>a(β)</code> 严格对接</b>（模型 <code>β</code> 的定义）。</li>
+<li><b><code>jm=2</code></b>：块 ≤8，逐块严格本征值界 ⇒ <code>t₁&gt;t₂</code></li>
+<li><b>核对 <code>(9/8)</code> vs <code>(15/8)</code></b>：按统一 <code>T</code> 约定重导会话公式</li>
 </ol>
 
 <hr>
-<p style="font-size:.83rem;color:#666">第 312 轮 · 快照 <code>position-r312.html</code> · 上一份 <code>position-r272.html</code></p>
+<p style="font-size:.83rem;color:#666">第 325 轮 · 快照 <code>position-r325.html</code> · 上一份 <code>position-r312.html</code></p>
 
 </body>
 </html>
