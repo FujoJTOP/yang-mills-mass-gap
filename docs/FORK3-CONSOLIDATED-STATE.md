@@ -66,7 +66,22 @@ $$\boxed{\ a_k^{2}c_{\rm art}(a_k)=a_0^{2}c_{\rm art}(a_0)\,4^{-k}k^{\kappa/(8b_
 
 $$\boxed{\ C_\infty:=\lim_{a\to0}\max_{p\in{\rm BZ}}\frac{\lvert G_a(p)-G_{\rm cont}(p)\rvert}{a^{2}}=\frac14-\frac{1}{\pi^{2}}=0.148678816358\ldots\qquad\textbf{`[T]$`（R40，完整证明）}}$$
 
-**八步证明链（全 `[T]$`）：**
+**三段覆盖（全 `[T]$`，R40 + R43 + R44 + R45）：**
+
+| `S$` 区间 | 界 | 依据 |
+|---|---|---|
+`[0,1]$` | `f\le\frac14G(S)\le\frac14G(1)$`（`G$` 递增） | R40 |
+`[1,2]$` | `f\le\frac14G_2(S)\le\frac14G_2(1)$，`T_{\max}(S)=\frac{\pi^{2}}{4}+\arcsin^{2}\sqrt{S-1}$` | R44 + R45 |
+`[2,4]$` | `f\le\frac{1}{4S}\le\frac18\lt\frac14-\frac1{\pi^{2}}$` | R43 |
+
+**其中 `\max_{S\in[1,2]}G_2=G_2(1)$ 由 `\arcsin t\le\frac{\pi}{2}t$`（凸性）证得：**
+
+$$A(v)B(v)\le\frac{\pi^{2}}{4}(1+v)\Big(\frac{4}{\pi^{2}}-\frac{v}{1+v}\Big)=1-\Big(\frac{\pi^{2}}{4}-1\Big)v\le1$$
+
+**等号在 `x=(\pi/2,0,0,0)$` 达到（`S=1$`、`T=\pi^{2}/4$`）。**
+
+### 八步链（R40，适用于 `S\le1$`）
+
 
 1. **换元 `x_\mu=ap_\mu/2$` ⇒ `\frac{G_a-G_{\rm cont}}{a^{2}}\to\frac{T-S}{4ST}$`**（`S=\sum\sin^{2}x_\mu$`、`T=\sum x_\mu^{2}$`）
 2. **`C_\infty=\frac14\max_x\big(\frac1S-\frac1T\big)$`**
