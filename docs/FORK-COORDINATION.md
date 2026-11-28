@@ -2153,3 +2153,32 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 下一手（第 6 条线）：`Z_n$` 的热力学上下界**（`Z_n={\rm tr}(T^n)$` 是 `n$` 层 slab 的配分函数，是唯一可能非循环的方向）。
 
   **详见 `docs/FORK4-R60-PRODUCT-REALROOTED-NEWTON.md`。**
+
+- **（分叉4，`goal-433d8102` 第 61 轮）★★★ **定理 36** —— `m$` 的下界由 **slab 配分函数的上界**给出（**首个方向正确的路线**，R55–R60 六条路线的转折点）
+
+  **`[T]$` 陈述**：令 `Z_n:={\rm tr}(T^n)=\sum_k\lambda_k^n$`（`n$` 层 slab 配分函数，周期时间边界）。则 `\forall n\ge1$`：
+
+  $$\boxed{\ m=-\ln\lambda_2\ \ge\ -\frac{1}{n}\ln\big(Z_n-1\big);\qquad m=\lim_{n\to\infty}-\frac{1}{n}\ln(Z_n-1)\ }$$
+
+  **证明（三行）**：`Z_n-1=\sum_{k\ge2}\lambda_k^n$`；`\lambda_k\le\lambda_2$` 且各项非负 ⇒ `\lambda_2^n\le Z_n-1\le(\#)\lambda_2^n$` ⇒ `\lambda_2\le(Z_n-1)^{1/n}$` ⇒ `m\ge-\frac1n\ln(Z_n-1)$` ✓
+
+  **`[T]$` 数值（`research/fork4/_zn_thermo.py`）**：`\rho=0.9$` 的 `n=200$` 给 `0.104403\le m=0.105361$` ✓；`\rho=0.5$` 的 `n=20$` 给 `0.632426\le0.693147$` ✓；`\rho=0.1$` 的 `n=5$` 给 `1.820827\le2.302585$` ✓；`\rho=0.01$` 的 `n=5$` 给 `4.145888\le4.605170$` ✓。**四组全中。**
+  **⚠️ 数值注**：`n\gtrsim50$` 浮点下溢使 `\ln(Z_n-1)=-\infty$`（`\lambda^n\to0$`），**是浮点问题、非数学问题**。
+
+  **`[T]$` 方向反转（关键）**：
+
+  $$\boxed{\ \textbf{此前}:\ \textbf{夹 }\lambda_2\ \textbf{的函数}\Rightarrow\textbf{循环};\qquad \textbf{现在}:\ \textbf{夹 }Z_n\ \textbf{（配分函数）的上界}\Rightarrow m\ \textbf{的下界}\ }$$
+
+  $$\boxed{\ Z_n-1\le Ce^{-\gamma n}\ \forall n\ \Longrightarrow\ m\ge\gamma\ }$$
+
+  **⇒ `Z_n$` 是**热力学量**（`S^1_n\times L^3$` 的配分函数），**与谱无循环依赖** —— 这打破了 R55–R60 的循环。**
+
+  **`[T]$` 第 8 等价形式**：`F_n:=-\ln Z_n$`，则 `F_n-nf\sim-e^{-mn}$`，且
+
+  $$\boxed{\ \textbf{(I3f)}\iff\textbf{时间方向有限尺度标度的速率}=\Theta(a)\ }$$
+
+  **⇒ 剩下**唯一**缺口：`Z_n$` 的**弱耦合、体积一致**上界 `Z_n-1\le Ce^{-\gamma n}$。**
+
+  **⇒ 下一轮（第 7 条线）先判 `t$`-展开/'t Hooft 对偶的可行性**：`SU(2)$` 4D 是否可用对偶把弱耦合搬到强耦合（那里簇展开收敛）—— 三条候选里最有希望的一条。
+
+  **详见 `docs/FORK4-R61-THEOREM-36-ZN-LOWER-BOUND.md`。**
