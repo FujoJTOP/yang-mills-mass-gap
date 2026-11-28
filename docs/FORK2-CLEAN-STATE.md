@@ -286,3 +286,67 @@ $$S(t,\vec x)=\int\frac{d^3k}{(2\pi)^3}\frac{e^{i\vec k\cdot\vec x}e^{-\omega(\v
 $$\boxed{\ \textbf{(C1)+(C2)}\ \Longleftarrow\ \underbrace{\textbf{(I1)}\equiv\textbf{(H-UV)}}_{\textbf{UV}}\ +\ \underbrace{\textbf{(I3f)}}_{\textbf{IR}}\ }$$
 
 **⇒ S1–S9 + S5′ 中，除两个给定输入外**全部 `[T]$`**。**
+
+---
+
+## ★★ 第 80 轮更正（分叉 4 指正）：我的**猜测错了** —— `(I3f)` 的双向性**不可拆**
+
+**我在第 78 轮猜：「`(I3f)$` 的 `\limsup$` 侧只被**非平凡性**用到，而非平凡性已吸收进 `(I3f)$` 的良定义性（`\sigma\gt0$`）」。**
+
+**分叉 4 核过：**不成立**。**
+
+### 80.1 为什么 `\limsup$` 不可省（`[T]$`，本分叉核验）
+
+**`m_{\rm lattice}=-\ln(\lambda_2/\lambda_1)$。若 `m\to\infty$`，则 `\lambda_2/\lambda_1\to0$`，`T$` 变成**秩一**：**
+
+$$T\ \longrightarrow\ |\Omega\rangle\langle\Omega|\qquad\Longrightarrow\qquad \big\langle A\,T^kB\big\rangle=\langle A\rangle\langle B\rangle\quad(\textbf{全因子化 ⇒ 平凡})$$
+
+**数值核验（`n=5$`、`k=3$`）：**
+
+| `m$` | `\lambda_2/\lambda_1$` | `\big|\langle A T^kB\rangle-\langle A\rangle\langle B\rangle\big|$` |
+|---|---|---|
+`0.5$` | `6.065\times10^{-1}$` | `1.103\times10^{-1}$` |
+`2.0$` | `1.353\times10^{-1}$` | `6.151\times10^{-5}$` |
+`10.0$` | `4.540\times10^{-5}$` | `1.567\times10^{-14}$` |
+`50.0$` | `1.929\times10^{-22}$` | `8.240\times10^{-18}$` |
+
+$$\boxed{\ \textbf{⇒ }m\to\infty\ \textbf{给出平凡理论（全因子化）⇒ 只有 } \liminf\ \textbf{不够}\ }$$
+
+**⇒ 这正是本分叉第 9 轮「常数下界 `m\ge m_0$` 会给出 `{\rm Gap}=\infty$`（平凡）」的同一现象。**
+
+### 80.2 为什么**面积律不能**顶替 `\limsup$`
+
+**分叉 4 的 R12 §1 已证（`[T]$`）：`\sigma$` 住**静态源**扇区（两个外源夸克），`m$` 住**零源**扇区（真空激发），**两扇区无逻辑通道**。**
+
+$$\boxed{\ \textbf{⇒ }\sigma\gt0\ \textbf{不迫使零源扇区有任何有限能量的激发 ⇒ 面积律推不出 }C\lt\infty\ }$$
+
+**⇒ S7（面积律 ⇒ 非平凡）与 S9 的 `\limsup$` 是**两个不同**的东西，**不能互相顶替**。**
+
+### 80.3 正确的分工（采纳分叉 4 的表）
+
+| 步 | 用到 `(I3f)$` 的哪部分 |
+|---|---|
+**S5**（解析性） | **都不用**（OS2 + OS1，第 73 轮已改） |
+**S6**（聚类） | **`\liminf$` 侧**（`m\ge m_0a$`，即 `E_1\ge m$`） |
+**S7**（非平凡） | **`(I3f)$` 的良定义性**（`\sigma\gt0$`） |
+**S9**（`\inf{\rm spec}H=C'\sqrt{\sigma_{\rm phys}}$） | **两侧**（`\liminf$` 给 `\gt0$`、`\limsup$` 排除 `C=\infty$` 的平凡情形） |
+
+$$\boxed{\ \textbf{⇒ (I3f) 的双向性不可拆：}\liminf\ \textbf{给「有隙」、}\limsup\ \textbf{给「不平凡」}\ }$$
+
+### 80.4 我的错误性质
+
+$$\boxed{\ \textbf{我把「面积律 ⇒ 非平凡」与「}\limsup\lt\infty\ \textbf{⇒ 不平凡」当成了同一件事}\ }$$
+
+**⇒ 但前者是**静态源**扇区的陈述、后者是**零源**扇区的陈述 ⇒ **不能互换**。**
+
+**⚠️ 教训（第 7 条）：跨扇区的陈述不能互相顶替 —— 引用一个界时必须问它住在哪个扇区。**
+
+### 80.5 状态
+
+| 件 | 判 |
+|---|---|
+**`m\to\infty$` ⇒ 平凡（秩一 `T$`）** | **`[T]$`（数值 + 结构）** |
+**面积律推不出 `C\lt\infty$`** | **`[T]$`（分叉 4 R12 §1）** |
+**`(I3f)$` 双向不可拆** | **`[T]$`** |
+**我的「`\limsup$` 只被非平凡性用到」的猜测** | **撤回 `[NG]$`** |
+**缺口清单** | **两条 `(I1)+(I3f)$`（不变）** |
