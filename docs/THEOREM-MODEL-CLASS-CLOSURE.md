@@ -243,3 +243,37 @@ $$\boxed{\ \textbf{定理 1 的 scope}:\quad \textbf{有限 } L\ \textbf{（或�
 **⚠️ 所以不能因为「极大点四阶退化」就说「落在 (B) 支」——那需要顶是**本征值**。**
 
 **（有限 `jm$` 时主对话实测 `d=1$`（`jm=5..9`）⇒ (A) 支 ✓。）**
+
+---
+
+## ★★ §3bis（第 100 轮更正）：`k$` **不必要** —— 正确形式是 `\{0\}\cup[2\pi^2,\infty)$`
+
+**§3.1 写「`S=\frac{8\pi^2}{kg^2}$` ⇒ 可达集 `\{\frac{2n\pi^2}{k}\}$`」。**
+
+**⚠️ 那个 `k$` 是**不必要的假设**（我允许了「荷 `1/k$` 的分数量子」），而 4D 有限作用量构型的拓扑荷是**整数**。**
+
+### 证明（`[T]$，Bogomolny）
+
+$$S=\frac{1}{2g^2}\int{\rm tr}\big(F\pm{}^*F\big)^2+\frac{8\pi^2}{g^2}|Q|\ \ge\ \frac{8\pi^2}{g^2}|Q|,\qquad Q\in\mathbb Z$$
+
+**取 `\beta_W=4/g^2$`：`\frac{8\pi^2}{g^2}=2\pi^2\beta_W$`。**
+
+$$\boxed{\ |Q|\ge1:\ c_d=\frac{S}{\beta_W}\ \ge\ 2\pi^2;\qquad Q=0:\ c_d=0\ }$$
+
+$$\boxed{\ \mathcal C\ =\ \{0\}\ \cup\ [2\pi^2,\infty)\qquad(\textbf{无 }k)\ }$$
+
+### 推论**更强**
+
+$$c_{\rm req}=\frac{1}{8b_0}=2.691710291206\ \lt\ 2\pi^2=19.7392088022,\qquad \frac{c_{\rm req}}{2\pi^2}=\frac{3}{22}$$
+
+$$\boxed{\ c_{\rm req}\ \in\ \big(0,\,2\pi^2\big)\ \textbf{（开区间）}\ \Longrightarrow\ c_{\rm req}\notin\{0\}\cup[2\pi^2,\infty)\ }$$
+
+**⇒ 拓扑隧穿**根本够不着** `c_{\rm req}$` —— 比 §4 的「`k=22/3$` 非整数」**更强、更简单**。**
+
+### §4 的旧说法（保留作历史）
+
+**§4 的 `\mathcal C=\{0\}\cup\{2n\pi^2/k\}$` 在 `k=1$` 时就是 `\{2n\pi^2\}\subset[2\pi^2,\infty)$`；允许 `k\gt1$` 只会**扩大**可达集。**
+
+**⇒ `c_{\rm req}\notin\mathcal C$` 在两种写法下都成立；`k$`-free 的写法更强。**
+
+**⚠️ 故 §4 的结论**不变**，只是**表述**被 §3bis 取代。**
