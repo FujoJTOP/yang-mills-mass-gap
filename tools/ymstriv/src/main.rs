@@ -210,7 +210,7 @@ fn main(){
             let mut r=vec![0.0f64;nO];
             for j in 0..m { let c=vec[j][ii]; if c==0.0 {continue;} let qj=&w[j]; for a in 0..nO { r[a]+=c*qj[a]; } }
             let nn=(r.iter().map(|x|x*x).sum::<f64>()).sqrt();
-            let lam=h2[ii][ii]+if tw==0.0 {lam_max} else {0.0};   // unshift
+            let lam=h2[ii][ii];   // matvec is already the RAW M (mvr_t) -> do NOT add lam_max
             vals.push(lam);
             for a in 0..nO { r[a]/=nn; }
             ritz.push(r);
@@ -251,6 +251,7 @@ fn main(){
     println!("beta_s={} beta_t={} nO={} t1={:.12e} t2={:.12e} r={:.12} ma={:.10}",beta_s,beta_t,nO,t1,t2,t2/t1,-(t2/t1).ln());
     eprintln!("[DONE {:.1}s]",t0.elapsed().as_secs_f64());
 }
+
 
 
 
