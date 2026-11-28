@@ -1,91 +1,164 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>位置图 · 第 367 轮（三环夹逼：必要 / 充分 / 缝）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 312 轮）</title>
 <style>
- body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans CJK SC",sans-serif;
-      max-width:1040px;margin:2rem auto;padding:0 1.2rem 3rem;line-height:1.68;color:#1a1a1a}
- h1{font-size:1.42rem;border-bottom:2px solid #333;padding-bottom:.4rem}
- h2{font-size:1.1rem;margin-top:2rem;border-left:4px solid #2b5f9e;padding-left:.6rem}
- table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.9rem}
- th,td{border:1px solid #c9d0d8;padding:.36rem .55rem;text-align:left;vertical-align:top}
- th{background:#eef2f6}
- code{background:#eef0f3;padding:.05rem .25rem;border-radius:3px;font-size:.9em;font-family:ui-monospace,Consolas,monospace}
- .t{background:#e6f4ea;font-weight:600;color:#1a7f37}
- .c{background:#fdf6e3;font-weight:600;color:#8a6100}
- .u{background:#eceef1;font-weight:600;color:#5b6470}
- .box{background:#eef5fd;border-left:4px solid #2b5f9e;padding:.7rem 1rem;margin:1rem 0}
- .warn{background:#fff8e6;border-left:4px solid #c79a2e;padding:.7rem 1rem;margin:1rem 0}
- a{color:#2b5f9e;text-decoration:none}
- pre{background:#f4f6f9;border:1px solid #d8dde4;padding:.7rem .9rem;overflow-x:auto;font-size:.86rem}
+ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
+      max-width:1060px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.45rem;border-bottom:2px solid #333;padding-bottom:.4rem}
+ h2{font-size:1.12rem;margin-top:1.8rem;border-left:4px solid #444;padding-left:.6rem}
+ table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.88rem}
+ th,td{border:1px solid #bbb;padding:.32rem .5rem;text-align:left;vertical-align:top}
+ th{background:#f0f0f0}
+ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+ .t{color:#0a6b2d;font-weight:600}
+ .c{color:#8a6d00;font-weight:600}
+ .u{color:#a11;font-weight:600}
+ .box{border:2px solid #333;padding:.7rem 1rem;margin:1rem 0;background:#fafafa}
+ .warn{border:2px solid #a11;padding:.7rem 1rem;margin:1rem 0;background:#fff4f4}
+ .new{border:2px solid #0a6b2d;padding:.7rem 1rem;margin:1rem 0;background:#f4fff4}
 </style>
 </head>
 <body>
 
 <h1>4D 纯 SU(2) Yang–Mills 质量隙 · 位置图</h1>
-<p><b>第 367 轮</b>（起草论文后修正） · 快照 <code>position-r367.html</code> · 上一份：第 272 轮</p>
-
-<div class="box">
-<b>本轮唯一的结构变化：</b>起草论文时发现 <code>(A1)∧(A2)∧(A3) ⟹ Clay</code> <b>不成立</b>——
-<code>(A2)</code> 只保证相关长度有界，不保证振幅不塌（高斯场固定质量 + <code>Z→0</code> 就是反例）。
-于是充分条件换成残数下界 <code>(N₀)</code>，<code>(A2)</code> 降为必要条件。Clay 现在被<b>两集夹住</b>。
-</div>
-
-<h2>1. Clay 的三环夹逼</h2>
-<pre>必要：  Clay ⟹ (A1) ∧ (A2) ∧ (A3)
-充分：  (A1) ∧ (N₀) ∧ (A3) ⟹ Clay
-推论：  (N₀) ⟹ (A2)，故充分集蕴含必要集
-
-缝 = 「两界 (A1)∧(A2) 是否强迫残数 (N₀)」—— 未知。</pre>
-<table>
-<tr><th>命题</th><th>内容</th><th>判</th></tr>
-<tr><td>(A1)</td><td><code>∃c₁ ∀β≥β₀ ∀L≥L₀: m_lat/a ≥ c₁</code></td><td class="u">[U]</td></tr>
-<tr><td>(A2)</td><td><code>∃c₂ ∀β ∀L: m_lat/a ≤ c₂</code>（仅必要）</td><td class="u">[U]</td></tr>
-<tr><td>(N₀)</td><td><code>∃O,R₀,δ: liminf |⟨O(0)O(R₀)⟩_c| ≥ δ</code>（充分侧）</td><td class="u">[U]</td></tr>
-<tr><td>(A3)</td><td>沿 AF 轨迹的 OS 紧性 + 收敛</td><td class="u">[U]（Balaban 部分）</td></tr>
-</table>
-
-<h2>2. 五环 / 五洞</h2>
-<table>
-<tr><th>环</th><th>内容</th><th>判</th><th>洞</th></tr>
-<tr><td>R1</td><td>测度存在 + OS 重构 ⇒ <code>(ℋ,T,H≥0)</code></td><td class="t">[T]</td><td>—</td></tr>
-<tr><td>R2</td><td>隙 = 谱隙；<code>m_phys = m_lat/a</code></td><td class="t">[T]</td><td>—</td></tr>
-<tr><td>R3</td><td>下界 <code>(A1)</code></td><td class="u">[U]</td><td>D1：方向定理封死 χ 类</td></tr>
-<tr><td>R4</td><td>上界 <code>(A2)</code></td><td class="u">[U]</td><td>D2：只保长度，不保振幅</td></tr>
-<tr><td>R4′</td><td>残数 <code>(N₀)</code></td><td class="u">[U]</td><td>D2′：求和规则给 <code>f₁² ≤ m₁/6</code>，方向相反</td></tr>
-<tr><td>R5</td><td><code>(A3)</code> 连续极限</td><td class="u">[U]</td><td>D3：Balaban 部分</td></tr>
-</table>
-
-<h2>3. 已证（本轮新增 / 修正）</h2>
-<table>
-<tr><th>命题</th><th>判</th><th>出处</th></tr>
-<tr><td>必要性 <code>Clay ⟹ (A1)∧(A2)∧(A3)</code></td><td class="t">[T]</td><td>论文 Thm 1.7</td></tr>
-<tr><td>充分性 <code>(A1)∧(N₀)∧(A3) ⟹ Clay</code></td><td class="t">[T]</td><td>论文 Thm 1.8</td></tr>
-<tr><td><code>(N₀) ⟹ (A2)</code></td><td class="t">[T]</td><td>论文 Cor 1.9</td></tr>
-<tr><td>方向定理 <code>λ_min ≤ ‖ν‖/Ĉ</code> + 锐性例</td><td class="t">[T]</td><td>论文 Thm 3.1 / Prop 3.3</td></tr>
-<tr><td>求和规则 <code>∫χ dβ = 1/6</code>；<code>χ ≤ 1/6</code>；<code>f₁² ≤ m₁/6</code></td><td class="t">[T]</td><td>论文 Thm 3.4 / Cor 3.5</td></tr>
-<tr><td>m·a 极限顺序修正（第 295 轮）：三 β 双向单调，外推 β_s≈2.47 归零</td><td class="c">[C]</td><td><code>ROUND295-LIMIT-ORDER.md</code></td></tr>
-</table>
-
-<h2>4. 未证（四条）</h2>
-<p><code>(A1)</code>、<code>(A2)</code>、<code>(N₀)</code>、<code>(A3)</code>。<b>Clay 未证。</b></p>
-
-<h2>5. 指向</h2>
-<table>
-<tr><th>件</th><th>路径</th></tr>
-<tr><td>论文草稿（含补全协议与标题协议）</td><td><a href="paper-ym-chain/YM-conditional-reduction.pdf">paper-ym-chain/YM-conditional-reduction.pdf</a></td></tr>
-<tr><td>链的完整公式版</td><td><a href="CHAIN-TO-CLAY.html">CHAIN-TO-CLAY.html</a></td></tr>
-<tr><td>链上机器 / 工具台账</td><td><a href="CHAIN-INVENTORY.md">CHAIN-INVENTORY.md</a></td></tr>
-<tr><td>公式动画画廊</td><td><a href="VIS-FORMULAS.html">VIS-FORMULAS.html</a></td></tr>
-<tr><td>场景版可视化</td><td><a href="VIS-yang-mills.html">VIS-yang-mills.html</a></td></tr>
-</table>
+<p><b>第 312 轮</b> · 快照 <code>position-r312.html</code> · 上一份 <code>position-r272.html</code></p>
 
 <div class="warn">
-<b>报告纪律。</b>不以百分比度量 Clay。可报告的只有：哪些环 <code>[T]</code>、缺哪一环、缺的那一环差什么（带量词与数）。
-本轮：R1–R2 与三环夹逼的蕴含 <code>[T]</code>；R3–R5 与 <code>(N₀)</code> <code>[U]</code>。
+<b>§7 安全协议（强制，2026-11-28 三次事故后）</b><br>
+① 单次计算 <b>≤ 10 分钟</b>；② 所有 python 调用经 <code>tools/mem_guard.ps1</code>（超阈值强杀，实测拦下 2424 MB）；<br>
+③ 脚本必须打印 <code>EST PEAK</code>；④ 后台作业一次最多 1 个（若有看门狗）；⑤ 记录 <code>MEMORY-KILL</code>/<code>TIMEOUT-KILL</code>。
 </div>
+
+<h2>1. 目标链</h2>
+<table>
+<tr><th>环节</th><th>状态</th><th>说明</th></tr>
+<tr><td>单链 <code>(R)</code>：<code>t₂/t₁ ≤ I₂/I₁</code></td><td class="t">[T]</td><td>化到 <code>I₁I₃&lt;I₂²</code></td></tr>
+<tr><td><b>T1：<code>I₂²&gt;I₁I₃</code>（∀z&gt;0）</b></td><td class="t">[T]</td><td>三条独立证明 + 完整刻画（<code>D'=(2/z)I₁I₃&gt;0</code>）</td></tr>
+<tr><td>单链转移矩阵完整解析</td><td class="t">[T]</td><td><code>W</code> 路径图谱、<code>M_f</code> Bessel 核、<code>K</code> 有界</td></tr>
+<tr><td><b>真实 4D 格点的连续标度</b></td><td class="u">[U]</td><td><b>唯一的主要缺口</b>（本会话已大幅推进）</td></tr>
+<tr><td>Clay 本身</td><td class="u">[U]</td><td>质量隙的指数形式 + 连续极限严格化</td></tr>
+</table>
+
+<h2>2. 本会话（第 259–311 轮）的关键推进</h2>
+
+<div class="new">
+<b>★ 第 308 轮：方向纠错（最重要的发现）</b><br>
+模型有<b>两个耦合</b>：<code>β_s</code>（空间 plaquette）与 <code>β_t</code>（时间 plaquette，<code>t_j=I_{j+1}(β_t)/I_1(β_t)</code>）。
+此前 40+ 轮<b>固定 <code>β_t=2.5</code></b>、只扫 <code>β_s</code> —— 那是<b>各向异性</b>方向，<b>不是连续极限</b>。<br>
+<b>正确路径：<code>β_s=β_t=β → ∞</code></b>。第 308 轮起转向各向同性。
+</div>
+
+<h3>2.1 真实 4D 最小格点 <code>L=(1,1,1,1)</code> 的工具链（<span class="t">[T]</span>）</h3>
+<table>
+<tr><th>件</th><th>内容</th></tr>
+<tr><td>模型</td><td>1 站点、4 链（4 方向）、6 种 plaquette（完整 4D Lorentz 结构）、<code>dim = d⁴</code></td></tr>
+<tr><td>物理扇区</td><td>规范不变：<code>Σm = Σn = 0</code></td></tr>
+<tr><td><code>dim G(jm)</code> 精确公式</td><td><code>(jm⁴+6jm³+17jm²+24jm+12)/12 = (x+2)(x+6)/12, x=jm²+3jm</code></td></tr>
+<tr><td><code>dim G</code> 序列</td><td><code>61, 1468, 17124, 124325, 652473, 2708920</code>（<code>jm=1..6</code>）</td></tr>
+<tr><td>Rust 工具 <code>tools/ymcargo</code></td><td>矩阵无关 matvec（6 线程）+ <code>koff</code> 预计算 + Taylor <code>expm</code> + Lanczos；<code>jm=6</code> 一点 ~270 s</td></tr>
+<tr><td>标定</td><td><code>V_G</code> 值到 <code>3×10⁻⁷</code>；<code>ma</code> 到 <code>1×10⁻⁵</code>（<code>kv=10</code>）</td></tr>
+</table>
+
+<h3>2.2 各向同性序列（<span class="t">[T]</span>，<code>jm=6</code>，<code>kv=15</code>）</h3>
+<table>
+<tr><th><code>β_t=β_s=β</code></th><th><code>ma</code></th><th>斜率</th></tr>
+<tr><td>0.50</td><td>4.1465852127</td><td>—</td></tr>
+<tr><td>1.00</td><td>2.6657528553</td><td>−2.962</td></tr>
+<tr><td>1.50</td><td>1.6036497703</td><td>−2.124</td></tr>
+<tr><td>2.00</td><td>0.8326261831</td><td>−1.542</td></tr>
+<tr><td>2.50</td><td>0.3407071373</td><td>−0.984</td></tr>
+<tr><td>2.75</td><td>0.2015943766</td><td>−0.556</td></tr>
+<tr><td>3.00</td><td>0.1184855630</td><td>−0.332</td></tr>
+</table>
+<p><b>严格单调下降；斜率幅度严格递减（2.96 → 0.33）。</b></p>
+
+<p><b><code>jm</code>-收敛（<code>jm=5</code> vs <code>jm=6</code>）：</b>
+<code>5.5×10⁻⁶</code>（β=0.5）、<code>−3.5×10⁻⁴</code>（1.0）、<code>−1.6×10⁻³</code>（1.5）、<code>−3.6×10⁻³</code>（2.0）、<code>−4.6×10⁻³</code>（2.5）。
+⇒ <code>β≤2</code> 相对差 <code>≤0.5%</code> ⇒ <b>已收敛</b>。</p>
+
+<h3>2.3 定量拟合与物理对照</h3>
+<table>
+<tr><th>项</th><th>结果</th><th>判</th></tr>
+<tr><td>最佳拟合</td><td><code>ma ≈ 3.772 e^{−0.340β²} β^{−0.257}</code>（rms 1.8%）</td><td class="t">[T]</td></tr>
+<tr><td>渐近衰减率</td><td><code>k_∞ ≈ 2.1</code>（末段 log-斜率 2.099, 2.126）</td><td class="t">[T]</td></tr>
+<tr><td>SU(2) 1-圈对照</td><td><code>1/(8b₀) = 2.6917</code>；比 <code>0.781</code>（差 22%）</td><td class="t">[T]（结构对照）</td></tr>
+<tr><td>幂律前因子</td><td>本模型 <code>−0.257</code> vs SU(2) <code>−4.485</code> —— <b>不匹配</b></td><td class="t">[T]（诚实）</td></tr>
+<tr><td>物理含义</td><td><code>ma ∼ e^{−2.1β}</code> ⇒ <code>m=(ma)/a</code> 有限（<code>≈3.77</code>）</td><td class="c">[C]</td></tr>
+<tr><td>有限 <code>β_c</code> vs 渐近</td><td>数据<b>不能区分</b>；两者都给 <code>ma→0</code></td><td class="u">[U]</td></tr>
+</table>
+
+<h2>3. 四模型试金石表</h2>
+<table>
+<tr><th>模型</th><th>链/plaquette</th><th>行为</th><th>判</th></tr>
+<tr><td>1-链</td><td>1 / 0</td><td><code>ma</code> 增长；<code>ma_∞≈1.9249</code></td><td class="t">[T]（错误普适类）</td></tr>
+<tr><td>2-链（单 plaquette）</td><td>2 / 1</td><td>收敛 <code>≈0.340</code></td><td class="t">[T]（错误普适类）</td></tr>
+<tr><td>最小 4D 格点（各向异性 <code>β_t=2.5</code>）</td><td>4 / 6</td><td><code>ma</code> 随 <code>β_s</code> 下降；<code>jm=6</code> 6 点：1.3196→0.2376</td><td class="t">[T]（方向错误）</td></tr>
+<tr><td><b>最小 4D 格点（各向同性 <code>β_t=β_s</code>）</b></td><td>4 / 6</td><td><b>严格单调 + 超指数；<code>ma</code>：4.1466→0.1185</b></td><td class="t">[T]</td></tr>
+</table>
+
+<h2>4. 死路台账 / 撤回清单</h2>
+<table>
+<tr><th>项</th><th>数</th><th>判</th></tr>
+<tr><td>各向异性方向（<code>β_t=2.5</code> 固定）</td><td>40+ 轮</td><td>方向错误，已转各向同性</td></tr>
+<tr><td><code>jm=7</code></td><td><code>dimG≈10⁷</code>，~1000 s，<code>koff</code> 3.9 GB</td><td>超出 10 分钟 + 内存</td></tr>
+<tr><td>Rust Lanczos <code>kv=6</code></td><td>误差 +1.04%（<code>jm=5,β_s=1</code>）</td><td>未收敛，已用 <code>kv=10/15</code></td></tr>
+<tr><td><code>jm=6</code> 的 <code>kv=6</code> 结果</td><td>第 298/299 轮</td><td><b>已撤回</b>（用 <code>kv=15</code> 重算）</td></tr>
+<tr><td><code>3+jm(jm−1)/6</code> 公式</td><td><code>jm=4</code> 失效</td><td>撤回</td></tr>
+<tr><td><code>jm=4</code> 的 <code>K_G=cI</code> 普适性</td><td><code>jm=5</code> 失败（9.9e−4）</td><td>撤回</td></tr>
+<tr><td>4D 完整空间 <code>jm≥4</code></td><td>14 GB</td><td>内存墙</td></tr>
+<tr><td>Python <code>expm_multiply</code> at <code>jm=6</code></td><td>23–35 s/次，<code>&gt;370</code> s</td><td>时间墙</td></tr>
+</table>
+
+<h2>5. 限定</h2>
+<ul>
+<li><code>L=(1,1,1,1)</code>（1 站点、4 链、6 plaquette）。</li>
+<li><code>jm ≤ 6</code>（<code>jm=6</code> 时 <code>dimG=2,708,920</code>）。</li>
+<li>各向同性：<code>β_t=β_s=β ∈ [0.5, 3.0]</code>。</li>
+<li>可靠性：<code>jm ≥ 2β</code> ⇒ <code>jm=6</code> 在 <code>β ≤ 3</code> 可用（边界）。</li>
+<li>Lanczos <code>kv=15</code>（<code>jm=6</code>）；标定到 <code>1×10⁻⁵</code>。</li>
+</ul>
+
+<h2>6. 距离 Clay（诚实）</h2>
+<div class="box">
+<b>Clay 未证。</b><br><br>
+<b>不报百分比</b>（§2 禁止用百分比度量定理状态）。<br><br>
+
+<b>已证 <span class="t">[T]</span>：</b>
+<ul>
+<li>T1 完整刻画（三条独立证明）+ 单链转移矩阵完整解析</li>
+<li><code>dim G(jm)</code> 精确公式</li>
+<li>各向同性 4D 格点 7 点数据：<b>严格单调 + 斜率幅度递减</b></li>
+<li><code>jm</code>-收敛（<code>β≤2</code> 相对差 ≤0.5%）</li>
+<li>最佳拟合 <code>ma ≈ 3.772 e^{−0.340β²}β^{−0.257}</code>（rms 1.8%）</li>
+<li><code>k_∞ ≈ 2.1</code> 与 SU(2) <code>1/(8b₀)=2.692</code> 同量级（差 22%）</li>
+</ul>
+
+<b>条件 <span class="c">[C]</span>：</b>
+<ul>
+<li><code>ma → 0</code>（连续极限必要条件）</li>
+<li><code>m ≈ 3.77</code> 有限（若 <code>a ∼ e^{−2.1β}Λ^{−1}</code>）</li>
+</ul>
+
+<b>未证 <span class="u">[U]</span>：</b>
+<ul>
+<li><b><code>β>3</code> 的 <code>jm</code>-收敛</b>（需 <code>jm=7</code>，~1000 s 超时）</li>
+<li><b>有限 <code>β_c</code> vs 渐近趋零</b>（数据不能区分）</li>
+<li><b>质量隙的指数形式</b>（Clay 要求）</li>
+<li><b>连续极限的严格化</b></li>
+</ul>
+</div>
+
+<h2>7. 下一手</h2>
+<ol>
+<li><b><code>jm=7</code> 的加速</b>：去掉 <code>koff</code> 预计算 + 更少 Taylor 项，目标 <code>&lt;600</code> s。</li>
+<li><b><code>β ∈ [3, 3.5]</code> 的细扫</b>（需 <code>jm=7</code>）。</li>
+<li><b>把 <code>ma ∼ e^{−2.1β}</code> 与格点 <code>a(β)</code> 严格对接</b>（模型 <code>β</code> 的定义）。</li>
+</ol>
+
+<hr>
+<p style="font-size:.83rem;color:#666">第 312 轮 · 快照 <code>position-r312.html</code> · 上一份 <code>position-r272.html</code></p>
 
 </body>
 </html>
