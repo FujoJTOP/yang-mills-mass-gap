@@ -379,14 +379,14 @@ $$\boxed{\ \exists\delta\gt0:\quad \frac{W_{\le\varepsilon/a}(a)}{\mathrm{Var}(\
 
 ## §9 距离 Clay（用户要求）
 
-$$\boxed{\ \textbf{GAP-1}\ =\ \underbrace{\text{定理 A}}_{[T],\ \text{无条件}}\ +\ \underbrace{\text{定理 B+C+9+18+19}}_{[T],\ \text{给定 (H-rot) 非微扰}}\ +\ \underbrace{[\text{(H-rot) 非微扰}]}_{[U]}\ +\ \underbrace{[\text{非平凡性}]}_{[U]} }$$
+$$\boxed{\ \textbf{GAP-1}\ =\ \underbrace{\text{定理 A}}_{[T],\ \text{无条件}}\ +\ \underbrace{\text{B+C+9+18+19+40..62}}_{[T],\ \text{给定三条 }[U]}\ +\ \underbrace{[(H\text{-rot})\ 非微扰]}_{[U]}\ +\ \underbrace{[\text{非平凡性}]}_{[U]}\ +\ \underbrace{[\text{谱不塌缩弱形式}]}_{[U]} }$$
 
 **⇒ GAP-1 的未证部分（**三条**，见 §7）：**
 **1. `a^{2}c_{\rm dyn}\to0$`（等价 `c_{\rm dyn}=O(a^{-2+\varepsilon})$`；已确认树级/对数 running/单圈）；**
 **2. 非平凡性；**
 **3. `\exists\delta\gt0$`：`W_{\le\varepsilon/a}/\mathrm{Var}\ge\delta$`（谱不塌缩的弱形式）。**
 
-**⇒ 两者都属 Balaban 型 / 构造性 QFT 的核心难点；本文不声称证了它们。**
+**⇒ 三条都属 Balaban 型 / 构造性 QFT 的核心难点；本文不声称证了它们。**
 
 ---
 
