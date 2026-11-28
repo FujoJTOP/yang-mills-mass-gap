@@ -1,5 +1,8 @@
 # 分叉3 · 第 68 轮：**⚠️ 更正 R58** —— `\mathrm{Var}\lt\infty$` 不够；需**一致性**（谱权集中在 `E\ll1/a$`）
 
+> **⚠️ 状态：部分过强。** 本文对 R58 的撤回**只适用于强形式**（`\to1$`/`\to0$`）；R57 的**弱形式**（`W_{\le\varepsilon/a}/\mathrm{Var}\ge\delta$`）并未被推翻——本文的均匀分布反例给 `\delta=\varepsilon/c\gt0$`、**满足弱形式**。见 `FORK3-R60-CLARIFY-CHAIN.md`。
+
+
 > goal `goal-d3cebe0c` · 第 68 轮 · 2026-11-28
 > 状态: `[U]$`（第三条仍开，形式精确化） · 前置: `FORK3-R58-RESTORE-SPECTRAL.md`
 > **撤回** `FORK3-R58` 的「`a_n\Delta_{a_n}\to0$`」，依据本文 §1
