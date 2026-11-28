@@ -76,7 +76,7 @@ $$\boxed{\ \textbf{(C2)}\iff \forall L,\ \exists m_0>0:\ S_O(x)\le\|O\|^2e^{-a m
 
 **独立地，本模型里 RP 也可直接看出：`T$` 自伴正（定理 E）+ 群基正核（定理 D）⇒ 时间反射下的内积 `\langle\theta(F),F\rangle=\|T^{n/2}F\|^2\ge0$`。**
 
-$$\boxed{\ \nu_O\ge0\qquad(\textbf{RP}\ \Longrightarrow\ \text{谱测度正})$$
+$$\boxed{\ \nu_O\ge0\qquad(\textbf{RP}\ \Longrightarrow\ \text{谱测度正})\ }$$
 
 **⇒ 定理 B' 的前提成立。**
 
