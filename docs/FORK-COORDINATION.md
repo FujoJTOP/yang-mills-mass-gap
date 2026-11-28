@@ -2598,3 +2598,33 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 下一轮（第 23 条线）：把 `(I3f)$` 改写成**单标度性**（`m/\sqrt\sigma$` 有限 ⟺ 只有一个标度 `\Lambda$`），试由 AF + 量纲论证给出。⚠️ 危险：这是 R31「平凡性」的另一面，且「单标度」不是 `[T]$ 的。**
 
   **详见 `docs/FORK4-R77-LOCALITY-NO-RATE-TWO-INPUTS-INDEPENDENT.md`。**
+
+- **（分叉4，`goal-433d8102` 第 78 轮）第 23 条线（单标度性）判 `[NG]$` —— 「单标度」只给**有界**，不给**收敛**
+
+  **`[T]$` §2 量纲结构**：`\Lambda$` 是唯一标度 ⇒ `m=c_m\Lambda$`、`\sqrt\sigma=c_\sigma\Lambda$` ⇒ `m/\sqrt\sigma=c_m/c_\sigma$`（**低能常数之比**）。
+
+  **`[NG]$` §3 关键缺口**：
+
+  $$\boxed{\ \textbf{单标度}\ \Longrightarrow\ 0\lt m/\sqrt\sigma\lt\infty\ (\textbf{有界});\quad \textbf{而 (I3f) 要的是}\textbf{收敛}\ }$$
+
+  **⇒ 若 `m/\sqrt\sigma$` 沿 `\beta$` **振荡**（`\liminf\ne\limsup$`），则单标度成立而 `(I3f)$` 失败。**
+
+  **`[T]$` §4.1 结构性澄清（一）**：
+
+  $$\boxed{\ (I3f)\ \Longleftrightarrow\ \frac{\Lambda_\sigma}{\Lambda}\ \textbf{收敛到 }C'\in(0,\infty)\ }$$
+
+  **（单个 `\Lambda$` 是方案依赖的，但**同一理论的两个 `\Lambda$` 之比是物理的**，R8）**
+
+  **`[T]$` §4.2 ★ 结构性澄清（二）：`(I3f)$` 的否定有**三个**分支**
+
+  | 分支 | 含义 |
+  |---|---|
+  | `m/\sqrt\sigma\to0$` | `m\ll\Lambda$`（**层级问题**） |
+  | `m/\sqrt\sigma\to\infty$` | `m\gg\Lambda$`（**平凡性**，R31） |
+  | `m/\sqrt\sigma$` 无极限 | **振荡**（单标度但无收敛） |
+
+  **⇒ **第三分支（振荡）从未被认真对待** —— 它说明 `(I3f)$` 比「有隙 + 禁闭」**更强**。**
+
+  **⇒ 下一轮（第 24 条线）的靶：**`m/\sqrt\sigma$` 的单调性** —— 它**不是**用来给上界（R69 已证单调只给上界），而是用来**排除振荡（第三支）**。**这是单调性的**唯一**还没试过的用法。**
+
+  **详见 `docs/FORK4-R78-SINGLE-SCALE-INSUFFICIENT.md`。**
