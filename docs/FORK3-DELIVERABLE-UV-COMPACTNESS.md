@@ -172,3 +172,4 @@ $$\boxed{\ \textbf{GAP-1}\ =\ \underbrace{\text{定理 A}}_{[T],\ \text{无条�
 **⇒ 而 `O(4)$`-破坏那一支的具体系数已**精确知道**（`c_{\rm art}^{(0)}=-1/12$`，`\theta=2$`），缺的只是非微扰达到性。**
 
 $$\boxed{\ \text{Clay 未证。}\ }$$
+
