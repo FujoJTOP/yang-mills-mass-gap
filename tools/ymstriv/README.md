@@ -122,3 +122,19 @@ $$\boxed{\ jm=10\ \textbf{超出 } 3\ \text{GB 预算} \Longrightarrow \textbf{�
 `research/unconditional/w7/_degcheck.py` | 纯 Python 建 `M` + `eigsh`（小 `jm`，`nO\le8000` 自动走稠密） |
 `research/unconditional/w7/_eigsh_fromdump.py` | 读 `dump` 的 `M` + `eigsh`（`k=24,ncv=90`） |
 `research/unconditional/w7/_eigsh_big.py` | 同上，`k/ncv` 可调（`jm=9` 用） |
+
+### 5.1 补充：时间上也不可行（实测外推）
+
+**`jm=9` 的 `dump` 实测 `547.5 s`（`nnz=5.06e7`）⇒ 吞吐 `\approx 9.24\times10^4$` nnz/s。**
+
+**`jm=10` 预计 `nnz\approx1.4\times10^8$` ⇒ `dump` 时间 `\approx 1\,515$ s`。**
+
+$$\boxed{\ jm=10:\quad \textbf{dump} \approx 1515\ \text{s}\ (\gt 600\ \text{s 上限}),\qquad \textbf{内存} \approx 3.13\ \text{GB}\ (\gt 3\ \text{GB}) \Longrightarrow \textbf{时间与内存双重不可行}\ }$$
+
+**⇒ 若确需 `jm=10$`：必须先改算法（分块 matvec、`f32` 存储、或不做 `dump` 而直接在 Rust 里跑 `eigsh` 的等价迭代）。**
+
+### 5.2 冒烟测试（`tools/ymstriv` 当前状态：可用）
+
+**`jm=5`、`\\beta_s=\\beta_t=1`、`kv=12`、`striv` 模式：**
+
+$$\texttt{ma}=2.6661001479\qquad(\textbf{与已知参考值一致})$$
