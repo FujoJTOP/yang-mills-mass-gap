@@ -108,7 +108,22 @@ fn main(){
         lam_max=v0.iter().zip(&y).map(|(a,b)|a*b).sum::<f64>();
     }
     eprintln!("[lam_max(M)={:.10}]",lam_max);
-    let mvr_s = |x:&Vec<f64>| -> Vec<f64> {
+    // ---- two-coupling family:  V_t = V + t*V^2  (adjoint-plaquette-like second coupling) ----
+    let tw: f64 = if a.len()>7 { a[7].parse().unwrap() } else { 0.0 };
+    let mvr_raw = |x:&Vec<f64>| -> Vec<f64> {
+        let mut y=vec![0.0f64;nO];
+        for i in 0..nO { let xi=x[i]; if xi==0.0 {continue;} for k in p[i] as usize..p[i+1] as usize { y[ci[k] as usize]+=cd[k]*xi; } }
+        y
+    };
+    let mvr_t = |x:&Vec<f64>| -> Vec<f64> {
+        let y=mvr_raw(x);
+        if tw==0.0 { return y; }
+        let z=mvr_raw(&y);
+        let mut r=vec![0.0f64;nO];
+        for i in 0..nO { r[i]=y[i]+tw*z[i]; }
+        r
+    };
+    eprintln!("[two-coupling t = {}]", tw);    let mvr_s = |x:&Vec<f64>| -> Vec<f64> {
         let mut y=vec![0.0f64;nO];
         for i in 0..nO { let xi=x[i]; if xi==0.0 {continue;} for k in p[i] as usize..p[i+1] as usize { y[ci[k] as usize]+=cd[k]*xi; } }
         for i in 0..nO { y[i]-=lam_max*x[i]; }
@@ -127,7 +142,7 @@ fn main(){
     };
     let isV = a.len()>6 && a[6]=="v";
     let mk = |v:&Vec<f64>| -> Vec<f64> {
-        if isV { return mvr_s(v); }
+        if isV { return mvr_t(v); }
         let w=expm_apply(v,0.5*beta_s); let z:Vec<f64>=(0..nO).map(|i|kg[i]*w[i]).collect(); expm_apply(&z,0.5*beta_s) };
     // scale
     let mut e0=vec![0.0f64;nO];
@@ -195,7 +210,7 @@ fn main(){
             let mut r=vec![0.0f64;nO];
             for j in 0..m { let c=vec[j][ii]; if c==0.0 {continue;} let qj=&w[j]; for a in 0..nO { r[a]+=c*qj[a]; } }
             let nn=(r.iter().map(|x|x*x).sum::<f64>()).sqrt();
-            let lam=h2[ii][ii]+lam_max;   // unshift
+            let lam=h2[ii][ii]+if tw==0.0 {lam_max} else {0.0};   // unshift
             vals.push(lam);
             for a in 0..nO { r[a]/=nn; }
             ritz.push(r);
@@ -236,6 +251,7 @@ fn main(){
     println!("beta_s={} beta_t={} nO={} t1={:.12e} t2={:.12e} r={:.12} ma={:.10}",beta_s,beta_t,nO,t1,t2,t2/t1,-(t2/t1).ln());
     eprintln!("[DONE {:.1}s]",t0.elapsed().as_secs_f64());
 }
+
 
 
 
