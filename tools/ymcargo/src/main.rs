@@ -83,7 +83,7 @@ fn build(dir:&str, tj:&[f64], use_koff:bool, nsplit:usize) -> Sys {
     Sys{dl,indptr,indices,data,offset,cnt,buf,n,i0:i0v,i1:i1v,i2:i2v,i3:i3v,kg,koff,kbase,klen,stride,use_koff:use_koff2,nsplit}
 }
 
-fn mv(s:&Sys, x:&[f64]) -> Vec<f64> {
+fn mv(s:&Sys, x:&[f64], use_koff:bool) -> Vec<f64> {
     let n=s.n; let dl=s.dl; let a3=dl*dl;
     let pairs:[(usize,usize);6]=[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)];
     let ns=s.nsplit;
@@ -104,7 +104,7 @@ fn mv(s:&Sys, x:&[f64]) -> Vec<f64> {
                         let ii0=s.i0[st] as i64; let ii1=s.i1[st] as i64; let ii2=s.i2[st] as i64; let ii3=s.i3[st] as i64;
                         let (a1,a2)=match (mu,nu) { (0,1)=>(ii0,ii1),(0,2)=>(ii0,ii2),(0,3)=>(ii0,ii3),(1,2)=>(ii1,ii2),(1,3)=>(ii1,ii3),_=>(ii2,ii3) };
                         let row=(a1*dl+a2) as usize;
-                        if s.use_koff {
+                        if use_koff {
                             let off0=s.kbase[tn+st] as usize;
                             let l=s.klen[tn+st] as usize;
                             for j in 0..l {
@@ -149,14 +149,14 @@ fn expm_apply(s:&Sys, coeff:f64, v:&[f64]) -> Vec<f64> {
     // exp(coeff*V) v : plain Taylor, K=45 (sufficient: ||coeff*V||<=3*beta_s)
     let mut w=v.to_vec(); let mut term=v.to_vec();
     for k in 1..=36i64 {
-        let tv=mv(s,&term);
+        let tv=mv(s,&term,s.use_koff);
         for i in 0..w.len(){ term[i]=coeff*tv[i]/(k as f64); }
         axpy(&mut w,1.0,&term);
     }
     w
 }fn expm_taylor_apply(s:&Sys, a2:f64, v:&[f64], kterms:i64) -> Vec<f64> {
     let mut w=v.to_vec(); let mut term=v.to_vec();
-    for k in 1..=kterms { let tv=mv(s,&term); for i in 0..w.len(){ term[i]=a2*tv[i]/(k as f64); } axpy(&mut w,1.0,&term); }
+    for k in 1..=kterms { let tv=mv(s,&term,s.use_koff); for i in 0..w.len(){ term[i]=a2*tv[i]/(k as f64); } axpy(&mut w,1.0,&term); }
     w
 }
 
@@ -189,6 +189,23 @@ fn main(){
     let nsplit:usize = if args.len()>7 { args[7].parse().unwrap() } else { 1 };
     let s=build(dir,&tj,use_koff,nsplit);
     eprintln!("[dimG={} built {:.1}s]",s.n,t0.elapsed().as_secs_f64());
+    if mode=="chk" {
+        let mut st2:u64=12345678901234567;
+        let mut x=vec![0.0f64;s.n];
+        for i in 0..s.n { st2^=st2<<13; st2^=st2>>7; st2^=st2<<17; x[i]=((st2>>11) as f64)/((1u64<<53) as f64)-0.5; }
+        eprintln!("[chk: koff avail={} stride={}]", s.use_koff, s.stride);
+        let y1=mv(&s,&x,true);
+        let y2=mv(&s,&x,false);
+        let n1=nrm(&y1); let n2=nrm(&y2);
+        let mut d=vec![0.0f64;s.n]; for i in 0..s.n { d[i]=y1[i]-y2[i]; }
+        let nd=nrm(&d);
+        let mut nn1=0usize; let mut nn2=0usize;
+        for i in 0..s.n { if y1[i].abs()>1e-13 { nn1+=1; } if y2[i].abs()>1e-13 { nn2+=1; } }
+        eprintln!("[chk koff: norm={:.10e} nnz={}]", n1, nn1);
+        eprintln!("[chk srch: norm={:.10e} nnz={}]", n2, nn2);
+        eprintln!("[chk DIFF norm={:.10e} reldiff={:.3e}]", nd, nd/n1.max(1e-300));
+        return;
+    }
     let n=s.n;
     // vacuum state e0
     let mut e0=vec![0.0f64;n];
@@ -196,17 +213,17 @@ fn main(){
     e0[0]=1.0;
     // --- diagnostics ---
     {
-        let w=mv(&s,&e0);
+        let w=mv(&s,&e0,s.use_koff);
         let mut nnz=0usize; for i in 0..n { if w[i].abs()>1e-14 { nnz+=1; } }
         eprintln!("[DIAG norm(Ve0)={:.10e}  <e0,Ve0>={:.10e}  nnz={}]",nrm(&w),dot(&e0,&w),nnz);
         let ones=vec![1.0f64;n];
-        let w1=mv(&s,&ones);
+        let w1=mv(&s,&ones,s.use_koff);
         eprintln!("[DIAG sym <1,Ve0>={:.10e}  <V1,e0>={:.10e}]",dot(&ones,&w),dot(&w1,&e0));
         let mut mx=0.0f64; for i in 0..n { if w[i].abs()>mx { mx=w[i].abs(); } }
         eprintln!("[DIAG max|Ve0|={:.10e}]",mx);
     }    let isV = mode=="v";
     let mk= |v:&[f64]| -> Vec<f64> {
-        if isV { return mv(&s,v); }
+        if isV { return mv(&s,v,s.use_koff); }
         let w=expm_apply(&s,0.5*betas,v); let mut z=vec![0.0;n]; for i in 0..n { z[i]=s.kg[i]*w[i]; } expm_apply(&s,0.5*betas,&z) };
     // scale
     let w0=mk(&e0);
@@ -268,6 +285,7 @@ fn jacobi_eig(mut a:Vec<Vec<f64>>, n:usize)->Vec<f64>{
     }
     (0..n).map(|i|a[i][i]).collect()
 }
+
 
 
 
