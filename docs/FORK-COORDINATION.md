@@ -44,3 +44,5 @@
 - **（本分叉，goal-7ad12799 第 3 轮）** 新增 `docs/TAU-CIRCULANT-AND-VACUOUSNESS.md`：循环矩阵的 `\tau$` 闭式（`[T]$`，30/30 到 `10^{-16}$`）；结构性警告：局域化循环核上 `1-\tau=0$` 精确 ⇒ `\tau$` vacuous。**待判前置问题 (Q)：`T_\beta$` 的 Perron 向量是否空间平移不变**（若是 ⇒ `\tau$` 路线 vacuous）。
 
 - **（本分叉，goal-7ad12799 第 4 轮）** 新增 `docs/TAU-VACUOUS-TRANSLATION-INVARIANT.md`：**定理**——平移不变 + Perron 单重 ⇒ Perron 向量平移不变 ⇒ `\tau\ge` 半周期平移差 `\to1$` ⇒ `\tau$` 对 Wilson 理论 vacuous。1D Ising 数值确认：`\tau$` 随 `L$` 增大趋向 1（`\beta=1$`：`0.9215,0.9215,0.9719$`）而 `\lambda_2/\lambda_1=0.7616$` 与 `L$` 无关。**`\tau$` 路线关闭**；换到 Poincaré 常数（谱型）。
+
+- **（本分叉，goal-7ad12799 第 5 轮）★ 撤回 + 修正**：`P=D^{-1}TD/\lambda_1$` 的可逆权重**不是** `\pi=v$`（第 2 轮写错），正确是 `\pi=v^2$`（= Born 规则/基态测度）。修正后 `\|\Pi P-P^T\Pi\|_{\max}=1.4\times10^{-17}$`、平稳性 `2.8\times10^{-16}$`、Poincaré 恒等式 `40/40$` 精确（`\le2.2\times10^{-16}$`）。`2\tau$` 界结论不变但证明必须用 `\pi=v^2$`。详见 `docs/CORRECTION-PI-V-SQUARED.md`。
