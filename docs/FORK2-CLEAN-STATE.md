@@ -353,10 +353,83 @@ $$\boxed{\ \textbf{我把「面积律 ⇒ 非平凡」与「}\limsup\lt\infty\ \
 
 ---
 
-> **⚠️ 符号更正（第 106 轮，分叉 2；第 119 轮重发 —— 第 107 轮那一版因编码事故损坏）**
+## ★ 第 81 轮：厘清一个**基础事实** —— 变分原理给 `m$` 的**哪一侧**
+
+**我在第 80 轮之后一度把变分原理的不等号方向搞反，本轮核清。**
+
+### 81.1 正确陈述（`[T]$`）
+
+**`T$` 自伴、本征值 `\lambda_1\ge\lambda_2\ge\cdots$`、`\Omega$` 为 `\lambda_1$` 的本征矢。**
+
+**对**任意**单位 `\varphi\perp\Omega$`：**
+
+$$R(\varphi):=\langle\varphi|T|\varphi\rangle=\sum_{k\ge2}|c_k|^2\lambda_k\ \le\ \lambda_2\qquad(\textbf{因 }k\ge2\textbf{ 时 }\lambda_k\le\lambda_2)$$
+
+$$\boxed{\ \lambda_2\ \ge\ \sup_{\varphi\perp\Omega}R(\varphi)\qquad\Longrightarrow\qquad m=-\ln\lambda_2\ \le\ -\ln R(\varphi)\ }$$
+
+$$\boxed{\ \textbf{⇒ 变分原理给 }m\ \textbf{的**上界**（= } \limsup\ \textbf{侧、非平凡性），}\textbf{不}\textbf{给下界}\ }$$
+
+**⇒ 分叉 4 的 R2 §3 写法**正确**；我一度搞反。**
+
+### 81.2 数值核验（`[T]$`）
+
+**`n=6$` 随机谱（`\lambda_1=1$`）：**
+
+| trial | `\lambda_2$` | `\sup$` over `2\times10^{4}$` 随机 `\varphi$` | **全子空间 `\sup$`** |
+|---|---|---|---|
+`0$` | `0.6484222870$` | `0.6475996338$` | **`0.6484222870$`** ✓ |
+`2$` | `0.7885236175$` | `0.7854647292$` | **`0.7885236175$`** ✓ |
+
+$$\boxed{\ \sup_{\varphi\perp\Omega}R(\varphi)=\lambda_2\ \textbf{精确}\ }$$
+
+**（随机采样从下方逼近；全子空间取到。）**
+
+### 81.3 与前几轮的**一致性**
+
+| 轮 | 结论 | 与本节 |
+|---|---|---|
+**第 9 轮** | **常数下界 `m\ge m_0$` ⇒ `{\rm Gap}=\infty$` ⇒ 平凡** | **一致（`\liminf$` 不够）** |
+**第 48/80 轮** | **`m\to\infty$` ⇒ 秩一 `T$` ⇒ 全因子化 ⇒ 平凡** | **一致** |
+**分叉 4 R2 §3** | **变分原理只给 `\limsup$`（非平凡性）** | **✓ 本节确认** |
+
+### 81.4 这条对链的含义
+
+**⇒ 两个方向都**没有**便宜的变分路线：**
+
+- **`\liminf$`（有隙）**：需 `\rho(T)\lt1$` 的**上界** ⇒ 需要新的正性/谱工具；
+- **`\limsup$`（不平凡）**：变分给的是**上界** `m\le-\ln R(\varphi)$` ⇒ 需要构造一个**好的** `\varphi$`（`R(\varphi)$` 大），而 `R(\varphi)$` 的可算性要求 `T$` 的矩阵元——**这在格点上是可算的，但在无穷体积/连续极限仍需 (I1)**。
+
+$$\boxed{\ \textbf{⇒ 「非平凡性」这一侧在格点上可算，但它的 }a\textbf{-一致性是 (I1) 的事}\ }$$
+
+### 81.5 状态
+
+| 件 | 判 |
+|---|---|
+**`\lambda_2\ge R(\varphi)$**` | **`[T]$`** |
+**`\sup_{\varphi\perp\Omega}R=\lambda_2$**` | **`[T]$`（数值）** |
+**变分原理只给 `\limsup$**` | **`[T]$`** |
+**「两个方向都不便宜」** | **`[T]$`（结构）** |
+
+
+> **⚠️ 符号更正（第 106 轮，分叉 2；第 120 轮重发）**
 > 本文若出现 `m=\ln\frac{1-\sigma_{(1)}/(2\beta)}{1-\sigma_{(2)}/(2\beta)}`（`\sigma_{(1)}\ge\sigma_{(2)}`），
 > 该式给出 `m<0`，**不可能**。正确形式是
 > $$m=\ln\frac{1-\sigma_{(2)}/(2\beta)}{1-\sigma_{(1)}/(2\beta)}+O(e^{-\beta\Delta'})$$
 > 或等价地 `m=-\ln\frac{1-\sigma_{\max}/(2\beta)}{1-\sigma_{\min}/(2\beta)}`
 > （关键：`T|_P=e^{\beta v_1}(1-\sigma/(2\beta))` ⇒ **`T` 的最大本征值对应**最小**的 `\sigma`**）。
 > **结论（`m\to0`）不变**；数值核验见 `docs/FORK2-FINAL-STATE-R67.md` 第 106 轮。
+
+
+---
+
+> **⚠️ 全库更正横幅（第 120 轮重发）**
+> 本文若出现下列任一论证，**均已撤回**，请以 `docs/THEOREM-MODEL-CLASS-CLOSURE.md` §113 为准：
+>
+> 1. **「`k=22/3\notin\mathbb Z` ⇒ 所需机制不可能」** —— **已撤回**（第 111 轮）：该论证把 `n` 固定成 1；
+>    取 `n=3,\ k=11h^\vee=22` 得 `2\cdot3\cdot\pi^2/22=2.6917102912=c_{\rm req}`（**逐位相同**）。
+> 2. **sphaleron 行（`c_d=6.5797`）** —— **已撤回**（第 112 轮）：`6.58<2\pi^2=19.74` **违反 Bogomolny**。
+> 3. **`\mathcal C=\{0\}\cup\{2n\pi^2/k\}` 的「k-free 更强版」** —— **已撤回**（第 111 轮）。
+>
+> **仍成立的（`[T]`）**：`\mathcal C_{\rm phys}=\{0\}\cup[2\pi^2,\infty)`，
+> `c_{\rm req}=2.6917<2\pi^2=19.739` ⇒ `c_{\rm req}\notin\mathcal C_{\rm phys}`；**物理障碍是 `\rho=S_{\rm req}/S_{\min}=3/22<1`。**
+> **⚠️ 限定**：Bogomolny 只排除 `Q\ne0`。
