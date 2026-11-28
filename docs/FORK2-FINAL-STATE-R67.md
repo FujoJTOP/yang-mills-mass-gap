@@ -443,3 +443,76 @@ $$a(\beta)\ \sim\ \exp\!\Big(-\frac{\beta}{8b_0}\Big)\,\beta^{-\frac{b_1}{2b_0^{
 **⇒ 链上此前只用过 `b_1/(2b_0^2)$` 的**数值**（第 26 轮把它从 `4.485$` 更正为 `0.4215$`）；本轮首次核对**公式本身**（`B_1=34N^2/3$`）并给出闭式 `51/121$`。**
 
 **⇒ **`[T]$`；链上无改动**（数值原本就是对的）。**
+
+---
+
+## ★ 第 98 轮：文献检索 —— `(I1)$` 所需的 **Gevrey 性质**有无严格结果？
+
+### 98.1 检索执行（按 `AGENTS.md` §1 的四项）
+
+| 项 | 内容 |
+|---|---|
+**工具状态** | **`web_search` 返回有效响应（OK）** |
+**检索式** | **① `Gevrey asymptotic Yang-Mills perturbation series renormalons rigorous`；② `constructive renormalization Yang-Mills Gevrey 1 Borel summability theorem`；③ `large order behavior perturbation theory gauge theory factorial growth theorem`** |
+**命中数** | **10 条** |
+**失败标记** | **无 `TOOL-FAIL`** |
+
+### 98.2 命中分类
+
+| # | 源 | 类型 | 可用性 |
+|---|---|---|---|
+`1$` | **arXiv 1904.07217（引 Beneke《Renormalons》Phys.Rept. 317、Zinn-Justin）** | **物理综述引用** | **可作背景、**非严格定理**** |
+`3$` | **CERN indico（"Factorial Growth in pQCD"）** | **会议报告** | **背景、非严格** |
+`4$` | **CERN indico（"Renormalons from Integrability"）** | **报告** | **背景** |
+`5$` | **Phys.Lett.B 2024（`10.1016/j.physletb.2024.138697`）** | **期刊（物理）** | **背景** |
+`6$` | **Phys.Rev.D 86 (2012) 054502（Hotzel et al.，NSPT 到 20 阶）** | **期刊（格点）** | **★ 见 §98.3** |
+`7$` | **Phys.Rev.D 104 (2021) 085016** | **期刊** | **★ 见 §98.4** |
+`8$` | **zenodo 19590516（"multi-summable wild completion"）** | **自出版** | **❌ 不可用** |
+`10$` | **Phys.Rev.D 103 (2021) 025019（"Gevrey-3 renormalon" 例子）** | **期刊（物理）** | **★ 见 §98.5** |
+
+### 98.3 ★ 一条**与 `(I1)$` 直接相关**的数值事实
+
+**Hotzel–Kawai–et al.（Phys.Rev.D 86, 054502）用 NSPT 算 Wilson 环到 `n=20$` 阶：**
+
+> **"Up to `n=20$` we do not find evidence for the factorial growth of the expansion coefficients often assumed to characterize an asymptotic series."**
+
+$$\boxed{\ \textbf{⇒ 到 }n=20\ \textbf{为止**看不到**阶乘增长 ⇒ 至少在这一阶，系数增长**慢于** }n!\ }$$
+
+**⚠️ 这不是证明（`n=20$` 太小），但对 `(I1)$` 是**有利**的：若 `c_n$` 长得很慢，Gevrey-s 的 `s` 可以很小。**
+
+### 98.4 ★ 一个**概念性障碍**（Phys.Rev.D 104, 085016）
+
+> **"In Yang-Mills theory there is no dimensionless coupling constant to form a perturbative expansion in the strict sense of this word."**
+
+$$\boxed{\ \textbf{⇒ 4D YM 没有无量纲耦合 ⇒ 「按 }g\ \textbf{的幂级数」只是**形式**展开}\ }$$
+
+**⇒ 这解释了为什么「YM 的 Gevrey 性质」**不是**一个标准的、可直接引用的定理。**
+
+### 98.5 另一个**复杂化**
+
+**Phys.Rev.D 103, 025019 展示了一个 **Gevrey-3** 的 renormalon 例子 ⇒ 即使对可解模型，Gevrey 阶也**不一定是 1**。**
+
+**⇒ 这**支持**本分叉第 92 轮的削弱（「某有限 Gevrey 阶」够用，不必 `s=1$`）。**
+
+### 98.6 结论
+
+$$\boxed{\ \textbf{未查到 4D YM 扰动级数 Gevrey 性质的**严格定理**（检索式 ①②③、工具 OK、命中 10、无 TOOL-FAIL）}\ }$$
+
+**⇒ `(I1)$` 的 `[U]$` 状态**不变**。**
+
+**⚠️ 但本轮记下三条**有利于** `(I1)$` 的旁证：**
+
+1. **NSPT 到 `n=20$` 看不到阶乘增长（§98.3）；**
+2. **YM 无量纲耦合（§98.4）⇒ 形式展开的多项式性更可能；**
+3. **Gevrey 阶可以 `\gt1$`（§98.5）⇒ 第 92 轮的削弱**有用**。**
+
+### 98.7 状态
+
+| 件 | 判 |
+|---|---|
+**§98.1 检索执行** | **`[T]$`（工具 OK、3 式、10 命中）** |
+**§98.3 NSPT 数值（无阶乘增长到 `n=20$`）** | **`[T]$`（文献数值）** |
+**§98.4 YM 无量纲耦合** | **`[T]$`（文献陈述）** |
+**§98.5 Gevrey-3 存在** | **`[T]$`（文献例子）** |
+**YM 的 Gevrey 严格定理** | **未知 `[M]$`（检索式 ①②③、工具 OK、命中 10、未查到）** |
+**`(I1)$** | **`[U]$`（不变）** |
