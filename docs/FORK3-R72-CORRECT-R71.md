@@ -1,5 +1,8 @@
 # 分叉3 · 第 86 轮：**⚠️ 更正 R71 §4** —— `(G)$` 不能弱化到 `\lvert c_n\rvert\le K^{n}(n!)^{\sigma}\ (\sigma\gt1)$`
 
+> **⚠️ 状态：已撤回。** 本文 §1 的「`\sigma\gt1$` 时 `S_\sigma(N)\to\infty$`」是**截断点取错**（用 `N=1/u$` 而非最优的 `n_*=u^{-1/\sigma}$`）的假象。正确结论：任意 `\sigma\gt0$` 都有 `a^{2}c_{\rm dyn}=O(a^{2}(\ln)^{1/\sigma})\to0$`。见 `FORK3-R75-CORRECT-R72.md`。（感谢分叉 2 的更正 `b4a1cc8`。）
+
+
 > goal `goal-b6167876-5205-414e-8bfa-8c7aec1e6b92` · 第 6 轮（goal 内）· 2026-11-28
 > 状态: `[T]$`（更正） · 前置: `FORK3-R71-ROUTE-B.md`
 > **撤回** `FORK3-R71` §4 的「`\sigma\gt0$` 任意均可」断言，依据 §1
