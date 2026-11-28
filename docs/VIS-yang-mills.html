@@ -84,7 +84,7 @@
 <div class="wrap">
 
 <header>
-  <h1>四维面 · 谱 · 求和规则 · 双边夹逼</h1>
+  <h1>四维面 · 谱 · 求和规则 · 双边夹逼 · 极限顺序</h1>
   <p class="sub">4 维纯 SU(2) Yang–Mills 质量隙：把链上的三个几何对象画出来——4D 的 6 个取向、谱测度的方向定理、以及那条把 1/6 钉死的求和规则。</p>
   <p class="meta">第 366 轮 · 可视化件 · 数据与判级：docs/CHAIN-INVENTORY.md · docs/CHAIN-TO-CLAY.html</p>
   <div class="legend">
@@ -191,6 +191,28 @@
   </div>
   <p class="cap">按顺序点亮；绿色 = 已证，灰色脉动 = 未证。第 7、8、12 步是链上仅有的三个未证输入，其余每一步都能单独锚定到文件与行。</p>
   <div class="chain" id="chain"></div>
+</section>
+
+<!-- ============ 6 · 极限顺序 ============ -->
+<section class="panel">
+  <div class="head"><h2>6　极限顺序：先 jm→∞，再 β_s→∞（第 295 轮）</h2></div>
+  <p class="cap">
+    固定 jm 先取 β_s→∞，得到五个无规律的值 <code>(0, 0.442, 0, 0.122, ∞)</code>；把顺序换过来——先在 jm 上外推
+    （几何收敛，<code>r = 0.029 / 0.304 / 0.563 &lt; 1</code>），再取 β_s→∞——三条曲线在 jm 方向
+    <b>严格单调下降</b>，二次外推在 <code>β_s ≈ 2.47</code> 处归零。这是「连续极限存在」的信号，但两条外推都是
+    <span class="chip"><b>[C]</b></span>。
+  </p>
+  <div class="grid2">
+    <div class="stage" id="wrapOrder" style="height:360px"><canvas id="cOrder" style="height:360px"></canvas></div>
+    <div>
+      <div class="hud" id="hudOrder" style="position:static;margin-bottom:.6rem"></div>
+      <div class="eq">ma(∞,β_s) ≈ 1.4772 − 0.2438 β_s − 0.1427 β_s²　⟹　0 at β_s ≈ 2.4747</div>
+      <p class="note">
+        直接数据是双向单调（3/3 + 3/3）；<code>jm</code> 只有 3 点、<code>β_s</code> 只有 3 点，
+        所以「归零」本身是外推，不是定理。旧读数（<code>ROUND259</code>，固定 jm、反序）已由第 295 轮取代。
+      </p>
+    </div>
+  </div>
 </section>
 
 <footer>
@@ -366,6 +388,10 @@ function draw4(t){
     `当前高亮 <b style="color:${P.color}">${P.name}</b>`;
 }
 
+function glowDot(ctx,x,y,r,color){
+  ctx.save(); ctx.shadowColor=color; ctx.shadowBlur=12;
+  ctx.fillStyle=color; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); ctx.restore();
+}
 function hexA(hex, a){
   const n = parseInt(hex.slice(1),16);
   return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a.toFixed(3)})`;
@@ -603,6 +629,65 @@ function drawBand(t){
 }
 
 /* ============================================================
+   6 · 极限顺序
+   ============================================================ */
+const cOrder = document.getElementById('cOrder');
+const hudOrder = document.getElementById('hudOrder');
+const ORDER = [
+  {lab:'β_s=0.5', c:'#58a6ff', v:[1.32260186,1.31969128,1.31960695], e:1.31960443, r:'0.029'},
+  {lab:'β_s=1.0', c:'#7ee787', v:[1.15532567,1.11033018,1.09665574], e:1.09068562, r:'0.304'},
+  {lab:'β_s=2.0', c:'#ffa657', v:[0.75669537,0.60902205,0.52589432], e:0.41883481, r:'0.563'},
+];
+
+function drawOrder(t){
+  const {ctx,w,h} = fit(cOrder);
+  ctx.clearRect(0,0,w,h);
+  const M={l:56,r:56,t:30,b:46};
+  const W=w-M.l-M.r, H=h-M.t-M.b;
+  const X=i=>M.l+(i/3)*W, Y=v=>M.t+H-(v/1.5)*H;
+
+  // 网格
+  ctx.strokeStyle='#151d27'; ctx.lineWidth=1;
+  for(let k=0;k<=3;k++){ const y=Y(k*0.5); ctx.beginPath(); ctx.moveTo(M.l,y); ctx.lineTo(M.l+W,y); ctx.stroke();
+    ctx.fillStyle='#4d5765'; ctx.font='10px ui-monospace,Consolas,monospace'; ctx.fillText((k*0.5).toFixed(1), 30, y+3); }
+
+  // 轴标签
+  ctx.fillStyle='#5d6878'; ctx.font='10px ui-monospace,Consolas,monospace';
+  ['jm=3','4','5','∞'].forEach((s,i)=> ctx.fillText(s, X(i)-10, M.t+H+16));
+
+  ORDER.forEach((s,si)=>{
+    const pts=[[X(0),Y(s.v[0])],[X(1),Y(s.v[1])],[X(2),Y(s.v[2])]];
+    ctx.strokeStyle=s.c; ctx.lineWidth=1.8;
+    ctx.beginPath(); pts.forEach((p,i)=> i? ctx.lineTo(p[0],p[1]) : ctx.moveTo(p[0],p[1])); ctx.stroke();
+    pts.forEach(p=>{ ctx.fillStyle=s.c; ctx.beginPath(); ctx.arc(p[0],p[1],3.2,0,Math.PI*2); ctx.fill(); });
+
+    // 外推段
+    ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle=s.c+'AA'; ctx.lineWidth=1.3;
+    ctx.beginPath(); ctx.moveTo(X(2),Y(s.v[2])); ctx.lineTo(X(3),Y(s.e)); ctx.stroke(); ctx.restore();
+    ctx.strokeStyle=s.c; ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.arc(X(3),Y(s.e),4.6,0,Math.PI*2); ctx.stroke();
+
+    // 移动点
+    const p=(t*0.22 + si*0.33)%1;
+    const seg=p*3, k=Math.min(2,Math.floor(seg)), f=seg-k;
+    const x0 = k<2? X(k):X(2), x1 = k<2? X(k+1):X(3);
+    const y0 = k<2? Y(s.v[k]):Y(s.v[2]), y1 = k<2? Y(s.v[k+1]):Y(s.e);
+    glowDot(ctx, lerp(x0,x1,f), lerp(y0,y1,f), 3.4, s.c);
+
+    // 标签
+    ctx.fillStyle=s.c; ctx.font='10px ui-monospace,Consolas,monospace';
+    ctx.fillText(s.lab, X(3)+8, Y(s.e)+3);
+  });
+
+  ctx.fillStyle='#8b97a8'; ctx.font='10px ui-monospace,Consolas,monospace';
+  ctx.fillText('ma', 28, M.t-8);
+
+  hudOrder.innerHTML =
+    `<b>jm → ∞ 外推（几何尾）</b><br>`+
+    ORDER.map(s=>`<span class="kv">${s.lab}</span> <b>${s.e.toFixed(4)}</b>　<span class="kv">r=${s.r}</span>`).join('<br>')+
+    `<br><span class="kv">零交叉</span> <b style="color:#ffa657">β_s ≈ 2.4747</b>（[C]）`;
+}
+/* ============================================================
    5 · 链
    ============================================================ */
 const CHAIN = [
@@ -661,6 +746,7 @@ function loop(now){
     drawSpec(tAcc);
     drawChi(tAcc);
     drawBand(tAcc);
+    drawOrder(tAcc);
   }
   requestAnimationFrame(loop);
 }
@@ -668,7 +754,7 @@ document.addEventListener('visibilitychange', ()=>{ running = !document.hidden; 
 
 // resize
 let rt=null;
-window.addEventListener('resize', ()=>{ clearTimeout(rt); rt=setTimeout(()=>{ draw4(tAcc); drawSpec(tAcc); drawChi(tAcc); drawBand(tAcc); }, 120); });
+window.addEventListener('resize', ()=>{ clearTimeout(rt); rt=setTimeout(()=>{ draw4(tAcc); drawSpec(tAcc); drawChi(tAcc); drawBand(tAcc); drawOrder(tAcc); }, 120); });
 
 // 启动
 requestAnimationFrame(loop);
@@ -683,3 +769,6 @@ io.observe(chainSec);
 </script>
 </body>
 </html>
+
+
+

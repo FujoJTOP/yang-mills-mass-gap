@@ -48,7 +48,7 @@
 <header>
   <h1>公式动画画廊</h1>
   <p class="sub">链上的每一条公式、每一件工具都有自己的一段动画：左边是它在做什么，右边是它的判级。示意性的曲线在卡片里标了「示意」；带数字的卡片用的是仓里实测值。</p>
-  <p class="meta">第 366 轮 · 26 张卡片 · 数据：docs/CHAIN-INVENTORY.md · docs/CHAIN-TO-CLAY.html　·　<a href="VIS-yang-mills.html">← 回到场景版</a></p>
+  <p class="meta">第 366 轮 · 28 张卡片 · 数据更新至第 295 轮 · docs/CHAIN-INVENTORY.md · docs/CHAIN-TO-CLAY.html　·　<a href="VIS-yang-mills.html">← 回到场景版</a></p>
   <div class="legend">
     <span class="chip"><b style="color:var(--green)">[T]</b> 已证</span>
     <span class="chip"><b style="color:var(--mut)">[U]</b> 未证</span>
@@ -60,7 +60,7 @@
 <div class="grid" id="grid"></div>
 
 <footer>
-  26 张卡片按链的顺序排列：S1–S16 是主链，(A1)/(A2)/(SCALE) 是三个缺口，其余是链上工具。
+  28 张卡片按链的顺序排列：S1–S16 是主链，(A1)/(A2)/(SCALE) 是三个缺口，其余是链上工具；T11/R292/R293 三张已并入第 295 轮的极限顺序修正。
   曲线若标「示意」，只表达形状（单调性、等号、不相交），不是数值结论。
 </footer>
 </div>
@@ -419,20 +419,77 @@ const CARDS = [
  }},
 
 /* ---------- T11 m·a 读数 ---------- */
-{code:'T11', title:'首个 4D 环面读数', g:'t', f:'m·a = 0.633, 0.618, 0.648, 0.793, 1.131',
- note:'β_s = 0.25, 0.5, 1, 2, 4；最小值 0.618 不趋于 0 ⇒ 连续极限平凡。',
+{code:'T11', title:'m·a：极限顺序', g:'t', f:'先 jm→∞，再 β_s→∞',
+ note:'第 295 轮：三个 β 上 ma 随 jm 严格下降，几何外推（r<1）到 jm=∞；二次外推在 β_s≈2.47 归零 [C]。',
  draw(ctx,w,h,t){
-   const b={l:18,t:14,w:w-30,h:h-28};
+   const b={l:26,t:12,w:w-36,h:h-38};
    axes(ctx,b);
-   const bs=[0.25,0.5,1,2,4], vs=[0.633,0.618,0.648,0.793,1.131];
-   const X=i=>b.l+(i/(bs.length-1))*b.w, Y=v=>b.t+b.h-((v-0.5)/0.75)*b.h;
-   const pts=bs.map((x,i)=>[X(i),Y(vs[i])]);
-   line(ctx,pts,'rgba(121,192,255,.8)',1.3);
-   pts.forEach((p,i)=> dot(ctx,p[0],p[1], i===1?4:2.6, i===1?'#ff7b72':'#79c0ff'));
-   txt(ctx,'min = 0.618', pts[1][0]-6, pts[1][1]-8, '#ff7b72',9);
+   const S=[
+     {c:'#58a6ff', v:[1.32260186,1.31969128,1.31960695], e:1.31960443},
+     {c:'#7ee787', v:[1.15532567,1.11033018,1.09665574], e:1.09068562},
+     {c:'#ffa657', v:[0.75669537,0.60902205,0.52589432], e:0.41883481},
+   ];
+   const X=i=>b.l+(i/3)*b.w, Y=v=>b.t+b.h-(v/1.45)*b.h;
+   txt(ctx,'jm=3',X(0)-6,b.t+b.h+12,'#5d6878',9);
+   txt(ctx,'4',X(1)-2,b.t+b.h+12,'#5d6878',9);
+   txt(ctx,'5',X(2)-2,b.t+b.h+12,'#5d6878',9);
+   txt(ctx,'∞',X(3)-2,b.t+b.h+12,'#8b97a8',9);
+   S.forEach((s,si)=>{
+     const pts=[[X(0),Y(s.v[0])],[X(1),Y(s.v[1])],[X(2),Y(s.v[2])]];
+     line(ctx,pts,s.c,1.5);
+     pts.forEach(p=>dot(ctx,p[0],p[1],2.3,s.c));
+     ctx.save(); ctx.setLineDash([3,3]); ctx.strokeStyle=s.c+'99'; ctx.lineWidth=1.1;
+     ctx.beginPath(); ctx.moveTo(X(2),Y(s.v[2])); ctx.lineTo(X(3),Y(s.e)); ctx.stroke(); ctx.restore();
+     ctx.strokeStyle=s.c; ctx.lineWidth=1.3;
+     ctx.beginPath(); ctx.arc(X(3),Y(s.e),3.4,0,TAU); ctx.stroke();
+   });
+   const g=0.5+0.5*Math.sin(t*1.4);
+   txt(ctx,'ma', b.l-18, b.t+10, '#8b97a8',9);
+   txt(ctx,'β_s≈2.47 ⇒ ma→0', b.l+4, b.t+10, `rgba(255,166,87,${0.55+0.45*g})`,9);
+ }},
+{code:'R292', title:'显式公式：ma∞ = ln(μ₁/μ₂)', g:'t', f:'lim_{β→∞} ma = ln(μ₁/μ₂)',
+ note:'第 292 轮 [T]：μ 是 K_G 在 V_G 顶部本征子空间上的本征值。jm=3 预测 0.4418，实测 0.4424。',
+ draw(ctx,w,h,t){
+   const b={l:18,t:12,w:w-30,h:h-36};
+   const mu1=0.151803526229;
+   const s=REDUCE?0.3:(0.5+0.5*Math.sin(t*0.55));
+   const mu2=lerp(0.06, mu1, s);
+   const base=b.t+b.h, H=b.h-6;
+   const h1=(mu1/0.18)*H, h2=(mu2/0.18)*H;
+   ctx.fillStyle='rgba(88,166,255,.75)'; ctx.fillRect(b.l+18, base-h1, 22, h1);
+   ctx.fillStyle='rgba(255,166,87,.75)'; ctx.fillRect(b.l+62, base-h2, 22, h2);
+   txt(ctx,'μ₁', b.l+29, base+13, '#58a6ff',9,'center');
+   txt(ctx,'μ₂', b.l+73, base+13, '#ffa657',9,'center');
+   const val=Math.log(mu1/mu2);
+   txt(ctx,'ln(μ₁/μ₂) = '+val.toFixed(3), b.l+100, b.t+18, '#7ee787',10);
+   dash(ctx,b.l+100, b.t+26, b.l+b.w-6, b.t+26, 'rgba(126,231,135,.25)');
+   if(val<0.02) txt(ctx,'顶部简并 ⇒ ma=0', b.l+100, b.t+44, '#7ee787',9);
  }},
 
-/* ---------- T12 桥反例 ---------- */
+{code:'R293', title:'错误的顺序', g:'t', f:'固定 jm 先取 β→∞ ⟹ (0, 0.442, 0, 0.122, ∞)',
+ note:'第 293–294 轮的五值无规律，是极限顺序造成的假象；第 295 轮已修正。',
+ draw(ctx,w,h,t){
+   const b={l:18,t:14,w:w-30,h:h-34};
+   const vals=[0,0.442,0,0.122,null];
+   const base=b.t+b.h, H=b.h-10;
+   axes(ctx,b);
+   vals.forEach((v,i)=>{
+     const x=b.l+10+i*((b.w-14)/5);
+     if(v===null){
+       const pulse=0.5+0.5*Math.sin(t*2);
+       ctx.strokeStyle=`rgba(255,123,114,${0.5+0.5*pulse})`; ctx.lineWidth=1.6;
+       ctx.beginPath(); ctx.moveTo(x,base); ctx.lineTo(x,base-H*0.92); ctx.stroke();
+       ctx.beginPath(); ctx.moveTo(x-4,base-H*0.92+6); ctx.lineTo(x,base-H*0.92); ctx.lineTo(x+4,base-H*0.92+6); ctx.stroke();
+       txt(ctx,'∞', x-3, base-H*0.92-4, '#ff7b72',11);
+     } else {
+       const hh=Math.max(2,(v/0.5)*H);
+       ctx.fillStyle= v===0? 'rgba(126,231,135,.35)':'rgba(210,168,255,.6)';
+       ctx.fillRect(x-7, base-hh, 14, hh);
+       txt(ctx, v===0?'0':v.toFixed(3), x, base+12, '#8b97a8',9,'center');
+     }
+     txt(ctx,'jm='+(i+1), x, base+24, '#5d6878',8,'center');
+   });
+ }},
 {code:'T12', title:'桥的反例（等级冲突）', g:'u', f:'r = 0.692 > 0.507 = I₂/I₁',
  note:'ROUND59 判收敛；第 365 轮判两链截断不收敛 ⇒ 现记 [U]，不是 [F]。',
  draw(ctx,w,h,t){
@@ -696,3 +753,6 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ pain
 </script>
 </body>
 </html>
+
+
+
