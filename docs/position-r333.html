@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Yang–Mills 质量隙 · 位置图（第 330 轮）</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
+      max-width:1060px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.45rem;border-bottom:2px solid #333;padding-bottom:.4rem}
+ h2{font-size:1.12rem;margin-top:1.8rem;border-left:4px solid #444;padding-left:.6rem}
+ table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.88rem}
+ th,td{border:1px solid #bbb;padding:.32rem .5rem;text-align:left;vertical-align:top}
+ th{background:#f0f0f0}
+ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+ .t{color:#0a6b2d;font-weight:600}
+ .c{color:#8a6d00;font-weight:600}
+ .u{color:#a11;font-weight:600}
+ .box{border:2px solid #333;padding:.7rem 1rem;margin:1rem 0;background:#fafafa}
+ .new{border:2px solid #0a6b2d;padding:.7rem 1rem;margin:1rem 0;background:#f4fff4}
+</style>
+</head>
+<body>
+
+<h1>4D 纯 SU(2) Yang–Mills 质量隙 · 位置图</h1>
+<p><b>第 330 轮</b> · 快照 <code>position-r330.html</code> · 上一份 <code>position-r329.html</code></p>
+
+<div class="new" style="border-color:#0a6b2d">
+<b>★★ 第 329–333 轮：指数聚类升级为**模型无关的 `[T]` 定理**（goal-42f7ca09 已收口）</b><br><br>
+<b>(1) 定理 A（模型无关谱分解，允许连续谱）`[T]`</b><br>
+<code>T</code> 自伴、<code>T≥0</code>、<code>t₁=‖T‖</code> 是本征值（本征矢 <code>Ω</code>），<code>P=|Ω⟩⟨Ω|</code>、<code>T_⊥=(1−P)T(1−P)</code>、<code>ρ=‖T_⊥‖</code>：<br>
+<code>|⟨Ω|OT^xO|Ω⟩/t₁^x − |⟨Ω|O|Ω⟩|²| ≤ ‖O‖²(ρ/t₁)^x</code>，plaquette <code>C≤1</code>。<br>
+<b>不依赖有限维 / 紧性；<code>ρ</code> 是谱量。</b><br><br>
+<b>(2) 定理 G/H/I（未截断 4D 纯 SU(2)，任意有限格点）`[T]`</b><br>
+<code>t_j = 2I_{2j+1}(β_t)/β_t → 0</code> ⇒ <code>K</code> 紧 ⇒ <code>T=M_fKM_f</code> 紧；<br>
+<code>K</code> 群基核 <code>= e^{(β_t/2)Σ_l tr(g_l^{-1}g_l')} ≥ e^{−Nβ_t} > 0</code>（特征标展开，验到 <code>1e−15</code>）；<code>M_f</code> 是乘正函数 ⇒ <b>保正性改善</b>；<br>
+⇒ Krein–Rutman：<code>t₁=‖T‖</code> <b>简单</b>本征值，<code>Ω>0</code>；紧 ⇒ 谱离散 ⇒ <b><code>t₂<t₁</code> 严格</b>，一切有限 <code>β_s,β_t>0</code>。<br><br>
+<b>(3) 强耦合区无条件 `[T]`（文献 Dobrushin，<code>β≤0.419</code>）</b><br><br>
+<b>(4) 显式常数 `[T]`：`C≤1`；`m=ln(t₁/ρ)`</b><br>
+Birkhoff–Hopf：<code>Δ(T)=4β_tN</code>、<code>τ=tanh(β_tN)</code> ⇒ <code>m ≥ −ln tanh(β_tN)</code> <b><code>[C]</code></b>（<code>t₂/t₁≤τ</code> 的无穷维步骤未逐字核）。<br><br>
+<b>⚠️ 仍未覆盖（= Clay）：</b><code>inf_L(t₁(L)−t₂(L))>0</code>（<code>L→∞</code> 一致性）与 <code>a→0</code> 连续极限。<b>正性路线的定量版本随 <code>N</code> 结构性 vacuous。</b>
+</div><div class="new">
+<b>第 330 轮：群基 Perron 路线</b><br>
+<code>M_f = e^{β_sV/2}</code> 在群基下是乘以严格正函数 ⇒ <b>保正性改善</b> <code>[T]</code>；<code>K</code> 的核非负（数值，<code>[C]</code>）⇒ <code>t₁=‖T‖</code> <b>是本征值</b>（定理 C，给定 <code>K</code> 核非负）。<br>
+⚠️ Poisson-混合（完全单调）路线在 <code>β≥2</code> <b>失败</b>。<br><br>
+<b>第 329 轮：指数聚类定理升级为<b>模型无关</b>（不再是 toy）</b><br>
+新增 <b>定理 A</b>：允许连续谱，用 <code>ρ = ‖T_⊥‖</code> 代替 <code>t₂</code>，<code>|G_c(x)| ≤ ‖O‖²(ρ/t₁)^x</code>；<b>推论 B</b>：指数聚类 ⟺ 谱隙 <code>ρ&lt;t₁</code>；<b>A1–A4</b> 对未截断 4D 纯规范全部 <code>[T]</code>；强耦合区（Dobrushin）无条件 <code>[T]</code>。<br><br>
+<b>第 328 轮等级变化（§6 触发条件 1）</b><br>
+① <b><code>m(β) → 0</code> 于 <code>β→∞</code>（<u>一切 <code>jm</code></u>）</b>——因 <code>K→1</code>、<code>T→e^{βV}</code>，而 <code>W_max</code> 通常多块并列 ⇒ <code>t₁=t₂</code>。<br>
+② <b><code>β_c(jm)=∞ ⟺ 真空块达到 <code>W_max</code></b>（判据）。<br>
+③ 逐 <code>jm</code> 的 <code>β_c</code> 全部落定：<code>jm=1: ∞</code>、<code>2: 5.588786741907</code>、<code>3: ∞</code>、<code>4: (6.5,7)</code>。
+</div>
+
+<h2>1. 目标链（Clay）</h2>
+<table>
+<tr><th>环节</th><th>状态</th><th>说明</th></tr>
+<tr><td>单链 <code>(R)</code>：<code>t₂/t₁ ≤ I₂/I₁</code></td><td class="t">[T]</td><td>化到 <code>I₁I₃&lt;I₂²</code></td></tr>
+<tr><td><b>T1：<code>I₂²&gt;I₁I₃</code>（∀z&gt;0）</b></td><td class="t">[T]</td><td>三条独立证明 + 完整刻画</td></tr>
+<tr><td>单链转移矩阵完整解析</td><td class="t">[T]</td><td><code>W</code> 路径图谱、<code>M_f</code> Bessel 核、<code>K</code> 有界</td></tr>
+<tr><td><b>真实 4D 格点的连续标度</b></td><td class="u">[U]</td><td>唯一主要缺口</td></tr>
+<tr><td>Clay 本身</td><td class="u">[U]</td><td>质量隙 + 连续极限的严格化</td></tr>
+</table>
+
+<h2>2. 环 1–13 状态</h2>
+<table>
+<tr><th>环</th><th>内容</th><th>状态</th></tr>
+<tr><td>1–9</td><td>HS 恒等式 + 正转移矩阵 + <code>(Q)</code> + <code>χ≤1/6</code></td><td class="t">[T]</td></tr>
+<tr><td>10</td><td><code>χ^fixed ≤ 1</code>（缺非 Abel GKS）</td><td class="c">[C]</td></tr>
+<tr><td><b>11</b></td><td><b>指数聚类 <code>(MP)</code></b></td><td><span class="t">[T]</span>（<b>模型无关</b>：<code>|G_c(x)| ≤ ‖O‖²(ρ/t₁)^x</code>，<code>ρ=‖T_⊥‖</code>，允许连续谱；强耦合区无条件）<br><span class="u">[U]</span>（<code>ρ&lt;t₁</code> 即谱隙 = (C2)）</td></tr>
+<tr><td>12</td><td>连续极限</td><td class="u">[U]</td></tr>
+<tr><td>13</td><td>全道谱隙</td><td class="u">[U]</td></tr>
+</table>
+
+<h2>3. 环 11 的完整 `[T]`</h2>
+
+<h3>3.1 谱分解定理（无条件，一切 <code>jm</code>）</h3>
+<div class="box">
+<code>|G_c(x)| ≤ ‖O‖² (t₂/t₁)^x = ‖O‖² e^{-m x}</code>，<code>m = ln(t₁/t₂) ≥ 0</code>，plaquette <code>C ≤ 1</code>
+</div>
+
+<h3>3.2 定理 1：块对角（一切 <code>jm</code>）</h3>
+<div class="box">
+<code>T = M_f K M_f</code> 在 <code>V_G</code> 的连通分支上<b>块对角</b>，<code>σ(T) = ∪_B σ(T|_B)</code>（机器精度 <code>2.7e-15</code> 验证）
+</div>
+
+<h3>3.3 定理 2：块竞争结构（一切 <code>jm</code>）</h3>
+<div class="box">
+<b>两族竞争</b>：真空块（含 <code>K=1</code> 态，小 <code>β</code> 占优）vs <code>W_max</code> 块（大 <code>β</code> 占优）<br>
+<b><code>β_c(jm)=∞ ⟺ 真空块达到 <code>W_max</code></b><br>
+<b><code>m(β) → 0</code> 于 <code>β→∞</code>（一切 <code>jm</code>）</b>
+</div>
+
+<h3>3.4 逐 <code>jm</code> 的 <code>β_c</code>（<code>[T]</code>）</h3>
+<table>
+<tr><th><code>jm</code></th><th><code>W_max</code></th><th>真空块 <code>λ_max(V)</code></th><th><code>β_c</code></th></tr>
+<tr><td>1</td><td>3</td><td>3</td><td class="t">∞（全 β）</td></tr>
+<tr><td>2</td><td>10/3 = 3.3333</td><td>3.1398686083</td><td class="t">5.588786741907</td></tr>
+<tr><td>3</td><td>4.0000000000</td><td>4.0000000000</td><td class="t">∞（全 β）</td></tr>
+<tr><td>4</td><td>4.4278775383</td><td>4.3574874462</td><td class="t">(6.5, 7)</td></tr>
+</table>
+
+<h3>3.5 <code>jm=1</code> 的精确速率（全 <code>β</code>）</h3>
+<div class="box">
+<code>m = (15/8)β_s + 2ln(I₁(β_t)/I₂(β_t)) &gt; 0</code>，<b>∀β_s,β_t&gt;0</b><br>
+<b>第 328 轮已跨会话核对</b>：主对话（<code>session-61acbbbf</code>）撤回其 <code>(9/8)</code> 公式，独立工具验证 <code>ma(β_s=0.5,β_t=2.5)=2.2952190734</code> 与本式逐位一致。
+</div>
+
+<h3>3.6 <code>jm=3</code> 的速率（全 <code>β</code>，恒正）</h3>
+<p><code>t₁/t₂</code>：<code>2.9406, 1.0577, 1.0036, 1.0002, 1.000005</code>（<code>β=2,5,10,20,50</code>）⇒ 恒 <code>&gt;1</code>、<code>→1</code>。</p>
+
+<h2>4. 四模型试金石表</h2>
+<table>
+<tr><th>模型</th><th>链/plaquette</th><th>指数聚类</th><th>判</th></tr>
+<tr><td>自由场</td><td>—</td><td><code>m=0</code>（必须失效）</td><td class="t">✓ 酸测通过</td></tr>
+<tr><td>1-链</td><td>1 / 0</td><td><code>ma</code> 增长</td><td class="t">[T]（错误普适类）</td></tr>
+<tr><td>2-链（单 plaquette）</td><td>2 / 1</td><td>收敛 <code>≈0.340</code></td><td class="t">[T]（错误普适类）</td></tr>
+<tr><td><b>最小 4D 格点</b></td><td>4 / 6</td><td><b>无条件 <code>[T]</code>，速率 <code>m(β)=ln(t₁/t₂)</code></b></td><td class="t">[T]</td></tr>
+</table>
+
+<h2>5. 死路台账（每条一个数）</h2>
+<table>
+<tr><th>项</th><th>数 / 判</th></tr>
+<tr><td>朴素 Perron–Frobenius</td><td><code>jm=2</code>：<code>V_G</code> 负元 528、<code>T</code> 负元 528 ⇒ 不适用</td></tr>
+<tr><td><code>A=T+cI</code> 平移求正</td><td>只抬对角线，非对角负元不变（528）⇒ 无效</td></tr>
+<tr><td>粗界 <code>λ_max(V_B)+(1/β)lnK_B&lt;3</code></td><td><code>β≤4</code> 成立；<code>β≥6</code> 失败（<code>3.153, 3.270</code>）</td></tr>
+<tr><td>按 <code>V</code> 对角选候选块</td><td>错：`jm=4` 的赢家块靠 <code>λ_max(V)</code> 而非对角 ⇒ 改按 <code>λ_max(V)</code> 排序</td></tr>
+<tr><td>各向异性（<code>β_t=2.5</code> 固定）</td><td>40+ 轮，方向错误</td></tr>
+<tr><td><code>jm≥8</code> 全空间</td><td><code>~2700 s</code> ⇒ 超 10 分钟上限</td></tr>
+<tr><td><code>koff</code> 的 <code>maxl</code> bug</td><td><b>已修</b>，两路径 <code>DIFF=0.0</code></td></tr>
+</table>
+
+<h2>6. 限定</h2>
+<ul>
+<li><code>L=(1,1,1,1)</code>（1 站点、4 链、6 plaquette）；无空间方向。</li>
+<li>定理 1、2 对一切 <code>jm</code>；<code>β_c</code> 数值对 <code>jm=1..4</code>。</li>
+<li>观测量：plaquette <code>P_{μν}</code>（<code>‖P‖≤1</code>）。</li>
+<li><b>不涉及 <code>jm→∞</code>。</b></li>
+</ul>
+
+<h2>7. 距离 Clay</h2>
+<div class="box">
+<b>不报百分比</b>（<code>CLAUDE.md</code> §2）。<br><br>
+<b>已证 <span class="t">[T]</span>：</b>
+<ul>
+<li>谱分解定理：<code>|G_c(x)| ≤ ‖O‖²e^{-m(β)x}</code>，<b>无条件</b></li>
+<li>定理 1：块对角（一切 <code>jm</code>）</li>
+<li>定理 2：块竞争 + <code>β_c(jm)</code> 判据 + <code>m(∞)=0</code></li>
+<li><code>β_c</code>：<code>jm=1: ∞</code>、<code>2: 5.588786741907</code>、<code>3: ∞</code>、<code>4: (6.5,7)</code></li>
+</ul>
+<b>未证 <span class="u">[U]</span>：</b>
+<ul>
+<li><code>β_c(jm)</code> 的 <code>jm</code>-依赖（不触碰）</li>
+<li>环 12 连续极限、环 13 全道</li>
+</ul>
+</div>
+
+<h2>8. 下一手</h2>
+<ol>
+<li><b>块类型的闭式</b>：真空块与 <code>W_max</code> 块的 <code>λ_max(V)</code> 显式 ⇒ <code>β_c(jm)</code> 的解析判据</li>
+<li><b><code>jm=5</code></b>：块对角定理已保证结构，验证 <code>β_c</code> 是否再次为 ∞ 或有限</li>
+</ol>
+
+<hr>
+<p style="font-size:.83rem;color:#666">第 330 轮 · 快照 <code>position-r330.html</code> · 上一份 <code>position-r329.html</code></p>
+
+</body>
+</html>
+
+
+
+

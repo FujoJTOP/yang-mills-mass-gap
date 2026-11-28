@@ -24,7 +24,21 @@
 <h1>4D 纯 SU(2) Yang–Mills 质量隙 · 位置图</h1>
 <p><b>第 330 轮</b> · 快照 <code>position-r330.html</code> · 上一份 <code>position-r329.html</code></p>
 
-<div class="new">
+<div class="new" style="border-color:#0a6b2d">
+<b>★★ 第 329–333 轮：指数聚类升级为**模型无关的 `[T]` 定理**（goal-42f7ca09 已收口）</b><br><br>
+<b>(1) 定理 A（模型无关谱分解，允许连续谱）`[T]`</b><br>
+<code>T</code> 自伴、<code>T≥0</code>、<code>t₁=‖T‖</code> 是本征值（本征矢 <code>Ω</code>），<code>P=|Ω⟩⟨Ω|</code>、<code>T_⊥=(1−P)T(1−P)</code>、<code>ρ=‖T_⊥‖</code>：<br>
+<code>|⟨Ω|OT^xO|Ω⟩/t₁^x − |⟨Ω|O|Ω⟩|²| ≤ ‖O‖²(ρ/t₁)^x</code>，plaquette <code>C≤1</code>。<br>
+<b>不依赖有限维 / 紧性；<code>ρ</code> 是谱量。</b><br><br>
+<b>(2) 定理 G/H/I（未截断 4D 纯 SU(2)，任意有限格点）`[T]`</b><br>
+<code>t_j = 2I_{2j+1}(β_t)/β_t → 0</code> ⇒ <code>K</code> 紧 ⇒ <code>T=M_fKM_f</code> 紧；<br>
+<code>K</code> 群基核 <code>= e^{(β_t/2)Σ_l tr(g_l^{-1}g_l')} ≥ e^{−Nβ_t} > 0</code>（特征标展开，验到 <code>1e−15</code>）；<code>M_f</code> 是乘正函数 ⇒ <b>保正性改善</b>；<br>
+⇒ Krein–Rutman：<code>t₁=‖T‖</code> <b>简单</b>本征值，<code>Ω>0</code>；紧 ⇒ 谱离散 ⇒ <b><code>t₂<t₁</code> 严格</b>，一切有限 <code>β_s,β_t>0</code>。<br><br>
+<b>(3) 强耦合区无条件 `[T]`（文献 Dobrushin，<code>β≤0.419</code>）</b><br><br>
+<b>(4) 显式常数 `[T]`：`C≤1`；`m=ln(t₁/ρ)`</b><br>
+Birkhoff–Hopf：<code>Δ(T)=4β_tN</code>、<code>τ=tanh(β_tN)</code> ⇒ <code>m ≥ −ln tanh(β_tN)</code> <b><code>[C]</code></b>（<code>t₂/t₁≤τ</code> 的无穷维步骤未逐字核）。<br><br>
+<b>⚠️ 仍未覆盖（= Clay）：</b><code>inf_L(t₁(L)−t₂(L))>0</code>（<code>L→∞</code> 一致性）与 <code>a→0</code> 连续极限。<b>正性路线的定量版本随 <code>N</code> 结构性 vacuous。</b>
+</div><div class="new">
 <b>第 330 轮：群基 Perron 路线</b><br>
 <code>M_f = e^{β_sV/2}</code> 在群基下是乘以严格正函数 ⇒ <b>保正性改善</b> <code>[T]</code>；<code>K</code> 的核非负（数值，<code>[C]</code>）⇒ <code>t₁=‖T‖</code> <b>是本征值</b>（定理 C，给定 <code>K</code> 核非负）。<br>
 ⚠️ Poisson-混合（完全单调）路线在 <code>β≥2</code> <b>失败</b>。<br><br>
@@ -150,6 +164,7 @@
 
 </body>
 </html>
+
 
 
 
