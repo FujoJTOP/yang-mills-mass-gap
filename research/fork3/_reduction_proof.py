@@ -1,0 +1,31 @@
+import numpy as np, time
+t0=time.time(); print("EST PEAK: 0.02 GB")
+print("=== REDUCTION:  g = 1/S - 1/T ,  S = sum sin^2 x_i ,  T = sum x_i^2")
+print("  substitute u_i = sin^2 x_i in [0,1]  =>  S = sum u_i ,  T = sum h(u_i),  h(u)=arcsin^2(sqrt(u))")
+print()
+u=np.linspace(1e-9,1.0,200001)
+h=np.arcsin(np.sqrt(u))**2
+print("  [1] is h convex?  (check second differences)")
+d2=np.diff(h,2)/np.diff(u)[:-1]**2
+print("      min of h'' estimate = %.6e   (if > 0, convex)"%d2.min())
+print("      h'' estimate at u=0.1/0.5/0.9: %.6f  %.6f  %.6f"%(d2[int(0.1*len(d2))],d2[int(0.5*len(d2))],d2[int(0.9*len(d2))]))
+print()
+print("  => if h is convex, then for fixed S=sum u_i the sum T=sum h(u_i) is MAXIMIZED")
+print("     at the extreme point u=(S,0,0,0)  =>  T_max = h(S) = arcsin^2(sqrt(S))")
+print()
+G=(h-u)/(u*h)
+print("  [2] is G(S) = (h(S)-S)/(S h(S)) increasing on (0,1]?")
+idx=[int(f*len(u)) for f in [0.001,0.01,0.1,0.3,0.5,0.7,0.9,0.999]]
+for i in idx:
+    print("      S=%.4f   G=%.10f"%(u[i],G[i]))
+dG=np.diff(G)
+neg=(dG<0).sum()
+print("      number of decreasing steps: %d out of %d"%(neg,len(dG)))
+print()
+print("  [3] the claimed bound:")
+print("      G(1) = 1 - 4/pi^2 = %.12f"%(1-4/np.pi**2))
+print("      max G over the grid = %.12f"%G.max())
+print("      argmax S = %.10f"%u[np.argmax(G)])
+print()
+print("  => if h is convex AND G increasing, then g <= G(1) = 1-4/pi^2 for ALL x.")
+print("  elapsed %.1fs"%(time.time()-t0))
