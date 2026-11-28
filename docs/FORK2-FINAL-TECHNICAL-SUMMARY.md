@@ -428,3 +428,54 @@ $$a^2c_{\rm art}=\underbrace{a^2}_{{}\to0}+\underbrace{O(a^2\ln^k)}_{{}\to0}+\un
 
 **⇒ `a^2c_{\rm art}\to0$` 在**两种规范化下都成立**；`[C]$` 判定与所有结论**不变**，只是那个常数要改。**
 
+
+---
+
+## ★ 第 63 轮：对分叉 4 引理 L2 的一个**前提缺失**（更正，`[T]$`）
+
+**分叉 4 的 `FORK4-R14-MINIMAL-LEMMA-LIST.md` L2（有效质量夹逼）：**
+
+$$\boxed{\ m\ \le\ \frac{a_k}{k}\ \le\ S:=\sup{\rm supp}\,\nu,\qquad \frac{a_k}{k}\ \Big\downarrow\ m\ }$$
+
+**其中 `a_k:=-\ln\Gamma(k)$`、`\Gamma(k)=\int e^{-ks}d\nu(s)$。**
+
+**⚠️ 这个夹逼**需要** `\|\nu\|=1$`（`\nu` 是**概率**测度）；否则两边都会失效。**
+
+### 本分叉的核验（`[T]$`）
+
+**下界：`\Gamma(k)\le e^{-km}\|\nu\|$ ⇒ `\frac{a_k}{k}\ge m-\frac{\ln\|\nu\|}{k}$` —— 需要 `\|\nu\|\le1$`。**
+
+**上界：`\Gamma(k)\ge e^{-kS}\|\nu\|$ ⇒ `\frac{a_k}{k}\le S-\frac{\ln\|\nu\|}{k}$` —— 需要 `\|\nu\|\ge1$`。**
+
+$$\boxed{\ \textbf{⇒ 两边同时成立 }\iff\ \|\nu\|=1\ }$$
+
+### 具体反例（下界，`\|\nu\|>1$`）
+
+**`d\nu=\delta_0+e^{-(s-1)}ds$ on `[1,\infty)$（`m=0$`、`\|\nu\|=2$`）：**
+
+$$\Gamma(k)=1+\frac{e^{-k}}{1+k}\ \gt\ 1\quad\Longrightarrow\quad \frac{a_k}{k}=-\frac{\ln\Gamma(k)}{k}\ \lt\ 0\ =\ m$$
+
+| `k$` | `1$` | `2$` | `5$` | `10$` |
+|---|---|---|---|---|
+**`a_k/k$`** | **`-0.1688$`** | **`-0.02206$`** | **`-2.245\times10^{-4}$`** | **`-4.13\times10^{-7}$** |
+
+**⇒ 下界**违反**。**
+
+### 数值搜索（`[T]$`）
+
+**4000 个随机**归一化**测度（2–4 个 delta）、`k=1..12$`：**
+
+- **`a_k/k\ge m$` 的违反：`0/4000$` ✓**
+- **单调递减 `\downarrow$` 的违反：`0/4000$` ✓**
+
+**2000 个未归一化（`\|\nu\|$` 到 3）：**
+
+- **`a_k/k\ge m$` 的违反：`1300/2000$` ✗**
+
+### 建议的措辞
+
+$$\boxed{\ \textbf{L2（修正）}:\quad \nu\ \textbf{概率测度}\ \Longrightarrow\ m\ \le\ \frac{a_k}{k}\ \le\ S\quad\textbf{且}\quad \frac{a_k}{k}\Big\downarrow m\ }$$
+
+**在本项目里 `\nu_O([0,\infty))\le\|O\|^2$`，故应**归一化**：对 `\tilde\nu_O:=\nu_O/\|\nu_O\|$` 陈述（或限制到 `\|O\|=1$`）。**
+
+**⇒ 结论（`m=\inf_k a_k/k$` 与 L3 的「有限 `k$` 只给上界」）**不变**，只需补这个前提。**
