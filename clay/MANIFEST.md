@@ -3,13 +3,13 @@
 > **本目录是 `docs/` 中「通往 Clay 证明链」的**只读副本集**（v2.0 起 **54 份**）。**
 > **原件未移动、未修改。** 本目录用于：给出唯一权威的链、避免在 800+ 个文件中迷路、并留下一个可校验的快照。
 >
-> **版本**：`v2.0`（v1.0 = 18:20:07 / v1.1 = 18:22:34）
-> **快照时间**：`2026-11-28 18:40`（v2.0）
-> **文件数**：54（参与哈希；v1.1 时 40）+ 本文件 + 2 个哈希文件
+> **版本**：`v2.1`（v1.0 = 18:20:07 / v1.1 = 18:22:34 / v2.0 = 18:40）
+> **快照时间**：`2026-11-28 18:57`（v2.1）
+> **文件数**：见 §8（v2.1 扩到 71）
 > **聚合哈希**：见 `clay/_AGGREGATE-SHA256.txt`（§8 有记录）
 > 逐文件哈希：`clay/_HASHES.csv`
 >
-> **v2.0 主题**：**UV 侧（`clay/01-uv-gap1/`）大更新** —— 从 9 份扩到 **23 份**（第 55–78 轮 + `S1`/`S2`）。见 §1.0 / §2.0 / §2.0bis。
+> **v2.1 主题**：**UV 侧再扩**（23 → **40 份**，第 75–101 轮）—— 全阶控制被**精确归约到 `(G)`**，`(G)` 的机制解释 `K≈0.101`，但 `(G)`= `[C]` 且其陈述需先钉重整化方案。见 §2.0ter / §2.0quater。
 
 ### 版本历史
 
@@ -18,6 +18,7 @@
 `v1.0` | `18:20:07` | 首次快照（40 文件，聚合 `8e7f5571…`） |
 `v1.1` | `18:22:34` | **上游 8 个文件被分叉更新，已重同步**：`FORK2-CLEAN-STATE`、`FORK2-FINAL-STATE-R67`、`FORK2-FINAL-TECHNICAL-SUMMARY`、`FORK3-CONSOLIDATED-STATE`、`PROOF-C-INFINITY-EXACT`、`REDUCTION-TO-ONE-VARIABLE`、`COMPLETE-DICHOTOMY`、`THEOREM-MODEL-CLASS-CLOSURE`（**后者 16.6 KB → 24.6 KB，新增 §3bis**）；聚合哈希 → `271f6119…`（`INDEX-CANONICAL.md` 追加 §3bis 后） |
 **`v2.0`** | **`18:40`** | **UV 侧大更新**：`clay/01-uv-gap1/` **9 份 → 23 份**（新增 `FORK3-R55`…`R66-71-EXCLUDED` 共 15 份、`S1-FREE-THEORY-EXACT-BOUNDS`、`S2-HUV2-STRICTLY-STRONGER`）；`FORK3-CONSOLIDATED-STATE` 21029→27265 B、`PROOF-C-INFINITY-EXACT` 12800→16215 B、`FORK3-DELIVERABLE-UV-COMPACTNESS` 10164→12857 B；**UV 三条 `[U]`（7.1/7.2/7.3）压成一条（7.1）**；**7.1 失败模式穷举到唯一并被定理 9 排除**；**残余 = 全阶渐近级数控制 `[U]`**；新增自由理论精确界 `[0.7230870555, 1]`、`(H-UV)_2` 禁用令 |
+**`v2.1`** | **`18:57`** | **UV 再扩 23 → 40 份**（第 75–101 轮：`R75`…`R86-GOAL-FINAL`、`R65-CORRECTION-NONTRIVIALITY-NOT-FREE`、`R84-K-VERIFIED-AND-INSTANTON-COMPARISON`、`I3F-TWO-SIDES-BLOCK-TWO-FAILURES`、`SELF-AUDIT-NUMERIC-TABLES`、`INDEX-STALENESS-REGISTRATION`）；**全阶控制精确归约到 `(G)`**：`\|c_n\| ≤ K^n (n!)^σ ⇒ a²c_dyn = O(a²)→0`（ε=4）`[T]` 条件于 (G)；**(G) 的机制解释 `K = e^{-2.2895} = 0.1013 < 1`（`n^n` 配对 ÷ `(16π²)^n` 圈抑制）`[T]` 给定圈因子**；**但 (G) = `[C]`，且 (G) 的陈述需先钉重整化方案（`[U]`，比证 (G) 更基本）**；`(I3f)` 两侧精确挡住「平凡/无隙」`[T]` |
 
 ---
 
@@ -98,6 +99,49 @@ $$\boxed{\ \textbf{全阶渐近级数的一致性控制（Balaban 型）}\qquad\
 
 **⚠️ 诚实引文（分叉3 R66 逐字）：「这是**排除**，不是**证明**：全阶渐近级数的控制仍未做」。**
 **⇒ 所以 `(H-UV)` **仍是 `[U]`** —— 但它已从「泛泛的 UV 稳定性」压成「全阶控制」这一具体项。**
+
+### 2.0ter ★★ `v2.1` 更新：全阶控制已被**精确归约到 `(G)`**，但 `(G)` 是 `[C]`
+
+**分叉3 第 98–101 轮（`R83`–`R86`）把「全阶渐近级数控制」变成了一个**命名清楚的陈述**：**
+
+$$\boxed{\ \textbf{(H-rot) 非微扰部分的} \textbf{精确残余}\ =\ (G):\qquad \exists\sigma\gt0,\ K\lt\infty:\quad |c_n|\ \le\ K^{n}\,(n!)^{\sigma}\ }$$
+
+**并证了它**足够**：**
+
+$$\boxed{\ (G)\ \Longrightarrow\ a^{2}c_{\rm dyn}(a)\ =\ O(a^{2})\ \xrightarrow[a\to0]{}\ 0\qquad(\varepsilon=4)\qquad\textbf{`[T]`（条件于 }(G)\textbf{）}\ }$$
+
+**⚠️ 但 `(G)` 本身的地位（分叉3 `R86` **明确降级**，逐字）：**
+
+| 件 | 判 |
+|---|---|
+**`(G)`：`|c_n|\le K^{n}(n!)^{\sigma}`** | **`[C]`** |
+**`(G)` 的机制解释：`n^{n}` 配对 ÷ `(16\pi^{2})^{n}` 圈抑制 ⇒ `K=e^{-2.2895}=0.1013$`** | **`[T]`（**给定**圈因子）** |
+**圈因子 `(16\pi^{2})^{-n}$ 的严格化（逐图积分界）** | **`[U]`** |
+**S3/S4 = 重整化方案的合法性（BPHZ + RG 一致性）** | **`[U]`** |
+**★★ `(G)` 的**陈述本身**需先钉死重整化方案** | **`[U]` ← 比「证 `(G)`」**更基本**的一步，未做** |
+
+**★★ `R86` §1.1 的关键发现（`[T]`）：naïve power counting 给的是 `(\ln)^{n}$`，不是 `K^{n}$`：**
+
+$$\varphi^{4}\ \textbf{型}\ n\ \textbf{阶图}:\quad c_n\ \lesssim\ \Big(\frac{\ln(1/a)}{16\pi^{2}}\Big)^{n}\qquad(\textbf{leading log})$$
+
+**⇒ `(G)`（`K^{n}$`）**只在 RG 重求和之后**才成立；⇒ `c_n$` 是「在哪个尺度定义的」很关键，而 `R67/R68` 的定义（`p\to0$` 后取系数）**没有指定重整化尺度**。**
+
+$$\boxed{\ \textbf{⇒ 结构性缺口}:\quad (G)\ \textbf{的规范陈述需先钉重整化方案 —— 这是} \textbf{比「证 }(G)\textbf{」更基本} \textbf{的一步}\ }$$
+
+**⇒ `v2.1` 的准确状态：`(H-UV)` 仍 `[U]`，但残余已从「全阶控制（笼统）」变成 `(G)` + 「钉方案」两件**指名**的事。**
+**⇒ 这**不是**「UV 完成」，但它是**从"不知道缺什么"到"缺两件有名的事"**的转变。**
+
+### 2.0quater `(I3f)` 的两侧（`R83`，`[T]`，直接影响 IR 侧）
+
+**`m_{\rm lat}/\sqrt{\sigma_{\rm lat}} = m_{\rm phys}/\sqrt{\sigma_{\rm phys}}$（代数恒等）⇒ 它本来就是**物理比值**。**
+
+| `p$`（`m_{\rm lat}=a^{1-p}$） | `m_{\rm phys}$` | 理论 | `m/\sqrt\sigma$` | `(I3f)$` |
+|---|---|---|---|---|
+`p\gt0$` | `\to\infty$` | **平凡** | `\to\infty$` | **✗ 被 `C'\lt\infty$` 挡住** |
+`p=0$` | `=1$` | **有隙** | `=1/\sqrt{\sigma_{\rm phys}}$` | ✓ |
+`p\lt0$` | `\to0$` | **无隙** | `\to0$` | **✗ 被 `C'\gt0$` 挡住** |
+
+$$\boxed{\ \textbf{⇒ }(I3f)\ \textbf{的 }C'\lt\infty\ \textbf{侧精确挡住「平凡」};\ C'\gt0\ \textbf{侧精确挡住「无隙」}\ }$$
 
 ### 2.0bis 两条辅助结果（`[T]`，`v2.0` 新增）
 
@@ -217,13 +261,13 @@ $$(I3f):\quad \frac{m_{\rm lattice}}{\sqrt{\sigma_{\rm lattice}}}\ \longrightarr
 
 | 检查 | 方法 | 结果（`v2.0`） |
 |---|---|---|
-**① 存在性** | 逐文件 `Test-Path` | **54/54 存在** |
-**② 字节一致** | 逐文件 SHA256（`clay/` vs `docs/`） | **54/54 一致**（快照时刻 `18:40`，0 moving） |
-**③ 聚合哈希** | 排序 `relpath:sha256` 后取 SHA256（排除 `MANIFEST.md` 自身） | **`fb66736a53a4eff59ca8f67b479fdcd897375d190b8058d1d458fe647851ff8c`** |
+**① 存在性** | 逐文件 `Test-Path` | **71/71 存在** |
+**② 字节一致** | 逐文件 SHA256（`clay/` vs `docs/`） | **71/71 一致**（快照时刻 `18:57`，0 moving） |
+**③ 聚合哈希** | 排序 `relpath:sha256` 后取 SHA256（排除 `MANIFEST.md` 自身） | **`7cd64efa59c8cbb300757869c315ee67d53c898b67be177109d7d9e384dfaf10`** |
 **④ 依赖闭合** | 链上 10 个必需源逐个核 | **10/10 在 `clay/` 中** |
 **⑤ 漏项补入** | 从反向引用抽出 | **v1.0 补 4 个**：`FIFTH-MECHANISM-ENUMERATION`、`ESCAPE-CONDITION-EXACT`、`CHAIN-UPDATE-AND-CANDIDATE-CLOSURE`、`FORK4-R5-SHARP-FORM-RHO-T` |
 **⑥ 活文件检测** | 复制过程中逐轮比对 | **v1.0 发现 4 个文件变动、重同步 3 轮至稳定；v1.1 发现 8 个变动、全部重同步** |
-**⑦ `v2.0` UV 扩编** | 第 55–78 轮 + `S1`/`S2` 全部入 `clay/01-uv-gap1/` | **9 → 23 份**；`00-chain` 6 / `01-uv-gap1` 23 / `02-ir-gap2` 4 / `03-model-class` 7 / `04-os-framework` 6 / `05-group-generalization` 5 / `06-fork1-sealed` 2 / 根 4 |
+**⑦ `v2.0` UV 扩编** | 第 55–78 轮 + `S1`/`S2` 全部入 `clay/01-uv-gap1/` | **v2.0: 9 → 23 份；v2.1: 23 → 40 份**；当前 `00-chain` 6 / `01-uv-gap1` **40** / `02-ir-gap2` 4 / `03-model-class` 7 / `04-os-framework` 6 / `05-group-generalization` 5 / `06-fork1-sealed` 2 / 根 4 = **74 文件** |
 
 **⚠️ 未做的检查**：**内容一致性**（54 个文件之间的交叉引用、状态标签是否互相矛盾）—— 这需要逐份读，本快照只做了「字节级 + 依赖闭合」。**建议下一步做。**
 
@@ -259,7 +303,7 @@ lab 记录（486 个 `ROUND*.md`，编号跨 session 冲突） | `docs/` |
 
 ## §11 一句话
 
-**`clay/` 是这条链的**可校验只读快照**：`v2.0` = 54 个文件、聚合哈希 `fb66736a…`、依赖闭合已核、0 moving。**
+**`clay/` 是这条链的**可校验只读快照**：`v2.1` = 71 个文件（+ 本文件 + 2 哈希 = 74）、聚合哈希 `7cd64efa…`、依赖闭合已核、0 moving。**
 
 $$\boxed{\ \textbf{链已闭合成两条 } [U]\ \textbf{输入};\quad \textbf{UV 侧已压成单一残余（全阶控制）};\quad \textbf{其余全 } [T];\quad \textbf{Clay 未证}\ }$$
 
