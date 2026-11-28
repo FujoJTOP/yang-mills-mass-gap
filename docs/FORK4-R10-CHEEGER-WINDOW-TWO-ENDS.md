@@ -49,7 +49,7 @@ $$\Phi=\frac{1}{2n},\qquad Gap=\tfrac12\Big(1-\cos\frac{\pi}{n}\Big)\ \sim\ \fra
 $$\boxed{\ \textbf{路径链}:\ \Phi\ \asymp\ \sqrt{Gap}\quad\left(\frac{\Phi}{\sqrt{2Gap}}\to 2^{-3/2}\pi^{-1}\cdot2^{1/2}=\frac{1}{2\sqrt2}\cdot\frac{2}{\pi}\approx0.2251\right)\ }$$
 
 **⇒ 缩放**正确**：`Gap\sim n^{-2}$`、`\Phi\sim n^{-1}$`、`\Phi^2\sim n^{-2}\sim Gap$` ✓**
-**⇒ Cheeger 界 `\Phi^2/2=0.125n^{-2}$` 与真值 `Gap=0.2474n^{-2}$` **只差一个常数因子 1.98$`。**
+**⇒ Cheeger 界 `\Phi^2/2=0.125n^{-2}$` 与真值 `Gap=\pi^2/(4n^2)=2.4674n^{-2}$` **只差一个常数因子 `2\pi^2=19.739$`。**（第 23 轮更正：原写 `1.98$` 是把 `\pi^2/4=2.4674$` 误算成 `0.2474$` 的笔误。）
 
 ### 2.3 「两团 + 弱边」瓶颈链（`m=2,3$`）
 
@@ -67,7 +67,7 @@ $$\boxed{\ \begin{aligned}
 &\textbf{(iii)}\quad \Phi\simeq Gap/2\ \Longleftrightarrow\ \text{链的慢模式是\textbf{二态隧穿}}
 \end{aligned}\ }$$
 
-**⇒ **R9 的充分条件 `\Phi\gtrsim\sqrt a$` 只在 (ii) 型链上可能；此时 Cheeger 界是**紧到常数因子**的（路径链给出 `1.98$`）。**
+**⇒ **R9 的充分条件 `\Phi\gtrsim\sqrt a$` 只在 (ii) 型链上可能；此时 Cheeger 界是**紧到常数因子**的（路径链给出 `2\pi^2=19.739$`；第 23 轮更正，原写 `1.98$`）。**
 
 $$\boxed{\ \textbf{GAP-2}\ \Longleftarrow\ \text{规范场 Boltzmann 链的慢模式是扩散型，且扩散率}\ \asymp\ a\ }$$
 
@@ -129,3 +129,4 @@ $$\boxed{\ \textbf{GAP-2}\ \Longleftarrow\ [\text{(D1) 慢模式扩散型}]\wedg
 **⇒ 并证明：**二态隧穿型慢模式会让 Cheeger 路线失效**（给出同义反复的 `Gap\ge Gap^2/8$`）—— 与 R7「半经典机制被排除」一致。**
 
 $$\boxed{\ \text{Clay 未证。下一手 = 在小模型上测规范场链的慢模式类型（先声明边界，避免重复）。}\ }$$
+

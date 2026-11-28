@@ -59,7 +59,7 @@ $$\boxed{\ \textbf{⇒ 两条独立路线（分叉2 机制枚举、分叉4 窗�
 **L5** | 幂律界致命 | `m\ge c\beta^{-p}\Rightarrow m_{\rm phys}\to\infty$` |
 **L6** | 指数率必须 `=1/(8b_0)$` | `c_m=2.6917102912$` |
 **L7** | 要求的机制非半经典 | `c_{\rm req}\notin\{0\}\cup\{2n\pi^2/k\}$`（`k=22/3\notin\mathbb Z$`） |
-**L8** | Cheeger 两端都无用 | 下端 `Gap\ge Gap^2/8$`、上端 `Gap\ge Gap/c^2$`（`1.98$`/`315.83$`） |
+**L8** | Cheeger 两端都无用 | 下端 `Gap\ge Gap^2/8$`、上端 `Gap\ge Gap/c^2$`（`19.739$`/`315.83$`） |
 **L9** | `m$`（零源）与 `\sigma$`（静态源）不同扇区 | 无 `\sigma\to m$` 通道 |
 **L10** | 方案无关形式 | `m/\sqrt\sigma\to C'=m_{\rm phys}/\sqrt{\sigma_{\rm phys}}$` |
 
@@ -166,3 +166,4 @@ $$\boxed{\ \textbf{十条 }[T]\textbf{ 引理固定 (I3f) 的形状；六类工�
 **⇒ 缺口清单最终形态：两条 `[U]$`（一 UV、一 IR），**都只能由 RG 型多尺度界给出**（四条独立路线一致）。**
 
 $$\boxed{\ \text{Clay 未证。两条缺口同属 RG 框架，超出本项目当前工具。}\ }$$
+

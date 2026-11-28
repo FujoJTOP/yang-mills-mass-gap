@@ -76,7 +76,7 @@ $$\boxed{\ \textbf{GAP-2}\ \Longleftrightarrow\ \exists m_0\gt0:\quad \inf_{k\ge
 **变分原理** | 方向反 | 只给 `\rho$` 下界（`m$` 上界） | R5 §3 |
 **有限 `k$` 关联子** | 不可能 | `m=\lim_{k\to\infty}a_k/k$`，有限 `k$` 只给上界 | R4 定理 12 |
 **`\chi_L$` 求和规则** | 方向反 | 给 `m$` 上界 `m\le2\chi_{\rm static}/\chi_L$` | R3 |
-**Cheeger / 电导** | 两端无用 | 下端 `Gap\ge Gap^2/8$`、上端 `Gap\ge Gap/c^2$`（`c^2=1.98$`/`315.83$`） | R9–R11 |
+**Cheeger / 电导** | 两端无用 | 下端 `Gap\ge Gap^2/8$`、上端 `Gap\ge Gap/c^2$`（`c^2=19.739$`/`315.83$`） | R9–R11 |
 **弦张力** | 不同扇区 | `\sigma$`=静态源、`m$`=零源 | R12 §1 |
 
 $$\boxed{\ \textbf{六类工具全部定量失效。要求的东西被压到一条}:\quad c_d=\frac{1}{8b_0}\ \textbf{的机制}\ }$$
@@ -126,3 +126,4 @@ $$\boxed{\ m\ \textbf{(零源扇区) 与}\ \sigma\ \textbf{(静态源扇区) 分
 **⇒ 至此，GAP-2 的**形态工作**已完成：五种等价形式、六类工具定量失效、唯一机制的定位。**
 
 $$\boxed{\ \text{Clay 未证。下一手 = 检查 } \Lambda\ \text{的归一化能否从 } T\ \text{的谱独立读出（决定 } C'\ \text{是否可算）。}\ }$$
+

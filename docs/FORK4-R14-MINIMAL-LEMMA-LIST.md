@@ -100,7 +100,7 @@ $$\boxed{\ c_{\rm req}=\frac{6\pi^2}{11N}\ \notin\ \mathcal C\qquad\left(\text{�
 
 ### L8（Cheeger 两端都无用）`[T]$`
 
-$$\boxed{\ \frac{\Phi^2}{2}\le Gap\le2\Phi;\qquad \frac{Gap}{\Phi^2/2}=\begin{cases}\to\infty & (\textbf{二态：}Gap\ge Gap^2/8\ \textbf{太弱})\\ \to c^2 & (\textbf{扩散：}Gap\ge Gap/c^2\ \textbf{恒真};\ c^2=1.98\ \text{或}\ 315.83)\end{cases}}$$
+$$\boxed{\ \frac{\Phi^2}{2}\le Gap\le2\Phi;\qquad \frac{Gap}{\Phi^2/2}=\begin{cases}\to\infty & (\textbf{二态：}Gap\ge Gap^2/8\ \textbf{太弱})\\ \to c^2 & (\textbf{扩散：}Gap\ge Gap/c^2\ \textbf{恒真};\ c^2=19.739\ \text{或}\ 315.83)\end{cases}}$$
 
 **⇒ Cheeger/电导**不是** GAP-2 的独立路线（两端失效）。**
 **依赖**：Jerrum–Sinclair（文献）+ 路径链/环面解析（`research/fork4/_cheeger_window.py`、`_torus_cheeger.py`）。
@@ -208,6 +208,7 @@ $$\boxed{\ \textbf{十条全部不能推出 (I3)};\qquad \textbf{(I3) 有六种 
 **⇒ 本轮把 13 轮的形态工作压缩成**十条可引用引理**，并证明它们**都不足以**给出质量隙 —— 这把 (I3) 精确地隔离成**一条独立的新物理输入**。**
 
 $$\boxed{\ \text{Clay 未证。缺口：}\ [(H\text{-rot})]+[\text{非平凡性}]+[(I3)]\ \text{（R13 定理 20）。}\ }$$
+
 
 
 
