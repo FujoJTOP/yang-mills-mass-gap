@@ -274,11 +274,15 @@ $$\boxed{\ \textbf{谱不塌缩}\iff a\Delta_a\to0\ (\textbf{UV})\ \textbf{且}\
 
 **★ R51 已把它**降级**（变分原理）：取去均值的 plaquette `\psi=(\mathcal O_x-\langle\mathcal O\rangle)\Omega\perp\Omega$`，**
 
-$$\lambda_1\ \ge\ R(a)=\frac{\langle\mathcal O(0)\mathcal O(a)\rangle_a-\langle\mathcal O\rangle^{2}}{\langle\mathcal O^{2}\rangle-\langle\mathcal O\rangle^{2}}\ \longrightarrow\ 1$$
+$$\lambda_1\ \ge\ R(a)=\frac{\langle\mathcal O(0)\mathcal O(a)\rangle_a-\langle\mathcal O\rangle^{2}}{\langle\mathcal O^{2}\rangle-\langle\mathcal O\rangle^{2}}$$
 
-$$\boxed{\ \Longrightarrow\ a_n\Delta_{a_n}\le-\ln R(a_n)\to0\qquad\textbf{`[T]$`（给定短距连续性）}}$$
+**⚠\ufe0f **R53 更正**：`R(a)\to1$` 是**错的**——自由标量全场给 `R(a)\to0.10876$`。**
 
-**→ 第三条 `[U]$` 降为**短距两点函数连续（`C^{0}$`）**；再降为 §6.13 的 `W_{\rm high}/W\to0$`。**
+**✅ 但结论不变：只需 `R(a)\ge c\gt0$`：**
+
+$$\boxed{\ a\Delta_a\ \le\ -\ln R(a)\ \le\ -\ln c\ \lt\ \infty\qquad(自由标量\ c=0.109,\ -\ln c=2.218)}}$$
+
+**→ 第三条 `[U]$` = **`R(a)\ge c\gt0$`**（比 §6.13 的 `W_{\rm high}/W\to0$` 更弱）。**
 
 
 ---
@@ -289,11 +293,13 @@ $$\boxed{\ R(a)=\big\langle e^{-Ea}\big\rangle_{w}=\frac{\sum_{n\ge1}|c_n|^{2}e^
 
 $$\boxed{\ 1-R(a)\ \le\ a^{1/2}+\frac{W_{\rm high}(a)}{W},\qquad W_{\rm high}(a):=\sum_{E_n\gt a^{-1/2}}|c_n|^{2}\ }$$
 
-$$\boxed{\ R(a)\to1\ \Longleftarrow\ \frac{W_{\rm high}(a)}{W}\to0\quad(\textbf{局部算符的高能谱权衰减})\ }$$
+**⚠\ufe0f **R53 撤回**：`W_{\rm high}/W\to0$` 是**错的**——闸点 `a^{-1/2}$` 落在谱的中段（谱上端 `\sim1/a$`），高能权占 `O(1)$`（自由标量 `0.89$`）。**
 
-**→ 第三条 `[U]$` 现为：`W_{\rm high}/W\to0$`——**只涉及} \mathcal O \textbf{ 的 form factor（UV）**，**不涉及低能谱**（那是 IR）。**
+**✅ 正确的第三条 `[U]$`（见 §6.12）：**
 
-**⚠\ufe0f 与 R19 同族但弱得多：R19 要**全阶 Borel**，本文只要谱权的 `o(1)$`。**
+$$\boxed{\ R(a)\ \ge\ c\ \gt\ 0\qquad(\textbf{一致于 } a) }$$
+
+**即：`\mathcal O$` 的谱权不集中在无穷能量上（**不**需要「高能权消失」）。**
 
 ---
 
