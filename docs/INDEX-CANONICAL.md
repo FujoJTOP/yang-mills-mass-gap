@@ -1,0 +1,162 @@
+# 📇 索引：这份语料怎么读（唯一入口）
+
+> **本文件是 814 个 `docs/*.md`（4.2 MB / 55,697 行）的唯一入口。**
+> 机器扫描表：`docs/INDEX-ALL-DOCS.tsv`（814 行）、`docs/INDEX-BY-GOAL.txt`（按 goal 分组）。
+> **⚠️ 规则：任何新轮次开始前，先读本文件 §1–§4；不要直接 `ls docs/`。**
+
+---
+
+## §0 为什么需要这个文件（实测问题）
+
+| 问题 | 数 |
+|---|---|
+**文件总数** | **814 个 `.md`，55,697 行，4.2 MB** |
+**无 `goal-*` 标记** | **621 个（76%）⇒ 无法归属** |
+**含「撤回/RETRACT」** | **145 个** |
+**含「更正/CORRECTION」** | **174 个** |
+**`ROUND*.md`** | **486 个** |
+**`ROUND` 编号跨 session 冲突** | **是（例：`ROUND343` 有两个不同文件）** |
+
+**⇒ 语料已到「不可按文件名导航」的规模。本文件给出**唯一权威路径**。**
+
+---
+
+## §1 当前真相（三行，无需读别的）
+
+$$\boxed{\ \textbf{Clay}(G)\ \Longleftarrow\ \underbrace{(H\text{-UV})}_{\text{UV},\ [U]}\ \wedge\ \underbrace{(I3f)}_{\text{IR},\ [U]}\qquad\forall G\ }$$
+
+- **(H-UV)**: `sup_a|c_art(a)| < ∞`（等价：`(H-rot)` 的非微扰部分）
+- **(I3f)**: `m_lattice/√σ_lattice → C'(G) ∈ (0,∞)`
+- **九步装配全 `[T]`；两输入皆 `[U]`。Clay 未证。**
+
+---
+
+## §2 按主题的**权威文件**表
+
+### 2.1 链与框架（读这三份就够）
+
+| 主题 | **权威文件** | 状态 |
+|---|---|---|
+两输入条件定理、九步装配 | **`FORK2-CLEAN-STATE.md`**（分叉2 第 67 轮） | `[T]` |
+链的整合、三缺口独立性 | `INTEGRATED-CHAIN-THREE-GAPS.md` | `[T]` |
+隙⟺聚类的严格归约（定理 A + B′） | **`NOTE-gap-clustering-reduction.md`** | `[T]` |
+分叉2 全量技术总结 | `FORK2-FINAL-TECHNICAL-SUMMARY.md`（53 轮） | 参考 |
+
+### 2.2 GAP-1（UV，分叉3）
+
+| 内容 | **权威文件** |
+|---|---|
+**`C_∞ = 1/4 − 1/π²` 完整证明** | **`PROOF-C-INFINITY-EXACT.md`**（分叉2 第 89 轮）**★ 另见 `FORK3-R45-THEOREM-COMPLETE.md`（独立第二证明）** |
+GAP-1 分解（定理 A/B + `(H-UV)`） | `FORK3-CONSOLIDATED-STATE.md` |
+UV 交付物 | `FORK3-DELIVERABLE-UV-COMPACTNESS.md` |
+
+### 2.3 GAP-2（IR，分叉4）
+
+| 内容 | **权威文件** |
+|---|---|
+**(I3f) 的 14 条 `[T]` 引理 + 六等价形式** | **`FORK4-R19-FINAL-CONSOLIDATED-STATE.md`** |
+最小引理清单 | `FORK4-R14-MINIMAL-LEMMA-LIST.md` |
+`C_∞` 与 `(I3f)` 无关的裁定 | `FORK4-R44-ALIGN-WITH-CINF.md` |
+
+### 2.4 `G`-推广（任意紧单群，主对话）
+
+| 内容 | **权威文件** |
+|---|---|
+**`W_max(jm)` / `V_G` 顶部谱权威表（`eigsh`）** | **`ROUND343-AUTHORITATIVE-VG-TOP-TABLE.md`** |
+Bogomolny/`ρ(G)` 与 `c_d(G)` 推广 | `ROUND345-GENERALIZATION-Bogomolny.md` |
+`E₈` 唯一性 + 链的群均匀性 | `ROUND346-GENERALIZATION-E8-UNIQUE.md` |
+`b₁/(2b₀²)=51/121` + 9 环节审计 | `ROUND347-GENERALIZATION-AUDIT-BETA-AND-E8-CORRECTION.md` |
+`(H2)` 推广 `s_n=n²−1` + 收口 | `ROUND348-GENERALIZATION-CLOSURE.md` |
+
+### 2.5 分叉1（**已封存**）
+
+| 内容 | **权威文件** |
+|---|---|
+**封存的修正后答案** | **`FORK1-CORRECTED-ARCHIVE-v1.md`** ⛔ 不得编辑 |
+检查报告（4 处问题） | `CHECK-FORK1-WORK.md` |
+
+**⚠️ 引用分叉1 时：只引 `FORK1-CORRECTED-ARCHIVE-v1.md` §1 的 `[T]` 部分；其 `ROUND339`–`ROUND361` 的 `m_phys` 方向结论**一律不得引用**。**
+
+### 2.6 数值/工具层
+
+| 内容 | 文件 |
+|---|---|
+`S₄`-降维工具（`striv`/`dump`） | `tools/ymstriv/README.md` |
+导出/`eigsh` 脚本 | `research/unconditional/w7/_eigsh_fromdump.py`、`_eigsh_big.py`、`_degcheck.py` |
+
+---
+
+## §3 ⚠️ 撤回台账（**必读**——这些结论已死，不得引用）
+
+| # | 已撤回的结论 | 撤回依据 | 日期 |
+|---|---|---|---|
+`1$` | `jm=1$` 精确式 `ma=(9/8)\beta_s-\ln u$` | `ROUND326-CORRECTION-jm1-formula.md`、`ROUND327`（结构上不可能：`K=t_1$` 被 `\Sigma m=0$` 禁） | 11-28 |
+`2$` | `V_G$` 顶部简并度 `d=1$` | `ROUND343-AUTHORITATIVE-VG-TOP-TABLE.md`（`eigsh$`：实为 `d=2$`） | 11-28 |
+`3$` | `\lambda_1 = 4.795870 / 5.018744 / \ldots$` | 同上（正确：`4.8000000000 / 5.0311184047 / \ldots$`） | 11-28 |
+`4$` | `ROUND324$` 的 gap「欠收敛、应为 `0.6$`」 | `ROUND341-SELF-CORRECTION-lambda1.md`（`ROUND324$` 的 `\approx0.06$` 本来是对的） | 11-28 |
+`5$` | 「`E_8$` 存在非 RG 的 `(I3f)$` 候选路线」 | `ROUND347`（那是**过滤器**失效，不是物理新路） | 11-28 |
+`6$` | 「`c_{\rm req}\notin\mathcal C$」字面命题 | `ROUND345`（见证 `n=3,k=11h^\vee$`）；真实障碍是 `\rho<1$` | 11-28 |
+`7$` | `b_1/(2b_0^2) = 4.485$` | 正确 `51/121 = 0.4214876033$`（`ROUND347$` 精确算） | 11-28 |
+`8$` | `c_{\rm art}^{(0)} = +1$` | `FORK3-R22$`（正确 `-1/12$`） | 11-28 |
+`9$` | 分叉1 的 `m_{\rm phys}\to0$` **与** `m_{\rm phys}\to\infty$` | `FORK1-CORRECTED-ARCHIVE-v1.md`（**两条都不成立**，方向 `[U]$`） | 11-28 |
+`10$` | `FORK3-R40$`「完整 `[T]$」 | `FORK3-R43$` 撤回，`FORK3-R45$` 重新闭合（`\arcsin$` 凸性） | 11-28 |
+`11$` | 「MK 能关 GAP-2」 | `ROUND340-RemainingChannel-ExactForm.md`（MK 保持 `V$` ⇒ `\Delta$` 不变） | 11-28 |
+`12$` | 「20+ 轮以来的各向同性数据 = 连续极限证据」 | `ROUND341-CORRECTION-CONTINUUM-TRAJECTORY.md`（正确连续轨迹**不是**各向同性线） | 11-28 |
+
+---
+
+## §4 ⚠️ `ROUND` 编号冲突（**致命，必读**）
+
+**486 个 `ROUND*.md` 来自**多个 session**，全部沿用 `ROUND` 前缀且编号**互不协调**。已确认重复：`ROUND31–44` 中多个编号各有 2 个文件。**
+
+**典型：**
+- **`ROUND343-AUTHORITATIVE-VG-TOP-TABLE.md`** ← 主对话（`V_G` 谱）
+- **`ROUND343-PHYS-MASS-VANISHES.md`** ← 分叉1（`goal-a3fca033`）
+
+**⇒ `ROUND` 编号**不能**用作时间或身份标识。**
+**⇒ 引用时必须**连文件名全称**，不能只写「第 N 轮」。**
+
+**唯一可靠的归属方式：**
+1. **文件内的 `goal-XXXXXXXX` 标记**（但 76% 没有）；
+2. **`FORK-COORDINATION.md` 的追加记录**（有 goal 归属）；
+3. **文件 mtime**（`docs/INDEX-ALL-DOCS.tsv` 有）。
+
+---
+
+## §5 新读者路径（按此顺序，约 1 小时）
+
+1. **`FORK2-CLEAN-STATE.md` §1**（链是什么，5 分钟）
+2. **`NOTE-gap-clustering-reduction.md` §2–§4**（为什么隙 = 聚类，20 分钟）
+3. **`FORK4-R14-MINIMAL-LEMMA-LIST.md`**（IR 侧的 14 条引理，15 分钟）
+4. **`FORK3-CONSOLIDATED-STATE.md` §1–§2**（UV 侧的定理 A/B，15 分钟）
+5. **`PROOF-C-INFINITY-EXACT.md`**（一个完整可读的精确证明，例子，10 分钟）
+6. **本文件 §3 撤回台账**（避免踩错，5 分钟）
+
+**⇒ 之后按需进各 fork 的 `*CONSOLIDATED*`。**
+
+---
+
+## §6 文件状态约定（**新建文件必须遵守**）
+
+**每个新 `docs/*.md` 的开头必须有：**
+
+```markdown
+> goal `<goal-id>` · 第 N 轮 · 日期
+> 状态: [T] / [C] / [U] · 前置: <依赖的文件>
+> 若本文件推翻了某结论，必须写: **撤回** `<文件名>` 的 `<结论>`，依据 §X
+```
+
+**⇒ 这条是为了让**下一个读者**不必重读 55,697 行。**
+
+**（已有 76% 的文件不满足——这是历史欠账，不强制回填，但**新文件**必须遵守。）**
+
+---
+
+## §7 本文件的维护
+
+| 触发 | 动作 |
+|---|---|
+**任一 `[T]`↔`[U]` 等级变化** | 更新 §2 权威表 |
+**任一结论被撤回** | 追加到 §3 |
+**新的 goal 或分叉** | 更新 §2 分组 |
+**`docs/*.md` 增加 >20 个** | 重跑 `research/unconditional/w7/_build_index.py` 刷新 TSV |

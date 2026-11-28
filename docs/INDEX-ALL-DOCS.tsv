@@ -1,0 +1,815 @@
+file	date	goal	retract	correction	lines	title
+ANALYSIS-B-is-empty.md	2026-11-28 00:01				58	第 367 轮：(B) 的候选形式分析 —— 为什么它是空的
+ANSWER-can-clay-be-proved.md	2026-11-27 22:09				120	能不能不造机器就证 Clay
+ARCHIVE-r214.md	2026-11-25 20:33		Y		218	归档 · 第 214 轮（会话暂停点）
+ARCHIVE-r214b.md	2026-11-25 20:33		Y		218	归档 · 第 214 轮（会话暂停点）
+ASSESSMENT-round-361.md	2026-11-27 23:49				62	第 361 轮：全局评估 —— 单链成果与格点目标之间的确切距离
+ATTACK-s-verdict.md	2026-11-27 22:47			Y	102	直攻 `s` 的裁定（第 318 轮）
+AUDIT-301-tp-contradiction.md	2026-11-27 21:47		Y		143	审计（第 301 轮）：`(TP)` 与数据矛盾
+AUDIT-MODEL-CLASS-THEOREM.md	2026-11-28 17:33	goal-7ad12799		Y	69	模型类定理的**系统审计**（第 52 轮）
+AUDIT-machine-perfect.md	2026-11-27 22:34				112	机器的运转审核（第 314 轮）
+BETA-ASYMPTOTICS-OF-T.md	2026-11-28 17:16	goal-7ad12799		Y	147	`T(\beta)=e^{\beta V/2}Ke^{\beta V/2}$` 的 `\beta$`-渐近：**非退化 ⇒ `m\propto\beta$`；退化 ⇒ `m=O(1
+BIGSTEP-308-one-lemma.md	2026-11-27 22:17		Y		179	大步推进（第 308 轮）：整条链压到一条引理，核心常数 `m_eq=2.733` 稳定到 `0.1%`
+BOGOMOLNY-CLOSES-TUNNELING.md	2026-11-28 17:18	goal-7ad12799			112	★ Bogomolny 判据：所需隧穿作用量**低于下界** ⇒ 隧穿机制结构性不可得
+BRIEF-FOR-MODEL.md	2026-11-23 23:27			Y	67	简报：4D 纯 SU(N) Yang–Mills 质量间隙 —— 真正的墙在哪，新想法必须做什么
+C1-OS-CLOSURE.md	2026-11-28 17:21	goal-7ad12799		Y	162	(C1)：OS 公理在连续极限下的**封闭性**（`[T]$` 前三条 + 精确定位第四条）
+C1C2-CHAIN.md	2026-11-28 16:44			Y	260	(C1)+(C2) 的精确化与链（第 324 轮）
+C1C2-STATUS-R19.md	2026-11-28 17:21	goal-7ad12799	Y	Y	158	(C1)+(C2) 状态盘点（第 19 轮，goal `goal-7ad12799`）
+C2-BRIDGE-TO-CONTINUUM.md	2026-11-28 16:48	goal-7ad12799			122	(C2) 的**最后一块桥**：`m_{\rm lattice}\ge m_0a$` ⇒ 连续极限的隙 `\ge m_0$`
+C2-COEFFICIENT-VERIFIED.md	2026-11-28 16:53	goal-7ad12799			105	第 13 轮预测的**精确验证** + 一处公式修正：`m(\beta)\to c/\beta$`，`c=(\sigma_2-\sigma_1)/2$
+C2-ISING-ORDERED-SCALING.md	2026-11-28 16:49	goal-7ad12799			118	(C2) 标度要求的**精确验证**：2D Ising 有序相 `m_{\rm lattice}=4\varepsilon+O(\varepsilon^2)`（`\nu=1$`）
+C2-SCALING-THETA-A.md	2026-11-28 16:47	goal-7ad12799			97	(C2) 的正确标度形式 + 一个**可解模型上的严格验证**（2D Ising 临界点）
+CHAIN-INVENTORY.md	2026-11-28 11:42		Y	Y	143	证明链台账：只登记「在链上」的机器 / 物种 / 工具
+CHAIN-UPDATE-AND-CANDIDATE-CLOSURE.md	2026-11-28 17:30	goal-7ad12799			92	整合链更新（吸收分叉 3 R12 的减弱）+ 一个**候选论证**
+CHARACTER-EXPANSION-VERIFIED.md	2026-11-28 16:54	goal-7ad12799			116	独立验证分叉 1 的 SU(2) 特征标展开 —— 一处**归一化修正**（正性结论不受影响）
+CHECK-FORK1-WORK.md	2026-11-28 18:00	goal-2ab39519		Y	182	分叉1 工作检查报告（主对话 `session-61acbbbf`，按用户指令）
+CLAY-CHAIN-MAP.md	2026-11-27 22:57				134	Clay 链：完整地图与逐环裁决（第 322 轮）
+CLGF-PROPOSAL.md	2026-11-27 21:00		Y		4228	SU(2) 弱耦合区块平均的**复源倾斜稳定性**猜想（TS）
+CLOSING-311-390.md	2026-11-28 00:28		Y		118	收口件：本轮次（第 311–390 轮）的最终状态
+CODIMENSION-OF-ESCAPE.md	2026-11-28 17:13	goal-7ad12799			100	逃生通道的**余维数**结构：`\Delta=0$` 是余维 3 ⇒ RG 轨迹**一般撞不上**
+COMPLETE-DICHOTOMY.md	2026-11-28 17:09	goal-7ad12799		Y	123	★ 完整二分定理：`T(\beta)=e^{\beta V/2}K(\beta)e^{\beta V/2}$（`V$` 不流动）**在有限体积内**给不出 (C2)\n\n> **
+COMPLETE-WINDOW-THEOREM.md	2026-11-28 17:19	goal-7ad12799			113	★ 完整窗口定理：指数 `c_d` 的**四分法**，所需值 `1/(8b_0)$` 落在**无人区**
+CONDITIONAL-THEOREM-FINAL.md	2026-11-28 18:12	goal-7ad12799			163	条件定理：四维纯 SU(2) Yang–Mills 的 (C1)+(C2) 归约到**两条非微扰输入**
+CONGRUENCE-BOUND-AND-OBSTRUCTION.md	2026-11-28 16:55	goal-7ad12799			121	一条新的 `[T]$` 谱界：`m\ge m_K-\beta\ \mathrm{range}(V)$`，以及它**精确指出的障碍**
+CONJECTURES-YUXUAN.md	2026-11-28 11:52				93	Yuxuan 猜想（登记时点：第 366 轮）
+CONVENTIONS.md	2026-11-27 16:23				82	约定冻结表（项目内一次性生效）
+CORRECTION-C2-DIMENSIONS.md	2026-11-28 16:43	goal-7ad12799	Y		140	★★ 重大修正：`(C2)` 的正确形式是 `m_{\rm lattice}\ge m_0\cdot a$`，不是 `m_{\rm lattice}\ge m_0$`
+CORRECTION-PI-V-SQUARED.md	2026-11-28 16:42	goal-7ad12799	Y		126	★ 撤回与修正：`P` 的**正确可逆权重是 `\pi=v^2$`**，不是 `v$`
+CORRECTION-RANGE-V-ARTIFACT.md	2026-11-28 17:02	goal-7ad12799	Y	Y	113	★ 更正（第 15–16 轮）：`range(V)=O(1/\beta^2)` **不是**理论的真要求 —— 它是 congruence 界的损失伪影
+CORRECTION-WINDOW-IS-RESTATEMENT.md	2026-11-28 17:20	goal-7ad12799		Y	132	★ 自我更正：第 36 轮的「窗口定理」是 (C2) 的**重述**，不是独立约束
+CORRECTION-chiJ-norm-gap.md	2026-11-28 00:11		Y	Y	63	第 378 轮：更正 —— 第 377 轮那步 `‖χ_J‖≤1` 是错的，单链定理要降级
+CORRECTION-ginibre-not-available.md	2026-11-27 22:37		Y	Y	113	第 315 轮：核 Ginibre —— 一处必须更正，以及不依赖它的那部分
+CORRECTION-level-repulsion-restored.md	2026-11-28 00:40		Y	Y	71	第 10 轮：**更正第 384 轮** —— 二阶项其实是对的，而且是干净的能级排斥
+CORRECTION-level-repulsion-wrong.md	2026-11-28 00:18		Y	Y	47	第 384 轮：二阶能级排斥的故事**不成立** —— 机制未找到
+CORRECTION-pairing-sign.md	2026-11-28 00:47		Y		69	第 20 轮：配对论证的**符号算错了** —— 修正后的结构，以及为什么它不给结论
+CORRECTION-positive-chars-are-M.md	2026-11-27 23:23			Y	47	更正：正特征标系数是 `[M]` 不是 `[T]`（闭式未得）
+CORRECTION-rK-is-lower-bound.md	2026-11-28 00:38		Y	Y	76	第 7 轮：**更正** —— 第 6 轮的 `K=2$` 闭式算的是 `r_2$`，它**不是** `r$` 的上界
+CROSS-REGISTRATION-R50.md	2026-11-28 17:31	goal-7ad12799			102	交叉登记：分叉 4 的结构判据 + 分叉 3 的单圈支持
+CROSSCHECK-FORK4-WINDOW.md	2026-11-28 17:22	goal-7ad12799			98	交叉核对：分叉 4 的 GAP-2 窗口 ⟺ 我的模型类可达集（**自洽**）
+DATA-su2-wilson-b2.5.md	2026-11-27 21:22				513	数据包：4D SU(2) Wilson，beta=2.5，L=6/8/10/12
+DISTANCE-to-usable.md	2026-11-27 21:32				105	距离「机器能用」还有多远
+DOES-v2-affect-clay.md	2026-11-27 22:53				64	这一条不影响 Clay 证明——因为 Clay 证明不在这条的下游
+ERGODICITY-COEFFICIENT-GAP.md	2026-11-28 16:38	goal-7ad12799			215	谱隙的**遍历系数**工具：可证的不等式 + 2×2 精确恒等式
+ERRATA-35-observable-mismatch.md	2026-11-27 21:55		Y	Y	115	勘误 35：`(TP)` 与数据的「矛盾」是**观测量不匹配**——审计 301 的结论撤回
+ESCAPE-CONDITION-EXACT.md	2026-11-28 17:09	goal-7ad12799		Y	123	二分的推广 + **逃生条件的精确形式**：`\Delta_{\rm eff}(\beta)=\Theta(e^{-c\beta}/\beta)$\n\n> **⚠️ 第 27 轮
+EXPONENTIAL-CLUSTERING.md	2026-11-28 16:45		Y		237	质量隙的**指数形式**：转移矩阵谱分解的**直接**证明
+FIFTH-MECHANISM-ENUMERATION.md	2026-11-28 17:15	goal-7ad12799			148	第五机制的系统枚举：为什么「`\Delta\sim a$」在 `M_fKM_f$` 框架内**结构上不可得**
+FINAL-GAP-adjudication.md	2026-11-27 22:40				87	缺口的最终裁定（第 316 轮）：它能补到什么程度
+FINAL-LEDGER-311-385.md	2026-11-28 00:19		Y		114	最终台账（第 311–385 轮）
+FINAL-STATE.md	2026-11-28 12:00		Y	Y	1376	最终交接件（第 235 轮）
+FINAL-positive-character-coefficients.md	2026-11-27 23:23			Y	59	定稿：`V^{1/2}` 的正特征标系数（`[T]`，含精确闭式）
+FINDING-01-AIM-DIRECTION.md	2026-11-25 23:48				134	FINDING-01 · 瞄准点两侧都错：`G″` 是上界，`(Q)` 比 Clay 更强
+FINDING-02-TWO-HALVES.md	2026-11-25 23:55		Y		144	FINDING-02 · 正确的拆法是两半：窗口地板 → Clay，`(NEW)` 只负责把箭头升级成等价
+FORK-COORDINATION.md	2026-11-28 18:16	goal-2ab39519	Y	Y	1810	分叉间协作边界（fork coordination）
+FORK1-CORRECTED-ARCHIVE-v1.md	2026-11-28 18:02	goal-2ab39519	Y		211	📦 分叉1 修正后答案 —— **封存件**
+FORK2-CLEAN-STATE.md	2026-11-28 17:55	goal-7ad12799	Y	Y	412	分叉 2 · 当前状态（干净版，第 67 轮）
+FORK2-FINAL-STATE-R67.md	2026-11-28 18:11	goal-7ad12799	Y	Y	519	分叉 2 · 最终状态（第 83 轮定稿）
+FORK2-FINAL-TECHNICAL-SUMMARY.md	2026-11-28 17:45	goal-7ad12799	Y	Y	542	分叉 2 技术总结（53 轮）：框架、等价形式、模型类终结、三缺口
+FORK3-CONSOLIDATED-STATE.md	2026-11-28 18:15	goal-d3cebe0c	Y	Y	347	分叉3 · **最终状态固化**（第 13 轮末）：GAP-1 的完整链 + 逐条 `[T]/[U]$` + 全部数字的单一复算
+FORK3-DELIVERABLE-UV-COMPACTNESS.md	2026-11-28 18:01	goal-d3cebe0c		Y	178	分叉3 · 交付件 1：**UV 紧性定理（有限步版）+ 精确降级说明**
+FORK3-FINAL-SUMMARY.md	2026-11-28 18:16	goal-d3cebe0c	Y	Y	129	分叉3 · **最终总结**（第 50 轮）：GAP-1 的全部 `[T]$` 结果 + 精确缺口
+FORK3-R1-GAP1-REDUCTION.md	2026-11-28 17:11	goal-d3cebe0c		Y	263	分叉3 · 第 1 轮：**GAP-1 的精确归约** —— `(H-conv)` 的**大头是自由的**，真内容只剩「旋转不变性」一条
+FORK3-R10-ITERATION-BOUND.md	2026-11-28 17:26	goal-d3cebe0c		Y	147	分叉3 · 第 10 轮：**(H-1) 的迭代界收敛** —— `\sup_a\lvert c_{\rm art}\rvert\le\frac1{12}e^{\kappa S}$
+FORK3-R11-EXACT-KAPPA.md	2026-11-28 17:27	goal-d3cebe0c		Y	124	分叉3 · 第 11 轮：**(H-1a) 的壳积分算出精确值** —— `\kappa=\frac{\ln 2}{8\pi^{2}}=0.0087788$`，界 `\sup\lv
+FORK3-R12-CORRECTION-WEAKER-CONDITION.md	2026-11-28 17:29	goal-d3cebe0c	Y	Y	163	分叉3 · 第 12 轮：**★ 更正 R10 + 大幅强化** —— `(H-rot)$` 的真条件是 `a^{2}c_{\rm art}(a)\to0$`，不是 `\sup\l
+FORK3-R13-INTERACTING-1LOOP-ARTIFACT.md	2026-11-28 17:30	goal-d3cebe0c	Y	Y	133	分叉3 · 第 13 轮：**交互模型的单圈 artifact 系数被算出** —— `c_4=4.42\times10^{-5}$`（有限、`O(10^{-5})$`）
+FORK3-R14-VERTEX-STRUCTURE.md	2026-11-28 17:32	goal-d3cebe0c		Y	95	分叉3 · 第 14 轮：**单圈 artifact 的顶点结构** —— 只有 setting-sun 产生它；U(1) Wilson 的单圈 artifact **为零**
+FORK3-R15-CANDIDATE-JUDGMENT.md	2026-11-28 17:34	goal-d3cebe0c		Y	105	分叉3 · 第 15 轮：**对分叉2「可能闭合 GAP-1 的候选论证」的判定**
+FORK3-R16-CORRECTION-RENORMALON.md	2026-11-28 17:35	goal-d3cebe0c	Y	Y	117	分叉3 · 第 16 轮：**更正 R15 的过度悲观** —— renormalon 歧义是 `O(a^{2})$`，不是 `O(1)$`
+FORK3-R18-PRECISE-REMAINING-LEMMAS.md	2026-11-28 17:36	goal-d3cebe0c		Y	107	分叉3 · 第 18 轮：**剩余两条 `[U]$` 的精确形式 + 逐项无害性判据**
+FORK3-R19-ASYMPTOTIC-SERIES.md	2026-11-28 17:38	goal-d3cebe0c		Y	103	分叉3 · 第 19 轮：**`a^{2}\ln^{k}$` 只在**固定** `k$` 时趋零** —— 渐近级数必须**最优截断/ Borel**，不能逐项
+FORK3-R2-OS1-INDEPENDENCE.md	2026-11-28 17:13	goal-d3cebe0c		Y	155	分叉3 · 第 2 轮：**OS1 在公理体系里是独立的** —— R1 的归约是**紧的**，`(H-rot)` 不能从公理推出
+FORK3-R20-CORRECTION-R13.md	2026-11-28 17:39	goal-d3cebe0c	Y	Y	123	分叉3 · 第 20 轮：**更正 R13** —— `φ^{4}$` bubble 的 `c_4$` **强烈依赖 `m$`**，不是 `c_{\rm art}$` 的类比
+FORK3-R21-RESTORE-R13.md	2026-11-28 17:40	goal-d3cebe0c	Y	Y	110	分叉3 · 第 21 轮：**再更正 —— R20 的撤回过强；R13 的 `c_4$` **是**正确对象**
+FORK3-R22-CORRECTION-CART-TREE-VALUE.md	2026-11-28 17:40	goal-d3cebe0c	Y	Y	121	分叉3 · 第 22 轮：**★ 更正：`c_{\rm art}^{(0)}=+1$（不是 `-\tfrac1{12}）**$ —— 定义与数值差了因子 `-12$`
+FORK3-R24-KINEMATIC-VS-DYNAMICAL.md	2026-11-28 17:42	goal-d3cebe0c	Y	Y	143	分叉3 · 第 24 轮：**★ 概念澄清 —— R7 的 `c_{\rm art}$` 是**运动学恒等式**（`\equiv1$`），真内容是**动力学系数** `c_{\rm
+FORK3-R25-CDYN-VERIFIED-PHI4.md	2026-11-28 17:43	goal-d3cebe0c		Y	117	分叉3 · 第 25 轮：**★ `c_{\rm dyn}$` 框架在 `\varphi^{4}$` 上被**精确验证** —— `\Delta c_{\rm dyn}=-2\la
+FORK3-R26-C4-SCALING.md	2026-11-28 17:44	goal-d3cebe0c		Y	100	分叉3 · 第 26 轮：**单圈动力学修正的 `a$`-标度是 `a^{4}$`** ⇒ `a^{2}\Delta c_{\rm dyn}=O(a^{6})\to0$`
+FORK3-R27-METHOD-NOTE-VERTEX.md	2026-11-28 17:48	goal-d3cebe0c		Y	109	分叉3 · 第 27 轮：**方法注记** —— 三次顶点的数值提取遇到**符号翻转简并**（未取得 SU(2) 数值确认）
+FORK3-R28-CUBIC-VERTEX-CONFIRMED.md	2026-11-28 17:49	goal-d3cebe0c		Y	93	分叉3 · 第 28 轮：**★ R14 的三次顶点论断被数值确认** —— 随机场下 SU(2) `a_3\ne0$`、阿贝尔嵌入 `a_3\approx0$`
+FORK3-R29-VERTEX-MULTISEED.md	2026-11-28 17:49	goal-d3cebe0c		Y	88	分叉3 · 第 29 轮：**三次顶点在 10 个随机配置上的稳定性** —— SU(2) `O(10^{-2})$`、阿贝尔 `O(10^{-6})$`，尺度分离 `680\ti
+FORK3-R3-ARTIFACT-OPERATOR.md	2026-11-28 17:14	goal-d3cebe0c			170	分叉3 · 第 3 轮：**artifact 算符被显式算出来了** —— `-(a^2/12)\sum_\mu p_\mu^4$`，`\theta=2$`，且**正是 R2 反例
+FORK3-R30-C4-SCALING-CONFIRMED.md	2026-11-28 17:51	goal-d3cebe0c		Y	106	分叉3 · 第 30 轮：**★ `c_4(a)=O(a^{4})$` 被数值确认** —— 一致分辨率下 `p=4.0241$`（量纲预测 4）
+FORK3-R31-CDYNAMIC-LAMBDA2-UNIVERSAL.md	2026-11-28 17:52	goal-d3cebe0c		Y	90	分叉3 · 第 31 轮：**`\Delta c_{\rm dyn}\propto\lambda^{2}$` 的普适性** —— 四个 `m$` 上比值 `\Delta(2\lam
+FORK3-R32-RETRACT-SIGN-FLIP.md	2026-11-28 17:53	goal-d3cebe0c	Y	Y	99	分叉3 · 第 32 轮：**R31 的「符号翻转」被撤回** —— `\Delta c_{\rm dyn}=-2\lambda^{2}c_4$` 在**每个网格上精确成立**，`
+FORK3-R33-WINDOW-ROBUSTNESS.md	2026-11-28 17:54	goal-d3cebe0c		Y	79	分叉3 · 第 33 轮：**`c_4(a)$` 的标度指数对动量窗口的稳健性** —— `p\in[3.75,4.48]$`，量纲预测 4 在中间；所有窗口都给 `2+p\gt0
+FORK3-R34-MATCHED-PAIR-REJECTED.md	2026-11-28 17:55	goal-d3cebe0c		Y	100	分叉3 · 第 34 轮：**方法否决** —— 「同 `p^{2}$`、异 `\sum p^{4}$` 的匹配对」**不能**用来提取 `c_4$
+FORK3-R35-THM14-CONSTANT.md	2026-11-28 18:16	goal-d3cebe0c	Y	Y	99	分叉3 · 第 35 轮：**Theorem 14 的常数被外推到 9 位** —— `C_\infty=0.142857756$`，比严格界 `\pi^{2}/12$` 小 **
+FORK3-R36-THM14-CLOSED-FORM.md	2026-11-28 18:16	goal-d3cebe0c	Y	Y	119	分叉3 · 第 36 轮：**★ Theorem 14 的常数有闭形式** —— `C_\infty=\frac14-\frac{1}{\pi^{2}}=0.148678816\l
+FORK3-R37-CORRECT-R36-GRADE.md	2026-11-28 18:16	goal-d3cebe0c		Y	110	分叉3 · 第 37 轮：**修正 R36 的等级** —— `C_\infty=\frac14-\frac{1}{\pi^{2}}$ 的**下界**是 `[T]$`，**等式**
+FORK3-R38-REDUCTION-TO-ONE-VARIABLE.md	2026-11-28 17:59	goal-d3cebe0c		Y	118	分叉3 · 第 38 轮：**★ R37 的 `[U]$` 被压成单变量单调性** —— `h(u)=\arcsin^{2}\sqrt{u}$` 的凸性**已证**，故 `C_\i
+FORK3-R39-ONE-CLASSICAL-INEQUALITY.md	2026-11-28 17:59	goal-d3cebe0c		Y	110	分叉3 · 第 39 轮：**★ `C_\infty=\frac14-\frac{1}{\pi^{2}}$ 的上界归约成**一个一元不等式** —— `(\frac{\sin a}
+FORK3-R4-THEOREM9-NO-DIM4.md	2026-11-28 17:16	goal-d3cebe0c			150	分叉3 · 第 4 轮：**★★ 定理 9 —— 维数-4 的 `O(4)`-破坏算符不存在** ⇒ artifact 自动是 `O(a^2)$`
+FORK3-R40-THEOREM-CLOSED.md	2026-11-28 18:16	goal-d3cebe0c	Y	Y	141	分叉3 · 第 40 轮：**★★ 定理（完整 `[T]$`）—— `C_\infty=\frac14-\frac{1}{\pi^{2}}$ 精确**
+FORK3-R41-ANISOTROPY-CONSTANT.md	2026-11-28 18:03	goal-d3cebe0c		Y	101	分叉3 · 第 41 轮：**★ 各向异性常数也有闭形式** —— `A_\infty=\frac18$`（`O(4)$`-破坏的直接度量）
+FORK3-R42-ANISOTROPY-EXPLICIT.md	2026-11-28 18:16	goal-d3cebe0c		Y	102	分叉3 · 第 42 轮：**★ 各向异性常数的显式式** —— `r\le\pi/2$` 上 `f(r)=\frac{1}{16\cos^{2}(r/2)}$`（`[T]$`）；
+FORK3-R43-CORRECT-R40-GAP.md	2026-11-28 18:05	goal-d3cebe0c	Y	Y	122	分叉3 · 第 43 轮：**⚠️ 更正 R40** —— `C_\infty$` 的证明只覆盖 `S\le1$`；`S\in(1,2)$` 是 `[C]$`
+FORK3-R44-CLOSE-S-GAP.md	2026-11-28 18:06	goal-d3cebe0c	Y	Y	95	分叉3 · 第 44 轮：**★ R43 的 `S\in(1,2)$` 洞被补上** —— 两分量极端点 `T_{\max}=\frac{\pi^{2}}{4}+\arcsin^{
+FORK3-R45-THEOREM-COMPLETE.md	2026-11-28 18:07	goal-d3cebe0c	Y	Y	129	分叉3 · 第 45 轮：**★★★ 定理完整闭合** —— `C_\infty=\frac14-\frac1{\pi^{2}}$`（`S\in(1,2)$` 的洞已补）
+FORK3-R46-CLOSE-R42-GAP.md	2026-11-28 18:16	goal-d3cebe0c		Y	96	分叉3 · 第 46 轮：**★ R42 的 `r\gt\pi/2$` 缺口也补上** —— `A_\infty=\frac18$` 的上界用 `\sin^{2}u\ge\frac
+FORK3-R47-ANISOTROPY-COMPLETE.md	2026-11-28 18:10	goal-d3cebe0c		Y	119	分叉3 · 第 47 轮：**★★★ `A_\infty=\frac18$` 完整闭合** —— `h'\lt0$` 归约为 `\Phi(u)\ge\frac{8}{\pi}\gt
+FORK3-R48-PHI-MONOTONE.md	2026-11-28 18:16	goal-d3cebe0c		Y	106	分叉3 · 第 48 轮：**★ `\Phi$` 递增已证** —— `\frac{d}{du}\ln\Phi=\frac{2}{\sin2u}+2\cot u-\frac{3}{
+FORK3-R49-ANISOTROPY-COMPLETE-T.md	2026-11-28 18:12	goal-d3cebe0c		Y	113	分叉3 · 第 49 轮：**★★★ `A_\infty=\frac18$` 完全闭合** —— `L\gt0$` 用换元 `t=\tan u$` 三步证完
+FORK3-R5-FREE-CASE-HROT.md	2026-11-28 17:18	goal-d3cebe0c		Y	114	分叉3 · 第 5 轮：**自由理论里 `(H-rot)$` 被完整验证** —— 各向异性衰减 `= C\cdot a^2$`，`C\approx0.040$`（附一处归一化自纠
+FORK3-R50-SPECTRAL-UV-INPUT.md	2026-11-28 18:16	goal-d3cebe0c		Y	113	分叉3 · 第 50 轮：**谱不塌缩的 UV 输入**（goal 交付项 3 的显式回答）
+FORK3-R51-SPECTRAL-CLOSED.md	2026-11-28 18:15	goal-d3cebe0c		Y	116	分叉3 · 第 51 轮：**★★ 第三条 `[U]$` 闭合** —— `\sup_a a\Delta_a\lt\infty$`（变分原理 + 短距连续性）
+FORK3-R6-EXACT-CART.md	2026-11-28 17:20	goal-d3cebe0c		Y	136	分叉3 · 第 6 轮：**artifact 系数的精确值 `c_{\rm art}^{(0)}=-\frac1{12}$` 与有界性的结构**
+FORK3-R7-SHARP-FORM.md	2026-11-28 17:21	goal-d3cebe0c			112	分叉3 · 第 7 轮：**`(H-rot)$` 的最锐形式** —— 它等价于「UV 稳定性在 `O(4)`-破坏 dim-6 系数上的单点版本」
+FORK3-R8-THEOREM14-FREE-HROT.md	2026-11-28 17:22	goal-d3cebe0c		Y	141	分叉3 · 第 8 轮：**定理 14 —— 自由情形 `(H-rot)$` 的解析定理**（逐点 `O(a^2)$`，常数 `0.144$`/`0.243$`）
+FORK3-R9-FINITE-STEP-BALABAN.md	2026-11-28 17:25	goal-d3cebe0c			146	分叉3 · 第 9 轮：**有限步 Balaban 版本** —— `c_{\rm art}$` 是无量纲 RG-不变量，故**一步**即可控
+FORK4-R1-GAP2-SHAPE.md	2026-11-28 17:17	goal-433d8102			156	分叉4 · 第 1 轮：**GAP-2 的精确形状** —— 三分法 + 「幂律界是致命的」判据 + 指数率必须匹配 `1/(8b_0)`
+FORK4-R10-CHEEGER-WINDOW-TWO-ENDS.md	2026-11-28 17:46	goal-433d8102		Y	133	分叉4 · 第 10 轮：**Cheeger 窗口的两端** —— 只有**扩散型**链满足 `\Phi\asymp\sqrt{Gap}$`（路径链的常数 `0.2251`）
+FORK4-R11-CORRECTION-CHEEGER-CIRCULAR.md	2026-11-28 17:46	goal-433d8102	Y	Y	139	分叉4 · 第 11 轮：**★ 自我更正** —— Cheeger 界的「紧到常数」= **同义反复**，不是好消息
+FORK4-R12-EFFECTIVE-MASS-FORM.md	2026-11-28 18:07	goal-433d8102		Y	140	分叉4 · 第 12 轮：**GAP-2 的有效质量形式** —— `\inf_{k\ge1}a_k/k\ge m_0a$`；弦张力路线**不通**的理由
+FORK4-R13-ASSEMBLY-THEOREM.md	2026-11-28 17:55	goal-433d8102		Y	120	分叉4 · 第 13 轮：**装配定理** —— `(H\text{-rot})$ + 非平凡性 + GAP-2 ⇒ Clay 的 (C1)+(C2)
+FORK4-R14-MINIMAL-LEMMA-LIST.md	2026-11-28 18:03	goal-433d8102			301	分叉4 · 第 14 轮：**(I3)=GAP-2 的最小引理清单**（供最终装配与论文线引用）
+FORK4-R15-CONDITIONAL-THEOREM-3INPUT.md	2026-11-28 17:39	goal-433d8102			189	条件定理（三输入版）：4D 纯 `SU(2)$` Yang–Mills 的存在性与质量隙
+FORK4-R16-REFINED-CONDITIONAL-THEOREM.md	2026-11-28 17:40	goal-433d8102			135	分叉4 · 第 16 轮：**条件定理的改进** —— 把 (I2)「非平凡性」换成 **(I2′) 面积律**（更精确、且使 (I3) 的形式 (f) 自洽）
+FORK4-R17-TWO-INPUT-CONDITIONAL.md	2026-11-28 17:40	goal-433d8102			136	分叉4 · 第 17 轮：**★ 三输入收成两输入** —— `(I2′)` 被 (I3) 的形式 (f) **吸收**；条件定理变成 `(I1)+(I3f)\Rightarrow
+FORK4-R18-GAP-DOES-NOT-IMPLY-ROTATION.md	2026-11-28 17:41	goal-433d8102			130	分叉4 · 第 18 轮：**`(I3)\not\Rightarrow(I1)$`（`[T]$`）** —— 但**不能**据此升级 R17 §3.2 的 `[C]$`（逻辑结构的
+FORK4-R19-FINAL-CONSOLIDATED-STATE.md	2026-11-28 18:07	goal-433d8102		Y	237	分叉4 · **最终状态固化**（第 19 轮）：GAP-2 的完整链 + 与分叉2/3 的逐条对齐
+FORK4-R2-GAP2-REDUCED-TO-PURE-NUMBER.md	2026-11-28 17:18	goal-433d8102			112	分叉4 · 第 2 轮：**`(E)$` 不是独立缺口** —— GAP-2 归约为**一条纯数命题**，并给出「可用界」的精确窗口
+FORK4-R20-CORRECTION-COTH-BOUND.md	2026-11-28 17:43	goal-433d8102	Y	Y	125	分叉4 · 第 20 轮：**★ 自我更正** —— `\coth(s/2)\gt 2/s$`，R3 的界必须加 `1+$` 项
+FORK4-R24-L2PRIME-EFFECTIVE-MASS.md	2026-11-28 17:47	goal-433d8102			123	分叉4 · 第 24 轮：**L2 的改进（L2′）** —— 有效质量 `a_k-a_{k-1}$` 比 `a_k/k$` **更紧**
+FORK4-R25-L2SECOND-GAP-RATE.md	2026-11-28 17:48	goal-433d8102			103	分叉4 · 第 25 轮：**L2″ —— `m_{\rm eff}(k)$` 的收敛率 = `\nu$` 的**第二隙** `\Delta$`（QFT 里 `\Delta=m$`
+FORK4-R27-S5PRIME-E0-LINEAR-GROWTH.md	2026-11-28 17:52	goal-433d8102	Y	Y	162	分叉4 · 第 27 轮：**补 S5′（`(E0')` 线性增长）** —— 分叉2 找到一个我真的缺的步骤
+FORK4-R28-S6-CLUSTERING-JUSTIFICATION.md	2026-11-28 17:51	goal-433d8102		Y	99	分叉4 · 第 28 轮：**S6（OS4 聚类）的依据写清** —— `n`-点聚类由 `E_1\ge m` 直接给出（与 S5 不同，无缺陷）
+FORK4-R3-ASYMMETRY-OF-P.md	2026-11-28 17:43	goal-433d8102		Y	136	分叉4 · 第 3 轮：**`(P)$` 的两侧结构不对称** —— `limsup$` 侧可用谱表示压出，`liminf$` 侧**需要 UV 输入**（GAP-1 与 GAP-
+FORK4-R30-S5PRIME-EXACT-CONSTANT.md	2026-11-28 17:58	goal-433d8102			122	分叉4 · 第 30 轮：**S5′ 的精确常数** —— `A=5500$` → `A=33$`
+FORK4-R33-RHO-TRIVIAL-EQUIVALENCE.md	2026-11-28 17:56	goal-433d8102	Y		129	分叉4 · 第 33 轮：**L4 的 `\rho$`-语言精化** —— `\rho(T_a)\to0$` **$\Longleftrightarrow$ 平凡**；且 `\rh
+FORK4-R36-VARQ-ROUTE-NOGO.md	2026-11-28 17:59	goal-433d8102	Y		111	分叉4 · 第 36 轮：**`{\rm Var}(q)$` 路线** —— `[T]$` 恒等式 + `[C]$` 启发式被**数值否证**（`m\ge2{\rm Var}(q)
+FORK4-R37-L14-VARIATIONAL-MAX.md	2026-11-28 18:00	goal-433d8102			106	分叉4 · 第 37 轮：**L14 —— `m$` 的**极大值刻画**：`m=-\ln\sup_{A,B}|\langle ATB\rangle_c|/(\|A\|\|B\|)
+FORK4-R38-VOLUME-DEPENDENCE-DIAGNOSIS.md	2026-11-28 18:02	goal-433d8102		Y	127	分叉4 · 第 38 轮：**七类路线失败的**统一原因** = 体积依赖** —— `(I3f)` 的靶是体积无关的，所有单尺度界都带 `N=4L^4$`
+FORK4-R39-CORRECTION-VOLUME-CLAIM.md	2026-11-28 18:02	goal-433d8102	Y	Y	98	分叉4 · 第 39 轮：**★ 更正 R38 §3.2** —— 「七类界全部带 `N`/`L`」**不成立**；两种失效模式是**互补**的，不是统一的
+FORK4-R4-EFFECTIVE-MASS-ONLY-UPPER.md	2026-11-28 17:22	goal-433d8102		Y	126	分叉4 · 第 4 轮：**有效质量序列只会给上界** —— `m=\lim_{k\to\infty}a_k/k$`；**有限时间关联子结构上给不出 `m$` 的下界**
+FORK4-R40-LIMIT-ORDER.md	2026-11-28 18:03	goal-433d8102			105	分叉4 · 第 40 轮：**`(I3f)` 的**极限次序**必须写死** —— `L\to\infty$` 先、`a\to0$` 后；两序**不可交换**
+FORK4-R43-ROUTE8-ALREADY-CLOSED.md	2026-11-28 18:06	goal-433d8102			100	分叉4 · 第 43 轮：**曲率 / LSI 路线（第 8 类）项目已关闭** —— `\Gamma_2\approx-2.0\lt0$`（`docs/new-tools-reg
+FORK4-R44-ALIGN-WITH-CINF.md	2026-11-28 18:06	goal-433d8102			88	分叉4 · 第 44 轮：**与分叉2 `C_\infty=1/4-1/\pi^2$` 的对齐** —— 属 `(I1)$`，与 `(I3f)$` 无关；两输入图景不变
+FORK4-R45-ATTRIBUTION-CORRECTION.md	2026-11-28 18:07	goal-433d8102		Y	99	分叉4 · 第 45 轮：**★ 归因更正** —— 项目的「H1 七路」已覆盖我的大部分路线排除；fork-4 的价值在**语言与常数**，不在「路线穷尽」
+FORK4-R46-RG-HESSIAN-STEP.md	2026-11-28 18:12				124	分叉4 · 第 46 轮（RG 阶段 R1/R2/R4）：**块化 RG 步的 Hessian 恒等式 + 体积一致性 + 含负模的数值检验**
+FORK4-R47-RG-TRANSPORT-SELFREF.md	2026-11-28 18:16				111	分叉4 · 第 47 轮（RG 阶段 R2）：**Gaussian 锚点 + 输运方程 + 一个**自指**结构**
+FORK4-R48-RG-TRANSPORT-CORRECTED.md	2026-11-28 18:15		Y	Y	113	分叉4 · 第 48 轮（RG 阶段 R2）：**三项更正 + 输运关系的精确形式**
+FORK4-R49-PRODUCT-POSITION-CORRECTION.md	2026-11-28 18:16		Y	Y	126	分叉4 · 第 49 轮（RG 阶段 R2）：**`\prod` 位置更正** —— 分叉2 对、我的 R47 错；但**他**的代入也错
+FORK4-R5-SHARP-FORM-RHO-T.md	2026-11-28 17:23	goal-433d8102			143	分叉4 · 第 5 轮：**GAP-2 的最锐形式** —— `\rho(T)\lt1$`；与分叉3 的 `T_{\rm norm}$` **逐字对齐**，且**不**可归约
+FORK4-R6-RHO-INSUFFICIENT-RATIO-LIMIT.md	2026-11-28 17:24	goal-433d8102		Y	135	分叉4 · 第 6 轮：**`\rho(T)\lt1$` 是必要**不**充分** —— GAP-2 的真形式是 `(1-\rho(T_a))/a$` 的**有限非零极限**
+FORK4-R7-UNIFIED-MECHANISM-TABLE.md	2026-11-28 17:26	goal-433d8102			131	分叉4 · 第 7 轮：**两条分叉的失败机制在新的参数 `c_d$` 下统一** —— GAP-2 要求的机制**不是**半经典的
+FORK4-R8-SCHEME-INDEPENDENT-SIGMA-FORM.md	2026-11-28 17:27	goal-433d8102			138	分叉4 · 第 8 轮：**GAP-2 的方案无关形式** —— `m_{\rm lattice}/\sqrt{\sigma_{\rm lattice}}\to C'\in(0,\
+FORK4-R9-CHEEGER-CONDUCTANCE.md	2026-11-28 17:29	goal-433d8102			144	分叉4 · 第 9 轮：**Cheeger 路线** —— `m_{\rm lattice}\ge\Phi^2/2$`；GAP-2 化为**电导界**
+GAP1-PLAQUETTE-BOUND.md	2026-11-28 17:05	goal-7ad12799			103	GAP-1 的输入：**单 plaquette 精确期望** `\langle1-\tfrac12{\rm tr}U_p\rangle=1-I_2/I_1=\frac{3}{2\b
+GAP1-PRECISE-FORM.md	2026-11-28 17:21	goal-7ad12799		Y	124	GAP-1 的精确形式：紧性必须在**重标度场**上建立
+GOAL-CLOSE-GRONWALL.md	2026-11-26 00:10				59	GOAL-CLOSE · Grönwall/流不等式方案（目标一）结项
+IN-AUDIT.md	2026-11-23 15:06				37	12 输入审计 IN-0 … IN-11 · 塌缩到 G1 + G2 + 物理通道
+INDEPENDENCE-4D-CASES.md	2026-11-28 17:26	goal-7ad12799			110	三缺口独立性：**4D 情形**（两个），只剩一处需要 `d=2,3$
+INDEPENDENCE-CORRECT-COUNTEREXAMPLES.md	2026-11-28 17:26	goal-7ad12799	Y		108	三缺口独立性的**正确反例**（并撤回两个错误候选）
+INFINITE-VOLUME-EQUIV.md	2026-11-28 17:03	goal-7ad12799			136	无穷体积版的「聚类 ⟺ 隙」等价：**不需要紧性/离散谱**
+INFINITE-VOLUME-OBJECT.md	2026-11-28 17:10	goal-7ad12799		Y	101	无穷体积的正确对象：`T=M_fKM_f$` 是**形式分解**，有界的是 `T_{\rm norm}$`
+INSTANTON-EXPONENT-EXACT.md	2026-11-28 17:14	goal-7ad12799			130	机制 II（隧穿）的**定量结论**：瞬时子指数比所需**快 `11N/3$` 倍**（SU(2)：`22/3$`，精确）
+INTEGRATE-CORRECTED-NUMBERS.md	2026-11-28 17:16	goal-7ad12799	Y	Y	114	
+INTEGRATE-MAIN-AND-FIX-B1.md	2026-11-28 17:08	goal-7ad12799		Y	122	吸收主对话的两条 + ★ 更正我的 `b_1/(2b_0^2)$`（错 10.6 倍）
+INTEGRATED-CHAIN-THREE-GAPS.md	2026-11-28 17:51	goal-7ad12799			142	(C1)+(C2) 的**完整整合链**（三缺口，逐条分离）
+JM1-K-STRUCTURE.md	2026-11-28 16:46	goal-7ad12799	Y		90	`jm=1$` GI 扇区的 `K$`-结构：`(9/8)$` 在**结构上不可能**（`[T]$`，本分叉独立验证）
+LEAN-STATUS.md	2026-11-23 19:12				127	LEAN-STATUS — 条件归约链的机器检验台账
+LEDGER-round-365.md	2026-11-27 23:56		Y		75	第 365 轮：完整台账与资源边界
+MACHINE-FINAL-311.md	2026-11-27 22:26				119	机器定稿（第 311 轮）：自持范围推进到 `β < 1/18`，`β=2.5` 仍闭不了
+MACHINE-FINAL-320.md	2026-11-27 22:52				88	机器最终状态（第 320 轮）
+MACHINE-FINAL-audit.md	2026-11-27 22:22				126	机器的定稿与审计（第 310 轮）
+MACHINE-ORIGINAL-PROBLEM.md	2026-11-27 20:45				232	机器原题（自包含版）
+MK-RG-FLOW.md	2026-11-28 16:56	goal-7ad12799			117	Migdal–Kadanoff RG 的显式递推：`\beta'=\Theta(\beta^8)$`、唯一 IR 不动点 `\beta=0$`
+MODEL-CLASS-CANNOT-PROVE-C2.md	2026-11-28 16:52	goal-7ad12799			123	一个**结构性的终结**：`T(\beta)=e^{\beta V/2}K(\beta)e^{\beta V/2}$` **类**给不出 `(C2)$` 的标度
+MODEL-IDENTITY-RESOLVED.md	2026-11-28 16:59	goal-7ad12799			104	模型身份核对：`t_j=I_{j+1}/I_1$` vs `2I_{2j+1}/\beta_t$` —— **是一致的**（无模型错误）
+N2-CUMULANT-ROUTE-FAILS.md	2026-11-28 17:28	goal-7ad12799			118	同点累积量路线：**恒等式 `[T]$`，但归一化后 `\to0$`** —— (N2) 仍不成立
+N2-SCALING-INSUFFICIENT.md	2026-11-28 17:27	goal-7ad12799			118	`S^{\rm conn}_4$` 的 `\beta$`-标度：**必要但不充分** —— (N2) 需要动力学输入
+N2-TOPOLOGICAL-AND-UNIFIED-DIFFICULTY.md	2026-11-28 17:29	goal-7ad12799			100	拓扑扇区对 (N2) 的作用，与三缺口的**统一难度判断**
+NAGKS-failed-and-v2-is-false.md	2026-11-27 22:43			Y	95	非 Abel GKS：我做不到，而且我原来那条路是**假的**
+NEXT-STEP-pos-1d.md	2026-11-27 21:31				131	下一步：(Q) 的 1D 归约与主攻目标
+NOGO-spectral-route-cannot-give-gap.md	2026-11-27 23:00				123	结构性 no-go：HS / 谱路线**不可能**给出质量隙
+NONTRIVIALITY-PRECISE.md	2026-11-28 17:25	goal-7ad12799			135	「非平凡性」的精确形式与可证充分条件
+NOTE-gap-clustering-reduction.md	2026-11-28 17:21	goal-7ad12799	Y	Y	191	技术笔记：质量隙的**严格归约**到「一致聚类」，以及非-RG 进路的结构性障碍
+OS-AXIOMS-TWO-CONVENTIONS.md	2026-11-28 17:57	goal-7ad12799	Y	Y	267	★ OS 公理的两套约定 + 重构定理的 **(E0') 线性增长**条件
+PAPER-CPB-CLOSURE-EN.md	2026-11-26 15:05		Y	Y	212	Why the CPB Machine Cannot Be Built
+PAPER-CPB-CLOSURE.build.md	2026-11-26 10:27		Y		212	CPB 这台机器为什么造不出来
+PAPER-CPB-CLOSURE.md	2026-11-26 10:27		Y		212	CPB 这台机器为什么造不出来
+PAPER-GEVP-VACUUM-EN.md	2026-11-26 10:14			Y	221	The Vacuum Constant Swallows a Mass Measurement
+PAPER-GEVP-VACUUM.build.md	2026-11-26 10:07				221	真空常数吞掉了一个质量测量
+PAPER-GEVP-VACUUM.md	2026-11-26 09:51				221	真空常数吞掉了一个质量测量
+PAPER-hs-hodge-reduction.md	2026-11-27 22:00			Y	603	A Hodge–Helffer–Sjöstrand reduction for the plaquette-scalar covariance in $d=4$ lattice $
+PROBLEM-operator-norm-4d-su2.md	2026-11-27 20:49				150	一个算子范数估计问题（4D 格点 SU(2) 规范系统）
+PROOF-C-INFINITY-EXACT.md	2026-11-28 18:09	goal-7ad12799	Y		300	★★★ 完整证明：`C_\infty=\frac14-\frac{1}{\pi^{2}}$`（分叉 3 的 `[U]$` → `[T]$`）
+PROOF-SIN-CUBED-INEQUALITY.md	2026-11-28 18:01	goal-7ad12799			138	★★ 分叉 3 的 `[U]$` 已证：`(\frac{\sin a}{a})^{3}\gt\cos a$ on `(0,\frac{\pi}{2})$`
+PROOF-SKELETON.md	2026-11-23 22:00			Y	103	PROOF-SKELETON — Clay 的完整骨架：G1 + G2 逐节点状态与诚实完成度
+PROOF-bessel-inequality.md	2026-11-28 02:27				100	定理：`I_1(z)I_3(z)\lt I_2(z)^2$ 对全部 `z\gt0$（完整证明）
+PROOF-single-link-complete.md	2026-11-28 02:33				160	单链定理 `(R)` 的完整证明链
+PUSH-307-no-beta-threshold.md	2026-11-27 22:15		Y		125	第 307 轮：撤回上一轮的 `β_*=0.6092`，并把环 8 压到**一条**命题
+PUSH-tp-machine-to-the-end.md	2026-11-27 22:14				137	我最喜欢的机器，以及它推到最紧之后的样子
+REDUCTION-TO-ONE-VARIABLE.md	2026-11-28 18:10	goal-7ad12799	Y		194	★★ 补分叉 3 的缺口 —— 把二维窗口压成**一维不等式**
+RESULT-2x2-block-bessel.md	2026-11-27 23:43				67	第 353 轮：`λ=0` 处顶两本征向量精确为 `e_0,e_{1/2}`；`2×2` 块显式化为 Bessel 和
+RESULT-2x2-exact-and-peak.md	2026-11-27 23:44				57	第 354 轮：`2×2` 块的**精确 Bessel 闭式**与局部化峰的**精确位置**
+RESULT-2x2-monotonicity-proved.md	2026-11-28 00:17				51	第 382 轮：`2\times2$` 块的单调性是**可证的**（`[T]`），`K\gt2$` 的还不行
+RESULT-B-chi-not-monotone.md	2026-11-28 00:26				60	第 387 轮（B 的第 2 步）：`\chi(\beta)$` **不是**单调的 —— `1/(6\beta)$` 路线关闭
+RESULT-C-truncation-quantified.md	2026-11-28 00:27				76	第 388 轮（C）：截断为何不收敛 —— 定量结论
+RESULT-D0-norm-4.md	2026-11-27 22:59				84	实质性结果：`‖D_0‖² ≤ 4`（此前 `≤ 24`）
+RESULT-DN-finite-sum.md	2026-11-28 00:46				67	第 19 轮：`I_1I_3\lt I_2^2$` 化为**一个有限的组合和**，`D_N\lt0$` 在前 25 项精确成立
+RESULT-Mc-vanishes.md	2026-11-28 00:41				63	第 11 轮：`M_c$` 在特征标基下**恒为零** —— `t_i'(0)=0$` 的真正原因
+RESULT-Mf-totally-nonnegative.md	2026-11-27 23:24				62	工作记录（第 342 轮）：`M_f` 在特征标基里是「全正」的，且 `(R)` 在正确基下 12/12 成立
+RESULT-Mf-two-bessel-identity.md	2026-11-27 23:33				55	第 345 轮：(c) 的两个精确恒等式 + Toeplitz/Hankel 分解
+RESULT-Mprime-Msecond-exact.md	2026-11-28 00:43		Y	Y	79	第 14 轮：`M'(0)$`、`M''(0)$ 的**精确闭式**，以及 `t_i''(0)$` 的显式公式
+RESULT-Msecond-corrected.md	2026-11-28 00:43				79	第 15 轮：33% 缺口**解决** —— 我漏了 `I_0''(0)=\frac12$` 与 `2M'KM'$` 项
+RESULT-T00-closed-form-bessel-reduction.md	2026-11-27 23:46				52	第 357 轮：`t_1`-增长化归为一条**显式 Bessel 不等式**（`T_{00}$` 的闭式 + 24 点验证）
+RESULT-TN2-lambda-threshold.md	2026-11-27 23:32				65	结果：`M_f` 的 TN₂ 恰好成立在 `f=e^{λq}`、`λ>0` 这一族 —— 正是 `V^{1/2}` 所在
+RESULT-Tpp-cannot-factor.md	2026-11-28 00:41				61	第 12 轮：`T''(0)$` **不能**由 `M_f''$`、`M_f'$` 的矩阵算出 —— 因为 `M_c$` 把奇频率送出基空间
+RESULT-block-route-closed-single-link.md	2026-11-28 00:04				58	第 371 轮：单链 `(R)$` 的块路线**闭合**（`K_{\min}\le15$`，`\lambda=0$` 单独处理）
+RESULT-block-route-lambda-ge-005.md	2026-11-28 00:04				57	第 370 轮：单链 `(R)$` 的块截断路线 —— `\lambda\ge0.05$` 已严格闭合，小 `\lambda$` 卡在 `+ε$` 松弛
+RESULT-block-route-large-beta.md	2026-11-28 00:05				53	第 372 轮：块路线在大 `\beta$` 也活 —— `K(\beta)$` 缓增，余量反而变大
+RESULT-box-split-fails-sign-split-works.md	2026-11-28 00:51				66	第 28 轮：`\Omega_\varepsilon$` 方框分割**不可行**（定量否掉），改按 `F$` 的符号分
+RESULT-c0-PROVED.md	2026-11-28 00:52				68	第 30 轮：`c_0=1-\frac{1}{\sqrt2}$` **证完了**（`[T]`）
+RESULT-c0-exact.md	2026-11-28 00:52				73	第 29 轮：`c_0=1-\frac{1}{\sqrt2}$` —— 指数间隔的**精确闭式**
+RESULT-claim-c-holds-exact-su2.md	2026-11-27 23:19		Y		60	(c) 在**精确 `SU(2)` 单链模型**中成立（48/48），且 `r(T) < I_2/I_1`
+RESULT-corner-bound-proved.md	2026-11-28 00:10				56	第 377 轮：corner 界**推导完成 + 126 组核验**（常数 2 → 3）
+RESULT-corner-bound-restored.md	2026-11-28 00:12		Y		67	第 379 轮：远耦合 CG **不衰减**，但 corner 界的主导项是 `t_{K-d_0}$` ⇒ 界恢复
+RESULT-eps-controller-corrected.md	2026-11-28 00:07				62	第 374 轮：`\varepsilon_K$` 的正确控制量是 `t_{K-2\lambda}$`（不是 `t_K$`），且双精度有地板
+RESULT-h-single-zero.md	2026-11-27 23:48				63	第 360 轮：单零点结构 —— 只剩 `h'` 的唯一零点
+RESULT-kappa3-equals-lnI0ppp.md	2026-11-28 00:48				77	第 22 轮：`\kappa_3=(\ln I_0)'''$ —— 数值上**恒为负**（7/7），但我的矩公式有 bug
+RESULT-kernel-closed-form.md	2026-11-27 23:38			Y	69	第 349 轮：迁移核的**精确闭式**与正性（`[T]`），`L²` 正交基下的 `T=M_wK_{op}M_w`，`λ`-单调（`[M]`）
+RESULT-lambda-sign-is-similarity.md	2026-11-27 23:34				56	第 346 轮：`λ → −λ` 是符号相似变换 ⇒ TN₂ 是基依赖量，不是 `(R)` 的正确不变量
+RESULT-margin-is-1overz.md	2026-11-28 00:49				69	第 24 轮：判据的余量是 `O(1/z)$` —— 粗估路线全部作废，必须用渐近展开
+RESULT-moment-cumulant-form.md	2026-11-28 00:47				64	第 21 轮：`I_1I_3-I_2^2$` 化成**矩/累积量**形式
+RESULT-physical-line-scan.md	2026-11-27 23:55				52	第 363 轮：沿物理线 `\beta'=\beta$` 的精确两链扫描 —— `V$` 显著延缓隙的关闭，但不阻止
+RESULT-positive-character-coefficients.md	2026-11-27 23:23			Y	61	工作记录（第 341 轮）：`V^{1/2}` 的**正特征标系数**（`[T]`）
+RESULT-rK-monotonicity-900points.md	2026-11-28 00:18				50	第 383 轮：`r_K(\lambda)$` 的单调性 —— 细网格 900 点 × 5 个 `\beta$` 全过
+RESULT-riccati-criterion.md	2026-11-28 00:48				65	第 23 轮：`\kappa_3\lt0$` 化成一条**干净的 Riccati 判据**，130 点全过
+RESULT-saddle-point-F-negative.md	2026-11-28 00:49				60	第 25 轮：鞍点展开给出 `I_1I_3\lt I_2^2$` 的**结构性理由**（大 `z$`）
+RESULT-saddle-weight-concentration.md	2026-11-28 00:51				61	第 27 轮：积分表述**核验通过**，鞍点权重随 `z$` 快速集中
+RESULT-single-link-R-one-inequality.md	2026-11-28 00:08				52	第 375 轮：单链 `(R)$` 缩到**一条**解析不等式（数值全部通过）
+RESULT-single-link-R-route.md	2026-11-28 00:03				64	第 369 轮：单链 `(R)$` 的具体路线打通（显式测试对象），剩下一条有限不等式
+RESULT-single-link-chain-36of36.md	2026-11-28 00:16				52	第 381 轮：单链 `(R)$` 端到端 36/36（用第 380 轮的最终界）
+RESULT-single-point-inequality-3-regions.md	2026-11-27 23:47				59	第 359 轮：单点不等式 `4I_1(\lambda)\ge C\lambda^2$` 的三段闭合
+RESULT-small-z-segment-done.md	2026-11-28 00:50				64	第 26 轮：小 `z$` 段**做完了** —— `|D_N|$` 的显式界 + 尾项 `<10^{-43}$`
+RESULT-star-proved-above-beta-c.md	2026-11-27 23:47				65	第 358 轮：`(⋆)$` 在 `\beta\ge1.09295$` 上**证完**（只剩一个显式常数）
+RESULT-tpp-closed-form-scan.md	2026-11-28 00:44				78	第 16 轮：`t_i''(0)$` 的**正确闭式**与 `\beta$`-扫描（10/10 成立）
+RESULT-tpp-iff-logconcavity.md	2026-11-28 00:45				72	第 17 轮：`t_i''(0)\lt0$` **等价于** `t$` 关于指标的对数凹性 —— 三次判据完全一致
+RETRACT-CHAR-EXP-AND-DIAMETER.md	2026-11-28 16:58	goal-7ad12799	Y	Y	120	★ 撤回：我对分叉 1 的两处「更正」**都是错的**
+RETRACT-MK-FACTOR-4.md	2026-11-28 17:00	goal-7ad12799	Y	Y	107	★ 撤回（第 15 轮）：`m(K)` 错了 **4 倍** —— `K=\bigotimes^N K_1$` 的第二本征值是**一条链**激发
+RETRACTION-claim-c.md	2026-11-27 23:18		Y	Y	64	撤回第 8 轮对 (c) 的否证 —— 那是 `Z_2` 对称造成的假象
+RETRACTION-round363-truncation.md	2026-11-27 23:55		Y		58	第 364 轮：`j\le\frac32$` 复核 ⇒ **第 363 轮的正向发现作废**，但 `(R)` 为假仍成立
+REVISED-GAP-LIST.md	2026-11-28 17:53	goal-7ad12799		Y	265	修订：(C1)+(C2) 的缺口**只剩两条**——OS0 不独立于隙
+ROUND-331-note.md	2026-11-27 23:10				27	轮笔记（第 331 轮末）
+ROUND002-universal-rate.md	2026-11-28 03:48				96	第 2 轮：**几何衰减率 `0.5798$` 与 `\beta_t$` 完全无关**（三个 `\beta_t$` 精确相同）
+ROUND003-retraction-jm5.md	2026-11-28 03:59		Y		94	第 3 轮：**第 247/2 轮的「几何衰减」也是截断假象** —— `jm=5$` 给 `r(16)=0.615$`（不是 `0.277$`）
+ROUND004-richardson.md	2026-11-28 04:00				84	第 4 轮：`jm$`-收敛的 Richardson 分析 —— 需要 `jm=6$` 确认
+ROUND005-variational-structure.md	2026-11-28 04:00				80	第 5 轮：`jm$`-截断的**变分结构** —— 两个本征值都是上界，但比值的方向不由此定
+ROUND006-budget-state.md	2026-11-28 04:11				84	第 6 轮：`jm=6$` 超出预算 —— 诚实的状态与下一步
+ROUND008-block-tridiagonal-exact.md	2026-11-28 04:11				81	第 8 轮：`Sq` 的**精确块三对角**结构 —— 一个可用的算法方向
+ROUND009-two-layer-truncation.md	2026-11-28 04:19				78	第 9 轮：**两层截断（`jm=6$`、`h\le12$`）给 `r(16)=0.322$` —— `jm$`-序列不单调**
+ROUND010-peak-scaling.md	2026-11-28 04:19				80	第 10 轮：`h$`-分布的峰**随 `jm$` 右移** —— `h_{\rm peak}\approx2.5\,jm`；这是截断失效的机制
+ROUND011-final-computational-verdict.md	2026-11-28 04:20				84	第 11 轮：精确对角化的**最终定量判决** —— `D(jm=32)\approx2\times10^{12}$
+ROUND012-conjecture-V-loses.md	2026-11-28 04:20				86	第 12 轮：**干净的猜想** —— `r(\beta_s)\ge u$ 对全部 `\beta_s\ge0$（11 点数值支持）
+ROUND013-parity-variational-bound.md	2026-11-28 04:21				92	第 242 轮：**奇偶正交性给出一个严格的变分界** —— `t_2(\beta_s)\ge u\,t_1(\beta_s)$` 的证明骨架
+ROUND014-power-law-margin.md	2026-11-28 04:22				92	第 14 轮：变分界的**余量是幂律** —— `\delta\sim\beta_s^{-1.47}$`，12 点全成立
+ROUND015-jm-converged-bound.md	2026-11-28 04:23				88	第 15 轮：**试验界是 `jm$`-收敛的** —— `jm=3$` 与 `jm=4$` 到 `10^{-6}$` 一致
+ROUND016-delta-decomposition.md	2026-11-28 04:23				102	第 16 轮：`\delta>0$` 的逐层分解 —— 精确定位到 `h=1$` 内的重排
+ROUND017-norm-growth-source.md	2026-11-28 04:24			Y	87	第 17 轮：**`\delta>0$` 的来源找到了** —— `\|M_f\psi\|^2>1$（`M_f$` **不是**收缩）
+ROUND018-reduced-to-two-inequalities.md	2026-11-28 04:24				97	第 18 轮：`\delta>0$` 化简为**两个初等不等式**（条件 `\alpha\ge1.0064$` 极弱）
+ROUND019-jensen-correction.md	2026-11-28 04:25			Y	88	第 19 轮：**更正一个错误的插值不等式**；Jensen 给 `\alpha\ge1$`，严格性来自 `q$` 的非退化
+ROUND020-lower-bound-r-ge-u.md	2026-11-28 04:25				92	第 20 轮：`\alpha\ge\cosh(\beta_s/2)$ 的**严格证明** —— `q$` 在 `h=1$` 上的谱恰是 `\{\pm\frac12\}$
+ROUND022-analytic-spectrum-proof.md	2026-11-28 04:26				82	第 22 轮：`\text{spec}(q|_{h=1})=\{\pm\frac12\}$ 的**解析证明** —— 定理 (V-损隙) 变全 `[T]`
+ROUND023-analytic-tmax-bound.md	2026-11-28 04:26				97	第 23 轮：`t_{\max}(h\ge3)\le u^2$ 的**解析界** —— 定理对 `\beta_s\ge0.37$ 全解析成立
+ROUND024-final-theorem.md	2026-11-28 04:27				88	第 24 轮：定理 (V-损隙) 的**最终形式** —— 条件 `\alpha\ge\frac{1}{1-u(1-\beta/\alpha)}$`，10 点余量 `17$`–`2
+ROUND028-leakage-75.md	2026-11-28 04:28				92	第 28 轮：**最后一步完成** —— 泄漏分数 `0.75$`，条件 `1\ge0.75u=0.380$` 自动成立
+ROUND030-ratio-corrected.md	2026-11-28 04:29				87	第 30 轮：修正第 28 轮的量 —— 真正的比值是 `\frac{\alpha-\beta}{\alpha-1}\le0.226$`（不是 `0.75$`）
+ROUND031-normalization-inconsistency.md	2026-11-28 04:30		Y		97	第 31 轮：一个需要解释的**不一致** —— 渐近比值 `0.75$` vs 实测 `0.034$`
+ROUND032-normalization-resolved.md	2026-11-28 04:31		Y	Y	118	第 32 轮：归一化问题的**解决** —— 两种归一化都给定理；第 31 轮的撤回本身需修正
+ROUND033-decisive-physical-normalization.md	2026-11-28 04:31				99	第 33 轮：**决定性检验** —— 物理归一化下比值 `\le0.9672$`，条件余量 `2.04$` 倍
+ROUND034-beta-bound-proof.md	2026-11-28 04:32				89	第 34 轮：`\beta\ge1$` 的一个**可证下界**（`\ge3/4$`，不够）与定理的最终状态
+ROUND035-correction.md	2026-11-28 04:32		Y	Y	99	第 35 轮：**更正第 34 轮** —— 勾股分解的推导**错**；`\beta\ge1$` 仍未证
+ROUND036-jm6-full.md	2026-11-28 04:33		Y		81	第 36 轮：**`jm=6$` 全空间结果** —— `r(16)=0.3746$`，`jm`-序列**不单调**（`0.277→0.483→0.615→0.375`）
+ROUND038-numerical-reliability.md	2026-11-28 04:34		Y		84	第 38 轮：**数值可靠性判决** —— `\beta_s=16$` 的 Krylov 计算**未收敛**，`jm$`-序列的不单调是**假象**
+ROUND039-correct-protocol.md	2026-11-28 04:46			Y	75	第 39 轮：**正确的数值协议** —— 归一化 + 残差检查；`jm=4$` 重算确认 `r=0.482555$`
+ROUND041-status.md	2026-11-28 04:47				83	第 41 轮：`jm=5$` 归一化重算进行中；数值可靠性分级定稿
+ROUND042-jm5-verified.md	2026-11-28 04:47		Y	Y	76	第 42 轮：`jm=5$` 归一化重算**确认** `r=0.614964683870$`（残差 `10^{-15}$`）
+ROUND043-monotone-meaning.md	2026-11-28 04:47				85	第 43 轮：三点单调升的**定量含义** —— `V` 损三角的隙（与 `L_s=1` 同方向）
+ROUND044-geometric-extrapolation.md	2026-11-28 04:48				89	第 44 轮：`jm$`-序列的**几何外推** —— `r(16)\to0.855$，`1-r\to0.146$（`L_s=1$ 的 `1/3.4$`）
+ROUND045-final-state.md	2026-11-28 04:48				119	第 45 轮：最终状态（本会话第 260+ 轮）
+ROUND046-objective-tasks.md	2026-11-28 04:49			Y	90	第 46 轮：对目标四项任务的**逐条交代**
+ROUND047-DN-verification.md	2026-11-28 04:49				82	第 47 轮：任务 (1) 的**显式核验** —— `D_N$` 闭式与符号
+ROUND048-T1-first-principles.md	2026-11-28 04:50				89	第 48 轮：**T1 的第一原理完整证明** —— `c_n=2^{-(4+2n)}D_n$` 精确（10 项核验）
+ROUND049-T1-complete-proof.md	2026-11-28 04:51				106	第 49 轮：**T1 的完整严格证明**（Gosper 证书 + 闭式，覆盖全部 `z\gt0$`）
+ROUND051-T1-numerical-confirmation.md	2026-11-28 04:51				88	第 51 轮：T1 的**独立高精度核验**（60 位、`z\in[10^{-3},10^6]$`、0 违反）
+ROUND053-obstacles.md	2026-11-28 04:52				93	第 53 轮：单链证明已完成，转向障碍 —— 三条障碍的**逐条状态**
+ROUND054-close.md	2026-11-28 04:52				83	第 54 轮：收束（本会话的最终账）
+ROUND055-height-rg-formalism.md	2026-11-28 04:53				109	第 55 轮：**高度阶梯 RG 的形式化**（新工具）
+ROUND056-height-rg-assumption-fails.md	2026-11-28 04:53				80	第 56 轮：高度阶梯 RG 的**关键假设失效** —— 块内 `K`-权重全部可比
+ROUND057-low-rank-interblock.md	2026-11-28 04:54				91	第 57 轮：高度阶梯 RG 的**算法可行性** —— 块间跳跃是**低秩**的
+ROUND058-correction-Sq-vs-T.md	2026-11-28 04:54		Y	Y	95	第 58 轮：**更正** —— 块三对角属于 `Sq$`，**不是** `T$`；高度阶梯 RG 不直接适用
+ROUND059-low-rank-tube.md	2026-11-28 04:55				97	第 59 轮：**低秩管 Krylov**（新算法）—— 但它仍不够
+ROUND060-rank-is-O-d.md	2026-11-28 04:55				80	第 60 轮：**秩是 `O(d)$` 不是 `O(d^2)$** —— 低秩管 Krylov 因此**可行**
+ROUND061-rank-is-quadratic.md	2026-11-28 04:58		Y	Y	78	第 61 轮：**更正第 60 轮** —— `\mathrm{rank}(\mathcal T_h)=\Theta(d^2)$，不是 `O(d)$`
+ROUND062-lrank-tube-closed.md	2026-11-28 04:59				73	第 62 轮：**低秩管 Krylov 的最终判决** —— 奇异值**不衰减**，有效秩也满
+ROUND064-T1-third-proof.md	2026-11-28 05:00				82	第 64 轮：T1 的**第三条证明** —— 它是 Modified Bessel 函数的**经典对数凸性**
+ROUND065-triangle-reliable.md	2026-11-28 05:00				25	第 65 轮：三角的 `r(\beta_s)$` 在**可靠区**已 `\gt u$` —— `V$` 从**起点**就损隙
+ROUND066-final-1minus.md	2026-11-28 05:01				86	第 66 轮：`1-r$` 是 `O(1)$ 不是 `e^{-c\beta}$` —— 两个模型的最终确认
+ROUND067-gap-vs-scaling.md	2026-11-28 05:01				88	第 67 轮：一个关键的**重新表述** —— `m a=-\ln r$`；隙**存在**，缺的是**连续标度**
+ROUND068-structural-reason.md	2026-11-28 05:02				78	第 68 轮：**标度缺口的结构性原因** —— 势 `D_h$` 几何下降，阻止了 `r\to1$`
+ROUND069-correction-2block.md	2026-11-28 05:03		Y	Y	73	第 69 轮：**更正第 68 轮** —— 2-块模型的 `r=0.244$` vs 全谱的 `0.594$`；启发式界失效
+ROUND070-final-consolidated.md	2026-11-28 05:03				94	第 70 轮：最终合并状态（本会话的定稿）
+ROUND071-precise-criterion.md	2026-11-28 05:03				85	第 71 轮：**精确化**连续极限的判据 —— 需要 `m a\to0$`，期望 `e^{-\frac{3\pi^2}{11}\beta}$`
+ROUND072-small-models-cannot.md	2026-11-28 05:04				86	第 72 轮：一个**关键的结构性认识** —— 小模型在 `\beta_s=O(1)$，抓不到连续区
+ROUND073-final-merge.md	2026-11-28 05:04				80	第 73 轮：`FINAL-STATE.md` 的最终合并（本会话定稿）
+ROUND074-verification.md	2026-11-28 05:04				61	第 74 轮：**独立核验**（40 位 mpmath）—— 关键常数全部确认
+ROUND075-Ls-dependence.md	2026-11-28 05:05				79	第 75 轮：**新的结构观察** —— `r$` 随链数 `L_s$` 增长；连续标度可能来自 `L_s\to\infty$`
+ROUND076-L4-ring.md	2026-11-28 05:06				83	第 76 轮：**`L=4$` 环的结果** —— `r$` 随 `L$` 单调升，但外推到 `0.807$`（不是 1）
+ROUND077-both-limits.md	2026-11-28 05:06				88	第 77 轮：**两个极限的定论** —— `L\to\infty$` 与 `\beta\to\infty$` 都给 `r$` 远离 1
+ROUND078-label-correction.md	2026-11-28 05:06			Y	78	第 78 轮：**标签更正** + 链数依赖的最终表
+ROUND079-final.md	2026-11-28 05:07				90	第 79 轮：最终合并（含链数依赖）
+ROUND080-L4-beta-slice.md	2026-11-28 05:09				78	第 80 轮：`L=4$` 环的 `\beta_s$`-切片 —— `r$` 在 `\beta_s\approx1$` 达峰后**下降**（与三角同形状）
+ROUND081-extrapolation-robustness.md	2026-11-28 05:10				84	第 81 轮：`r_\infty$` 的**外推稳健性** —— 几何 `0.806$`、幂律 `0.829$`，都 `<1$
+ROUND082-extrapolation-limit.md	2026-11-28 05:10				73	第 82 轮：**外推的诚实限度** —— 从 `n=2,3,4$` 到 `n=64$` 是 16 倍外推
+ROUND083-coordination.md	2026-11-28 05:11				89	第 83 轮：**关键结构差异** —— 环的配位数 2、格点的配位数 6
+ROUND084-coordination-measured.md	2026-11-28 05:11				82	第 84 轮：**配位数依赖的测量** —— `r` 随 `k$` 升；外推到 `k=6$` 给 `r\approx0.80$
+ROUND085-star-jm3.md	2026-11-28 05:12				48	第 85 轮：`jm=3$` 的 star —— `r$` 同时随 `k$` 与 `jm$` 升
+ROUND086-jm-converged.md	2026-11-28 05:13				81	第 86 轮：**`jm$`-方向收敛** —— `star k=2` 在 `jm=4$` 饱和于 `0.720$
+ROUND087-coordination-verdict.md	2026-11-28 05:13				90	第 87 轮：**配位数方向的定论** —— `r($`4D 格点`)` 外推 `≈0.84`，`m a≈0.18`
+ROUND088-final.md	2026-11-28 05:13				92	第 88 轮：本会话最终合并（含配位数定论）
+ROUND089-k5-validated.md	2026-11-28 05:17				73	第 89 轮：**`k=5$` 的直接计算** —— 外推被验证！`r=0.7825$`（预测 `0.7814$`）
+ROUND090-k6-direct.md	2026-11-28 05:18				74	第 90 轮：**`k=6$` 的直接计算** —— 外推再次被验证！`r=0.6633$`（预测 `0.6594$`）
+ROUND091-final.md	2026-11-28 05:18				89	第 91 轮：本会话最终合并（第 91 轮定稿）
+ROUND098-symmetric-design.md	2026-11-28 05:20				79	第 98 轮：`k=6$`（`jm=2$`）的**对称子空间设计** —— `D_{\rm sym}=379848$`，可行但超出本轮预算
+ROUND100-sturm-count.md	2026-11-28 01:34				66	第 100 轮：Sturm 变号计数**精确**（`k-1$` 次），但 `\langle\cos\theta\rangle$` 的全序在 `k\ge3$` 上**不成立**
+ROUND101-margin-shape.md	2026-11-28 01:35				71	第 101 轮：余量 `s_1-s_2$` 的形状搞清了 —— **中间最容易，大端才是硬骨头**
+ROUND102-Kpsi1-wide.md	2026-11-28 01:35				63	第 102 轮：`K\psi_1$` **比 `\psi_1$` 宽得多** —— 「负质量必在小 `\theta$`」的论证被削弱
+ROUND103-handover.md	2026-11-28 05:21				98	第 103 轮：本会话交接件（第 103 轮）
+ROUND104-bug-in-theta2.md	2026-11-28 01:36				76	第 104 轮：**抓到自己一个 bug** —— `\langle\theta^2\rangle$` 前几轮漏了分母；比值不变，绝对值全错
+ROUND105-strategic-inventory.md	2026-11-28 01:37				82	第 105 轮：战略盘点 —— `L$` 增大时 `r$` 在**涨**，这条模型链不指向格点的隙
+ROUND105-three-limits.md	2026-11-28 05:21				74	第 105 轮：**双重极限的澄清** —— star 给 `z=6$` 但不给 `L\to\infty$`
+ROUND106-many-plaquettes.md	2026-11-28 01:37				87	第 106 轮：**多 plaquette 让 `V^{1/2}$` 几乎变成常数** —— 格点可能比两链模型**好**
+ROUND107-2D-decoupled.md	2026-11-28 05:22				85	第 107 轮：**2D 格点的耦合结构** —— 2-链 plaquette 的 2D 格点是**退耦的**
+ROUND107-polynomial-coupling.md	2026-11-28 01:38				72	第 107 轮：独立性假设的漏洞**可以定量补** —— 共享链只给多项式因子，指数衰减保住
+ROUND108-CORRECTION-sum-not-power.md	2026-11-28 01:38		Y	Y	80	第 108 轮：**更正第 106 轮** —— `(c_1/c_0)^{L^3}$` 是错的，正确的是 `L^3\cdot(c_1/c_0)$`，**随 `L$` 增长**
+ROUND108-two-link-not-lattice.md	2026-11-28 05:22				73	第 108 轮：**关键结构差异** —— 2-链 plaquette 不是格点的 plaquette（格点是 4 链）
+ROUND109-r-of-betas.md	2026-11-28 01:39		Y		69	第 109 轮：`r(\beta_s)$` 的完整曲线 —— **非单调，峰在 `\beta_s\approx2.5$`，大 `\beta_s$` 端下降**
+ROUND109-real-plaquette.md	2026-11-28 05:23				77	第 109 轮：**真实的 4-链 Wilson plaquette** —— 构造方案（`D=d^4$`）
+ROUND110-both-ends.md	2026-11-28 01:40				79	第 110 轮：`r(\beta_s)$` 的两端都回到 `I_2/I_1$` —— **隙全程 `\ge0.324$`**
+ROUND111-4link-routes.md	2026-11-28 05:23				76	第 111 轮：4-链 plaquette 的**实现路线**（三条）
+ROUND111-single-peak.md	2026-11-28 01:40				66	第 111 轮：单峰确认 —— `\max_{\beta_s}r=0.6785793$`，两链模型的隙 `\ge0.321421$
+ROUND112-one-sign-change.md	2026-11-28 01:41				58	第 112 轮：`r'(\beta_s)$ **恰变号一次** —— 单峰在导数层面确认
+ROUND113-beta-derivative.md	2026-11-28 01:41				69	第 113 轮：`\beta_s$` 方向导数的**干净形式** —— `\frac{d}{d\beta_s}\ln t_i=-2E_i$
+ROUND113-real-4link-result.md	2026-11-28 05:25				82	第 113 轮：**真实的 4-链 Wilson plaquette** —— `V$` 效应比 2-链模型**弱 52 倍**
+ROUND114-4link-beta.md	2026-11-28 05:27				74	第 114 轮：**4-链 Wilson plaquette 的 `\beta_s$`-依赖** —— `r-u$` **增长**（非瞬态！）
+ROUND114-mechanism-confirmed.md	2026-11-28 01:42				59	第 114 轮：机制**确认** —— `E_2-E_1$` 在峰附近变号（但 `Q$` 的归一化还没对）
+ROUND115-Q-normalization-open.md	2026-11-28 01:43				61	第 115 轮：`Q$` 算子的归一化**仍未修好** —— `M_q$` 的谱给 `\pm1.618$`（黄金比），不是 `\chi_{1/2}$` 的 `\pm2$
+ROUND115-jm4-validation.md	2026-11-28 05:37				79	第 115 轮：`\beta_s=4$` 的 `jm=4$` 核验 —— `r=0.5244$`（`jm=3$` 给 `0.5240$`）⇒ **非瞬态增长被确认**
+ROUND116-4link-beta-scan.md	2026-11-28 05:39				82	第 116 轮：4-链 plaquette 的 `\beta_s` 到大值的扫描 —— `\beta_s=16$ 的下降是截断
+ROUND116-CG-normalization.md	2026-11-28 01:43				68	第 116 轮：`Q$` 的构造需要正确的 CG 归一化 —— 本轮定位到具体错处，但没修完
+ROUND117-4link-full-picture.md	2026-11-28 05:40				77	第 117 轮：`jm=4$`@`\beta_s=8$ 的核验进行中 + 4-链 plaquette 的完整图像
+ROUND117-optimized-scan.md	2026-11-28 01:56				65	第 117 轮：`Q$` 归一化 —— 两种候选都不对；但扫描已优化到秒级
+ROUND118-4link-summary.md	2026-11-28 05:40				97	第 118 轮：**真实 4-链 plaquette 的完整结果汇总**
+ROUND118-Q-five-failures.md	2026-11-28 01:56				68	第 118 轮：`Q$` 的构造**五次都失败** —— 诚实记账 + 本轮唯一确定的东西
+ROUND119-Q-sixth-failure.md	2026-11-28 01:57				74	第 119 轮：第六次 `Q$` 尝试也失败（`M_f^{-1}$` 病态）—— 这条线**停**
+ROUND120-MC-route-works.md	2026-11-28 01:58				75	第 120 轮：`E_i$` 的**蒙特卡洛路线跑通了**（`\theta$`-空间，绕过 `Q$` 的矩阵构造）
+ROUND120-final-report.md	2026-11-28 05:41				93	第 120 轮：本会话最终报告（第 120 轮）
+ROUND121-clean-E.md	2026-11-28 02:01				68	第 121 轮：**干净算出 `E_i$`** —— `\frac{d}{d\beta_s}\ln t_i=-2E_i$` 反向读数，`E_2-E_1$` 的过零**恰在峰处**
+ROUND122-identity-not-verification.md	2026-11-28 02:01				68	第 122 轮：`r'=-2r(E_2-E_1)$ **8 位吻合**、零点重合 —— 但要诚实说清它是**恒等式**
+ROUND123-minimal-check.md	2026-11-28 02:02				75	第 123 轮：最小核验 —— `E_1\to1$` **确认**；`E_2$` 在 `\beta_s=0$` 处因**简并**而未被定义
+ROUND123-two-plaquettes.md	2026-11-28 05:42				81	第 123 轮：**两个 4-链 plaquette 共享一条链** —— `r` **下降**到 `0.4686`（耦合**增大**隙！）
+ROUND124-MC-vs-FD.md	2026-11-28 02:02				66	第 124 轮：`N=60000$` 的 MC 跑完（242 秒）—— 两条路在 `\beta_s\to0$` 一致，大 `\beta_s$` 分歧
+ROUND124-chain-scan.md	2026-11-28 05:53				81	第 124 轮：**4-链 plaquette 链的扫描** —— `r` 从 `0.496$` 降到 `\sim0.47$` 并**饱和**
+ROUND125-cJ-verified.md	2026-11-28 02:03				73	第 125 轮：`c_J$` **验证正确** —— 分歧不在归一化，而在别处
+ROUND126-2plaq-beta.md	2026-11-28 05:54				79	第 126 轮：**2-plaquette 模型的 `\beta_s$`-扫描** —— `r` 单调降到 `0.274$`（`\beta_s=4$`）
+ROUND126-weight-cancels-but-caveat.md	2026-11-28 02:04		Y		63	第 126 轮：找到了 `2.36$` 倍的归一化差，但它在**比值里约掉** —— 所以不解释分歧
+ROUND127-jm1-caveat.md	2026-11-28 05:54				75	第 127 轮：**`jm=1$` 的 `\beta_s$`-扫描不可靠**（截断）—— 诚实标注
+ROUND127-weighted-breaks-limit.md	2026-11-28 02:04		Y		74	第 127 轮：**加权版本破掉了 `\beta_s\to0$` 的极限** ⇒ 第 126 轮的疑虑**撤回**，raw 版本是对的
+ROUND128-jm-convergence-table.md	2026-11-28 05:55				75	第 128 轮：单 plaquette 的 `jm$`-收敛表 —— `jm=2$` 在 `\beta_s=4$` 不够
+ROUND129-E-divergence-closed.md	2026-11-28 02:05				67	第 129 轮：`E$` 分歧的**三个候选都排查完**，仍未定位；但 `r$` 的结果不受影响
+ROUND130-gap-vanishes-large-betat.md	2026-11-28 02:06				76	第 130 轮：**两链模型的隙在 `\beta_t\to\infty$` 时消失** —— 关键负面结果
+ROUND131-ratio-233.md	2026-11-28 02:06				65	第 131 轮：`\langle\theta^2\rangle_2/\langle\theta^2\rangle_1$` **在 `\lambda\in[8,128]$` 上稳定于
+ROUND132-ratio-7over3.md	2026-11-28 02:07				87	第 132 轮：`\langle\theta^2\rangle_2/\langle\theta^2\rangle_1\to\frac73$ —— **推导 + 数值收敛双重确认**
+ROUND133-numerical-wall.md	2026-11-28 05:59				71	第 133 轮：`jm=2$` 的两 plaquette —— **`expm_multiply$` 的数值墙**
+ROUND133-scaling-obstruction.md	2026-11-28 02:07				93	第 133 轮：**连续极限的通道被标度律堵住** —— `1-I_2/I_1\sim\frac{3}{2\beta}$ 是幂次，而物理质量隙要指数
+ROUND134-computational-wall.md	2026-11-28 02:08				100	第 134 轮：硬攻通道的**计算壁垒** —— `L=2$` 就要 `2.8\times10^{11}$` 维
+ROUND135-exact-asymptotic-series.md	2026-11-28 02:09				95	第 135 轮：新对象 —— `-\ln\frac{I_2}{I_1}$` 的**精确渐近级数**（8 项，全有理数）
+ROUND136-borel-radius.md	2026-11-28 02:10				102	第 136 轮：新对象（续）—— 系数的**阶乘增长 + Borel 半径 `\approx2$`**，且**奇点不在 `11/(2\pi^2)$**
+ROUND136-rayleigh.md	2026-11-28 06:06				85	第 136 轮：`jm=2$` 两 plaquette 的 **Rayleigh 商**（绕过数值墙的新工具）
+ROUND137-remainder-criterion.md	2026-11-28 02:11				84	第 137 轮：新工具「余项判据」+ `L=1$` 模型的 `\Phi\equiv0$`（5 位收敛确认）
+ROUND138-Phi-nonzero.md	2026-11-28 02:12				91	第 138 轮：**`\Phi$` 非零！** —— plaquette 耦合生成非微扰项，`\max\Phi=0.0771$（`\beta_s\approx4$）
+ROUND138-memory-wall.md	2026-11-28 06:08				70	第 138 轮：**内存墙** —— `jm=2$` 两 plaquette 的 Lanczos 需要 ~5 GB
+ROUND139-Phi-power-law.md	2026-11-28 02:13				95	第 139 轮：`\Phi$` 的收敛是**幂次**（`1/\beta_t$`），`\Phi=0.06886$` 是真常数
+ROUND140-Phi-subexponential.md	2026-11-28 02:13				95	第 140 轮：`\Phi(\beta_s)$ **衰减**（`\beta_s\ge4$），但是**次指数**（局部指数 `\approx0.24$`）
+ROUND141-truncation-fails.md	2026-11-28 02:14				75	第 141 轮：截断检验**失败** —— `\Phi$` 未随 `j_{\max}$` 收敛，第 138–140 轮的数字只是**截断依赖**
+ROUND142-Phi-closed-form.md	2026-11-28 02:15				103	第 142 轮：`\Phi$` 的**闭式** —— `\Phi=-2\ln(\mu_2/\mu_1)$，且 `\Phi\gt0$ 由 Perron–Frobenius 保证
+ROUND143-4body.md	2026-11-28 06:09				76	第 143 轮：**低激发截断对 4-链 plaquette 失效** —— `W_4$` 同时激发 4 条链
+ROUND143-jmax-scan.md	2026-11-28 02:25			Y	76	第 143 轮：`j_{\max}$` 扫描 —— `\Phi(16)$ **稳定在 `0.039$`–`0.041$**；第 141 轮的环境是 `J_{\max}$` 不是 `
+ROUND144-Phi-essential-spectrum.md	2026-11-28 02:25				82	第 144 轮：**解析论证：`\Phi\to0$`** —— `M_f$` 的连续谱是本质谱，`\mu_1=\mu_2$
+ROUND144-variational-basis.md	2026-11-28 06:12				84	第 144 轮：**4-链变分基的正确构造** —— 需要 CG 选择规则的「相关激发」
+ROUND145-variational-estimate.md	2026-11-28 06:12				82	第 145 轮：`jm=2$` 两 plaquette 的**变分估计** —— `r_{\rm var}=0.5148$`（残差大，不可靠）
+ROUND146-DN-vs-aN.md	2026-11-28 02:27				93	第 146 轮：`D_N$` 闭式**对全部 `N$` 成立**（`[T]$`），但它**不是** `A(z)$` 的 Taylor 系数
+ROUND147-bessel-complete.md	2026-11-28 02:27				85	第 147 轮：**`I_1I_3\lt I_2^2\ \forall z\gt0$ 完全证完（`[T]$）**
+ROUND147-variational-fails.md	2026-11-28 06:14		Y		77	第 147 轮：**变分方法的判决性失败** —— 257 态基给 `r=0.041$`（精确 `0.512$`）
+ROUND148-t1-is-I2overI1.md	2026-11-28 02:28				93	第 148 轮：`t_1$` 的正确解释是 `I_2/I_1$` —— 它的凹性（`8$` 点全负）与 Bessel 不等式**同向**
+ROUND149-no-identity-logconcave.md	2026-11-28 02:29				89	第 149 轮：`(I_2/I_1)''$` 与 `I_1I_3-I_2^2$` **不是恒等式** —— 但 `I_2/I_1$` 的**对数凹**成立
+ROUND150-integral-inequality.md	2026-11-28 02:29				95	第 150 轮：凹性化成**一个显式积分不等式**，数值 9 点全成立
+ROUND151-derivative-inequality.md	2026-11-28 02:30				81	第 151 轮：导数不等式数值成立（9 点），但小 `z$` 处紧（`0.14\%$`）
+ROUND152-D-alternating.md	2026-11-28 02:30				88	第 152 轮：`D(z)$` 的级数**交错**（`+,-,+,-`），不能靠系数正性
+ROUND153-W-closed-form.md	2026-11-28 06:17				86	第 153 轮：**重大新结果** —— 4-链 Wilson loop 算符的谱有**闭式**
+ROUND153-single-ratio-form.md	2026-11-28 02:31				96	第 153 轮：`I_1I_3\lt I_2^2$` 的**等价单比形式** —— `\frac{I_1}{I_2}\lt\frac{2+\sqrt{z^2+4}}{z}$
+ROUND154-character-zero.md	2026-11-28 06:17				82	第 154 轮：**闭式的解析解释** —— `W_{\max}=\cos($`特征标的第一零点`)`
+ROUND154-riccati-proof.md	2026-11-28 02:32				108	第 154 轮：**`I_1I_3\lt I_2^2$` 的第二个独立证明 —— Riccati 比较**
+ROUND155-D-inconsistency.md	2026-11-28 02:32				95	第 155 轮：`D$` 的符号化简与直接计算**不一致** —— `D$` 线暂停，先记不一致
+ROUND156-D-proved.md	2026-11-28 02:33				103	第 156 轮：**`D\gt0$` 证完（`[T]$`）** —— 60 位核验公式精确，第 155 轮的直接计算是双精度失准
+ROUND157-isospectral.md	2026-11-28 06:19				96	第 157 轮：**重大定理** —— 所有 `W_n$` 都同谱于单链 `\frac12\tr(u)$`
+ROUND158-single-spectrum.md	2026-11-28 06:20				94	第 158 轮：**单链 `\frac12\tr(u)$` 的完整谱** —— 特征标零点 + 额外值
+ROUND159-R-across-beta.md	2026-11-28 02:34				80	第 159 轮：`(R)` 跨 `\beta$` 核验（5 个 `\beta$` × 18 个 `\lambda$ = 90 点全 OK）+ 原目标三项任务状态
+ROUND160-essential-spectrum.md	2026-11-28 02:35				85	第 160 轮：`V$` 的谱是**本质谱**（无衰减）⇒ `(R)$` 的秩截断机制**不能**搬到 `V$` 上
+ROUND160-quantum-group.md	2026-11-28 06:20				77	第 160 轮：**深化** —— 截断 SU(2) 与量子群的连接
+ROUND161-blockspin.md	2026-11-28 02:36				83	第 161 轮：block-spin 一步——`I_2/I_1$` 是**不动值**，`\beta_s=1$` 时 `r$` 被拉向它
+ROUND161-discretization.md	2026-11-28 06:21				96	第 161 轮：**最深的洞察** —— 截断 = SU(2) 的离散化（`jm+2$` 个点）
+ROUND162-obstacle3-not-an-obstacle.md	2026-11-28 02:36				77	第 162 轮：**障碍 3（`K\sim\beta$` 无界）不影响 `(R)$** —— 核到 `\beta=400$`
+ROUND162-theorem-mult1.md	2026-11-28 06:21				75	第 162 轮：**定理** —— 重数 1 的谱 = `\pm\cos\frac{k\pi}{jm+2}$`（`jm=1..6$` 全验证）
+ROUND163-V1-exact.md	2026-11-28 02:37				84	第 163 轮：`V\equiv1$` 时 `r=I_2/I_1$` 对**任意 `L_s$` 精确**；`V$` 的领头效应是 `r=\frac{I_2}{I_1}(1+\fra
+ROUND164-honest-check.md	2026-11-28 06:22		Y		76	第 164 轮：**诚实的核对** —— 第 162 轮的「重数 1 匹配」需重新检查
+ROUND164-slope-exact.md	2026-11-28 02:38				99	第 164 轮：`\frac{dr}{d\beta_s}\big|_0=\frac12\frac{I_2}{I_1}$ 的**解析推导**（`[T]$`）
+ROUND165-c2-negative.md	2026-11-28 02:38				76	第 165 轮：`V$` 的二阶效应是**负**的（`c_2=-0.1723$`）—— 第 163 轮「`V$` 从不降低 `r$`」**需修正**
+ROUND165-clean-verification.md	2026-11-28 06:22		Y		85	第 165 轮：**`W_{\max}$` 的干净验证**（`jm=1..5$`，特征多项式）
+ROUND166-c1-exact-3betat.md	2026-11-28 02:39				80	第 166 轮：`c_1=\frac12$` **在 3 个 `\beta_t$` 下都精确**（7 位）；`c_2\lt0$ 在 3 个 `\beta_t$` 下都成立
+ROUND166-crown.md	2026-11-28 06:23				74	第 166 轮：**定理确认到 `jm=8$`** —— `W_{\max}(jm)=\cos\frac{\pi}{jm+2}$`（机器精度）
+ROUND167-c2-decomposition.md	2026-11-28 02:40				89	第 167 轮：`c_2$` 的**分解** —— `c_2=\frac18+\frac{\lambda_2'-\lambda_1'}{2}=-0.17218$
+ROUND167-eigenvector.md	2026-11-28 06:23				99	第 167 轮：**解析突破** —— 最大本征矢的闭式 `v_j\propto\sin\frac{(j+1)\pi}{jm+2}$`
+ROUND168-complete-proof.md	2026-11-28 06:24				90	第 168 轮：**完整解析证明** —— `M$` 是路径图的邻接矩阵
+ROUND168-q-on-e1.md	2026-11-28 02:40				87	第 168 轮：`q$` 在 `e_1$` 上的**显式作用**（4 个分量、系数 `\pm\frac12$`）；`\lambda_1'$` 的二阶公式差一个因子
+ROUND169-lambda1p-normalization.md	2026-11-28 02:41				88	第 169 轮：`\lambda_1'=1.19268$` **数值确凿**（5 点收敛），但二阶公式的**归一化**还没对上
+ROUND170-M2-facts.md	2026-11-28 02:42				87	第 170 轮：`M_2$` 的三个干净事实；`\lambda_1'$` 的求和项计数仍不稳（记为开放项）
+ROUND170-decisive.md	2026-11-28 06:24				84	第 170 轮：**`M=\frac12A_{\rm path}$` 的决定性验证**（`jm=4..10$`，机器精度）
+ROUND171-analytic-derivation.md	2026-11-28 06:25				92	第 171 轮：**`M=\frac12A_{\rm path}$` 的解析推导**（CG 3j 求和）
+ROUND171-tj-ratio.md	2026-11-28 02:42				93	第 171 轮：`q$` 耦合到的 4 个分量满足 **`t_j/t_1=(I_2/I_1)^2$`**（`[T]$`）；求和项化成 `u$` 的闭式
+ROUND172-structure-consolidation.md	2026-11-28 02:42				87	第 172 轮：结构性图像收拢 + `c_2$` 细节线**封存**（§1.06：小增量不再占轮次）
+ROUND173-bounds.md	2026-11-28 06:26				82	第 173 轮：`W_{\max}$` 对 `t_1$` 的**严格界**（太松，但这是精确的量）
+ROUND173-phase-diagram.md	2026-11-28 02:43				79	第 173 轮：`L=1$` 模型的隙的**相图** `1-r(\beta_t,\beta_s)$`
+ROUND174-correction.md	2026-11-28 06:32			Y	86	第 174 轮：**诚实的更正** —— `(m,m)$` 子空间只适用于**单链**算子，不是 4-链 `W_4$`
+ROUND174-diagonal.md	2026-11-28 02:44				80	第 174 轮：对角线的隙 `1-r(\beta,\beta)$` —— **`\propto1/\beta$`，无指数窗口**
+ROUND175-4link-reduction.md	2026-11-28 06:33				79	第 175 轮：4-链 `W_{\max}$` 的**正确归约**（`(m,m)$`-对角，非全 `(m,n)$`）
+ROUND175-c1c2-crossing.md	2026-11-28 02:44				86	第 175 轮：`V$` 的 `J=1$`/`J=2$` 层权重比在 `\beta=6.494927$` 处**交叉**（近 `V$` 效应峰值 `\beta\approx8$`）
+ROUND176-4link-insufficient.md	2026-11-28 06:34			Y	67	第 176 轮：4-链 `W_{\max}$` 的归约**不够**（`\frac{1}{16}$` 因子）
+ROUND176-strategic.md	2026-11-28 02:45				88	第 176 轮：`c_2/c_1$` 的交叉与 `c_1/c_2$` 是**同一个条件**；战略盘点
+ROUND177-blockspin-breaks-model.md	2026-11-28 02:45				76	第 177 轮：block-spin **把 `L=1$` 踢出模型类** —— `r_{\rm blocked}(4)=0.8133\gt\max_{\beta'}r_{\rm 
+ROUND177-retract.md	2026-11-28 06:35		Y		79	第 177 轮：**第 174 轮的「常数结构」是错的** —— 4-链本征矢不在 `e_J$` 子空间
+ROUND178-4link-structure.md	2026-11-28 06:35		Y		75	第 178 轮：4-链本征矢的**真实结构** —— 不在 `(m,m)$` 对角
+ROUND178-exit-family.md	2026-11-28 02:46				93	第 178 轮：单链的 `r(\beta')$` **单调降**（从 `u$` 起）；block-spin 的 `r_{\rm blocked}\gt u$` **对所有 `\be
+ROUND179-naive-blockspin-fails.md	2026-11-28 02:47				81	第 179 轮：朴素 `\mathrm{Tr}_2$` block-spin 的残差 `\|E\|/\|T'\|$ **`\approx0.9$** ⇒ 它**不是**合格的 RG
+ROUND180-weighted-blockspin-fails.md	2026-11-28 02:47				87	第 180 轮：**五种加权 block-spin 的残差全部 `\ge0.89$`** ⇒ `L=1$` 的模型族对任何这种 block-spin 都**不闭合**
+ROUND182-L3-plan.md	2026-11-28 02:48				77	第 182 轮：`L_s=3$` 的两条入口 —— 链式模型**无新信息**；三角模型需要 θ-空间的 `M_f$`
+ROUND183-Ls-slope-formula.md	2026-11-28 02:49				92	第 183 轮：`\frac{dr}{d\beta_s}\big|_0=\frac{n_{\rm plaq}}{2}\,u$` —— **`L_s`-依赖的显式公式**
+ROUND183-W2-bug.md	2026-11-28 06:37		Y		71	第 183 轮：**第 157 轮的 `W_2` 构造有 bug** —— `W_{\max}=2.107$`（不是 `0.809$`）
+ROUND184-W4-ok.md	2026-11-28 06:37				84	第 184 轮：澄清 —— `W_4$` 的构造**正确**，只有 `W_2$`（第 157 轮）有 bug
+ROUND184-slope-formula-retracted.md	2026-11-28 02:49		Y		76	第 184 轮：`L_s`-斜率公式的**验证失败** —— `\langle e_i,Q_Pe_i\rangle=0` 对两个顶态
+ROUND185-reinstated.md	2026-11-28 06:38		Y		78	第 185 轮：**第 183 轮的撤回本身被撤回** —— 正确的 `W_2$` **确实**同谱于单链
+ROUND185-retraction-retracted.md	2026-11-28 02:50		Y		92	第 185 轮：**第 184 轮的撤回本身撤回** —— 简并子空间（8 维）里 `\langle Q\rangle_{\max}=\frac14$`，公式恢复
+ROUND186-triangle-slope.md	2026-11-28 02:50				101	第 186 轮：三角 `L_s=3$` 的斜率 —— `\frac{d\ln t_2}{dβ_s}\big|_0=1$`，`\frac{dr}{dβ_s}\big|_0=u$
+ROUND187-Qmax-correction.md	2026-11-28 02:51			Y	90	第 187 轮：更正 `\langle Q_P\rangle_{\max}=\frac12$`（不是 `\frac14$`）—— `\frac{n_{\rm plaq}}{2}$`
+ROUND187-precise-correction.md	2026-11-28 06:38		Y	Y	67	第 187 轮：**精确更正** —— `W_1$` 与 `W_2$` 只共享 `W_{\max}$`，**不**同谱
+ROUND188-q-block-structure.md	2026-11-28 02:51				79	第 188 轮：单链 `q$` 的**精确块结构** —— `j=0\leftrightarrow j=\frac12$`，`|b|=1$
+ROUND189-graph-structure.md	2026-11-28 02:52				98	第 189 轮：三角的块结构 —— **环状叠加给 `\lambda_{\max}=2\sigma(B)=1$**；`\frac{n_{\rm plaq}}{2}$ 对 `n\gt
+ROUND189-universal.md	2026-11-28 06:39				68	第 189 轮：**普适定理** —— `\max\mathrm{spec}(W_n)=\cos\frac{\pi}{jm+2}$（对**所有** `n$`）
+ROUND190-graph-correction.md	2026-11-28 02:52			Y	86	第 190 轮：`\lambda_{\max}$` 由**「耦合图」**决定，不是「plaquette 数」
+ROUND190-mechanism.md	2026-11-28 06:39				65	第 190 轮：普适性的**机制未找到**（乘积尝试失败）
+ROUND191-lattice-graph.md	2026-11-28 02:53			Y	93	第 191 轮：4 维格点的耦合图 = **6 个不相交的 `K_3$`** ⇒ `\lambda_{\max}=2$` ⇒ `\frac{dr}{d\beta_s}\big|_0
+ROUND191-schmidt.md	2026-11-28 06:40				86	第 191 轮：**Schmidt 结构** —— `W_2$` 最大本征矢的 `J$`-分布是**二项式**
+ROUND192-general-slope-theorem.md	2026-11-28 02:53				89	第 192 轮：`\frac{dr}{d\beta_s}\big|_0$` 的**一般定理** —— `=u\cdot\frac{\lambda_{\max}(G_{\rm lin
+ROUND193-mechanism-found.md	2026-11-28 06:40				94	第 193 轮：**机制找到了！** —— 单链本征矢本身就是**二项式** `j$`-分布
+ROUND193-weyl-on-lattice.md	2026-11-28 02:54				95	第 193 轮：Weyl 机制**可以**搬到格点上 —— `\|M\|\le1$` 使误差更小；但要闭合仍需**先知道隙**
+ROUND194-complete-closed-form.md	2026-11-28 06:41				85	第 194 轮：**完整闭式解** —— `v_j=\sqrt{\frac{2}{jm+2}}\sin\frac{(j+1)\pi}{jm+2}$（`jm=1..8$` 全验证）
+ROUND194-consolidated.md	2026-11-28 02:54				82	第 194 轮：格点的 `V$` 一阶效应**已成定理** —— 综合陈述与位置更新
+ROUND196-character-power-law.md	2026-11-28 02:55				85	第 196 轮：`V$` 的特征标系数按 `\beta^{-3/2}$` 衰减（**幂次，不是指数**）
+ROUND197-final-confirmation.md	2026-11-28 06:42				77	第 197 轮：**最终确认** —— `j$`-子空间精确给出 `\cos(k\pi/(jm+2))$` 谱
+ROUND197-limit-confirmed.md	2026-11-28 02:56				92	第 197 轮：`L=1$` 的 `\beta_t\to\infty$` 极限确认 —— `\ln r\to-0.0689$`（常数），质量 `\propto1/a$
+ROUND199-power-law-throughout.md	2026-11-28 02:57				77	第 199 轮：`L=1$` 的隙在**整个对角线上都是幂次** —— `m\cdot a\approx\frac{0.7}{\beta}$`
+ROUND200-transmutation-constant-fix.md	2026-11-28 02:58			Y	84	第 200 轮：**更正常数** —— 透变指数是 `\frac{3\pi^2}{11}=2.6917$`，不是 `\frac{2\pi^2}{11}=1.7945$
+ROUND201-B-is-half-identity.md	2026-11-28 02:58				81	第 201 轮：**`B=\frac12\mathbb 1_4$` 精确** —— 三角的斜率 `u$` 完全验证
+ROUND202-cross-terms-vanish.md	2026-11-28 02:59				78	第 202 轮：`\langle e_1,M_1^2e_1\rangle=\frac{n_{\rm plaq}}{4}$` —— 交叉项**恒为零**
+ROUND203-order-asymmetry.md	2026-11-28 02:59				83	第 203 轮：`\lambda_1'\propto n_{\rm plaq}$` —— **一阶 `n$`-无关、二阶线性增长**
+ROUND204-cJpp-exact.md	2026-11-28 03:00				81	第 204 轮：`c_J''(0)$` 的**精确值** —— `M_2=\frac14\mathrm{Op}_2$`；`0.371$` 差异不在 `M_2$
+ROUND205-exact-gap.md	2026-11-28 06:44				74	第 205 轮：**1-链模型的精确质量隙** —— `m a$` 随 `\beta_s$` **增长**
+ROUND205-universality.md	2026-11-28 03:00				86	第 205 轮：`t_j/t_1=u^2$` 的**普适性** —— `q_P$` 总是恰好翻两条链
+ROUND206-scaling-law.md	2026-11-28 06:44				76	第 206 轮：**1-链模型的标度律** —— `m a\sim\beta_s^{0.40}$`（功率律，不是指数）
+ROUND207-lambda1p-closed-form.md	2026-11-28 03:01				81	第 207 轮：**`\lambda_1'$` 的闭式解出来了** —— `\lambda_1'=\frac{n_{\rm plaq}}{2}\cdot\frac{1+3u^2}{
+ROUND207-truncation-limit.md	2026-11-28 06:45		Y		82	第 207 轮：**大 `\beta_s$` 的截断限制** —— `jm=20$` 只在 `\beta_s\lesssim10$ 可靠
+ROUND208-c2-fixed-baseline.md	2026-11-28 03:02				75	第 208 轮：`c_2$` 的精确数值（修正基线后）+ `\lambda_2'\approx\frac{\lambda_1'}{2}$`
+ROUND208-clean-scaling.md	2026-11-28 06:45				74	第 208 轮：**无截断的精确标度律** —— `m a\sim\beta_s^{0.39}$`（`jm=4\beta_s$`）
+ROUND209-lam2p-decomposition.md	2026-11-28 03:03				75	第 209 轮：`\lambda_2'$` 的分解 —— `\langle x,M_2Kx\rangle=0$`、`2\langle x,M_1KM_1x\rangle/t_2=0
+ROUND210-asymptotic.md	2026-11-28 06:46				84	第 210 轮：**1-链模型 `m a$` 的渐近律** —— 慢于任何幂律（近对数）
+ROUND210-lam2p-complete.md	2026-11-28 03:03				72	第 210 轮：`\lambda_2'$` **完整分解**（三项全对上），`c_2$` 线数值闭合
+ROUND212-lattice-expansion-limit.md	2026-11-28 03:04				72	第 212 轮：格点的 `r$` 展开（`n=6$` 代入闭式）—— `r\approx u(1+3\beta_s-1.664\beta_s^2)$
+ROUND213-lam2p-fourpoints.md	2026-11-28 03:04				72	第 213 轮：`\lambda_2'$` 的四点分解；`\lambda_2'/\lambda_1'$` 从 `0.500$` 升到 `0.526$
+ROUND214-dimension-independence.md	2026-11-28 03:05				71	第 214 轮：**维数无关** —— `\frac{dr}{d\beta_s}\big|_0=u$` 对 `d=2,3,4,5$ 全部成立
+ROUND215-2link-gap.md	2026-11-28 06:47				69	第 215 轮：**2-链模型的 `m a$`** —— 先降后升（与 1-链同型）
+ROUND215-dimension-asymmetry.md	2026-11-28 03:05				86	第 215 轮：**一阶 `d$`-无关、二阶 `\propto(d-1)$** —— 维数不对称
+ROUND216-c3-and-radius.md	2026-11-28 03:06				78	第 216 轮：**三阶系数 `c_3$`** —— 符号随 `\beta_t$` 翻转，半径 `\approx2.5$
+ROUND217-banded-structure.md	2026-11-28 03:06				83	第 217 轮：`T$` 在 `j$`-阶梯上是**带状**的 —— `q_P$` 只改变 `j$` 一个单位
+ROUND218-parity-superselection.md	2026-11-28 03:07				82	第 218 轮：**奇 `n$` 严格为零（宇称超选）+ 衰减比阶乘更快**
+ROUND219-correction-2link.md	2026-11-28 06:48		Y	Y	75	第 219 轮：**关键更正** —— 2-链模型的 `m a$` **单调下降**、饱和于 `\approx0.363$`（不是先降后升）
+ROUND220-height-ladder-reduction.md	2026-11-28 03:08				86	第 220 轮：**新物种** —— 把 `T$` 约化成一维「高度阶梯」上的 Sturm–Liouville 问题
+ROUND220-jm6.md	2026-11-28 06:48				76	第 220 轮：2-链模型 `jm=6$` 的确认 —— `m a$` **继续下降**（未饱和）
+ROUND221-framework-test.md	2026-11-28 03:08				79	第 221 轮：高度阶梯框架的**检验** —— 大 `\beta_t$` 时 `V$` **帮**隙（`1-r$` 随 `\beta_s$` 增 3 倍）
+ROUND221-saturation.md	2026-11-28 06:48				70	第 221 轮：**2-链模型 `m a$` 的饱和确认** —— 衰减在**变慢**
+ROUND222-saturation.md	2026-11-28 03:09				95	第 222 轮：`M_f$` 在大 `\beta_s$` 处**饱和** —— 固定 `\beta_t$` 时隙在 `\beta_s$` 上饱和
+ROUND223-major-correction.md	2026-11-28 03:09			Y	91	第 223 轮：**重要更正** —— 大 `\beta_s$` 时 `r\to u$`（不是 `0.574$`）；第 173 轮的大 `\beta_s$` 值有数值退化
+ROUND223-minimum.md	2026-11-28 06:49				66	第 223 轮：2-链模型 `m a$` 在 `\beta_s\approx5$` 有最小值（`jm=6$`，但后段截断）
+ROUND224-decisive-correction.md	2026-11-28 06:50		Y	Y	74	第 224 轮：**决定性更正** —— `jm=8$` 显示 `m a$` **继续下降**（无最小值）
+ROUND224-decoupling-resolution.md	2026-11-28 03:10				89	第 224 轮：`r_\infty=u$` 的**解析解释** —— `(0,\frac12)$` 扇区与 `(0,0)$` 退耦
+ROUND225-definitive.md	2026-11-28 06:51				81	第 225 轮：**`jm=10$` 的定论** —— 2-链模型 `m a$` 饱和于 `\approx0.342$`
+ROUND225-transience-generalized.md	2026-11-28 03:10				78	第 225 轮：**`V$` 的瞬态性推广到格点** —— 隙在两端都是 `1-u$`，与 `V$` 无关
+ROUND226-final.md	2026-11-28 06:52				80	第 226 轮：**最终定论** —— 2-链模型 `m a_\infty\approx0.340$`（正数，确定）
+ROUND227-L3-nontransient.md	2026-11-28 03:12				91	第 227 轮：**突破性数值结果** —— `L_s=3$` 三角的 `r$` **持续下降**（非瞬态！）
+ROUND228-retraction.md	2026-11-28 03:14		Y		73	第 228 轮：**第 227 轮的「突破」是截断假象 —— 撤回**
+ROUND229-convergence.md	2026-11-28 03:25			Y	92	第 229 轮：三角的 `j_{\max}$` 收敛序列 —— 外推 `r(\beta_s=8)\approx0.807$`
+ROUND230-triangle-c1c2.md	2026-11-28 03:25			Y	83	第 230 轮：三角的 `c_1$`、`c_2$` —— **`c_2$` 不比 `L_s=1$` 更负**
+ROUND231-convergence-limit.md	2026-11-28 03:26				75	第 231 轮：三角线的收敛极限 —— `\beta_s\ge8$` **不可能**收敛到 `j_{\max}$`
+ROUND232-L3-consolidation.md	2026-11-28 03:26		Y		77	第 232 轮：`L_s=3$` 线的收卷 + 位置图更新
+ROUND233-height-RG.md	2026-11-28 03:26				93	第 233 轮：**新物种** —— 高度 `h$` 是天然 RG 标度；`T$` 在 `h$` 上带状
+ROUND234-height-localization.md	2026-11-28 03:27			Y	79	第 234 轮：顶部本征矢的高度分布 —— **峰在 `h=2$`**（不是 `h=0$`）；衰减比 `≈0.08$
+ROUND236-correction-exponential-locality.md	2026-11-28 03:28			Y	75	第 236 轮：**更正** —— `T$` 在 `h$` 上**不是**三对角，而是**指数局域**（衰减 `\approx0.15$`/`\Delta h=2$`）
+ROUND236-r-infinity.md	2026-11-28 06:54				67	第 236 轮：**2-链模型的 `r_\infty$`** —— `\approx0.7115$`（略高于 `1/\sqrt2$）
+ROUND237-fixed-potential.md	2026-11-28 03:29				90	第 237 轮：`h$`-块对角 `D_h$` 几乎 `\beta_s$`-**无关**（只变 `~1\%$`）—— 势固定、跳跃流
+ROUND237-next-target.md	2026-11-28 06:55				63	第 237 轮：**下一靶的重定义** —— `m a ∝ 1/jm^2$`（截断标度）
+ROUND238-hopping-exponential.md	2026-11-28 03:29				85	第 238 轮：**跳跃 `J_2$` 在大 `\beta_s$` 处指数衰减** —— `\sim e^{-0.18\beta_s}$`
+ROUND238-jm-independent.md	2026-11-28 06:55		Y		68	第 238 轮：**`m a$` 对 `jm$` 精确无关** —— 第 237 轮的 `1/jm^2$` 预测**被自己推翻**
+ROUND239-bessel-kernel.md	2026-11-28 06:56				76	第 239 轮：**Bessel 核结构** —— `M_f` 的矩阵元精确等于 `I_{|j-k|}(\beta_s/2)$`
+ROUND239-state-selection-note.md	2026-11-28 03:30				70	第 239 轮：一个计算错误的定位 —— `q_{12}$` 连到的是 `(1,m,n)\otimes(1,-m,-n)$`，不是对角
+ROUND240-power-law-mf.md	2026-11-28 03:31		Y	Y	85	第 240 轮：`M_f$` 的矩阵元是**幂律**（`\beta_s^{-1.35}$`），不是指数 —— 第 238 轮的「指数率」很可能是截断假象
+ROUND240-profile-control.md	2026-11-28 06:56				74	第 240 轮：**`m a$` 由 `t_j$` 的剖面控制** —— `-\ln t_1\le m a\le-\ln t_2$`（数值）
+ROUND241-bloch.md	2026-11-28 06:57				85	第 241 轮：**Bessel 核的 Bloch 谱分析** —— 带隙比 `m a$` 小两个数量级
+ROUND241-exact-2x2-block.md	2026-11-28 03:32		Y		83	第 241 轮：`2\times2$` 块的**精确解** —— `M_f$` 的非对角 `=\frac{1-e^{-\beta_s/2}}{2}$（**饱和**）
+ROUND242-effective.md	2026-11-28 06:57				60	第 242 轮：`T$` 的低维有效矩阵 —— 小 `\beta_s$` 时 3 态已足够
+ROUND243-bounds-proven.md	2026-11-28 06:58				80	第 243 轮：**大型 `[T]` 定理** —— 单链质量隙的两侧界**完全证明**
+ROUND243-h-truncation-efficient.md	2026-11-28 03:35				77	第 243 轮：**`h$`-截断收敛极快** —— `h\le6$` 给 `0.1\%$`–`0.27\%$` 精度
+ROUND244-h-truncation-fails-triangle.md	2026-11-28 03:36			Y	73	第 244 轮：**`h$`-截断的高效性不推广到 `L_s=3$`** —— 三角需要远更大的 `h_{\max}$`
+ROUND244-retract-243.md	2026-11-28 06:58		Y		88	第 244 轮：**第 243 轮的「大型 `[T]` 定理」被撤回** —— 前提错误
+ROUND245-ladder.md	2026-11-28 06:59		Y		76	第 245 轮：**`m a` 沿 `-\ln t_j$` 阶梯移动** —— 正确的弱陈述
+ROUND246-final-assessment.md	2026-11-28 03:36				105	第 246 轮：最终评估（第 199 轮）
+ROUND247-T1-complete.md	2026-11-28 07:00				84	第 247 轮：**T1 的完整刻画** —— `D(z)$` 的**精确渐近**
+ROUND247-triangle-geometric-decay.md	2026-11-28 03:42				94	第 247 轮：**三角的 `r$` 持续几何衰减** —— `r\sim0.765^{\beta_s/8}$`（非瞬态！）
+ROUND249-T1-monotone.md	2026-11-28 07:01				59	第 249 轮：**T1 的单调性验证** —— `D(z)$` 严格递增
+ROUND250-dprime.md	2026-11-28 07:01				89	第 250 轮：**`D'(z)$` 的精确形式** —— 新的 Bessel 不等式
+ROUND251-family.md	2026-11-28 07:02				69	第 251 轮：**一般化的 Bessel 不等式族** —— `\mathcal D_k(z)>0$`（`k=1,2,3,4$）
+ROUND252-T1-monotone-proof.md	2026-11-28 07:02				78	第 252 轮：**T1 的单调性完全证明** —— `D'(z)=\frac{2}{z}I_1(z)I_3(z)$
+ROUND253-K-bound.md	2026-11-28 07:03				77	第 253 轮：**`K$` 的界** —— `K=\prod_i t_{j_i}\le1$`（Bessel 比值单调性）
+ROUND254-double-limit.md	2026-11-28 07:03				71	第 254 轮：**双极限的定论** —— 1-链模型 `m a_\infty\approx1.92$`（不趋于 0）
+ROUND256-refine.md	2026-11-28 07:04				70	第 256 轮：**`m a_\infty$` 的精确外推** —— `\approx1.9249$`
+ROUND258-overlap.md	2026-11-28 07:05				64	第 258 轮：**重叠修正** —— `W_{\max}(W_{p1}+W_{p2})=\sqrt{5/8}$（`jm=1$`）
+ROUND259-4d-first.md	2026-11-28 10:57				132	第 259 轮：**重叠破坏 `j$`-子空间归约** + **首次真实 4D 格点质量隙**
+ROUND260-overlap-scaling.md	2026-11-28 11:10				70	第 260 轮：**重叠修正随 plaquette 数目的标度** —— `N_p\le3$` 无修正，`N_p\ge4$` 单调下降
+ROUND261-4d-jm-scaling.md	2026-11-28 11:21				117	第 261 轮：**最小真实 4D 格点的 `jm$`-标度** —— `m a$` 随 `jm$` 下降（首个连续极限信号）
+ROUND262-retract-259-261.md	2026-11-28 11:30		Y	Y	126	第 262 轮：**撤回第 259–261 轮**（`U_\nu^{-1}$` 约定错误）+ 更正后的精确结果
+ROUND263-8link-fixed.md	2026-11-28 11:33		Y	Y	91	第 263 轮：**更正后的 8 链环面** —— `m a$` 仍随 `\beta_s$` 增大；但格点变大时 `m a$` 显著下降
+ROUND264-mechanism.md	2026-11-28 11:39				86	第 264 轮：**机制找到** —— `m a$` 由 `V$` 的谱隙 `\lambda_1-\lambda_2$` 控制，而该谱隙随 `jm$` **塌缩**
+ROUND265-vgap-collapse.md	2026-11-28 11:54				86	第 265 轮：**`V$` 谱隙在 `jm\ge2$` 塌缩** —— 连续极限的判据
+ROUND266-S4-reduction.md	2026-11-28 11:55				92	第 266 轮：**`S_4$` 对称性归约** —— 谱隙塌缩是**对称性**造成的，且给出精确有理数
+ROUND267-triv-gap-series.md	2026-11-28 11:56				84	第 267 轮：**trivial rep 的谱隙序列** —— `1.125\to0\to0.0617$`
+ROUND268-gap-collapse-breakthrough.md	2026-11-28 12:00				87	第 268 轮：**突破** —— 相对谱隙随 `jm$` **指数塌缩**（`0.375\to0\to0.0145\to0.00102$）
+ROUND270-spectral-picture.md	2026-11-28 12:01				96	第 270 轮：**连续极限的谱图像** —— `V$` 的顶部谱在 `jm\to\infty$` 时**连续化**（堆积在 `6$` 附近）
+ROUND271-memory-protocol.md	2026-11-28 12:13				138	第 271 轮：**内存事故记录 + 硬协议** + `P_2$` 谱密集化结果
+ROUND272-diagonal-sector.md	2026-11-28 12:15				103	第 272 轮：`P_2$` 的**对角扇区归约** —— 奇数 `jm$` 时 `W_{\max}$` 精确落在 `\{(j,j):j\text{ odd}\}$`
+ROUND273-physical-sector.md	2026-11-28 12:18			Y	126	第 273 轮：**物理扇区（规范不变）** —— 顶部本征矢**不在** G 中；`\dim G$` 有精确四次公式
+ROUND274-physical-sequence.md	2026-11-28 12:21		Y		91	第 274 轮：**物理扇区的完整序列** —— 宇称交替精确简并 + 指数塌缩（`jm=1..10$`）
+ROUND276-symmetry-and-guard.md	2026-11-28 12:22				104	第 276 轮：**对称性溯源成功** —— 电荷共轭 `C$` 解释宇称交替简并 + 内存紧急机制实战验证
+ROUND277-C-sectors-complete.md	2026-11-28 12:23				103	第 277 轮：**`C$`-分块完整表（`jm=1..10$`）** —— 宇称规律 9/9 + 扇区维数精确公式
+ROUND278-C-mechanism-closed.md	2026-11-28 12:24				93	第 278 轮：**`C$` 机制完全闭合** —— `\dim\pm$` 公式的证明 + 宇称相等的候选机制
+ROUND279-C-spectral-structure.md	2026-11-28 12:25				76	第 279 轮：**`C$`-扇区的谱结构完全确定** —— `C{=}+1$` 含全部低能级；`C{=}-1$` 顶部按奇偶给 `\lambda_1$`/`\lambda_2$`
+ROUND280-C-universal-vs-specific.md	2026-11-28 12:27			Y	93	第 280 轮：**`C$`-结构的普适部分与 `P_2$` 特有部分** —— 宇称相等**不**普适
+ROUND281-gap-collapse-physical.md	2026-11-28 12:28				78	第 281 轮：**关键判定通过** —— 真实 4D 格点的**物理扇区谱隙塌缩到 0**（`jm=3$`）+ `W_{\max}(G)$` 精确闭式
+ROUND282-gap-zero-persists.md	2026-11-28 12:29		Y		82	第 282 轮：**物理扇区谱隙在 `jm\ge3$` 恒为零** —— 连续极限的最强信号
+ROUND283-continuum-signal-confirmed.md	2026-11-28 12:30				111	第 283 轮：**★★★★ 连续极限信号确认** —— 物理扇区 `m a$` 随 `jm$` **指数下降**
+ROUND284-correction-truncation.md	2026-11-28 12:31		Y	Y	89	第 284 轮：**更正** —— 第 283 轮的「饱和值」在截断窗外（`\beta_s\ge8$` 不可靠）
+ROUND285-jm5-saturation.md	2026-11-28 12:33		Y		88	第 285 轮：**`jm=5$` 的物理扇区完成** —— `m a$` 随 `jm$` 下降但**饱和**（不外推为 0）
+ROUND286-betas-extension.md	2026-11-28 12:35				87	第 286 轮：`jm=5$` 的 `\beta_s$` 延伸 —— `m a$` 单调下降但**减速**
+ROUND287-THEOREM-ma-to-zero.md	2026-11-28 12:36				119	第 287 轮：**★★★★★ 大定理** —— `jm=4$` 的物理扇区 `\lim_{\beta_s\to\infty}m a=0$`（严格证明）
+ROUND288-jm5-negative.md	2026-11-28 12:38		Y		86	第 288 轮：**`jm=4$` 定理**不**推广到 `jm=5$`（诚实负结果）
+ROUND289-theorem-confirmed.md	2026-11-28 12:41				82	第 289 轮：**定理确认** —— `P K_G P = cP$` 在**收敛后**的 8 维顶部子空间上精确成立（`9.2\times10^{-17}$`）
+ROUND290-jm4-accidental.md	2026-11-28 12:43				81	第 290 轮：**决定性** —— `jm=4$` 的 `K_G$`-结构**不**在 `jm=5$` 出现（干净检验）
+ROUND291-PKP-table.md	2026-11-28 12:44				74	第 291 轮：**`P K_GP=cP$` 的完整 `jm$` 表** —— 成立 `jm\in\{1,2,4\}$`、失败 `jm\in\{3,5\}$`
+ROUND292-EXPLICIT-FORMULA.md	2026-11-28 12:45				98	第 292 轮：**★★★★★ 显式公式** —— `m a_\infty=\ln(\mu_1/\mu_2)$`，其中 `\mu_i$` 是 `K_G$` 在 `V_G$` 顶部本
+ROUND293-jm6-numba.md	2026-11-28 13:00				84	第 293 轮：**`jm=6$` 完成（新语言/并行）** —— 顶部**不简并** ⇒ `m a\to\infty$`
+ROUND294-jm6-confirmed.md	2026-11-28 13:04				67	第 294 轮：**`jm=6$` 复核确认** —— 顶部孤立（间隙 `1.04\times10^{-2}$`），`ma\to\infty$`
+ROUND295-LIMIT-ORDER.md	2026-11-28 13:05				102	第 295 轮：**极限顺序是关键** —— 正确顺序下 `ma$` 双向单调下降，外推在 `\beta_s\approx2.47$` 归零
+ROUND296-jm6-time-wall.md	2026-11-28 13:07				67	第 296 轮：`jm=6$` 的 `ma$` **超出 5 分钟硬上限**（实测成本）
+ROUND297-rust-tool.md	2026-11-28 13:12				77	第 297 轮：**Rust 工具建成**（`jm=5$`：6.7 s vs Python 56 s）—— 但有数值偏差待查
+ROUND298-jm6-result.md	2026-11-28 13:20				102	第 298 轮：**`jm=6$` 的 `ma$` 拿到**（Rust，225 s）—— 4 点序列，收敛加速
+ROUND299-NONMONOTONE.md	2026-11-28 13:24		Y		87	第 299 轮：**重要负面结果** —— `jm$` 单调性在 `\beta_s=1$` **失败**
+ROUND300-rust-lanczos-insufficient.md	2026-11-28 13:27				85	第 300 轮：**Rust 的 `mv$` 与 Python 完全一致** —— 偏差在 Lanczos 收敛不足（对 `jm=6$` 结果提出保留）
+ROUND301-rust-calibration.md	2026-11-28 13:27				76	第 301 轮：**Rust 工具定量标定** —— `V_G` 值准到 `3\times10^{-7}$`，`T`-模式 `ma$` 准到 `0.5$`–`1\%$`
+ROUND302-RETRACT-jm6.md	2026-11-28 13:33		Y	Y	89	第 302 轮：**关键更正** —— `kv=6$` 未收敛，`jm=6$` 的 `ma$` 不可靠（撤回）
+ROUND303-jm6-reliable.md	2026-11-28 13:44		Y		100	第 303 轮：**`jm=6$` 的可靠 `ma$` 到手** —— 单调解除，第 299 轮撤回确认
+ROUND304-jm6-4points.md	2026-11-28 13:54				76	第 304 轮：**`jm=6$` 的 4 点 `\beta_s$` 数据集完成** —— `\beta_s^*\approx2.8$`–`3.0$`
+ROUND305-jm6-5points.md	2026-11-28 13:59				86	第 305 轮：`jm=6$` 的 **5 点** `\beta_s$` 序列 —— `ma$` 继续单调下降，`\beta_s^*\approx3.1$`–`3.4$`
+ROUND306-ASYMPTOTIC-ZERO.md	2026-11-28 14:05				102	第 306 轮：**`ma$` 是**渐近**趋于 0（不是有限 `\beta_s^*$` 触零）** —— 6 点数据
+ROUND307-ASYMPTOTIC-SCALING.md	2026-11-28 14:06				102	第 307 轮：**`ma$` 的最佳函数形式是 `A e^{-k\beta_s}\beta_s^{p}$`（`p\approx0.5$`）** —— 渐近标度形式
+ROUND308-ISOTROPIC-CONTINUUM.md	2026-11-28 14:27			Y	123	第 308 轮：**★★★★★ 各向同性方向给出干净的连续极限** —— `\beta_c\approx3.0`
+ROUND309-jm-convergence-isotropic.md	2026-11-28 14:29				86	第 309 轮：**各向同性 `jm$`-收敛验证通过** —— `\beta_c\approx3.0$` 的外推可靠
+ROUND31-DN-scan.md	2026-11-28 00:53				80	第 31 轮：`D_N\lt0$` 到 `N=116$` 全成立；幂级数在 `z\le29$` 上的峰只在 `N\le26$`
+ROUND310-7points-ambiguity.md	2026-11-28 14:34				89	第 310 轮：**7 点各向同性序列** —— `ma\to0$` 确定，但「有限 `\beta_c$` vs 渐近指数」**不能区分**
+ROUND311-asymptotic-freedom-check.md	2026-11-28 17:08			Y	90	第 311 轮：**与渐近自由的定量对照** —— `k\approx2.1$` vs `1/(8b_0)=2.692$`（差 `22\%$`）
+ROUND313-jm7-decrements-grow.md	2026-11-28 14:51		Y		78	第 313 轮：**`jm=7$` 到位** —— `jm$`-减量**增长**，`jm$`-收敛结论**被削弱**
+ROUND314-kv-control.md	2026-11-28 14:56		Y		90	第 314 轮：**对照排除 `kv$` 伪影** —— `jm$`-减量增长是**真的**
+ROUND315-matvec-bug-found.md	2026-11-28 15:10		Y		81	第 315 轮：**发现严重 bug** —— `koff$` 与 `nokoff$` 两条 matvec 路径在 `jm=6$` 不一致
+ROUND316-koff-bug-located.md	2026-11-28 15:11		Y		93	第 316 轮：**bug 定位到 `koff$` 路径** —— 支撑差 3 个态、数值差 `6$`–`11\%$`
+ROUND317-BUG-FIXED.md	2026-11-28 15:30				109	第 317 轮：**★★★★★ BUG 修复** —— `maxl` 只在前 `dl$` 行上算（应为 `dl^2$`）；修复后 `jm$`-减量**收缩** ⇒ 收敛
+ROUND318-fixed-analysis.md	2026-11-28 15:35				108	第 318 轮：**修复数据完整分析** —— `jm$`-收敛确认（比 `0.326$`），`\beta_c\approx3.0$`–`3.3$`
+ROUND319-beta-c-not-robust.md	2026-11-28 15:36				91	第 319 轮：**`\beta_c$` 不稳健；末段强烈偏好高斯型 `e^{-k\beta^2}$` ⇒ `ma$` 渐近超指数趋零**
+ROUND32-I1I3-done.md	2026-11-28 00:54				71	第 32 轮：`I_1I_3\lt I_2^2$ 对**一切** `z\gt0$` 成立 —— 两段**重叠**，无缺口
+ROUND320-jm7-infeasible.md	2026-11-28 16:09				79	第 320 轮：**`jm=7$` 在其它 `\beta$` **不可达**（诚实的时间墙结论）
+ROUND321-S4-REDUCTION-BREAKTHROUGH.md	2026-11-28 16:12				93	第 321 轮：**★★★★★ 突破** —— `V_G$` 的顶部全在 `S_4$`-trivial 表示；24 倍降维 ⇒ `jm=7,8$` 可行
+ROUND322-storeduction-jm9.md	2026-11-28 16:23				98	第 322 轮：**`S_4$`-降维工具完全成功（175 倍加速）+ `jm$` 序列到 9 —— 但序列**极不规则**
+ROUND323-jm-NOT-CONVERGENT.md	2026-11-28 16:37				91	第 323 轮：**决定性的负面结果** —— `jm$`-截断**不收敛**（连 `t_1$` 都变）
+ROUND324-block-structure.md	2026-11-28 16:32	goal-2ab39519			117	第 324 轮：`t_1>t_2$` 的**结构路线** —— `T$` 的支撑图分成许多**小块**（`jm=2$`：1214 个分量，最大 8）
+ROUND324-mechanism-of-nonconvergence.md	2026-11-28 16:40				87	第 324 轮：**机制查明** —— `ma=\beta_s\cdot\text{gap}+\ln(c_1/c_2)$`：`\text{gap}$` 稳定但 `K_G$`-含量剧
+ROUND325-jm1-exact.md	2026-11-28 16:44	goal-2ab39519	Y		121	第 325 轮：**`jm=1$` 的精确解** —— `t_1>t_2$` **无条件证明**（显式公式）
+ROUND325-ma-to-zero-LARGE-BETA.md	2026-11-28 16:43				87	第 325 轮：**★★★★ 大 `\beta$` 处 `ma\to0$`（连续极限存在）** —— 机制：`K_G\to I$
+ROUND326-CORRECTION-jm1-formula.md	2026-11-28 16:44		Y	Y	96	第 326 轮：**重大更正** —— `jm=1$` 的精确式应为 `ma=\frac{15}{8}\beta_s+2\ln\frac{I_2}{I_1}$`（我此前的 `\fr
+ROUND326-jm2-blocks-beta-c.md	2026-11-28 16:36	goal-2ab39519			120	第 326 轮：**`jm=2$` 的精确结构 + 临界点** —— `t_1>t_2$` 仅在 `\beta<\beta_c$`；`m(\beta)$` 显式
+ROUND327-STRUCTURAL-PROOF.md	2026-11-28 16:44		Y		85	第 327 轮：**外部结构论证确认** —— `K=t_1$` 在 GI 扇区**不存在**（`(9/8)$` 公式结构上不可能）
+ROUND327-block-competition.md	2026-11-28 16:39	goal-2ab39519			116	第 327 轮：**块竞争的普遍结构** —— `m(\beta)\to0$` 于 `\beta\to\infty$`（一切 `jm$`）；`\beta_c(jm)$` 的判据
+ROUND328-jm-formula-RESOLVED.md	2026-11-28 16:44		Y		102	第 328 轮：**`jm=1$` 公式核对** —— `(15/8)$` 正确，会话 `(9/8)$` 撤回（独立工具验证）
+ROUND328-jm-sequence-large-beta.md	2026-11-28 16:47				93	第 328 轮：**大 `\beta$` 的完整 `jm$` 序列** —— `jm=1$` 是离群点；`jm\ge4$` 时 `ma$` 已经很小
+ROUND329-MODEL-FREE-CLUSTERING.md	2026-11-28 16:50	goal-42f7ca09			151	第 329 轮：**模型无关的指数聚类定理**（允许连续谱）—— 从 toy 升级为真 `[T]`
+ROUND329-NEGATIVE-ma-rises.md	2026-11-28 16:50				104	第 329 轮：**重要负面结果** —— `ma(\beta)$` 有**极小值**，之后**回升**（`\beta\ge6$`）
+ROUND33-pair-formula.md	2026-11-28 00:54				63	第 33 轮：`D_N$` 的配对形式**精确成立**；中心压倒边缘的机制已定位
+ROUND330-PERRON-POINT-SPECTRUM.md	2026-11-28 16:52	goal-42f7ca09			193	第 330 轮：**Perron 路线的关键一步** —— 群基下 `M_f$` 保正性改善、`K$` 核非负 ⇒ `t_1=\|T\|$` **是**本征值
+ROUND330-truncation-error-grows.md	2026-11-28 16:59				94	第 330 轮：**结构性结论** —— `jm$`-截断误差随 `\beta$` **增大**；`ma(\beta)$` 有极小值后回升
+ROUND331-STRUCTURAL-SUMMARY.md	2026-11-28 17:00				118	第 331 轮：**结构性总结** —— `j\le jm$` 截断在**所有** `\beta$` 都不收敛
+ROUND331-SU2-KERNEL-POSITIVE.md	2026-11-28 16:56	goal-42f7ca09			158	第 331 轮：**SU(2) 电算符核的严格正性** —— `t_1=\|T\|$` 是 Perron 本征值的**无条件**证明
+ROUND332-ANALYTIC-CRITERION.md	2026-11-28 17:01				117	第 332 轮：**解析分析** —— 连续极限的存在性取决于 `V_G$` 顶部简并度与 `K_G$`-含量
+ROUND332-COMPACTNESS-GAP.md	2026-11-28 17:01	goal-42f7ca09	Y	Y	179	第 332 轮：**★★ 紧凑性 ⇒ 隙** —— 真实 SU(2) 电算符使 `K$` **紧**，`t_1$` 简单 ⇒ `t_2<t_1$`；项目 toy 的 `\beta_
+ROUND333-GENERAL-LATTICE-CLOSURE.md	2026-11-28 17:01	goal-42f7ca09			115	第 333 轮：**推广到任意有限空间格点** + goal-42f7ca09 收口评估
+ROUND333-criterion-fails.md	2026-11-28 17:02				94	第 333 轮：**判据检验结果** —— `V_G$` 顶部在 `S_4$`-trivial 表示中**非简并** ⇒ 判据 (i) 失败
+ROUND334-CONVERSECLUSTERING-GAP-EQUIV.md	2026-11-28 17:04	goal-a3fca033			155	第 334 轮：**反向定理** —— 指数聚类 ⇔ 谱隙（不只是 ⇒），故可作为 Clay 链的一环
+ROUND336-EXTENSIVITY-OBSTRUCTION.md	2026-11-28 17:02	goal-a3fca033		Y	127	第 336 轮：**`L`-一致性的障碍与逃逸路线** —— extensivity vs 局部激发
+ROUND337-VALLEY-STRUCTURE.md	2026-11-28 17:04	goal-a3fca033			125	第 337 轮：**双区结构 + "谷"** —— `ma(\beta_s;\beta_t)$` 的定量形状，谷深随 `\beta_t$` 趋零
+ROUND339-LUNIFORM-GAP-PROVED.md	2026-11-28 17:05	goal-a3fca033			126	第 339 轮：**`L$`-一致隙的第一个 `[T]$`** —— 小 `\beta_s$`、固定 `\beta_t$`
+ROUND339-THREE-LINE-STATUS.md	2026-11-28 17:06	goal-4ec03bad			74	三线分工与距 Clay（第 339 轮状态盘点）
+ROUND34-DN-margin-5x.md	2026-11-28 00:55				59	第 34 轮：`D_N\lt0$` 的余量是 **5 倍**（`pos/\|neg\|\le0.191$`），不是险胜
+ROUND340-RemainingChannel-ExactForm.md	2026-11-28 17:07				103	第 340 轮：**`(C2)` 剩余通道的精确形式** —— `\Delta(\beta)\approx m_0a(\beta)/\beta`；**MK 不可能给出**
+ROUND340-SCALING-NO-CONTINUUM.md	2026-11-28 17:06	goal-a3fca033			128	第 340 轮：**标度分析** —— 模型类给不出非平凡连续极限（`m$` 与 `a$` 的速率不匹配）
+ROUND341-CORRECTION-CONTINUUM-TRAJECTORY.md	2026-11-28 17:07	goal-a3fca033	Y	Y	110	第 341 轮：**★★ 自我更正（重大）** —— `K$` 是 Kogut–Susskind 电算符；第 340 轮的「平凡连续极限」**撤回**；**正确的连续轨迹不是各向同
+ROUND341-SELF-CORRECTION-lambda1.md	2026-11-28 17:11		Y	Y	132	第 341 轮：**自纠** —— `ROUND333` 的 `\lambda_1$`/gap「更正」本身是错的；`d=1$` 结论不变
+ROUND342-CORRECTION-GI-FACTOR-2.md	2026-11-28 17:09	goal-a3fca033		Y	114	第 342 轮：**更正 `\Delta_0$` 的因子 2** —— GI 扇区的电隙是 `-2\ln t_1$`（不是 `-\ln t_1$`）
+ROUND342-CORRECTIONS-and-multicoupling-closed.md	2026-11-28 17:16		Y	Y	125	第 342 轮：**三处更正 + 「多耦合 `V_eff`」通道的三种情形全部关闭**
+ROUND343-AUTHORITATIVE-VG-TOP-TABLE.md	2026-11-28 17:40	goal-a3fca033			118	第 343 轮：**权威表** —— `V_G$` 顶部在 `S_4$`-trivial 内是 **2 重简并**（`jm=4..8`），我此前的 `d=1$` 全错
+ROUND343-PHYS-MASS-VANISHES.md	2026-11-28 17:10	goal-a3fca033	Y		122	第 343 轮：**连续轨迹上 `m_{\rm phys}\to0$`** —— 本模型类的连续极限**无质量**（第 341 轮的乐观结论撤回）
+ROUND344-V-DEGENERACY-EXACT.md	2026-11-28 17:13	goal-a3fca033		Y	118	第 344 轮：**`V$` 的谱**每层二重简并 + `K$` 在顶空间上**严格标量** —— 隙关闭的精确机制
+ROUND345-DEGENERACY-UNRESOLVED.md	2026-11-28 17:14	goal-a3fca033			112	第 345 轮：**`V$` 简并的来源未定，但 `jm$`-依赖强烈暗示是截断伪影**
+ROUND345-GENERALIZATION-Bogomolny.md	2026-11-28 17:52			Y	120	第 345 轮：**两输入链的 `G`-推广** —— Bogomolny 障碍是**群依赖**的；`E_8` 逃脱
+ROUND346-GENERALIZATION-E8-UNIQUE.md	2026-11-28 17:54				144	第 346 轮：**`G`-推广的实质结果** —— `E_8` 是唯一「隧穿未被排除」的紧单群
+ROUND346-LUNIFORM-STATUS.md	2026-11-28 17:15	goal-a3fca033			120	第 346 轮：**`L$`-一致性的完整状态盘点** —— 两端 `[T]$/`[C]$`，中间 `[U]$`
+ROUND347-GENERALIZATION-AUDIT-BETA-AND-E8-CORRECTION.md	2026-11-28 17:56	goal-6d90afba	Y	Y	127	第 347 轮：**`G`-推广审计（续）** —— `\beta`-函数幂律前因子群无关；**并更正 ROUND346 对 `E_8` 的过度声称**
+ROUND347-ROUTE-A-CLOSED-INTERFACE.md	2026-11-28 17:16	goal-a3fca033			90	第 347 轮：**路线 (a) 定案关闭** + **与 `(C1)(C2)$` 的精确接口**
+ROUND348-CROSS-SESSION-CONVERGENCE.md	2026-11-28 17:16	goal-a3fca033			106	第 348 轮：**跨会话收敛** —— 另一路独立证明单点框架关闭；并给出 `m(K)$` 的因子 2 澄清
+ROUND348-GENERALIZATION-CLOSURE.md	2026-11-28 17:57	goal-6d90afba			128	第 348 轮：**`G`-推广收口** —— (H2) 的群推广是 `s_n=n^2-1`；`E_8` **不需要**单独的排除论证
+ROUND349-CROSS-SESSION-CLOSURE.md	2026-11-28 17:21				89	第 349 轮：**跨会话核对闭环** —— 分叉 2 复验因子 2 与 `3/\beta_t$`；模型类终结独立确认
+ROUND35-CORRECTION-no-exponential.md	2026-11-28 00:55		Y	Y	62	第 35 轮：**更正** —— 第 33 轮那个「指数级压倒」是错的
+ROUND350-V-MAX-QUARTIC.md	2026-11-28 17:25	goal-c4de6ecc			127	第 350 轮：**`V$` 的极大点是"四阶退化"的** —— `W_{\max}(\infty)=6$`、Hessian 恒零、平坦流形 6 维
+ROUND351-QUARTIC-SCALING-ADJOINT-SU2.md	2026-11-28 17:27	goal-c4de6ecc			114	第 351 轮：**四次振子标度律（`1.725652$`）** + **平坦方向无 `V$` 回复力 ⇒ 隐藏的伴随 `SU(2)$` 对称性**
+ROUND352-CORRECTION-FLAT-NOT-BRANCH.md	2026-11-28 17:28	goal-c4de6ecc	Y	Y	107	第 352 轮：**更正（伴随 `SU(2)$` = 规范群，不是隐藏对称性）** + **平坦流形不是独立分支** + `m(\beta_s\to\infty)$ 的解析标度
+ROUND353-Q-ANALYTIC-CLOSED-FORM.md	2026-11-28 17:33	goal-c4de6ecc			119	第 353 轮：**`Q$` 的解析闭式** —— `V=6-\frac18\sum_{\mu<\nu}|\theta_\mu\times\theta_\nu|^2+O(\thet
+ROUND354-Q-MAX-1-24.md	2026-11-28 17:35	goal-c4de6ecc			104	第 354 轮：**`\max Q=1/24$`** —— 精确值、四面体实现、`c_Q$` 定案
+ROUND355-Q-IDENTITY-PROOF.md	2026-11-28 17:36	goal-c4de6ecc			112	第 355 轮：**恒等式 `Q=\frac1{16}[S^2-\tr(M^2)]$** 与 **`\max Q=1/24$` 的完整证明**
+ROUND356-CORRECTION-HARMONIC-SCALING.md	2026-11-28 17:38	goal-c4de6ecc		Y	104	第 356 轮：**更正标度** —— `Q$` 在平坦流形附近是**二次**的 ⇒ `m\sim(\beta_s/\beta_t)^{1/2}$`，不是 `\beta_s^{1/
+ROUND357-CH-7-64.md	2026-11-28 17:39	goal-c4de6ecc			89	第 357 轮：**`c_h=7/64$`** —— 横向谐波系数、2 个规范零模 + 6 重简并、`\beta_s=12$` 处吻合 **1.4%**
+ROUND358-CORRECTION-CH-1-8.md	2026-11-28 17:40	goal-c4de6ecc	Y	Y	88	第 358 轮：**更正 `c_h=1/8$`**（`7/64$` 是坏矩阵的产物）—— 且 `\omega=\sqrt{\beta_s/\beta_t}$`
+ROUND359-T-MODE.md	2026-11-28 17:40	goal-c4de6ecc			102	第 359 轮：**平坦流形上的 `t$`-模式** —— 隙 `=-\ln(I_1/I_0)$`、与 `\beta_s$` **无关**
+ROUND36-DN-RECURRENCE-PROVED.md	2026-11-28 00:56				80	第 36 轮：`D_N\lt0$` **对一切 `N$` 成立** —— `D_N$` 满足一条闭式递推
+ROUND360-TWO-BRANCH-PHASE-DIAGRAM.md	2026-11-28 17:41	goal-c4de6ecc			112	第 360 轮：**两支的合成** —— `t=0$` 处四次、`t\neq0$` 处二次；交叉点 `\beta_s\sim\beta_t^2$`
+ROUND361-GOAL-CLOSURE.md	2026-11-28 17:42	goal-c4de6ecc			92	第 361 轮：**goal-c4de6ecc 的收口** —— 四条逐项回答
+ROUND37-DN-CLOSED-FORM.md	2026-11-28 00:57				74	第 37 轮：`D_N$` 的**显式闭式**（明显为负），证明骨架收成两步
+ROUND38-ODE-form.md	2026-11-28 00:57				64	第 38 轮：递推 ⟺ 一条三阶 ODE（推导成立），但数值核验在本轮**不可靠**
+ROUND39-A-ODE.md	2026-11-28 00:58				58	第 39 轮：`A=I_1I_3-I_2^2$` 满足一条**三阶 ODE**，50 位精度核到 `10^{-47}$`
+ROUND40-I1I3-PROVED.md	2026-11-28 00:58				72	第 40 轮：`I_1I_3\lt I_2^2$` **证完了**（`[T]$`，整条链闭合）
+ROUND41-r-monotone-15pts.md	2026-11-28 00:59				67	第 41 轮：`r(\lambda)$` 的单调性 —— 15 点全过（`\lambda$` 从 `0.05$` 到 `8$`）
+ROUND42-lambda-to-30.md	2026-11-28 00:59				66	第 42 轮：`\lambda$` 到 `30$` 全过 —— 单链 `(R)$` 的数值侧收口
+ROUND43-Nc-order-and-normalization.md	2026-11-28 01:00				75	第 43 轮：`N_c$` 的序 7/7 成立；但发现 `M_c$` 的**归一化有两个互不相容的版本**
+ROUND44-NORMALIZATION-RESOLVED.md	2026-11-28 01:01		Y		63	第 44 轮：上一轮那个「归一化冲突」**是我自己的基写错了**，已解决
+ROUND45-abel-decomposition.md	2026-11-28 01:03				85	第 45 轮：`N_c$` 的 Abel 分解**修正并核验通过**，两项都朝同一方向
+ROUND46-abel-is-tautology.md	2026-11-28 01:03				80	第 46 轮：Abel 分解是**恒等式**，不给任何信息 —— A1 的分项路线作废
+ROUND47-large-lambda-asymptotic.md	2026-11-28 01:04				82	第 47 轮：大 `\lambda$` 的渐近 —— `r(\lambda)\sim C/\lambda^{2}$`
+ROUND48-B2-f-leq-1.md	2026-11-28 01:05		Y		66	第 48 轮：Phase B2 —— `f\le1$` **确实帮忙**，但单因子情形与 `(R)$` 是同一件事
+ROUND49-O1-answer.md	2026-11-28 01:05				72	第 49 轮：O1' 有答案了 —— 乘积 `V$` **毫无变化**，真实（非乘积）`V$` **反而更差**
+ROUND50-O2-blockdiag-fails.md	2026-11-28 01:06				61	第 50 轮：O2 的"块对角捷径"**不成立** —— `M_f$` 确实混合 `(m,n)$`
+ROUND51-vw-decoupling-fails.md	2026-11-28 01:06				69	第 51 轮：`(v,w)$` 解耦的生死点 —— **`K_1(w,w')$` 不是 `\delta$`，解耦不成立**
+ROUND52-gap-0235.md	2026-11-28 01:07				76	第 52 轮：`r'(\lambda)\lt0$` 的余量是 `0.235$` —— **大余量，不是刀锋**
+ROUND53-explicit-g-tight.md	2026-11-28 01:08				77	第 53 轮：显式 `g$` 的 min-max 上界很紧（差 `0.004$`–`2.7$`），只剩 `\lambda$` 小端
+ROUND54-r-third-derivative-zero.md	2026-11-28 01:08				81	第 54 轮：`r'''(0)=0$`（对称性的推论），四阶系数为正 ⇒ `\lambda\lt0.78$` 段自动成立
+ROUND55-r-fourth-derivative.md	2026-11-28 01:09			Y	94	第 55 轮：`r''''(0)=72.50$`（我上轮一点反解的 `39.3$` 差 2 倍）；min-max 从 `\lambda=0.45$` 起就过
+ROUND56-alternating-series.md	2026-11-28 01:10				85	第 56 轮：Taylor 系数**变号且递减** —— 交错级数结构，`r\lt r_0$` 由首项主导
+ROUND57-t2-coefficients-not-positive.md	2026-11-28 01:10				68	第 57 轮：`t_2(\sqrt s)$ 的系数**不是全正** —— 上一轮设想的 Bochner 骨架不通
+ROUND59-O2-RESOLVED.md	2026-11-28 01:12				84	第 59 轮：O2 **解决** —— 两链截断**收敛**，极限 `r=0.6920112 \gt I_2/I_1=0.5071951$，故 `(C)$` 在两链**为假**（`
+ROUND60-O3-three-explicit-bounds-fail.md	2026-11-28 01:13				76	第 60 轮：O3 —— 三条显式 `t_1$` 下界**全不够**；HS 界只有配**精确** `t_1$` 才work
+ROUND61-O3-theta-rayleigh.md	2026-11-28 01:13				85	第 61 轮：O3 有了**全显式**的界 —— `\theta$` 空间的 Rayleigh 下界把 `t_1$` 夹到 0.5%
+ROUND62-three-segments-no-gap.md	2026-11-28 01:14				75	第 62 轮：`\alpha$` 取最优后，Rayleigh+HS 界从 `\lambda=0.55$` 起就过 —— **三段覆盖无缺口**
+ROUND63-piecewise-constant.md	2026-11-28 01:14				77	第 63 轮：固定比例 `\alpha=c\lambda$` **不行**；但**分段常数**把 `\lambda\ge0.5$` 全覆盖
+ROUND64-trace-explicit-identity.md	2026-11-28 01:15				71	第 64 轮：`\operatorname{tr}(T^2)$` 的**显式积分形式**（核到 `1.5\times10^{-15}$`）
+ROUND65-laplace-scaling.md	2026-11-28 01:15				73	第 65 轮：`\operatorname{tr}(T^2)$` 的 Laplace 标度 **确认** —— `\sim0.0793\,e^{4\lambda+2\beta}/(
+ROUND66-factor4-resolved.md	2026-11-28 01:16		Y		71	第 66 轮：那个 4 倍**找到了** —— 我漏了 `\operatorname{tr}(T^2)$` 公式里的 `4/\pi^2$` 前置因子
+ROUND67-unified-laplace.md	2026-11-28 01:17		Y		77	第 67 轮：统一 Laplace —— 两个常数**自洽**，`1/\sqrt2$` 是**用 `\lambda$` 代替 `\lambda+\beta$` 的假象**
+ROUND68-taylor-radius.md	2026-11-28 01:17				77	第 68 轮：Taylor 系数交替到 `k=6$`，但**收敛半径只到 `\lambda\approx0.63$`**
+ROUND69-correction-growth-is-real.md	2026-11-28 01:18		Y	Y	73	第 69 轮：**更正** —— 系数增长是真的（不是拟合伪影），收敛半径 `\lambda^*\approx0.45$`
+ROUND70-imaginary-axis.md	2026-11-28 01:19				67	第 70 轮：虚轴解析延拓的**构造对了**，但本征值求解没跑通（本轮没拿到奇点位置）
+ROUND71-exceptional-point.md	2026-11-28 01:19				72	第 71 轮：奇点找到了 —— **虚轴上的例外点** `\lambda^*=\pm0.3957\,i$`，两段正好在那里接上
+ROUND72-sup-04646.md	2026-11-28 01:20				73	第 72 轮：`[0.36,3]$` 上的上确界 = `0.4646$`（在左端点 `\lambda=0.36$`），余量 `8.4\%$`
+ROUND73-laplace-not-uniform.md	2026-11-28 01:20				76	第 73 轮：Laplace 主项**在中等 `\lambda$` 上不可用**（`\lambda=1$` 高估 21 倍）
+ROUND74-truncation-N15.md	2026-11-28 01:21				82	第 74 轮：`[0.36,3]$` 段的 `[T]$` 路线 —— 截断 `N=15$` 就已经是 8 位精确
+ROUND75-two-segments.md	2026-11-28 01:21				60	第 75 轮：`N=15$` 截断一条路吃到 `\lambda=12$` —— `(R)$` 收敛成**两段**，余量 `18.6\%$`
+ROUND76-bessel-ratio-bound.md	2026-11-28 01:22				78	第 76 轮：Bessel 比值界 `I_{n+1}/I_n\le\frac{\lambda}{2(n+1)}$ 在 `n\ge15$`、`\lambda\le12$` 上成立（最
+ROUND77-crude-bound-fails.md	2026-11-28 01:22				64	第 77 轮：`\|T_{Nt}\|$` 的粗界**差 13 个量级** —— 因子化把乘积结构丢了
+ROUND78-rowcol-sums.md	2026-11-28 01:23				61	第 78 轮：行列和界**几乎精确**（`\|T_{Nt}\|_2$` 的 `1.27$` 倍以内）
+ROUND79-weyl-rank-truncation.md	2026-11-28 01:23				77	第 79 轮：`\lambda\ge0.36$` 段**变干净了** —— Weyl 秩截断，一个 `[T]$ 级恒等式 + 一个显式小量
+ROUND80-lambda-ge-036-closed.md	2026-11-28 01:24				70	第 80 轮：`\lambda\ge0.36$` 段**整条闭合**（到 `\lambda=120$` 全过）
+ROUND81-negative-axis.md	2026-11-28 01:24				75	第 81 轮：负实 `s$` 轴上 `\tilde r(-u)$` **完全单调**的迹象成立（前几阶导全对）
+ROUND82-real-form.md	2026-11-28 01:25				73	第 82 轮：`M_f(i\mu)$` 的**实形式** `\widetilde M$`（非对称，但恰好实）
+ROUND83-SINGLE-LINK-R-PROVED.md	2026-11-28 01:26				93	第 83 轮：**单链 `(R)$` 证完了** —— Weyl 界一路吃到 `\lambda=10^{-4}$`，Taylor 段只剩 `[0,10^{-4}]$`
+ROUND84-weyl-monotone.md	2026-11-28 01:26				76	第 84 轮：去皱 —— Weyl 界在 `\lambda\in[10^{-4},12]$` 上**单调降**，`\sup$` 在左端点
+ROUND85-O3-quantified.md	2026-11-28 01:27				70	第 85 轮：O3 定量化了 —— 截断秩 `N_{\rm req}\approx7.8\sqrt{\beta}$`
+ROUND86-trace-route-fails.md	2026-11-28 01:27				62	第 86 轮：`\operatorname{tr}(T^2)/t_1^2$ 路线在 `\lambda=0$` 处**对每个 `\beta$` 都失效**
+ROUND87-variational-fails.md	2026-11-28 01:28				75	第 87 轮：变分路线（`\beta$`-无关的 `g$`）也 `[F]$` —— O3 的三条破法两条关闭
+ROUND88-O3-equals-monotonicity.md	2026-11-28 01:28				64	第 88 轮：`(R)$` 在 `\beta$` 大时**是真的**；O3 与「单调性」是同一件事
+ROUND89-weyl-not-transferable.md	2026-11-28 01:28				68	第 89 轮：Weyl 工具**不能**搬到 `r'$` 上（范数界给不出 `t_2'-rt_1'\le0$）
+ROUND90-correct-tprime.md	2026-11-28 01:29			Y	77	第 90 轮：`t_i'$` 的正确公式 —— 我上一轮漏了一个 `M$`
+ROUND91-explicit-projection.md	2026-11-28 01:29				67	第 91 轮：显式投影路线 —— `e_0/e_1$` 全错号，块-2 对号但差 `1.4$`–`2.3$` 倍
+ROUND92-real-mechanism.md	2026-11-28 01:30				71	第 92 轮：「`T'$` 在顶二维上近标量」是**假**的；但真实机制余量很大
+ROUND93-cleanest-form.md	2026-11-28 01:30				79	第 93 轮：单调性化到**最干净的形式** —— `r'=r\,(s_2-s_1)$`，`s_i=\langle x_i,\mathbf S_1x_i\rangle`
+ROUND94-small-lambda-closed-form.md	2026-11-28 01:31				69	第 94 轮：小 `\lambda$` 的**闭式** —— `s_1'(0)=\frac{t_0+t_1}{t_0-t_1}$，`s_2'(0)$` 也有闭式，两者都与数值吻合
+ROUND95-S1-is-2costheta.md	2026-11-28 01:32				68	第 95 轮：`\mathbf S_1$` **就是乘 `2\cos\theta$`** —— 单调性的四种等价形式收敛到一条透明陈述
+ROUND96-theta2-ordering.md	2026-11-28 01:32				71	第 96 轮：大 `\lambda$` 端化到 **`\langle\theta^2\rangle_{\psi_2}\gt\langle\theta^2\rangle_{\psi_
+ROUND97-rankblock-biased.md	2026-11-28 01:33				74	第 97 轮：秩块的 `s_i$` **符号对、数值偏**（非正交相似，不能直接当界）
+ROUND98-reconstruction-infeasible.md	2026-11-28 01:33				75	第 98 轮：重建 `x_i$` 的路线**数值上不可行**（`K^{-1/2}$` 放大被压制的分量）
+ROUND99-mechanism-wrong.md	2026-11-28 01:34				59	第 99 轮：大端的机制猜错了（`\int\theta\psi_2\ne0$），但结论 `\langle\theta^2\rangle_2\gt\langle\theta^2\ra
+ROUTE-PF-expectation-ordering.md	2026-11-28 00:39				75	第 8 轮：`r$` 的单调性**归约成一条 Perron–Frobenius 期望序**（7/7 数值成立）
+ROUTE-PF-premise-checked.md	2026-11-28 00:39				78	第 9 轮：PF 前提已核（`y_1$` 单号），但 Chebyshev 工具被第 343 轮封死
+ROUTE-a-VERDICT-badset-positive-density.md	2026-11-28 00:34				61	(a) 收官：坏集有**正密度**且 `L`-无关 ⇒ 「好集」在热力学极限下是空集
+ROUTE-a-step1-savvidy-transverse.md	2026-11-28 00:32				59	(a) 第一步：Savvidy 点的 Hessian 谱（直接有限差分，与第 334 轮的精确值一致）
+ROUTE-a-step2-conditional-GD.md	2026-11-28 00:33				66	(a) 条件 (GD) 版：它到底需要什么（本轮 + 一处我自己算错的地方）
+ROUTE-converge-step4-explicit-g.md	2026-11-28 00:36				66	第 4 轮：三条路线汇到 (C) 的步 ④ —— 显式 `g$` 的界成立（余量 3–27%）
+ROUTE-d-step1-face-model.md	2026-11-28 00:35				63	(d) 第一步：`SU(2)$` 面模型的显式权重写出来了，但**权重不定**
+ROUTE-d-step2-RP-collapses.md	2026-11-28 00:35				70	(d) 第二步：RP 路线**折叠回谱隙**——它不是独立于 (C) 的入口
+ROUTE-e-step1-circular.md	2026-11-28 00:36				81	(e) 第一步：`\nu_0([0,s])\le s/6$` 是**零动量子区**的事实 ⇒ 用它推空间衰减是**循环**
+ROUTE-step4-K2-exact.md	2026-11-28 00:38				85	第 6 轮：`K=2$` 块的**精确闭式**，且 `\det$` 是一条恒等式（不是 Bessel 巧合）
+ROUTE-step4-exact-form.md	2026-11-28 00:37			Y	76	第 5 轮：步 ④ 的精确形式，以及为什么「加性误差」路线必然失败
+ROUTES-ade-specifications.md	2026-11-28 00:30				184	(a) / (d) / (e) 三条路线的完整写出
+SCOPE-CORRECTION-FINITE-VOLUME.md	2026-11-28 17:09	goal-7ad12799		Y	111	★ 范围更正：二分排除定理**只对有限体积**成立
+SOURCE-QUALITY-CONTROL.md	2026-11-28 17:50	goal-7ad12799			122	★ 源质量控制：这个题目有大量「声称已解决」的不实文献
+SPEC-seventh-mechanism.md	2026-11-28 00:02				75	第 368 轮：第七种机制的搜索规格（可交接件）
+TASK-for-external-model.md	2026-11-27 22:00				144	任务书（第六版）——附原始数组
+TASK-link8.md	2026-11-27 21:49				160	环 8 任务书
+TAU-CIRCULANT-AND-VACUOUSNESS.md	2026-11-28 16:40	goal-7ad12799			127	`\tau$` 的闭式 + 一个**结构性警告**：对平移不变核 `\tau\equiv1$
+TAU-EXPONENTIAL-SHARPNESS.md	2026-11-28 16:39	goal-7ad12799			148	遍历系数 `\tau$` 的**指数锐利性**：2D Ising 检验
+TAU-VACUOUS-TRANSLATION-INVARIANT.md	2026-11-28 16:41	goal-7ad12799			140	(Q) 的判定：**平移不变转移矩阵的 `\tau$` 必然 vacuous**（`[T]$`）
+THEOREM-MODEL-CLASS-CLOSURE.md	2026-11-28 18:13	goal-7ad12799		Y	280	模型类终结定理（可引用版）
+THEOREM-V-loses-gap.md	2026-11-28 04:26				112	第 21 轮：**定理 (V-损隙)** —— `\frac{t_2(\beta_s)}{t_1(\beta_s)}\ge u$（`\beta_s\ge0.2266$，证书完整）
+THEOREM-corner-bound-complete.md	2026-11-28 00:13				63	第 380 轮：corner 界**严格证明完成**（`ε_K≤2[t_0√(2K+1)e^{−λ}I_{d_0}+t_{K−d_0}]$`）
+THEOREM-machine-closed.md	2026-11-27 22:32				176	机器的证明（第 312 轮）
+THEOREM-single-link-R-final.md	2026-11-28 01:10				115	单链 `(R)$` 定理 · 最终陈述（第 58 轮）
+THEOREM-single-link-R.md	2026-11-28 00:11				63	单链 `(R)` 定理（`[T]` 模一个常数）
+THEOREM-t1-growth-complete.md	2026-11-27 23:49				87	定理（`[T]`，完整证明）：`t_1$`-增长
+THEOREM-two-link-gap.md	2026-11-28 02:04				133	两链模型的质量隙 · 交接件（第 128 轮）
+THEOREMS-2026.md	2026-11-28 04:27				392	已证定理总表（第 145 轮）
+TJ-APPROXIMATION-REGIMES.md	2026-11-28 17:44	goal-7ad12799			91	`t_j$` 的三个近似式的**精度分界**（实用结论）
+TJ-LOG-THIRD-ORDER.md	2026-11-28 17:38	goal-7ad12799			94	`\ln t_j$` 的 `O(\beta^{-3})$` 闭式 + `c_j^{(2)}$` 的独立再推导
+TJ-SECOND-ORDER-CLOSED-FORM.md	2026-11-28 17:35	goal-7ad12799			112	`t_j=I_{j+1}/I_1$` 的 `O(\beta^{-2})$` 系数的**闭式**
+TJ-STRUCTURAL-FORM.md	2026-11-28 17:37	goal-7ad12799			96	`t_j$` 的结构形式：`c_j^{(2)}=s_j(s_j-2)/8$` 与 `t_j\approx e^{-s_j/(2\beta-1)}$`
+TJ-THIRD-ORDER-CLOSED-FORM.md	2026-11-28 17:43	goal-7ad12799			94	`t_j$` 的三阶展开（`O(\beta^{-3})$` 闭式）
+TUNNELING-GENERAL-CRITERION.md	2026-11-28 17:17	goal-7ad12799	Y	Y	139	综合：隧穿机制的**通用判据** `S/c_{\rm req}=11N/(3k)$`，以及**两种对称性情形都被排除**
+V2-IS-POSITIVE-retraction.md	2026-11-27 22:51		Y		91	第 319 轮：`v_2>0` —— 我上一轮的否证是噪声造成的，路线是活的
+VERDICT-C-false-after-charfix.md	2026-11-28 00:28				67	第 389 轮（C）：把特征标和修对后 —— `(C)` **为假**（两链，`\beta=2.5$`）
+VERDICT-C-undecidable.md	2026-11-28 00:01		Y		57	(C) 收官：两链截断**不收敛**，模型不可判定
+VERDICT-R-false-exact-2link.md	2026-11-27 23:54				62	第 362 轮：**精确**两链计算 ⇒ `(R)` **为假**，路线 (c) 关闭
+VERDICT-cannot-reduce-to-3d.md	2026-11-27 22:19		Y	Y	147	判决：压不到 3D —— (I) 与 (II) 是**同一个**命题，而它就是隙
+VERDICT-claim-c-false.md	2026-11-27 23:18		Y		66	[作废] 裁定：命题 (c) 为假 —— (R) 路线关闭
+WORK-2link-not-confirmed.md	2026-11-27 23:20				58	工作记录（第 340 轮）：两链耦合下 `(c)` 与 `(R)` **未**复现
+WORK-B-sumrule-monotonicity.md	2026-11-28 00:25				68	第 386 轮（先 B）：用求和规则造逐点界的尝试及其拦路物
+WORK-D0-normalization-check.md	2026-11-27 23:14				42	工作记录（第 335 轮）：`D_0` 的规范化核对
+WORK-GD-savvidy-obstruction.md	2026-11-27 23:11				56	工作记录（第 333 轮）：`(GD)` 的障碍定位到 Savvidy 点
+WORK-I1I3-numerics-only.md	2026-11-28 00:46				86	第 18 轮：`I_1I_3\lt I_2^2$` —— 数值成立（110 点），但两条初等证明路线都不通
+WORK-Pperp-reduction-fails.md	2026-11-27 23:41				53	第 351 轮：`P_\perp$` 归约 —— `λ=0$` 精确，`λ>0$` 失效（子空间不跟随移动）
+WORK-R-variational.md	2026-11-27 23:10				53	工作记录（第 331 轮）：(R) 的变分尝试与 `Z_{3D}` 障碍
+WORK-TN2-not-general.md	2026-11-27 23:25				50	第 343 轮：TN2 不是一般现象 —— `M_f` 全正只能逐系数核，没有一般引理
+WORK-badset-union-bound.md	2026-11-27 23:14				45	工作记录（第 336 轮）：坏集路线的定量估计
+WORK-beta-integrated-mass-constraint.md	2026-11-27 23:15				56	工作记录（第 337 轮）：`β`-积分形式的质约束
+WORK-chessboard-inverse.md	2026-11-27 23:36				52	第 347 轮：`M_f` 的棋盘逆 —— 结构事实与两条**已否证**的猜想
+WORK-corner-bound-weighted-toeplitz.md	2026-11-28 00:09				52	第 376 轮：corner 界的推导 —— 粗估太松，需要"加权 Toeplitz"版本
+WORK-duhamel-seiler.md	2026-11-27 23:11				56	工作记录（第 332 轮）：Duhamel / Seiler 路线的核查
+WORK-effective-banding.md	2026-11-27 23:44				57	第 355 轮：`T` 的有效带化 —— 块截断几何收敛（`[M]`）
+WORK-hess-exact-constant.md	2026-11-27 23:13				58	工作记录（第 334 轮）：`‖Hess S‖` 的**精确**常数 `6(1+√2)β`
+WORK-infrared-bound-availability.md	2026-11-27 23:07			Y	49	工作记录：红外界 / Gaussian domination 的可用性核查（第 329 轮）
+WORK-kernel-and-chessboard-positivity.md	2026-11-27 23:37				54	第 348 轮：两条正性（`K` 核逐点正、`M_f^{-1}` 棋盘符号稳）
+WORK-kernel-vs-telescope-index.md	2026-11-28 00:42				75	第 13 轮：基与核的对上了，但核路线与望远镜路线在非对角处不一致（我未定位）
+WORK-rK-verified.md	2026-11-28 00:06		Y		60	第 373 轮：核对 `r(K)=I_2/I_1$` —— 我的一次虚惊，已查清
+WORK-rank1-but-not-localization.md	2026-11-27 23:42				54	第 352 轮：`K` 的小角区秩-1（`[M]`），但「局部化」解释**错**了
+WORK-spectral-ratio-full-beta.md	2026-11-27 23:08				63	工作记录：把「全 `β` 质量隙」归到一条谱比不等式（第 330 轮）
+WORK-t1-growth-and-failed-reduction.md	2026-11-27 23:40				50	第 350 轮：`t_1` 增长成立（`[M]`），但配套的 `t_2` 界**是假的** ⇒ 归约无效
+WORK-tail-bound-and-reduction.md	2026-11-27 23:45				57	第 356 轮：尾界的显式化 + 块 `(R)` 验证 ⇒ `(R)` 严格降为**有限**问题
+WORK-ten-mechanisms.md	2026-11-27 23:15				36	工作记录（第 338 轮）：质量**下界**的十种已知机制逐一核对
+WORK-xspace-decay-reduction.md	2026-11-27 23:04				83	工作记录：`x`-空间衰减率的归约（第 326 轮）
+YANG-MILLS-CONDITIONAL-REDUCTION.md	2026-11-23 19:07			Y	777	A Conditional Reduction of the 4D Pure Yang–Mills Mass Gap
+YANG-MILLS-MASTER.md	2026-11-25 23:33		Y	Y	306	杨-米尔斯质量间隙 · 证明总册（MASTER）
+campaign-final.md	2026-11-23 14:31			Y	81	战役最终记录 — 无条件定理攻势 · 收敛
+conditional-theorem.md	2026-11-23 14:12			Y	419	条件定理：4D 纯 Yang–Mills 的存在性与质量隙
+gap-ledger.md	2026-11-23 14:31				91	距无条件定理的精确缺口清单
+new-tools-registry.md	2026-11-25 00:27		Y	Y	303	新工具登记册 · 战役造出的一切
+unconditional-attack.md	2026-11-23 14:27				69	攻无条件定理 · 战役计划
+yang-mills-frontier.md	2026-11-24 23:46			Y	366	杨-米尔斯质量间隙 · 攻坚前沿定稿
+yang-mills-prior-work.md	2026-11-22 20:59		Y		506	杨–米尔斯存在性与质量间隙：前人方向与当前坐标

@@ -213,3 +213,37 @@ pwsh -NoProfile -File tools/mem_guard.ps1 -Script <script.py> -MaxMB 2048 -Timeo
 2. **默认 `-MaxMB 2048 -TimeoutSec 280`**；更小的任务用更紧的限（`P_2` 类用 `-MaxMB 512 -TimeoutSec 120`）。
 3. **`MEMORY-KILL` / `TIMEOUT-KILL` ⇒ 记「被杀」，不得原样重试**，必须减小规模或换算法。
 4. **`pwsh` 的 `timeoutMs` 仍须 ≤ 240000**（§7.5），作为第二道保险。
+
+---
+
+## §8 语料索引（硬规则，2026-11-28 新增）
+
+**`docs/` 已有 814 个 `.md`、55,697 行、4.2 MB；其中 621 个（76%）无 `goal-*` 归属标记，145 个含「撤回」，486 个 `ROUND*.md` 来自多个 session 且**编号互不协调**（例：`ROUND343` 有两个不同文件）。**
+
+**⇒ 语料已到「不可按文件名导航」的规模。以下三条是硬规则：**
+
+### §8.1 唯一入口
+
+**任何新轮次开始前，先读 `docs/INDEX-CANONICAL.md`，不要直接 `ls docs/`。**
+
+**它给出：§1 当前真相（三行）、§2 按主题的权威文件表、§3 撤回台账（12 条，不得引用已撤回结论）、§4 `ROUND` 编号冲突警告、§5 新读者路径（约 1 小时）。**
+
+**机器扫描表：`docs/INDEX-ALL-DOCS.tsv`（814 行，含 mtime/goal/撤回标记）、`docs/INDEX-BY-GOAL.txt`。刷新脚本：`research/unconditional/w7/_build_index.py`。**
+
+### §8.2 引用规则
+
+1. **禁止只写「第 N 轮」** —— `ROUND` 编号跨 session 冲突，必须**连文件名全称**（例：`ROUND343-AUTHORITATIVE-VG-TOP-TABLE.md`，不是「第 343 轮」）。
+2. **引用任何结论前，先查 `INDEX-CANONICAL.md` §3 撤回台账** —— 12 条已死结论不得引用。
+3. **分叉1 的产物只引 `FORK1-CORRECTED-ARCHIVE-v1.md` §1 的 `[T]` 部分**；其 `ROUND339`–`ROUND361` 的 `m_phys` 方向结论**一律不得引用**（封存件已判两条都错）。
+
+### §8.3 新文件必须带元数据头
+
+**每个新建 `docs/*.md` 的开头必须有：**
+
+```markdown
+> goal `<goal-id>` · 第 N 轮 · 日期
+> 状态: [T] / [C] / [U] · 前置: <依赖的文件>
+> 若本文件推翻了某结论：**撤回** `<文件名>` 的 `<结论>`，依据 §X
+```
+
+**判据：新文件没有这段头 ⇒ 该轮不算完成。**（历史文件不强制回填。）
