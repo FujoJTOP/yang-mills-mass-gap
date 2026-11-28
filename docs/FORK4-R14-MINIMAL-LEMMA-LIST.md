@@ -80,6 +80,14 @@ $$\boxed{\ \textbf{任何只用 }\{\Gamma(k)\}_{k\le K}\ \textbf{的论证只能
 
 $$\boxed{\ \frac{m}{a}\to0\ (\textbf{无隙});\qquad \frac{m}{a}\to C\in(0,\infty)\ (\textbf{Clay});\qquad \frac{m}{a}\to\infty\ (\textbf{平凡})\ }$$
 
+**★★ 第 33 轮（L4 最终形式，`[T]$`）**：三分法的平凡支现在有**算子刻画**
+
+$$\boxed{\ \begin{cases}1-\rho(T_a)=o(a) & \textbf{无质量隙}\\ 1-\rho(T_a)=Ca+o(a),\ C\in(0,\infty) & \textbf{Clay}\\ \rho(T_a)\to0 & \textbf{平凡}\ (T_a\to|\Omega\rangle\langle\Omega|)\end{cases}\ }$$
+
+**`[T]$` 定理 31**：`\rho(T)=0\iff T=|\Omega\rangle\langle\Omega|\iff` 全部连通关联恒 0 `\iff` 平凡（`{\rm spec}H=\{0\}`）。
+**`[T]$` 定理 32**：因子化界 `|\langle AT^kB\rangle_c|\le\|A\|\|B\|\rho^k` 是 **sharp** 的（`A=B=|\Omega\rangle\langle v_2|+|v_2\rangle\langle\Omega|` 给**精确** `\rho^k$`）；数值 `\rho\in[0.01,0.9]$` 比值 `1.0000$`–`1.0023$`（`\rho\le10^{-3}$` 精度受限）。
+**数值**：`\|T-P_\Omega\|_F\approx\rho$`，`\rho=10^{-12}$` 时秩塌到 1。
+
 **依赖**：`a(\beta)\sim e^{-\beta/(8b_0)}\beta^{b_1/(2b_0^2)}$`（渐近自由）。
 **⇒ 推论**：`m/a\to\infty$`（「更强的隙」）**不是**好消息——它使连续理论平凡。
 
@@ -225,6 +233,7 @@ $$\boxed{\ \textbf{十条全部不能推出 (I3)};\qquad \textbf{(I3) 有六种 
 **⇒ 本轮把 13 轮的形态工作压缩成**十条可引用引理**，并证明它们**都不足以**给出质量隙 —— 这把 (I3) 精确地隔离成**一条独立的新物理输入**。**
 
 $$\boxed{\ \text{Clay 未证。缺口：}\ [(H\text{-rot})]+[\text{非平凡性}]+[(I3)]\ \text{（R13 定理 20）。}\ }$$
+
 
 
 

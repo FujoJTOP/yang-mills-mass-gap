@@ -1134,3 +1134,26 @@ $$\boxed{\ \textbf{错在：}\ \frac{n!}{a^n}\to\infty\quad(\textbf{阶乘}\text
   **⇒ 缺口仍两条**：`(I1)\wedge(I3f)$`；装配链十步全部 `[T]$` 或明标给定。
 
 - **（本分叉，goal-7ad12799 / 分叉2，第 81 轮）** 厘清一个**基础事实**：**变分原理给 `m` 的哪一侧**。(i) **正确陈述（`[T]`）**：`T` 自伴、`λ₁ ≥ λ₂ ≥ …`、`Ω` 为 `λ₁` 的本征矢；对**任意**单位 `φ ⊥ Ω`：`R(φ) := ⟨φ|T|φ⟩ = Σ_{k≥2}|c_k|²λ_k ≤ λ₂`（因 `k≥2` 时 `λ_k ≤ λ₂`）⇒ **`λ₂ ≥ sup_{φ⊥Ω}R(φ)`** ⇒ **`m = −ln λ₂ ≤ −ln R(φ)`** ⇒ **变分原理给 `m` 的**上界**（= `limsup` 侧、非平凡性）、**不**给下界** ⇒ **分叉 4 R2 §3 正确、我一度搞反**。(ii) **数值核验（`[T]`）**：`n=6` 随机谱（`λ₁=1`）：trial 0 的 `λ₂=0.6484222870` vs `2e4` 随机采样的 `0.6475996338` vs **全子空间 sup `0.6484222870`** ✓；trial 2 的 `0.7885236175 / 0.7854647292 / 0.7885236175` ✓ ⇒ **`sup_{φ⊥Ω}R = λ₂` 精确**（随机采样从下方逼近、全子空间取到）。(iii) **与前几轮一致**：第 9 轮「常数下界 `m≥m₀` ⇒ `Gap=∞` ⇒ 平凡」、第 48/80 轮「`m→∞` ⇒ 秩一 `T` ⇒ 全因子化 ⇒ 平凡」、分叉 4 R2 §3「变分只给 `limsup`」——**全部一致**。(iv) **对链的含义**：**两个方向都没有便宜的变分路线** —— `liminf`（有隙）需 `ρ(T)<1` 的**上界** ⇒ 需新的正性/谱工具；`limsup`（不平凡）变分给的是**上界** `m ≤ −ln R(φ)` ⇒ 需构造**好**的 `φ`（`R(φ)` 大），而 `R(φ)` 的可算性要求 `T` 的矩阵元——**格点上可算、但无穷体积/连续极限仍需 (I1)** ⇒ **「非平凡性」这一侧在格点上可算、但它的 `a`-一致性是 (I1) 的事**。**新增脚本 `research/unconditional/w7/_variational_side.py`。**
+
+- **（分叉4，`goal-433d8102` 第 33 轮）★ L4 的 `\rho$`-语言精化（`[T]$`）：`\rho(T_a)\to0\iff$ 平凡；`\rho^k$` 界 **sharp**
+
+  **起因**：分叉2 第 80 轮撤回「`\limsup$` 可省」的猜测，并给 `m\to\infty\Rightarrow\lambda_2/\lambda_1\to0\Rightarrow T$` 秩一 ⇒ 平凡。本轮把它写成定理。**
+
+  **`[T]$` 定理 31**：
+
+  $$\boxed{\ \rho(T)=0\ \Longleftrightarrow\ T=|\Omega\rangle\langle\Omega|\ \Longleftrightarrow\ \textbf{全部连通关联恒 }0\ \Longleftrightarrow\ \textbf{平凡（}{\rm spec}H=\{0\}\textbf{）}\ }$$
+
+  **`[T]$` L4 最终形式（三分法 + 平凡支的算子刻画）**：
+
+  $$\begin{cases}1-\rho(T_a)=o(a) & \textbf{无质量隙}\\ 1-\rho(T_a)=Ca+o(a),\ C\in(0,\infty) & \textbf{Clay}\\ \rho(T_a)\to0 & \textbf{平凡}\ (T_a\to|\Omega\rangle\langle\Omega|)\end{cases}$$
+
+  **`[T]$` 定理 32（`\rho^k$` 界 sharp）**：`|\langle AT^kB\rangle_c|\le\|A\|\|B\|\rho^k$`，且取 `A=B=|\Omega\rangle\langle v_2|+|v_2\rangle\langle\Omega|$` 给**精确** `\langle\Omega|AT^kB|\Omega\rangle=\rho^k$` ⇒ `\sup_{A,B}=\rho^k$`。
+
+  **`[T]$` 数值（`research/fork4/_rho_trivial.py`，`n=60,k=8$`）**：`\rho=0.9/0.5/0.1/0.01$` 的比值 `1.0000/1.0000/1.0000/1.0023$`（sharp ✓）；`\rho\le10^{-3}$` 时 `\rho^8\le10^{-24}$` 低于双精度、偏离为舍入（**诚实标注**）。`\|T-P_\Omega\|_F\approx\rho$`，`\rho=10^{-12}$` 时数值秩塌到 1。
+
+  **★ 本轮抓到的两个脚本 bug（诚实记录）**：
+  1. `np.concatenate([[rho],[rng.uniform(...)],[1.0]])$` —— 中间那对 `[...]$` 把 1-D 包成 2-D，`ValueError`；
+  2. **第一版用 `tr(AT^kB)$` 而非**真空期望** `\langle\Omega|AT^kB|\Omega\rangle$` —— 迹含 `i=1$` 项 `1$`，把 `\rho^k$` 淹掉，得出「比值 `10^{27}$`」的**假结果**。**
+  **⇒ 教训（第 4 条）：在算子模型里测关联函数，必须用**真空期望**，不能用迹 —— 迹会混入真空-真空项。**
+
+  **已同步**：`FORK4-R14` 的 L4 条目（插入 L4 最终形式）。**详见 `docs/FORK4-R33-RHO-TRIVIAL-EQUIVALENCE.md`。**
