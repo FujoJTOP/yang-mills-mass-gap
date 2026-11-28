@@ -48,7 +48,7 @@ $$\widehat p^{2}\ge\frac{p^{2}}{\pi^{2}}\qquad(|ap_\mu|\le\pi)$$
 
 ### 2.3 结论
 
-$$(H\text{-rot})\ \Longleftarrow\ a^{2}c_{\rm art}(a)\xrightarrow[a\to0]{}0\ \Longleftarrow\ c_{\rm art}(a)=O\big(a^{-2+\varepsilon}\big)$$
+$$(H\text{-rot})\ \Longleftarrow\ a^{2}c_{\rm dyn}(a)\xrightarrow[a\to0]{}0\ \Longleftarrow\ c_{\rm dyn}(a)=O\big(a^{-2+\varepsilon}\big)$$
 
 ---
 
@@ -123,6 +123,22 @@ $$\delta_{\rm art}\ \propto\ g^{2}\int_{\rm BZ}\frac{d^{4}k}{(2\pi)^{4}}\ D(k)\,
 **支撑 `(H-UV)` 机制的 `[T]` 材料现为：R6/R9（树级 `c_art^(0)=+1`【R22 更正；`A/(−(a²/12)Σp⁴)` 定义】，`m`-无关，10 位数值）、R9（一步 blocking `A(2a)/A(a)→4`）、R11（壳积分 `ln2/(8π²)`）、R12/R19（对数 running / 渐近级数）。**
 
 ---
+## §6.8 **R24 概念拆分：`c_{\rm kin}`（运动学，恒等于 1）vs `c_{\rm dyn}`（动力学）**
+
+$$\boxed{\ c_{\rm kin}(a,p):=\frac{A(a,p)}{-\tfrac{a^{2}}{12}\sum p^{4}}=1-\frac{a^{2}}{30}\frac{\sum p^{6}}{\sum p^{4}}+O(a^{4})\ \equiv\ \textbf{运动学恒等式（无动力学内容）}\ }$$
+
+**（数值确认 `a\ge10^{-2}$`：`0.999973010298$` / `0.999999730526$`；`a\le10^{-3}$` 的偏离是 `A=\widehat p^{2}-p^{2}$` 的灾难性相消、数值噪声。）**
+
+**`(H-rot)` 的条件必须用**动力学**系数：**
+
+$$\boxed{\ (H\text{-rot})\ \Longleftarrow\ a^{2}\,c_{\rm dyn}(a)\to0,\qquad c_{\rm dyn}(a)=1+O\big(g(a)^{2}\big)\ \textbf{（动力学，会跑动）}\ }$$
+
+**⇒ R22 的「`c_{\rm art}^{(0)}=+1$`」解释清楚了：那 `+1$` 不是物理系数，而是**分母里已含 `-\frac1{12}$` 导致的归一化**。**
+**⇒ 全部非平凡内容都在 `c_{\rm dyn}$`；`c_{\rm kin}\equiv1$` 是恒等式。**
+
+**⇒ 链上各环的归属（无一降级）：R3/R6、R9 = 运动学 `[T]$`；R11 = 壳积分 `[T]$`；R12/R16/R19 = 关于 `c_{\rm dyn}$` 的 `[C]$`；R14 = `c_{\rm dyn}$` 的图论筛选 `[T]$`；R22 = 归一化记账 `[T]$`。**
+
+---
 ## §7 **剩余 `[U]$（两条）**
 
 $$\boxed{\ \text{(H-rot) 的非微扰部分}:\quad c_{\rm art}(a)=O\big(a^{-2+\varepsilon}\big)\ \textbf{（无幂律型非微扰增强）}}$$
@@ -169,6 +185,7 @@ $$\boxed{\ \textbf{GAP-1}\ =\ \underbrace{\text{定理 A}}_{[T],\ \text{无条�
 **攻非平凡性** | 需证 `\langle W_\gamma\rangle$` 或连通 4-点函数在极限中非平凡 |
 **引用我的结论** | 定理 A/B/9/14/18/19；`docs/FORK3-R{1,4,8,11,12}.md` |
 **不要重复** | 分叉2 的 OS 封闭性/`\beta`-渐近；分叉1 的 `jm=1,2$` 精确解；主对话的 `jm`-扫描 |
+
 
 
 
