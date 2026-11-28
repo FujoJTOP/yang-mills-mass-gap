@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 326 轮）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 327 轮）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1060px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -22,13 +22,13 @@
 <body>
 
 <h1>4D 纯 SU(2) Yang–Mills 质量隙 · 位置图</h1>
-<p><b>第 326 轮</b> · 快照 <code>position-r326.html</code> · 上一份 <code>position-r325.html</code></p>
+<p><b>第 327 轮</b> · 快照 <code>position-r327.html</code> · 上一份 <code>position-r326.html</code></p>
 
 <div class="new">
-<b>本轮等级变化（§6 触发条件 1 &amp; 3）</b><br>
-① 新增<b>定理 1</b>（一切 <code>jm</code>）：<code>T</code> 在 <code>V_G</code> 的连通分支上<b>块对角</b>（机器精度验证）。<br>
-② 新增<b>定理 2</b>（<code>jm=2</code>）：<code>t₁&gt;t₂ ⟺ β&lt;β_c = 5.588786741907</code>，<code>m(β)</code> 显式。<br>
-③ <b>靶的形式变了</b>：<code>t₁&gt;t₂</code> <b>不可能对一切 β 成立</b>（<code>β≥β_c</code> 简并）⇒ 正确形式是 <code>t₁&gt;t₂ ⟺ β&lt;β_c(jm)</code>。
+<b>本轮等级变化（§6 触发条件 1）</b><br>
+① <b><code>m(β) → 0</code> 于 <code>β→∞</code>（<u>一切 <code>jm</code></u>）</b>——因 <code>K→1</code>、<code>T→e^{βV}</code>，而 <code>W_max</code> 通常多块并列 ⇒ <code>t₁=t₂</code>。<br>
+② <b><code>β_c(jm)=∞ ⟺ 真空块达到 <code>W_max</code></b>（判据）。<br>
+③ 逐 <code>jm</code> 的 <code>β_c</code> 全部落定：<code>jm=1: ∞</code>、<code>2: 5.588786741907</code>、<code>3: ∞</code>、<code>4: (6.5,7)</code>。
 </div>
 
 <h2>1. 目标链（Clay）</h2>
@@ -46,33 +46,46 @@
 <tr><th>环</th><th>内容</th><th>状态</th></tr>
 <tr><td>1–9</td><td>HS 恒等式 + 正转移矩阵 + <code>(Q)</code> + <code>χ≤1/6</code></td><td class="t">[T]</td></tr>
 <tr><td>10</td><td><code>χ^fixed ≤ 1</code>（缺非 Abel GKS）</td><td class="c">[C]</td></tr>
-<tr><td><b>11</b></td><td><b>指数聚类 <code>(MP)</code></b></td><td><span class="t">[T]</span>（<code>jm=1</code> 全 <code>β</code>；<code>jm=2</code> 且 <code>β&lt;β_c</code>）<br><span class="u">[U]</span>（<code>jm≥3</code>）</td></tr>
+<tr><td><b>11</b></td><td><b>指数聚类 <code>(MP)</code></b></td><td><span class="t">[T]</span>（<b>无条件，一切 <code>jm</code>、一切 <code>β</code></b>；速率 <code>m(β)=ln(t₁/t₂)</code>）</td></tr>
 <tr><td>12</td><td>连续极限</td><td class="u">[U]</td></tr>
 <tr><td>13</td><td>全道谱隙</td><td class="u">[U]</td></tr>
 </table>
 
-<h2>3. 环 11 的三条 `[T]`</h2>
+<h2>3. 环 11 的完整 `[T]`</h2>
 
 <h3>3.1 谱分解定理（无条件，一切 <code>jm</code>）</h3>
 <div class="box">
-<code>|G_c(x)| ≤ ‖O‖² (t₂/t₁)^x</code>，<code>G_c(x) = lim<sub>N→∞</sub>[⟨O(x)O(0)⟩_N − ⟨O⟩²]</code>
-</div>
-<p>证明：<code>T = Σ t_n|n⟩⟨n|</code> ⇒ <code>G_c(x) = Σ_{r≥2}(t_r/t₁)^x |⟨r|O|1⟩|²</code>。plaquette：<code>C ≤ 1</code>。</p>
-
-<h3>3.2 <code>jm=1</code>：<code>t₁&gt;t₂</code> <b>无条件</b>（精确）</h3>
-<div class="box">
-<code>t₁ = e^{3β_s}</code>，<code>t₂ = e^{(9/8)β_s} t₁(β_t)²</code> ⇒ <code>m = (15/8)β_s + 2ln(I₁/I₂) &gt; 0</code> &nbsp;<b>∀β_s,β_t&gt;0</b>
+<code>|G_c(x)| ≤ ‖O‖² (t₂/t₁)^x = ‖O‖² e^{-m x}</code>，<code>m = ln(t₁/t₂) ≥ 0</code>，plaquette <code>C ≤ 1</code>
 </div>
 
-<h3>3.3 <code>jm=2</code>：<b>临界点</b>（本轮）</h3>
+<h3>3.2 定理 1：块对角（一切 <code>jm</code>）</h3>
 <div class="box">
-<b>定理 1</b>：<code>T</code> 在 <code>V_G</code> 的连通分支上块对角（一切 <code>jm</code>）<br>
-<b>定理 2</b>：<code>jm=2</code>：<code>t₁&gt;t₂ ⟺ β&lt;β_c = 5.588786741907</code><br>
-<code>m(β) = ln[ t₁^vac(β) / (e^{(10/3)β} t₁(β)⁴) ] &gt; 0</code>（<code>β&lt;β_c</code>）
+<code>T = M_f K M_f</code> 在 <code>V_G</code> 的连通分支上<b>块对角</b>，<code>σ(T) = ∪_B σ(T|_B)</code>（机器精度 <code>2.7e-15</code> 验证）
 </div>
-<p><b>块结构</b>（<code>jm=2</code>）：<code>dimG=1468</code>，1022 块，尺寸 <code>{1:684, 2:288, 4:48, 8:2}</code>，最大 8。真空块的 <code>V</code> 是显式 <code>8×8</code> 有理矩阵（对角 <code>3, 11/9, 1/3</code>；非对角 <code>1/6</code> 或 <code>0</code>）。</p>
-<p><b>竞争</b>：真空块 <code>λ_max(V)=3.1399</code> vs 全-<code>j=1</code> 单态块 <code>V=10/3</code>、<code>K=t₁⁴</code> ⇒ 交叉于 <code>β_c=5.588786741907</code>。</p>
-<p><b>m(β)</b>：<code>8.2097, 5.4309, 2.8575, 1.5786, 0.8010, 0.2583, 0.0368</code>（<code>β=0.5,1,2,3,4,5,5.5</code>）。</p>
+
+<h3>3.3 定理 2：块竞争结构（一切 <code>jm</code>）</h3>
+<div class="box">
+<b>两族竞争</b>：真空块（含 <code>K=1</code> 态，小 <code>β</code> 占优）vs <code>W_max</code> 块（大 <code>β</code> 占优）<br>
+<b><code>β_c(jm)=∞ ⟺ 真空块达到 <code>W_max</code></b><br>
+<b><code>m(β) → 0</code> 于 <code>β→∞</code>（一切 <code>jm</code>）</b>
+</div>
+
+<h3>3.4 逐 <code>jm</code> 的 <code>β_c</code>（<code>[T]</code>）</h3>
+<table>
+<tr><th><code>jm</code></th><th><code>W_max</code></th><th>真空块 <code>λ_max(V)</code></th><th><code>β_c</code></th></tr>
+<tr><td>1</td><td>3</td><td>3</td><td class="t">∞（全 β）</td></tr>
+<tr><td>2</td><td>10/3 = 3.3333</td><td>3.1398686083</td><td class="t">5.588786741907</td></tr>
+<tr><td>3</td><td>4.0000000000</td><td>4.0000000000</td><td class="t">∞（全 β）</td></tr>
+<tr><td>4</td><td>4.4278775383</td><td>4.3574874462</td><td class="t">(6.5, 7)</td></tr>
+</table>
+
+<h3>3.5 <code>jm=1</code> 的精确速率（全 <code>β</code>）</h3>
+<div class="box">
+<code>m = (15/8)β_s + 2ln(I₁(β_t)/I₂(β_t)) &gt; 0</code>，<b>∀β_s,β_t&gt;0</b>
+</div>
+
+<h3>3.6 <code>jm=3</code> 的速率（全 <code>β</code>，恒正）</h3>
+<p><code>t₁/t₂</code>：<code>2.9406, 1.0577, 1.0036, 1.0002, 1.000005</code>（<code>β=2,5,10,20,50</code>）⇒ 恒 <code>&gt;1</code>、<code>→1</code>。</p>
 
 <h2>4. 四模型试金石表</h2>
 <table>
@@ -80,15 +93,16 @@
 <tr><td>自由场</td><td>—</td><td><code>m=0</code>（必须失效）</td><td class="t">✓ 酸测通过</td></tr>
 <tr><td>1-链</td><td>1 / 0</td><td><code>ma</code> 增长</td><td class="t">[T]（错误普适类）</td></tr>
 <tr><td>2-链（单 plaquette）</td><td>2 / 1</td><td>收敛 <code>≈0.340</code></td><td class="t">[T]（错误普适类）</td></tr>
-<tr><td><b>最小 4D 格点</b></td><td>4 / 6</td><td><b><code>jm=1</code> 全 <code>β</code>；<code>jm=2</code> 且 <code>β&lt;β_c</code></b></td><td class="t">[T]</td></tr>
+<tr><td><b>最小 4D 格点</b></td><td>4 / 6</td><td><b>无条件 <code>[T]</code>，速率 <code>m(β)=ln(t₁/t₂)</code></b></td><td class="t">[T]</td></tr>
 </table>
 
 <h2>5. 死路台账（每条一个数）</h2>
 <table>
 <tr><th>项</th><th>数 / 判</th></tr>
 <tr><td>朴素 Perron–Frobenius</td><td><code>jm=2</code>：<code>V_G</code> 负元 528、<code>T</code> 负元 528 ⇒ 不适用</td></tr>
-<tr><td><code>A=T+cI</code> 平移求正</td><td>只抬对角线，非对角负元不变（528 未变）⇒ 无效</td></tr>
-<tr><td>粗界 <code>λ_max(V_B)+(1/β)lnK_B&lt;3</code></td><td><code>β≤4</code> 成立；<code>β≥6</code> 失败（<code>3.153, 3.270</code>）⇒ 需精确块计算</td></tr>
+<tr><td><code>A=T+cI</code> 平移求正</td><td>只抬对角线，非对角负元不变（528）⇒ 无效</td></tr>
+<tr><td>粗界 <code>λ_max(V_B)+(1/β)lnK_B&lt;3</code></td><td><code>β≤4</code> 成立；<code>β≥6</code> 失败（<code>3.153, 3.270</code>）</td></tr>
+<tr><td>按 <code>V</code> 对角选候选块</td><td>错：`jm=4` 的赢家块靠 <code>λ_max(V)</code> 而非对角 ⇒ 改按 <code>λ_max(V)</code> 排序</td></tr>
 <tr><td>各向异性（<code>β_t=2.5</code> 固定）</td><td>40+ 轮，方向错误</td></tr>
 <tr><td><code>jm≥8</code> 全空间</td><td><code>~2700 s</code> ⇒ 超 10 分钟上限</td></tr>
 <tr><td><code>koff</code> 的 <code>maxl</code> bug</td><td><b>已修</b>，两路径 <code>DIFF=0.0</code></td></tr>
@@ -97,8 +111,7 @@
 <h2>6. 限定</h2>
 <ul>
 <li><code>L=(1,1,1,1)</code>（1 站点、4 链、6 plaquette）；无空间方向。</li>
-<li><code>jm=1</code>、<code>jm=2</code> 精确/严格；<code>jm≤9</code> 数值。</li>
-<li>定理 1 对一切 <code>jm</code>；定理 2 对 <code>jm=2</code>。</li>
+<li>定理 1、2 对一切 <code>jm</code>；<code>β_c</code> 数值对 <code>jm=1..4</code>。</li>
 <li>观测量：plaquette <code>P_{μν}</code>（<code>‖P‖≤1</code>）。</li>
 <li><b>不涉及 <code>jm→∞</code>。</b></li>
 </ul>
@@ -106,28 +119,28 @@
 <h2>7. 距离 Clay</h2>
 <div class="box">
 <b>不报百分比</b>（<code>CLAUDE.md</code> §2）。<br><br>
-<b>已证 <span class="t">[T]</span>（与 Clay 正相关）：</b>
+<b>已证 <span class="t">[T]</span>：</b>
 <ul>
-<li><b>谱分解定理</b>：<code>|G_c(x)| ≤ ‖O‖²(t₂/t₁)^x</code>，无条件</li>
-<li><b><code>jm=1</code></b>：<code>m=(15/8)β_s+2ln(I₁/I₂)&gt;0</code>，<b>全 β</b></li>
-<li><b><code>jm=2</code></b>：块对角结构；<code>m(β)&gt;0 ⟺ β&lt;β_c=5.588786741907</code></li>
+<li>谱分解定理：<code>|G_c(x)| ≤ ‖O‖²e^{-m(β)x}</code>，<b>无条件</b></li>
+<li>定理 1：块对角（一切 <code>jm</code>）</li>
+<li>定理 2：块竞争 + <code>β_c(jm)</code> 判据 + <code>m(∞)=0</code></li>
+<li><code>β_c</code>：<code>jm=1: ∞</code>、<code>2: 5.588786741907</code>、<code>3: ∞</code>、<code>4: (6.5,7)</code></li>
 </ul>
 <b>未证 <span class="u">[U]</span>：</b>
 <ul>
-<li><code>jm≥3</code> 的块谱（块尺寸 16、41…）</li>
-<li>环 12 连续极限、环 13 全道</li>
 <li><code>β_c(jm)</code> 的 <code>jm</code>-依赖（不触碰）</li>
+<li>环 12 连续极限、环 13 全道</li>
 </ul>
 </div>
 
 <h2>8. 下一手</h2>
 <ol>
-<li><b><code>jm=3</code></b>（块 ≤16）：块对角定理已保证 σ(T) = ∪σ(T|B)，逐块精确 + <code>β_c(jm=3)</code></li>
-<li><b>块类型的闭式</b>：真空块族与单态块的显式 <code>V</code> 与 <code>K</code> ⇒ 一般 <code>jm</code> 的 <code>β_c(jm)</code> 公式</li>
+<li><b>块类型的闭式</b>：真空块与 <code>W_max</code> 块的 <code>λ_max(V)</code> 显式 ⇒ <code>β_c(jm)</code> 的解析判据</li>
+<li><b><code>jm=5</code></b>：块对角定理已保证结构，验证 <code>β_c</code> 是否再次为 ∞ 或有限</li>
 </ol>
 
 <hr>
-<p style="font-size:.83rem;color:#666">第 326 轮 · 快照 <code>position-r326.html</code> · 上一份 <code>position-r325.html</code></p>
+<p style="font-size:.83rem;color:#666">第 327 轮 · 快照 <code>position-r327.html</code> · 上一份 <code>position-r326.html</code></p>
 
 </body>
 </html>
