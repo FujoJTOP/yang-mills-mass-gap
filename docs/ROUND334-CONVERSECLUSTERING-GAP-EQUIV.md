@@ -50,6 +50,26 @@ $$\boxed{\ \text{①（定理 A，}\lambda_{\min}(O)=m\ \Rightarrow\ S_O(x)\le\|
 
 **⇒ 对每个可观测量，指数衰减率**恰好**是 `\lambda_{\min}(O)$`，不是别的。**
 
+### 2.3 **连续谱版本**（第 338 轮并入；来源：分叉 2 的 `docs/INFINITE-VOLUME-EQUIV.md`，commit `9929776$`）
+
+**⚠️ §2.1 的证明用了「`\nu_O$` 离散、权重 `>0$` ⇒ 存在」——**这一步在连续谱失效**。**
+
+**加强后的定理（`[T]$`，不需 `T$` 紧、不需谱离散）：**
+
+**设 `\mathcal H$` 任意，`T$` 自伴、`0\le T\le1$`（`T/t_1$` 归一化后）、`T\Omega=\Omega$`，`O$` 有界自伴。`\nu_O\ge0$` 有限（由 RP）。`\lambda_{\min}(O):=\inf{\rm supp}\,\nu_O$。则**
+
+$$\boxed{\ \exists C<\infty:\ |S_O(x)|\le Ce^{-mx}\ \forall x\ge0\qquad\Longleftrightarrow\qquad \lambda_{\min}(O)\ge m\ }$$
+
+**证明（⇒ 一侧）：反设 `\nu_O([0,m))>0$`。`\nu_O$` 有限正测度 ⇒ `\nu_O([0,m-1/k])\nearrow\nu_O([0,m))$`（测度从下连续）⇒ `\exists k$`：`\nu_O([0,m-1/k])\ge\frac12\nu_O([0,m))=:c>0$`。**
+
+**于是 `S_O(x)\ge c\,e^{-(m-1/k)x}$`，与 `S_O(x)\le Ce^{-mx}$` 联立给 `c\,e^{x/k}\le C\ \forall x$` ⇒ `x\to\infty$` 矛盾。 $\blacksquare$**
+
+**（⇐ 方向不变：`S_O\le e^{-mx}\nu_O((0,\infty))$`。）**
+
+**⇒ **Theorem B' 对无穷体积 + 连续谱成立**，这正是 Clay 需要的设定。**
+
+**⇒ §3 的 `\lambda_r=a(E_r-E_0)$`（要求离散）应替换为 `\lambda_{\min}(O)=\inf{\rm supp}\,\nu_O$`，于是 `(C2)\iff$` 聚类**在无穷体积也成立**。**
+
 ---
 
 ## 3. 为什么这使它成为 Clay 链的**一环**
