@@ -178,5 +178,54 @@ $$\boxed{\ \textbf{GAP-1}\ =\ \underbrace{\text{定理 A}}_{[T],\ \text{无条�
 
 $$\boxed{\ \text{Clay 未证。}\ }$$
 
+---
 
+# §FINAL **交付件的最终状态（R40–R64）**
+
+> 本节追加于第 77 轮。上面的 §1–§6 是 R1–R40 的状态；本节给出**最终**结果。
+
+## F.1 无条件 `[T]$`
+
+| 定理 | 内容 |
+|---|---|
+**定理 A** | `(H-conv)$` 紧性（一致界 `\lvert S^{(a)}_m\rvert\le2^{m}\prod\|f_i\|_{L^{1}}$` ⇒ Banach–Alaoglu ⇒ 子列弱-* 收敛）；OS2/OS3/平移/`H_4$` 封闭 |
+**定理 9** | `H_4$`-不变 rank-2 张量只有 `c\delta$` ⇒ 无 `\dim6\to\dim4$` 的 `a^{-2}$` 混合 ⇒ `\theta=2$` 被迫 |
+
+## F.2 自由情形的**两个闭形式常数**（全 `[T]$`）
+
+$$\boxed{\ C_\infty=\frac14-\frac{1}{\pi^{2}}=0.148678816358\ldots\qquad A_\infty=\frac18=0.125 }$$
+
+**三段覆盖（R40+R43+R44+R45）：`S\in[0,1]$`（`G$` 递增）、`[1,2]$`（两分量极端点 + `\arcsin$` 凸性）、`[2,4]$`（`f\le\frac{1}{4S}\le\frac18$`）。**
+**八步链（R41+R42+R46+R47+R48+R49）：`r\le\pi/2$` 显式式 + `S_{\min}\ge\max(1,\frac{4r^{2}}{\pi^{2}})$` + `h'\lt0\iff\Phi\gt1$` + `\Phi$` 递增（`F''\ge\frac{\pi}{2}$`）。**
+
+## F.3 单圈与 `c_{\rm dyn}$`（全 `[T]$`）
+
+`\kappa=\frac{\ln2}{8\pi^{2}}=0.008778811597$`（R11）；R24 的 `c_{\rm kin}$`/`c_{\rm dyn}$` 拆分；R25/R32 的 `\Delta c_{\rm dyn}=-2\lambda^{2}c_4(m,N)$` 恒等式；R26/R30 的 `c_4(a)\sim a^{4.0241}$`；R19 的对数 running；R14/R28/R29 的 setting-sun 唯一性（679×）。
+
+## F.4 谱不塌缩的 UV 输入（R50–R64）
+
+$$\boxed{\ T_a=e^{-aH_a},\ H_a\ge0,\ \|T_a\|=1\qquad\textbf{`[T]$`（OS2）}}$$
+
+$$\boxed{\ R(a)=\big\langle e^{-Ea}\big\rangle_{w}\ge e^{-\varepsilon}\frac{W_{\le\varepsilon/a}}{\mathrm{Var}}\qquad\textbf{`[T]$`}}$$
+
+$$\boxed{\ W_{\le\varepsilon/a}\gt0\ \Longrightarrow\ a\Delta_a\le\varepsilon\qquad\textbf{`[T]$`（R63）}}$$
+
+**变分上界（R64）：`a\Delta_a\le O(\ln(1/a))$`。**
+
+## F.5 剩余 `[U]$`（**三条**，均已降到最弱形式）
+
+| # | 内容 |
+|---|---|
+**7.1** | `a^{2}c_{\rm dyn}(a)\to0$`（等价 `c_{\rm dyn}=O(a^{-2+\varepsilon})$`） |
+**7.2** | `S\ne S^{\rm free}$`（非平凡性） |
+**7.3** | `a\Delta_a=O(1)$`（等价于 `W_{\le\varepsilon/a}\gt0$`；`(C2)$ 的弱化版） |
+
+## F.6 更正台账
+
+**27 条**（见 `FORK3-CONSOLIDATED-STATE.md` §8），其中 7 次撤回、**5 次在 7.3 这条链上**。
+
+## F.7 关于本交付件的诚实说明
+
+**§1–§6 的原始声称（`C_\infty$` 完整 `[T]$`）在 R43 被部分撤回、R44/R45 重新闭合；本节 F.2 是最终版。**
+**∀ 交付件的 `C_\infty$` 部分：`[T]$`（三段覆盖 + 等号可达）；`A_\infty$` 部分：`[T]$`（八步链）；谱不塌缩：分解为 `[T]$` + 7.3。**
 
