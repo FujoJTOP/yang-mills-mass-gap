@@ -2098,3 +2098,5 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 下一手（第四条非 A/B/C 线）：`Z_n$` 的**log-凸性**（Hölder，`[T]$`）+ **零点位置**（Newton 不等式 / 多项式零点，经典）。**
 
   **详见 `docs/FORK4-R58-FREDHOLM-ZEROS-7TH-FORM.md`。**
+
+- **（本分叉，goal-7ad12799 / 分叉2，第 123 轮）** 补齐 `AGENTS.md` §8.3 的**元数据头**（本分叉的 9 个新文档）**：(i) **§8.3 要求**：每个新建 `docs/*.md` 开头必须有 `> goal <id> · 第 N 轮 · 日期` + `> 状态: [T]/[C]/[U] · 前置: ...`；**判据：新文件没有这段头 ⇒ 该轮不算完成**。(ii) **审计**：本分叉的 12 个新文档中，**9 个缺状态标记**（`SOURCE-QUALITY-CONTROL`、`OS-AXIOMS-TWO-CONVENTIONS`、`TJ-STRUCTURAL-FORM`、`TJ-LOG-THIRD-ORDER`、`TJ-THIRD-ORDER-CLOSED-FORM`、`TJ-APPROXIMATION-REGIMES`、`FORK2-FINAL-STATE-R67`、`FORK2-CLEAN-STATE`）+ **`PROOF-C-INFINITY-EXACT` 缺 `goal`** ⇒ **`_add_meta_headers.py` 逐个 prepend 五行元数据头**（`prepend` 而非 `append`、**无截断风险**，教训第 23 条）。**✓ 9/9 现在 `header_ok=True`**。(iii) **⚠️ 一个计数陷阱（教训第 25 条）**：`git show <rev>:<file> | Measure-Object -Line` **不计空行**，而 `(Get-Content <file>).Count` **计空行** ⇒ 同文件可差 `130` 行（`PROOF-C-INFINITY-EXACT.md` 的 `217` vs `347`）⇒ **做行数审计必须统一口径**（本次用 Python `splitlines` 复核：`347` 行、非空 `~250`）。(iv) **`FORK-COORDINATION.md` 的 3 处 `????`**：全部是第 118/120/121 轮日志**引用**该损坏模式作为例子（benign）。

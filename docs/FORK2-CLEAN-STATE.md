@@ -1,3 +1,9 @@
+> goal `goal-7ad12799-a8c4-4d44-b546-d93ef2f1a359` · 第 67 轮 · 2026-11-28
+> 状态: [T]（同上；已被 FORK2-FINAL-STATE-R67 取代） · 前置: 见文本内引用
+> 若本文件推翻了某结论：见本文末尾的更正块与 `docs/FORK-COORDINATION.md`
+
+---
+
 # 分叉 2 · 当前状态（干净版，第 67 轮）
 
 > goal `goal-7ad12799`。**本文不含更正历史**（历史见 `FORK2-FINAL-TECHNICAL-SUMMARY.md`），只给**当前有效的结论**。
