@@ -1,4 +1,4 @@
-# 二分的推广 + **逃生条件的精确形式**：`\Delta_{\rm eff}(\beta)=\Theta(e^{-c\beta}/\beta)$
+# 二分的推广 + **逃生条件的精确形式**：`\Delta_{\rm eff}(\beta)=\Theta(e^{-c\beta}/\beta)$\n\n> **⚠️ 第 27 轮范围更正**：`\Delta_{\rm eff}$` 需要 `V$` 的**离散谱**才定义，故本文只在**有限体积**有意义。见 `docs/SCOPE-CORRECTION-FINITE-VOLUME.md`。\n
 
 > (C1)+(C2) 攻关第 24 轮（goal `goal-7ad12799`）。
 > 第 24 轮（上一轮）证了：`V$` **固定**时，模型类 `T=e^{\beta V/2}K(\beta)e^{\beta V/2}$` 无条件给不出 (C2)。
@@ -119,3 +119,4 @@ $$\boxed{\ \textbf{只要能证明（或计算）有效 } V_{\rm eff}\ \textbf{�
 **⇒ 下一轮：在 MK 流（`\beta'=\Theta(\beta^8)$`）下，把 `\Delta_{\rm eff}$` 与 `\beta$` 的关系写出来。**
 
 **（模型限制不变；与分叉 1 的边界见 `docs/FORK-COORDINATION.md`。）**
+
