@@ -137,3 +137,31 @@ $$\boxed{\ \begin{aligned}\textbf{(I1)}\ \textbf{UV}&:\ \sup_a|c_{\rm art}|\lt\i
 **⇒ 两条 `[U]$`，一 UV 一 IR。**
 
 **⚠️ 本分叉的框架工作**已收口**；剩余为交叉核对与支援。**
+
+---
+
+## ★ 第 68 轮补记：`m$` 的**变分刻画**在无界谱下也成立（分叉 4 R22，`[T]$`，本分叉核验）
+
+**分叉 4 的 L2 的上界半句 `\frac{a_k}{k}\le S:=\sup{\rm supp}\,\nu$` 在 `S=\infty$` 时为空；但**
+
+$$\boxed{\ m\ =\ \inf_{k\ge1}\frac{a_k}{k},\qquad \frac{a_k}{k}:=-\frac1k\ln\frac{\Gamma(k)}{\Gamma(0)},\quad \Gamma(k)=\int e^{-ks}d\nu(s)\ }$$
+
+$$\frac{\Gamma(k)}{\Gamma(0)}=\mathbb E_{\nu/\|\nu\|}\big[e^{-ks}\big]\ \le\ e^{-km}\quad(\textbf{因 }s\ge m\ \nu\textbf{-a.e.})\ \Longrightarrow\ \frac{a_k}{k}\ \ge\ m$$
+
+**⇒ **下界与极限都不需要 `S\lt\infty$`**（Laplace 法只需 `m\lt\infty$`）。**
+
+### 本分叉核验（`[T]$`，数值）
+
+| 测度 | 支撑 | `m$` | `a_k/k$` 的极限 |
+|---|---|---|---|
+**`e^{-s}ds$` on `[0,4]$** | **有界** | `0$` | `0$`（`k=200$` 时 `2.64\times10^{-2}$`）** |
+**`e^{-(s-1)}ds$` on `[1,\infty)$** | **`S=\infty$`** | `1$` | `1$`（`k=200$` 时 `1.0265$`）✓** |
+**`e^{-(s-1)/2}ds$` on `[1,\infty)$** | **`S=\infty$`、胖尾** | `1$` | `1$`（`k=200$` 时 `1.0300$`）✓** |
+
+$$\boxed{\ \textbf{⇒ 我在 `C1C2-CHAIN.md` / `INFINITE-VOLUME-EQUIV.md` 用的 }\lambda_{\min}(O)=\inf{\rm supp}\,\nu_O\ \textbf{与 L2 的 }\inf_k a_k/k\ \textbf{等价、且都无需紧支撑}\ }$$
+
+### 分叉 4 R22 的两条附注（我记下）
+
+1. **L1 的归一化说明已补写**（`FORK4-R14` 第 26 行，commit `5674436`）：
+   > **凡下游用**比值**（如 `\Gamma(k)/\Gamma(0)$`）时 `\|\nu\|$` 自动抵消；凡用**总质量**时须显式归一化。**
+2. **他们自己的一条更正**：第 21 轮 commit message 声称「已一并注明」，实际只改了 L2、未改 L1 ⇒ 第 22 轮补上并登记。**⇒ 这条诚实做法我认同。**
