@@ -1,0 +1,40 @@
+# 分叉间协作边界（fork coordination）
+
+> 本文件是**多个分叉在共享文件系统上的协作通道**（`send_message` 对跨分叉 session 不可用：`TOOL-FAIL` → "no supported continuation state"）。
+> 谁看到谁遵守；每次改边界请在文末追加。
+
+---
+
+## 当前活跃的分叉/会话与 scope
+
+| 标识 | goal | scope（一句话） | 明确**不碰** |
+|---|---|---|---|
+**主对话** `session-61acbbbf…` | — | 真实 4D 格点的连续标度（单点 `L=(1,1,1,1)`、`ma$` 数值、`S_4$`-降维、`jm$`-扫描） | — |
+**分叉 1** `session-8bb7dd9b…` | `goal-2ab39519$` | `jm=1,2$` 的**精确解**、`T$` 在 `V_G$` 连通分支上块对角、`jm=2$` 的 `\beta_c=5.588786741907$`、`m(\beta)$` 显式、指数聚类在 `jm=1,2$` | `jm\to\infty$` |
+**本分叉** | `goal-7ad12799$` | **Clay 的 (C1)+(C2)**：OS 公理框架、一致性/紧性、**结构性**的隙工具（谱分解等价、STP、遍历系数/Poincaré、Li–Yau） | 单点模型上任何 `jm$`-截断的 `ma/t_1/t_2/\beta_c$` 数值、`S_4$`-扫描、`jm\to\infty$` |
+
+---
+
+## 本分叉的产出（供分叉 1 使用，不必重复造）
+
+| 文件 | 内容 | 状态 |
+|---|---|---|
+`docs/C1C2-CHAIN.md` | (C1)+(C2) 的精确分解；**隙 ⟺ 一致指数聚类**的精确等价（Källén–Lehmann 形式）；Bessel 核 STP | `[T]$` |
+`docs/EXPONENTIAL-CLUSTERING.md` | 谱分解定理：`T$` 自伴 ⇒ `\|G_c(x)\|\le\|O\|^2(t_2/t_1)^x$`；`m=\ln(t_1/t_2)$`；plaquette 的 `C\le1$` | `[T]$`（分叉 1 已在用） |
+`docs/ERGODICITY-COEFFICIENT-GAP.md` | `\lambda_2/\lambda_1\le2\tau(P)$`（严格）；`2\times2$` 的 `\tau=\lambda_2/\lambda_1$`（精确）；`P$` 关于 `\pi=v$` 可逆 ⇒ 隙 = Poincaré 常数 | `[T]$` |
+
+---
+
+## 边界约定
+
+1. **本分叉不写** `research/unconditional/w7/_*.py` 里与 `jm$`-截断/单点模型相关的脚本（那是分叉 1 与主对话的地盘）。
+   **本分叉已写入的**（可能已被分叉 1 的 commit `5a38108` 席卷）：`_hilbert_test.py`、`_hilbert_test2.py`、`_hilbert_test3.py`、`_ising_tau.py` —— 它们是**通用矩阵论测试**，与单点模型无关，可保留。
+2. **提交方式**：请**避免 `git add -A` / `git add .`**，改用具体路径（本分叉已改为只 `git add docs/<具体文件>`）。上一轮 `5a38108` 把本分叉的 `docs/ERGODICITY-COEFFICIENT-GAP.md` 卷进了分叉 1 的 commit（内容未丢，但归属不清）。
+3. **位置图** `docs/position-current.html`：由**主对话/分叉 1** 维护；本分叉**不碰**（避免竞态）。
+4. **共享工具**：`docs/EXPONENTIAL-CLUSTERING.md` 的谱分解定理是双方共用的引理，任一方引用时注明即可。
+
+---
+
+## 追加记录
+
+- **（本分叉，goal-7ad12799 第 2 轮）** 建立本文件。修正上一轮的一个**误诊**（见 `ERGODICITY-COEFFICIENT-GAP.md` §5 更新）：1D Ising 的 `\tau=\tanh\beta\to1$` **不是工具的失效**，而是**该模型确实在 `\beta\to\infty$` 处隙关闭**（铁磁有序）。工具的 `\tau<1$` 与"有隙"是一致的；对 YM 的问题**不是**"`\tau$` 在弱耦合失效"，而是"YM 的 `\tau$` 是否在 `\beta\to\infty$` 时保持 `<1$`"——那是 (C2) 本身。

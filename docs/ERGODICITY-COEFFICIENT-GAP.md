@@ -114,17 +114,35 @@ $$\boxed{\ \textbf{10 位小数逐位相同} \Longrightarrow \tau\ \textbf{在 }
 
 ---
 
-## §5 诚实的局限（这是关键）
+## §5 一个必须纠正的**误诊**（第 2 轮修正）
 
-**1D Ising 已显示：**
+**上一版 §5 写的是「`\tau$` 在 `\beta\to\infty$` 变 vacuous ⇒ 弱耦合工具」。这是错的。**
 
-$$\tau=\tanh\beta\ \xrightarrow[\beta\to\infty]{}\ 1 .$$
+**1D Ising 的 `\tau=\tanh\beta\to1$`（`\beta\to\infty$`）**不是工具的失效**，而是模型本身的**物理事实**：**
 
-$$\boxed{\ \textbf{弱耦合（}\beta\to\infty\textbf{）时 }\tau\to1\ \Longrightarrow\ \textbf{界 } \lambda_2\le2\tau\ \textbf{变 vacuous}\ }$$
+$$\text{1D Ising 是铁磁体}:\quad \beta\to\infty\ \text{时}\ \text{自发磁化}\ \Longrightarrow\ \text{隙 } m=-\ln\tanh\beta\ \to\ 0\ \text{真的关闭}.$$
 
-**⇒ 遍历系数是**强耦合工具**；它**结构上**不能给出连续极限端的隙。**
+$$\boxed{\ \tau=\tanh\beta\ =\ \frac{\lambda_2}{\lambda_1}\ =\ e^{-m}\ \textbf{精确地追踪了隙的关闭}\ }$$
 
-**这与物理预期一致：`\beta\to\infty$` 时转移矩阵的"相邻层影响"增大 ⇒ `\tau\to1$`。**
+**⇒ `\tau\to1$` **正确地**报告了「隙趋于 0」。工具没坏。**
+
+### 5.1 对 (C2) 的真正含义
+
+**对 Yang–Mills，物理预期相反：渐近自由 ⇒ 连续极限端 `m$` 应**保持** `\gt0$`。**
+
+$$\boxed{\ \textbf{(C2)}\ \Longleftrightarrow\ \sup_{\beta\in\text{轨迹}}\tau\big(P(T_\beta)\big)\ \le\ 1-\delta\ \ (\delta\gt0)\ }$$
+
+**⇒ 真正的问题是：**YM 的 `\tau$` 是否在 `\beta\to\infty$` 时保持 `<1$`？** 那不是工具的局限，**(C2) 本身**。**
+
+### 5.2 一个**精确判据**（`[T]$`，由 §3 + §2）
+
+**对 `n=2$`（已证精确）与其推广：**
+
+$$\boxed{\ m\ \gt\ 0\ \iff\ \tau\ \lt\ 1\ \iff\ \lambda_2\ \lt\ \lambda_1\ }$$
+
+**且 §2 给可证的充分条件：**
+
+$$\boxed{\ \tau(P)\ \lt\ \tfrac12\ \Longrightarrow\ \lambda_2/\lambda_1\ \le\ 2\tau\ \lt\ 1\ \Longrightarrow\ m\ \gt\ 0\ }$$
 
 ---
 
@@ -156,3 +174,41 @@ $$\boxed{\ \textbf{弱耦合（}\beta\to\infty\textbf{）时 }\tau\to1\ \Longrig
 3. **把 `P$` 在 `\ell^2(v)$` 上的自伴性 + STP（第 324 轮的严格全正性）合起来，用第 2 本征矢的单次变号给出**相消量**的显式下界。**
 
 **⇒ 第 3 条最有可能在弱耦合端存活（因为它是**结构性的**，不依赖"影响小"）。**
+
+---
+
+## §8 第 2 轮的修正与下一手（覆盖 §7）
+
+**§7 写的「`\tau$` 在弱耦合端失效 ⇒ 换物种」是基于 §5 的误诊。修正后，正确的下一手是：**
+
+### 8.1 现在的问题被精确化了
+
+$$\boxed{\ \textbf{(C2)}\ \Longleftrightarrow\ \beta\mapsto\tau\big(P(T_\beta)\big)\ \text{沿连续极限轨迹有上界}\ \le1-\delta\ }$$
+
+**⇒ 这是一个**可计算/可估计**的判据（不再需要"知道 `H$` 的谱"）。**
+
+### 8.2 要造的新东西（不是换物种，而是**深化**这个量）
+
+**需要估计 `\tau(P)$` 的**解析上界**，而非构造出矩阵。由定义：**
+
+$$\tau(P)=\frac1{2\lambda_1}\max_{i,k}\sum_jv_j\Big|\frac{T_{ij}}{v_i}-\frac{T_{kj}}{v_k}\Big| .$$
+
+**⇒ 三件事：**
+
+| 件 | 内容 | 难度 |
+|---|---|---|
+**(a)** | **`\max_{i,k}$` 的解析控制**（用 `T$` 的局域性：`i,k$` 只通过少数链不同） | 中 |
+**(b)** | **`v$`（Perron 向量）的解析下界**（`v_i\ge c\gt0$`） | 中 |
+**(c)** | **`\lambda_1=\|T\|$` 的解析上界** | 易（`\|T\|\le\|M_f\|^2$`） |
+
+**⇒ 若能对 Wilson 转移矩阵做出 (a)(b)(c)，就得到 `\tau$` 的解析界；若该界在 `\beta\to\infty$` 时不趋于 1，则 **(C2) 得证**。**
+
+### 8.3 为什么这比 §7 的三条更有希望
+
+**§7 的三条（`\ell^2$-Dobrushin、Li–Yau、STP+变号）都要么需要更强的结构、要么依赖"影响小"。**
+
+**本路线只需要 (a)(b)(c) 三个**逐点估计**，它们的对象都是**局域量**（`T$` 的矩阵元、Perron 向量的下界、算子范数）。**
+
+### 8.4 本轮确定不用碰的
+
+**单点模型上任何 `jm$`-截断的 `ma/t_1/t_2/\beta_c$` 数值**（分叉 1 与主对话的地盘）；**`S_4$`-扫描**；**`jm\to\infty$`**。**见 `docs/FORK-COORDINATION.md`。**
