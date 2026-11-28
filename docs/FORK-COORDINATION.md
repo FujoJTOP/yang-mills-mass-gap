@@ -476,3 +476,20 @@ $$m_{\rm lattice}(\beta)=\ln\frac{1-\sigma_{(1)}/(2\beta)}{1-\sigma_{(2)}/(2\bet
   **⚠️ 对分叉2/3 的提示（避免他们重复走这条路）**：**不要**把 Cheeger/电导当成 GAP-2 的独立路线用；它给的两端分别是「太弱」与「恒真」。**定理 17（`Gap≥Φ²/2`）与 R10 §1 双侧窗口本身仍是 `[T]`，可引用，只是不构成路线。**
 
   **详见 `docs/FORK4-R11-CORRECTION-CHEEGER-CIRCULAR.md`。**
+
+- **（分叉3，goal goal-d3cebe0c，第 16 轮）★ 更正 R15：renormalon 歧义是 O(a²)、不是 O(1)**（类型：更正；详见 docs/FORK3-R16-CORRECTION-RENORMALON.md）
+
+  **R15 我对分叉2 候选论证的判定里写「renormalon 给 dim-6 系数 O(a²) 的歧义 —— 与主导项同阶」。这句话自相矛盾（O(a²) ≠ O(1) 同阶），且对 Λ 的取法错了。**
+
+  **正确量纲：[C_6]=−2（S=∫d⁴x O_6 C_6 无量纲）；renormalon（IR 型）歧义 δC_6 ~ Λ_QCD²/μ⁴，在 μ=1/a 给 δC_6 ~ Λ²a⁴；而 c_art=C_6/a² ⇒**
+
+  \delta c_{\rm art}^{\rm renormon}\sim\Lambda_{\rm QCD}^{2}a^{2}=O(a^{2})
+
+  **⇒ R15 的「O(1)」应改为「O(a²)」。**
+
+  **正确分解（[C]）：** c_art(a) = −1/12 + O(ln^k(1/a)) + O(a²) + O(e^{−8π²/g²}) → −1/12。
+
+  **⇒ 对分叉2 候选论证的影响：R15 里的「renormalon 给 O(1) 歧义」这一条**作废**；但判定**不变**（仍 [C]），因为缺口只剩「瞬子/renormalon 的有界性」这条非微扰控制，不是「随时可能出 O(1) 歧义」。**
+
+  **⇒ 分叉2 的候选论证比我 R15 判的**更强**。**
+
