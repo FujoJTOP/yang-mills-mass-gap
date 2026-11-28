@@ -169,10 +169,75 @@ fn main(){
     let mut ev:Vec<f64>=(0..m).map(|i|h[i][i]).collect(); ev.sort_by(|x,y|y.partial_cmp(x).unwrap());
     eprintln!("[lanczos ev: {:?}]",&ev[..m.min(8)]);
     { let mut dg=Vec::new(); for i in 1..m.min(8) { dg.push(ev[i]-ev[i-1]); } eprintln!("[gaps: {:?}]",dg); }
+    // ---- crit mode: top eigenspace of V_G (unshifted), its degeneracy, and K_G matrix on it ----
+    if isV {
+        let mut w:Vec<Vec<f64>>=q.clone();
+        // eigenvectors of tridiagonal h -> Ritz vectors
+        let mut h2=vec![vec![0.0f64;m];m];
+        for i in 0..m { h2[i][i]=al[i]; if i+1<m { h2[i][i+1]=be[i+1]; h2[i+1][i]=be[i+1]; } }
+        let mut vec=vec![vec![0.0f64;m];m];
+        for i in 0..m { vec[i][i]=1.0; }
+        for _it in 0..300 { let mut off=0.0; for i in 0..m { for j in i+1..m { off+=h2[i][j]*h2[i][j]; } } if off<1e-30 { break; }
+            for pp in 0..m { for qq in pp+1..m { if h2[pp][qq].abs()<1e-32 {continue;}
+                let th=(h2[qq][qq]-h2[pp][pp])/(2.0*h2[pp][qq]);
+                let t=if th>=0.0 {1.0/(th+(1.0+th*th).sqrt())} else {-1.0/(-th+(1.0+th*th).sqrt())};
+                let c=1.0/(1.0+t*t).sqrt(); let s=t*c;
+                for k in 0..m { let a1=h2[k][pp]; let a2=h2[k][qq]; h2[k][pp]=c*a1-s*a2; h2[k][qq]=s*a1+c*a2; }
+                for k in 0..m { let a1=h2[pp][k]; let a2=h2[qq][k]; h2[pp][k]=c*a1-s*a2; h2[qq][k]=s*a1+c*a2; }
+                for k in 0..m { let a1=vec[k][pp]; let a2=vec[k][qq]; vec[k][pp]=c*a1-s*a2; vec[k][qq]=s*a1+c*a2; }
+            }}
+        }
+        let mut idx:Vec<usize>=(0..m).collect(); idx.sort_by(|&a,&b| h2[b][b].partial_cmp(&h2[a][a]).unwrap());
+        let kk=m.min(8);
+        let mut ritz:Vec<Vec<f64>>=Vec::new();
+        let mut vals:Vec<f64>=Vec::new();
+        for &ii in idx.iter().take(kk) {
+            let mut r=vec![0.0f64;nO];
+            for j in 0..m { let c=vec[j][ii]; if c==0.0 {continue;} let qj=&w[j]; for a in 0..nO { r[a]+=c*qj[a]; } }
+            let nn=(r.iter().map(|x|x*x).sum::<f64>()).sqrt();
+            let lam=h2[ii][ii]+lam_max;   // unshift
+            vals.push(lam);
+            for a in 0..nO { r[a]/=nn; }
+            ritz.push(r);
+        }
+        println!("V_G top vals (unshifted): {:?}", &vals[..kk.min(vals.len())]);
+        // degeneracy of the top
+        let mut deg=1usize;
+        while deg<kk && (vals[deg]-vals[0]).abs() < 1e-5 { deg+=1; }
+        println!("top degeneracy (tol 1e-5) = {}", deg);
+        // K_G matrix on the top-degenerate subspace (K_G diagonal with kg[a])
+        let mut K=vec![vec![0.0f64;deg];deg];
+        for i in 0..deg { for j in 0..deg {
+            let mut acc=0.0f64;
+            for a in 0..nO { acc+=ritz[i][a]*kg[a]*ritz[j][a]; }
+            K[i][j]=acc;
+        }}
+        println!("K_G matrix on top eigenspace (deg {}):", deg);
+        for i in 0..deg { let row:Vec<String>=K[i].iter().map(|x|format!("{:.6}",x)).collect(); println!("  [{}]",row.join(", ")); }
+        // is it scalar? ratio of eigenvalues
+        let mut km=vec![vec![0.0f64;deg];deg];
+        for i in 0..deg { for j in 0..deg { km[i][j]=K[i][j]; } }
+        for _it in 0..200 { let mut off=0.0; for i in 0..deg { for j in i+1..deg { off+=km[i][j]*km[i][j]; } } if off<1e-28 { break; }
+            for pp in 0..deg { for qq in pp+1..deg { if km[pp][qq].abs()<1e-30 {continue;}
+                let th=(km[qq][qq]-km[pp][pp])/(2.0*km[pp][qq]);
+                let t=if th>=0.0 {1.0/(th+(1.0+th*th).sqrt())} else {-1.0/(-th+(1.0+th*th).sqrt())};
+                let c=1.0/(1.0+t*t).sqrt(); let s=t*c;
+                for k2 in 0..deg { let a1=km[k2][pp]; let a2=km[k2][qq]; km[k2][pp]=c*a1-s*a2; km[k2][qq]=s*a1+c*a2; }
+                for k2 in 0..deg { let a1=km[pp][k2]; let a2=km[qq][k2]; km[pp][k2]=c*a1-s*a2; km[qq][k2]=s*a1+c*a2; }
+            }}
+        }
+        let mut kv2:Vec<f64>=(0..deg).map(|i|km[i][i]).collect();
+        println!("K_G eigenvalues on top eigenspace: {:?}", kv2);
+        kv2.sort_by(|a,b|a.partial_cmp(b).unwrap());
+        if deg>=2 { println!("K_G ratio max/min = {:.10}", kv2[deg-1]/kv2[0]); }
+
+    }
     let t1=ev[0]; let t2=if m>1 {ev[1]} else {0.0};
     println!("beta_s={} beta_t={} nO={} t1={:.12e} t2={:.12e} r={:.12} ma={:.10}",beta_s,beta_t,nO,t1,t2,t2/t1,-(t2/t1).ln());
     eprintln!("[DONE {:.1}s]",t0.elapsed().as_secs_f64());
 }
+
+
 
 
 
