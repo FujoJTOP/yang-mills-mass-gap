@@ -61,6 +61,10 @@ $$\boxed{\ m_{\rm eff}(k)-m\ =\ O\big(e^{-\Delta k}\big)\ }$$
 **数值**（`research/fork4/_L2second_gap.py`，5 个混合测度反推 `\Delta$`）：`\{0.2,2.0\}$` 的 `1.8000\to1.8105$`；`\{0.5,1.5\}$`(w=1,2) 的 `1.0000\to1.0000$`；`\{0.3,1.1,2.5\}$` 的 `0.8000\to0.8000$`；`\{0.4,1.4\}$` 的 `1.000\to1.001$`；`\{0.4,1.4,3.0\}$` 的 `1.000\to1.002$`；单点 `\delta$` 给 `m_{\rm eff}-m\equiv0$`。
 **⚠️ 代价**：要 `m_{\rm eff}$` 精度到 `O(a)$` 需 `k\gtrsim\ln(1/a)/m\sim1/a$`（`\beta$`-指数多）。**但这不影响 (I3f) 形式 (e)** —— (e) 只需**每点** `\ge m_0a$`（`m_{\rm eff}$` 单调下降 ⇒ 极限 `\ge m_0a$` 蕴含全部 `k$` 都 `\ge m_0a$`），不需 `m_{\rm eff}=m$` 到 `O(a)$`。
 
+**⚠️ 第 40 轮前提澄清（`[T]$`）**：L1/L2/L3 里的 `\Gamma(k)$` **必须**是 `L\to\infty$` **之后**的关联函数。
+**理由**：有限体积 `L^4$` 上，转移矩阵的最低激发可能是**平移零模式**（`E\sim2\pi/L$`），不是 `m$`；`L\to\infty$` 后才是真正的 `m(a)$`。
+**⇒ 用有限体积数据算 `m_{\rm eff}(k)$` 时，`k\gtrsim L$` 段会被动量模式污染。**
+
 **⚠️ 第 22 轮补注**：上界 `a_k/k\le S$` 只在 `S:=\sup{\rm supp}\,\nu\lt\infty$` 时有内容；**若 `S=\infty$`（连续谱无上界）该半句为空**。
 **但 `m=\inf_{k\ge1}a_k/k$` 与单调性 `a_k/k\downarrow m$` **不依赖** `S\lt\infty$`**（前者用 Laplace 法、后者用 `k\mapsto\ln\Gamma(k)$` 的凸性）⇒ **L2 的实质（`m` 的变分刻画）在无界谱下仍成立。**
 
@@ -146,6 +150,12 @@ $$\boxed{\ m=-\ln\lambda_2(T)\ (\textbf{零源});\qquad \sigma=\lim_{R,T\to\inft
 $$\boxed{\ \textbf{GAP-2}\iff \lim_{\beta\to\infty}\frac{m_{\rm lattice}}{\sqrt{\sigma_{\rm lattice}}}=C'\in(0,\infty),\qquad C'=\frac{m_{\rm phys}}{\sqrt{\sigma_{\rm phys}}}\ }$$
 
 **⇒ `C'$` 是**方案无关纯数**（优于 `C=m_{\rm phys}/\Lambda$`，后者方案依赖）。**
+**⚠️ 第 40 轮：极限次序写死（`[T]$`）**：
+
+$$\textbf{(I3f)}:\quad \lim_{a\to0}\frac1a\Big[\lim_{L\to\infty}m_{\rm lattice}(a,L)\Big]\in(0,\infty);\qquad \lim_{a\to0}\lim_{L\to\infty}\ne\lim_{L\to\infty}\lim_{a\to0}$$
+
+**玩具例 `m(a,L)=a+1/L$`：正确序 `\to1$`、错序 `\to0$`（R40 §1.2）。比值形式 `m/\sqrt\sigma$` 在正确次序下安全（分母非零时「比的极限 = 极限的比」）。**
+
 **依赖**：`\sigma_{\rm lattice}=\sigma_{\rm phys}a^2$`（量纲）。
 **⚠️ 依赖面积律（`\sigma>0$`）；若 `\sigma=0$` 则比值发散、形式退化。**
 **检验**：4 组 `(m_{\rm phys},\sigma_{\rm phys})$` × 5 个 `\beta$`，比值精确等于 `m_{\rm phys}/\sqrt{\sigma_{\rm phys}}$`（`research/fork4/_sigma_ratio.py`）。
@@ -275,6 +285,7 @@ $$\boxed{\ \textbf{十四条全部不能推出 (I3f)};\qquad \textbf{(I3f) 有�
 **⇒ 截至 R33，形态工作压缩成**十四条可引用引理**（L1–L13），并证明它们**都不足以**给出质量隙 —— 这把 (I3f) 精确地隔离成**一条独立的新物理输入**。**
 
 $$\boxed{\ \text{Clay 未证。缺口（最终）：}\ [(H\text{-UV})]\wedge[(I3f)]\ \text{两条（R17 定理 25 / R19 §5）。}\ }$$
+
 
 
 

@@ -1449,3 +1449,22 @@ $$\boxed{\ \textbf{错在：}\ \frac{n!}{a^n}\to\infty\quad(\textbf{阶乘}\text
 
   **§6 封存记录**：版本 `v1$`、2026-11-28、封存人主对话 `session-61acbbbf`；数值复核脚本 `research/unconditional/w7/_wmax_compare.py`、`_fork1_mphys.py`；原件未编辑（按 §6.1）。
   **⇒ 按用户指令：本件封存不动，等待分叉2/3/4 全部完成后再继续。**
+
+- **（分叉4，`goal-433d8102` 第 40 轮）★ `(I3f)` 的**极限次序**写死（`[T]$`）：`L\to\infty$` 先、`a\to0$` 后**
+
+  $$\boxed{\ \textbf{(I3f)}:\quad \lim_{a\to0}\frac1a\Big[\lim_{L\to\infty}m_{\rm lattice}(a,L)\Big]=C\in(0,\infty)\ }$$
+
+  **`[T]$` 两序不可交换**：玩具模型 `m(a,L)=a+1/L$` —— 正确序给 `\lim_{a\to0}a/a=1$`；错序给 `\lim_{L\to\infty}(1/L)=0$`。**数值（`research/fork4/_limit_order.py`）：正确序 `1.000000$`（`a=10^{-1},10^{-2},10^{-3}$` 全部）；错序 `1/L\to0$`。**
+
+  $$\lim_{a\to0}\lim_{L\to\infty}\ \ne\ \lim_{L\to\infty}\lim_{a\to0}$$
+
+  **错序为何无意义**：`a\to0$` 在固定 `L$` 上做完，剩下 `1/L$`，`L\to\infty$` 时归零 —— 「先连续后热力学」不产生连续理论。**
+
+  **`[T]$` 比值形式安全**：`m(a,L)\to m(a)$`、`\sigma(a,L)\to\sigma(a)\gt0$` ⇒ `m/\sqrt\sigma$` 的「比的极限 = 极限的比」✓ ⇒ **歧义只在**外层** `a\to0$`。
+
+  **`[T]$` 附加提醒（重要）**：**有限体积 `L^4$` 上转移矩阵的最低激发可能是**平移零模式**（`E\sim2\pi/L$`），不是 `m$`** ⇒ `L\to\infty$` 才是真正的 `m(a)$`。
+  **⇒ 这给 L1/L2/L3 补了一条**前提**：`\Gamma(k)$` 必须是**无穷体积**的关联函数；用有限体积数据算 `m_{\rm eff}(k)$` 时 `k\gtrsim L$` 段会被动量模式污染。**
+
+  **`[T]$` 与分叉2 `(C2)$` 的次序一致**：其「沿 `a\downarrow0$` 一致」已隐含 `L\to\infty$` 先（`\lambda_{\min}(O)$` 是无穷体积量）。**本轮只是把它写显。**
+
+  **已同步**：`FORK4-R14` 的 L2 条目（前提澄清）与 L10 条目（次序写死）。**详见 `docs/FORK4-R40-LIMIT-ORDER.md`。**
