@@ -47,7 +47,7 @@ fn build(dir:&str, tj:&[f64], use_koff:bool, nsplit:usize) -> Sys {
     // precompute koff: for each pair t, for each state s, for each row entry j: index of i3 in target list
     let pairs6:[(usize,usize);6]=[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)];
     let a3s=dl*dl;
-    let mut maxl=0usize; for r in 0..dl as usize { let l=(indptr[r+1]-indptr[r]) as usize; if l>maxl { maxl=l; } }
+    let mut maxl=0usize; for r in 0..(dl*dl) as usize { let l=(indptr[r+1]-indptr[r]) as usize; if l>maxl { maxl=l; } }
     eprintln!("[maxl(P2 row nnz)={}]",maxl);
     let stride=maxl+1;
     let big = 6usize.saturating_mul(n).saturating_mul(stride);
@@ -285,6 +285,7 @@ fn jacobi_eig(mut a:Vec<Vec<f64>>, n:usize)->Vec<f64>{
     }
     (0..n).map(|i|a[i][i]).collect()
 }
+
 
 
 
