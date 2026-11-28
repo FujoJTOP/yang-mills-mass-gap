@@ -16,4 +16,5 @@
 \contentsline {paragraph}{What a completion requires.}{6}{section*.2}%
 \contentsline {paragraph}{Conjectures.}{6}{section*.3}%
 \contentsline {section}{\numberline {A}Completion protocol}{6}{appendix.A}%
-\contentsline {section}{\numberline {B}Ledger of machines and tools used}{6}{appendix.B}%
+\contentsline {paragraph}{Title protocol.}{6}{section*.4}%
+\contentsline {section}{\numberline {B}Ledger of machines and tools used}{7}{appendix.B}%

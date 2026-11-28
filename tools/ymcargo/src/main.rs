@@ -103,6 +103,7 @@ fn expm_apply(s:&Sys, coeff:f64, v:&[f64]) -> Vec<f64> {
 fn main(){
     let args:Vec<String>=std::env::args().collect();
     let dir=&args[1]; let betas: f64=args[2].parse().unwrap();
+    let mode:&str = if args.len()>3 { &args[3] } else { "t" };
     let t0=std::time::Instant::now();
     let tj=read_f64(&format!("{}/tj.f64",dir));
     let s=build(dir,&tj);
@@ -122,17 +123,20 @@ fn main(){
         eprintln!("[DIAG sym <1,Ve0>={:.10e}  <V1,e0>={:.10e}]",dot(&ones,&w),dot(&w1,&e0));
         let mut mx=0.0f64; for i in 0..n { if w[i].abs()>mx { mx=w[i].abs(); } }
         eprintln!("[DIAG max|Ve0|={:.10e}]",mx);
-    }    let mk= |v:&[f64]| -> Vec<f64> { let w=expm_apply(&s,0.5*betas,v); let mut z=vec![0.0;n]; for i in 0..n { z[i]=s.kg[i]*w[i]; } expm_apply(&s,0.5*betas,&z) };
+    }    let isV = mode=="v";
+    let mk= |v:&[f64]| -> Vec<f64> {
+        if isV { return mv(&s,v); }
+        let w=expm_apply(&s,0.5*betas,v); let mut z=vec![0.0;n]; for i in 0..n { z[i]=s.kg[i]*w[i]; } expm_apply(&s,0.5*betas,&z) };
     // scale
     let w0=mk(&e0);
     // <e0| K |e0> * e^{...} : scale = <e0| M K M |e0> evaluated on e0
     let mut mfe0=expm_apply(&s,0.5*betas,&e0);
     let mut z=vec![0.0;n]; for i in 0..n { z[i]=s.kg[i]*mfe0[i]; }
     let mkm=expm_apply(&s,0.5*betas,&z);
-    let scale=dot(&e0,&mkm);
+    let scale= if isV { 1.0 } else { dot(&e0,&mkm) };
     eprintln!("[beta_s={} scale={:.6e} {:.1}s]",betas,scale,t0.elapsed().as_secs_f64());
     // Lanczos on T (k=2)
-    let kv=6usize;
+    let kv:usize = if isV { 40 } else { 6 };
     // pseudo-random start (e0 has ZERO overlap with top eigenvectors!)
     let mut st:u64=88172645463325252;
     let mut v0=vec![0.0f64;n];
@@ -183,6 +187,8 @@ fn jacobi_eig(mut a:Vec<Vec<f64>>, n:usize)->Vec<f64>{
     }
     (0..n).map(|i|a[i][i]).collect()
 }
+
+
 
 
 
