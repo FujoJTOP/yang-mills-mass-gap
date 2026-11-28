@@ -116,7 +116,12 @@ $$\boxed{\ \textbf{GAP-2}\iff c_m=\frac{1}{8b_0}=2.6917102912\ \ \textbf{且}\ \
 
 ---
 
-### L7（**已撤回**，第 50 轮）`[NG]$`
+### L7（**结论恢复**，第 51 轮；证明已换）`[T]$`
+
+$$oxed{\ \min_{Q\ne0}\frac{S}{\beta}=2\pi^2=19.7392\ \gt\ c_{\rm req}=2.6917\ \Longrightarrow\ \textbf{拓扑机制给不出 }c_d=c_{\rm req}\ }$$
+
+> **证明（第 51 轮）**：Bogomolny 下界 `S\ge8\pi^2|Q|/g^2`（`\beta=4/g^2`）。**限定**：只排除 `Q\ne0`；`Q=0`（sphaleron 等）不被本条覆盖。
+> **⚠️ 原证明（`k=22/3\notin\mathbb Z`）仍撤回**：`n=3,k=22` 给 `2n\pi^2/k=c_{\rm req}`。数集可达 ≠ 构型可实现。
 
 > **⚠️ 撤回说明（`FORK4-R50`）**：原 L7 声称 `c_{\rm req}\notin\{0\}\cup\{2n\pi^2/k\}`（`k=22/3$`）。
 > **错在把 `n$` 固定成 1**。`n=3$` 时 `k=2\cdot3\pi^2/c_{\rm req}=22=11h^\vee$` **是整数**，且

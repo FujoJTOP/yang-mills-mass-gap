@@ -73,7 +73,7 @@ $$\boxed{\ \textbf{⇒ 两条独立路线（分叉2 机制枚举、分叉4 窗�
 **L4** | 三分法 | `m/a\to0/C/\infty$` = 无隙/Clay/平凡 |
 **L5** | 幂律界致命 | `m\ge c\beta^{-p}\Rightarrow m_{\rm phys}\to\infty$` |
 **L6** | 指数率必须 `=1/(8b_0)$` | `c_m=2.6917102912$` |
-**L7** | **已撤回（第 50 轮）** | ~~`c_{\rm req}\notin\{0\}\cup\{2n\pi^2/k\}$`~~ **错**：`n=3,k=22=11h^\vee$` 给 `c_{\rm req}=2\cdot3\pi^2/22$` **逐位相同** ⇒ 半经典族**不**被排除；真实障碍是 `\rho\lt1$` |
+**L7** | **已撤回（第 50 轮）** | **结论恢复（第 51 轮）**：`\min_{Q\ne0}S/\beta=2\pi^2=19.7392\gt c_{\rm req}=2.6917$` ⇒ **拓扑机制给不出 `c_d=c_{\rm req}$`**（仅 `Q\ne0$`）；原证明（`k\notin\mathbb Z$`）仍撤回 |
 **L8** | Cheeger 两端都无用 | 下端 `Gap\ge Gap^2/8$`、上端 `Gap\ge Gap/c^2$`（`19.739$`/`315.83$`） |
 **L9** | `m$`（零源）与 `\sigma$`（静态源）不同扇区 | 无 `\sigma\to m$` 通道 |
 **L10** | 方案无关形式 | `m/\sqrt\sigma\to C'=m_{\rm phys}/\sqrt{\sigma_{\rm phys}}$` |
