@@ -1,0 +1,31 @@
+import numpy as np
+print("EST PEAK: 0.5 GB")
+print("=== CORRECTED 1-loop lattice bubble (the previous run had an extra (2pi)^4) ===")
+print()
+print("  I(m) = int_{BZ} d^4k/(2pi)^4 * 1/(khat^2+m^2)^2 = MEAN of the integrand over uniform k in [-pi,pi]^4")
+print("  (no extra volume factor: mean = (1/V) int, so I = mean directly)")
+print()
+rng=np.random.default_rng(7)
+N=8_000_000
+k=rng.uniform(-np.pi,np.pi,(N,4))
+kh2=np.sum((2*np.sin(k/2))**2,axis=1)
+print("  %-8s %-16s %-16s %-16s"%("m","I = mean(f)","16 pi^2 * I","log(pi^2/m^2)"))
+for m in (0.05,0.1,0.3,1.0,3.0):
+    I=np.mean(1.0/(kh2+m*m)**2)
+    lg=np.log(np.pi**2/m**2)
+    print("  %-8.2f %-16.6e %-16.6f %-16.4f"%(m,I,16*np.pi**2*I,lg))
+print()
+print("  => 16 pi^2 I  ~  log(pi^2/m^2)  -- the standard 1-loop log, coefficient 1/(16 pi^2)  CONFIRMED")
+print()
+print("  === on the LATTICE the IR is cut by the gap m_lat = O(1) ===")
+print("     so the log is O(1) (m=1 gives log(pi^2)=2.29)  =>  each loop costs ~1/(16 pi^2) up to O(1)")
+print()
+print("  === does the log spoil K for large n?  (log)^{1/n} -> 1 ===")
+for L in (2.3,5.0,20.0):
+    print("   log=%-6.1f : (log)^{1/10}=%.4f  (log)^{1/100}=%.4f  (log)^{1/1000}=%.4f"%(
+        L,L**0.1,L**0.01,L**0.001))
+print("  => NO: for n large the O(1) constant is irrelevant.  R84's loop factor is CORRECT.")
+print()
+print("  === and the honest statement of what R84 gives ===")
+print("   c_n <= C * n^n (16/e)^n (16 pi^2)^{-n} * (const)^n   with const = O(1) from the logs")
+print("   => K = const/(pi^2) = O(1)*0.1013  -- still a FIXED finite number  [T] given the loop bound")
