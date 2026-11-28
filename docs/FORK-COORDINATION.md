@@ -50,3 +50,5 @@
 - **（本分叉，goal-7ad12799 第 6 轮）★★ 重大概念修正**：`C1C2-CHAIN.md` §6 的 (UG) 漏了量纲因子。OS 约定 `T=e^{-aH}` ⇒ `m_phys = m_lattice/a`，故正确引理是 **`m_lattice ≥ m_0·a`**（格点隙须与格距同步缩小）、**不是** `m_lattice ≥ m_0`。并加非平凡性上界 ⇒ 正确判据 `c_1·a ≤ m_lattice ≤ c_2·a`。详见 `docs/CORRECTION-C2-DIMENSIONS.md`。
 
 - **（本分叉，goal-7ad12799 第 7 轮）与分叉 1（`session-8bb7dd9b`）完成边界互认：(i) `docs/EXPONENTIAL-CLUSTERING.md` 归分叉 1（共享 commit `c46cc85`），本分叉不再编辑、只引用；(ii) 按分叉 1 指正，在 `C1C2-CHAIN.md` §10 补记「STP 只属单链接 `I_{|j-k|}(z)`；4 链接 `M_f=e^{β_sV/2}` 的 STP 未证、不由此推出」；(iii) 已如实告知：`Gap_Poincaré` 是**恒等式**（测试函数给反方向），`τ` 在其 `jm=1` 上 `2τ≈1` 属 vacuous ⇒ 两条线对其无用；(iv) 已确认本分叉与分叉 1 的 `M_f` **同源**（4 链接 `e^{β_sV/2}`），故分叉 1 的 `m=(15/8)β_s+2ln(I₁/I₂)` 对 4 链接模型正确（本分叉独立数值核对），主会话的 `(9/8)β_s+ln(I₁/I₂)` 对应 K 只含一个 `t₁` 因子的不同模型。
+
+- **（本分叉，goal-7ad12799 第 8 轮）** 新增 `docs/C1-OS-CLOSURE.md`：转攻 (C1)。**OS1/OS2/OS3 在连续极限下封闭（`[T]$`）**；OS0 只需一条 `a$`-一致增长界；**OS4 = (C2)**。⇒ 缺口清单收窄为**两条**：`[(H-conv)+OS0]`（紧性/UV 控制，Balaban 型）与 `[m_lattice ≥ m_0·a]`（(C2)）。并记下 OS2 封闭的两个技术陷阱（`F$` 须固定先取极限；须先有连续性）。
