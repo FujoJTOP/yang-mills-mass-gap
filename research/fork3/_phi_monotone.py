@@ -1,0 +1,23 @@
+import numpy as np, time
+t0=time.time(); print("EST PEAK: 0.02 GB")
+print("=== is Phi increasing?   Phi(u)=pi^2 tan(u) sin^2(u)/(4u^3) ===")
+print()
+print("  d/du ln Phi = sec^2/tan + 2cot u - 3/u = 2/sin(2u) + 2cot u - 3/u")
+print()
+u=np.linspace(np.pi/4,np.pi/2-1e-12,400001)
+L=(1/(np.sin(u)*np.cos(u)))+2/np.tan(u)-3/u
+print("  u        d ln Phi/du")
+for uu in [np.pi/4,0.85,0.9,1.0,1.1,1.2,1.3,1.4,1.5,np.pi/2-1e-6]:
+    i=np.argmin(np.abs(u-uu))
+    print("  %-8.4f %-14.8f"%(u[i],L[i]))
+print()
+print("  min of d ln Phi/du on [pi/4, pi/2) = %.10f  at u = %.6f"%(L.min(),u[np.argmin(L)]))
+print("  L(pi/4) = %.10f   (analytic: 2/1 + 2*1 - 3/(pi/4) = 4 - 12/pi = %.10f)"%(L[0],4-12/np.pi))
+print("  => positive everywhere:", L.min()>0)
+print()
+print("=== so Phi is strictly increasing, min Phi = Phi(pi/4) = 8/pi ===")
+Phi=np.pi**2*np.tan(u)*np.sin(u)**2/(4*u**3)
+print("  Phi(pi/4) = %.12f ; 8/pi = %.12f"%(Phi[0],8/np.pi))
+print("  min Phi   = %.12f"%Phi.min())
+print()
+print("  elapsed %.1fs"%(time.time()-t0))
