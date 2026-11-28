@@ -62,11 +62,28 @@ $$\boxed{\ a_k^{2}c_{\rm art}(a_k)=a_0^{2}c_{\rm art}(a_0)\,4^{-k}k^{\kappa/(8b_
 
 ---
 
-## §4 定理 C（`[T]$，自由情形完整）：`(H-rot)$` 有严格速率与常数
+## §4 定理 C（`[T]$`，**自由情形完全闭合**）：速率 `a^{2}$` + **精确常数 `\frac14-\frac{1}{\pi^{2}}$**
+
+$$\boxed{\ C_\infty:=\lim_{a\to0}\max_{p\in{\rm BZ}}\frac{\lvert G_a(p)-G_{\rm cont}(p)\rvert}{a^{2}}=\frac14-\frac{1}{\pi^{2}}=0.148678816358\ldots\qquad\textbf{`[T]$`（R40，完整证明）}}$$
+
+**八步证明链（全 `[T]$`）：**
+
+1. **换元 `x_\mu=ap_\mu/2$` ⇒ `\frac{G_a-G_{\rm cont}}{a^{2}}\to\frac{T-S}{4ST}$`**（`S=\sum\sin^{2}x_\mu$`、`T=\sum x_\mu^{2}$`）
+2. **`C_\infty=\frac14\max_x\big(\frac1S-\frac1T\big)$`**
+3. **`h(u)=\arcsin^{2}\sqrt u$` 严格凸**：`h''=\frac{\frac12\sin2a-a\cos2a}{2(u(1-u))^{3/2}}>0$`（因 `\tan t>t$`）
+4. **凸性 ⇒ 固定 `S$` 时 `T\le h(S)$` ⇒ `\le\frac14G(S)$`**
+5. **`G\,^\prime>0\iff(\sin a/a)^{3}>\cos a$`**
+6. **引理（R40 §1）：`3c^{4/3}G\,^\prime(a)=1+2c^{2}-3c^{4/3}=(t-1)^{2}(2t+1)\ge0$`**（`t=c^{2/3}$`）
+7. **`\max G=G(1)=1-\frac{4}{\pi^{2}}$`**
+8. **`C_\infty=\frac14G(1)=\frac14-\frac{1}{\pi^{2}}$`，在 `x=(\pm\pi/2,0,0,0)$` 达到**
+
+**⇒ R8 的可证界 `\pi^{2}/12=0.8225$`**非尖锐**（大 `5.5319$` 倍）。**
+
+### 原（较弱）陈述
 
 $$\boxed{\ \lvert G_a(p)-G_{\rm cont}(p)\rvert\le C a^{2},\quad C\le\frac{\pi^{2}}{12}\approx0.822;\qquad \big\lvert\langle G_a-G_a\circ R,f\rangle\big\rvert\le2Ca^{2}\|\widehat f\|_1}$$
 
-**实测 `C=0.1428$`–`0.1439$`。**
+**实测 `C=0.1428$`–`0.1439$`（旧网格估计；R40 的真值是 `0.1486788$`）。**
 
 ---
 
