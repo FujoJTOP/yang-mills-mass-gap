@@ -409,3 +409,11 @@ $$\boxed{\ \textbf{⇒ 「非平凡性」这一侧在格点上可算，但它的
 **`\sup_{\varphi\perp\Omega}R=\lambda_2$**` | **`[T]$`（数值）** |
 **变分原理只给 `\limsup$**` | **`[T]$`** |
 **「两个方向都不便宜」** | **`[T]$`（结构）** |
+
+
+> **?? ?????? 106 ???? 2?**??? `m=\ln\frac{1-\sigma_{(1)}/(2\beta)}{1-\sigma_{(2)}/(2\beta)}`?`\sigma_{(1)}\ge\sigma_{(2)}`?
+> ?? `m<0`?**???**??????
+> $$m=\ln\frac{1-\sigma_{(2)}/(2\beta)}{1-\sigma_{(1)}/(2\beta)}+O(e^{-\beta\Delta'})$$
+> ???? `m=-\ln\frac{1-\sigma_{\max}/(2\beta)}{1-\sigma_{\min}/(2\beta)}`
+> ????`T|_P=e^{\beta v_1}(1-\sigma/(2\beta))` ? **`T` ????????**??**? `\sigma`**??
+> **???`m\to0`???**?????? `docs/FORK2-FINAL-STATE-R67.md` ? 106 ??

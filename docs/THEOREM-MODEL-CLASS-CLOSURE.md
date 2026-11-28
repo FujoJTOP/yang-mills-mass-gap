@@ -277,3 +277,11 @@ $$\boxed{\ c_{\rm req}\ \in\ \big(0,\,2\pi^2\big)\ \textbf{（开区间）}\ \Lo
 **⇒ `c_{\rm req}\notin\mathcal C$` 在两种写法下都成立；`k$`-free 的写法更强。**
 
 **⚠️ 故 §4 的结论**不变**，只是**表述**被 §3bis 取代。**
+
+
+> **?? ?????? 106 ???? 2?**??? `m=\ln\frac{1-\sigma_{(1)}/(2\beta)}{1-\sigma_{(2)}/(2\beta)}`?`\sigma_{(1)}\ge\sigma_{(2)}`?
+> ?? `m<0`?**???**??????
+> $$m=\ln\frac{1-\sigma_{(2)}/(2\beta)}{1-\sigma_{(1)}/(2\beta)}+O(e^{-\beta\Delta'})$$
+> ???? `m=-\ln\frac{1-\sigma_{\max}/(2\beta)}{1-\sigma_{\min}/(2\beta)}`
+> ????`T|_P=e^{\beta v_1}(1-\sigma/(2\beta))` ? **`T` ????????**??**? `\sigma`**??
+> **???`m\to0`???**?????? `docs/FORK2-FINAL-STATE-R67.md` ? 106 ??

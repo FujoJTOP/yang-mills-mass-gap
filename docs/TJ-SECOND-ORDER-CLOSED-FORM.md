@@ -109,3 +109,11 @@ $$\Longrightarrow\quad \beta\,m=\frac{\sigma_{(2)}-\sigma_{(1)}}{2}+\frac{1}{\be
 **⚠️ 这两条的价值有限（都是提高 `m$` 的展开精度），但在需要高精度外推时有用。**
 
 **（本文不证 Clay；与各分叉的边界见 `docs/FORK-COORDINATION.md`。）**
+
+
+> **?? ?????? 106 ???? 2?**??? `m=\ln\frac{1-\sigma_{(1)}/(2\beta)}{1-\sigma_{(2)}/(2\beta)}`?`\sigma_{(1)}\ge\sigma_{(2)}`?
+> ?? `m<0`?**???**??????
+> $$m=\ln\frac{1-\sigma_{(2)}/(2\beta)}{1-\sigma_{(1)}/(2\beta)}+O(e^{-\beta\Delta'})$$
+> ???? `m=-\ln\frac{1-\sigma_{\max}/(2\beta)}{1-\sigma_{\min}/(2\beta)}`
+> ????`T|_P=e^{\beta v_1}(1-\sigma/(2\beta))` ? **`T` ????????**??**? `\sigma`**??
+> **???`m\to0`???**?????? `docs/FORK2-FINAL-STATE-R67.md` ? 106 ??
