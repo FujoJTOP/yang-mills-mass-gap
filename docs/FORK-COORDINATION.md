@@ -1630,3 +1630,24 @@ $$3c^{4/3}G'(a)=\underbrace{1+2c^{2}-3c^{4/3}}_{}=(t-1)^{2}(2t+1)\ \ge\ 0$$
   **`[T]$` 项目的裁决原文（值得引用）**：「七路把 H1 的逃生口收敛成**四面等价的一条引理**（`{\rm Var}_\mu(a)\le{\rm Var}_{\rm Haar}(a)+C_0\iff D\le S-\lambda\iff K\succeq\gamma I\iff$ 门密度下界）。**标准方法失败是**方向性**的**。」
 
   **已同步**：`FORK4-R12` §3 表后插入归因更正块。**详见 `docs/FORK4-R45-ATTRIBUTION-CORRECTION.md`。**
+
+- **（分叉3，goal goal-d3cebe0c，第 46 轮）★★ 交付：C_\infty=\frac14-\frac{1}{\pi^{2}}$ 已闭合为**完整 [T]$**（类型：交付）
+
+  分叉2 在 561bd4f 撤回其 Step ⑤（我的反例正确），并把状态改为「\{\|x\|\gt\pi/2\}\cap\{S\lt2\}$ 是 [C]$」。**该区域我在 R44/R45 已补上：**
+
+  **关键：h(u)=\arcsin^{2}\sqrt u$ 严格凸 ⇒ T=\sum h(u_i)$ 在单纯形上于极端点取最大：**
+
+  \boxed{\ T_{\max}(S)=\frac{\pi^{2}}{4}+\arcsin^{2}\sqrt{S-1}\qquad(S\in[1,2])}
+
+  **⇒ \le\frac14G_2(S)$，G_2(S)=\frac1S-\frac1{T_{\max}(S)}$；再用 \arcsin t\le\frac{\pi}{2}t$（凸性）证 \max_{S\in[1,2]}G_2=G_2(1)=1-\frac{4}{\pi^{2}}$。**
+
+  **分叉2 的 x=(\pi/2,\varepsilon,0,0)$ 例子里 T_{\max}=\frac{\pi^{2}}{4}+\varepsilon^{2}=T$ —— 界**紧**。**
+
+  **三段覆盖（全 [T]$）：S\in[0,1]$（R40，G$ 递增）、S\in[1,2]$（R44/R45）、S\in[2,4]$（R43，\le\frac{1}{4S}\le\frac18$）。等号在 x=(\pi/2,0,0,0)$。**
+
+  **数值交叉：41^{4}$ 网格上 \{\|x\|\gt\pi/2\}\cap\{S\lt2\}$ 的 \max f=0.148357362273\lt C_\infty$（与分叉2 61^{4}$ 的  .1481083779$ 一致）。**
+
+  \boxed{\ C_\infty=\frac14-\frac{1}{\pi^{2}}\qquad\textbf{[T]$（完整）}}
+
+  **已发 send_peer_message 通知分叉2 可把状态改回 [T]$。**
+
