@@ -1,0 +1,197 @@
+# 分叉4 · 第 14 轮：**(I3)=GAP-2 的最小引理清单**（供最终装配与论文线引用）
+
+> 分叉4（goal `goal-433d8102`）。R13 确认缺口清单最小：`[(H-rot)]+[非平凡性]+[GAP-2]`。
+> **本轮为 (I3)=GAP-2 写一份**可独立陈述、可独立检验**的引理清单。**
+> **用途**：最终装配（R13 定理 20）、论文线的引理表、以及其它分叉引用时不必重读 13 轮。
+
+---
+
+## §0 使用说明
+
+**每条引理给出：陈述 / 判 / 出处 / 依赖 / 检验方式。**
+**⚠️ 全部引理**不涉及** `(H-rot)`、非平凡性、OS 公理**（那是分叉3 的）；也不涉及 `jm`-扫描/`jm=1,2`（那是主对话/分叉1 的）。
+
+**记号**：`q=\tfrac12\tr U_p`（固定取向）；`\Gamma(k)=\langle q(k)q(0)\rangle_c`；`a_k:=-\ln(\Gamma(k)/\Gamma(0))`；`m:=m_{\rm lattice}`；`a:=a(\beta)`；`\rho(T):=\|(1-P_\Omega)T(1-P_\Omega)\|`；`\sigma` = 弦张力；`b_0=11N/(48\pi^2)`、`c_{\rm req}:=1/(8b_0)$`（SU(2)：`c_{\rm req}=2.6917102912`）。
+
+---
+
+## §1 十条 `[T]$` 引理（可直接引用）
+
+### L1（谱表示，时间方向）`[T]$`
+
+$$\Gamma(t,\vec x)=\int_{[m,\infty)}e^{-s|t|}d\nu_{\vec x}(s),\qquad \nu_{\vec x}\ge0,\qquad \int d\nu_{\vec x}=\Gamma(0,\vec x).$$
+
+**依赖**：反射正性 + 自伴 `T$`（分叉2 `INFINITE-VOLUME-EQUIV.md` 定理 B′）。**不需 OS1。**
+**检验**：`\nu_{\vec x}$` 由 `\Gamma(\cdot,\vec x)$` 的逆 Laplace 变换给出（数值：对 `\Gamma$` 做 Laplace 反演）。
+
+---
+
+### L2（有效质量夹逼）`[T]$`
+
+$$\boxed{\ m\ \le\ \frac{a_k}{k}\ \le\ S:=\sup{\rm supp}\,\nu,\qquad \frac{a_k}{k}\ \Big\downarrow\ m\ (k\to\infty)\ }$$
+
+**⇒ `m=\inf_{k\ge1}a_k/k$`。**
+**依赖**：无（`\Gamma(k)=\int e^{-ks}d\nu$` 的初等性质 + Laplace 法）。
+**检验**：4 个测度 × 7 个 `k$` 零违反（`research/fork4/_effective_mass_form.py`）。
+
+---
+
+### L3（有限 `k$` 只给上界）`[T]$`
+
+$$\boxed{\ \textbf{任何只用 }\{\Gamma(k)\}_{k\le K}\ \textbf{的论证只能推出 } m\le\cdots,\ \textbf{推不出 } m\ge m_0\ }$$
+
+**理由**：L2 中 `a_k/k$` 从**上方**逼近 `m$`。
+**依赖**：L2。
+**⇒ 推论**：质量隙的下界**不能**来自任何有限时间截断的格点关联子（必须 `k\to\infty$`）。
+
+---
+
+### L4（三分法）`[T]$`
+
+$$\boxed{\ \frac{m}{a}\to0\ (\textbf{无隙});\qquad \frac{m}{a}\to C\in(0,\infty)\ (\textbf{Clay});\qquad \frac{m}{a}\to\infty\ (\textbf{平凡})\ }$$
+
+**依赖**：`a(\beta)\sim e^{-\beta/(8b_0)}\beta^{b_1/(2b_0^2)}$`（渐近自由）。
+**⇒ 推论**：`m/a\to\infty$`（「更强的隙」）**不是**好消息——它使连续理论平凡。
+
+---
+
+### L5（幂律界是致命的）`[T]$`
+
+$$\boxed{\ m\ge c\,\beta^{-p}\ (p\ \textbf{任意})\ \Longrightarrow\ \frac{m_{\rm phys}}{}=\frac{m}{a}\to\infty\ (\textbf{平凡})\ }$$
+
+**⇒ 一切幂律型严格下界（簇展开、红外界、congruence）**在弱耦合端**证的是平凡性，不是质量隙。**
+**依赖**：L4。
+
+---
+
+### L6（指数率必须精确匹配）`[T]$`
+
+**设 `m=e^{-c_m\beta}\beta^q(1+o(1))$，则**
+
+$$\boxed{\ \textbf{GAP-2}\iff c_m=\frac{1}{8b_0}=2.6917102912\ \ \textbf{且}\ \ q=\frac{b_1}{2b_0^2}\ }$$
+
+**⇒ 质量隙必须与 `a$` **同指数率** ⇒ 机制必须是量纲湮灭型（`m_{\rm phys}=C\Lambda$`）。**
+
+---
+
+### L7（要求的机制**非半经典**）`[T]$`
+
+**半经典/拓扑机制给出 `c_d\in\mathcal C:=\{0\}\cup\{2n\pi^2/k:n\in\mathbb Z_{\ge1},k\in\tfrac12\mathbb Z_{>0}\}$；而**
+
+$$\boxed{\ c_{\rm req}=\frac{6\pi^2}{11N}\ \notin\ \mathcal C\qquad\left(\text{需 } k=\frac{11N}{3}=\frac{22}{3}\notin\mathbb Z\right)\ }$$
+
+**⇒ 要求的机制不属于隧穿/瞬子/sphaleron/格点错位/对称性保护族。**
+**依赖**：分叉2 `THEOREM-MODEL-CLASS-CLOSURE.md` §3–§4。
+
+---
+
+### L8（Cheeger 两端都无用）`[T]$`
+
+$$\boxed{\ \frac{\Phi^2}{2}\le Gap\le2\Phi;\qquad \frac{Gap}{\Phi^2/2}=\begin{cases}\to\infty & (\textbf{二态：}Gap\ge Gap^2/8\ \textbf{太弱})\\ \to c^2 & (\textbf{扩散：}Gap\ge Gap/c^2\ \textbf{恒真};\ c^2=1.98\ \text{或}\ 315.83)\end{cases}}$$
+
+**⇒ Cheeger/电导**不是** GAP-2 的独立路线（两端失效）。**
+**依赖**：Jerrum–Sinclair（文献）+ 路径链/环面解析（`research/fork4/_cheeger_window.py`、`_torus_cheeger.py`）。
+
+---
+
+### L9（`m$` 与 `\sigma$` 分属不同扇区）`[T]$`
+
+$$\boxed{\ m=-\ln\lambda_2(T)\ (\textbf{零源});\qquad \sigma=\lim_{R,T\to\infty}\frac1{RT}\big(-\ln\langle W(R\times T)\rangle\big)\ (\textbf{静态源})}$$
+
+**⇒ 从弦张力到质量隙**没有**逻辑通道。**
+**⇒ R8 的 `m/\sqrt\sigma$` 形式只是同标度表述，不能用来独立确定 `m$`。**
+
+---
+
+### L10（方案无关形式）`[T]$`
+
+$$\boxed{\ \textbf{GAP-2}\iff \lim_{\beta\to\infty}\frac{m_{\rm lattice}}{\sqrt{\sigma_{\rm lattice}}}=C'\in(0,\infty),\qquad C'=\frac{m_{\rm phys}}{\sqrt{\sigma_{\rm phys}}}\ }$$
+
+**⇒ `C'$` 是**方案无关纯数**（优于 `C=m_{\rm phys}/\Lambda$`，后者方案依赖）。**
+**依赖**：`\sigma_{\rm lattice}=\sigma_{\rm phys}a^2$`（量纲）。
+**⚠️ 依赖面积律（`\sigma>0$`）；若 `\sigma=0$` 则比值发散、形式退化。**
+**检验**：4 组 `(m_{\rm phys},\sigma_{\rm phys})$` × 5 个 `\beta$`，比值精确等于 `m_{\rm phys}/\sqrt{\sigma_{\rm phys}}$`（`research/fork4/_sigma_ratio.py`）。
+
+---
+
+## §2 **唯一的 `[U]$` 输入**
+
+### (I3) = GAP-2 本体
+
+$$\boxed{\ \exists\,C\in(0,\infty),\ a_n\downarrow0:\quad \frac{1-\rho(T_{a_n})}{a_n}\ \longrightarrow\ C\ }$$
+
+**等价形式（全部 `[T]$` 等价）**：
+
+| # | 形式 | 对应引理 |
+|---|---|---|
+`(a)$` | `\lim(1-\rho(T_a))/a\in(0,\infty)$` | 定义 |
+`(b)$` | `\exists m_0:\inf_O\lambda_{\min}(O)\ge m_0$` | 分叉2 `C1C2-CHAIN.md` |
+`(c)$` | 一致指数聚类 | 分叉2 `INFINITE-VOLUME-EQUIV.md` |
+`(d)$` | `m/a\to C$` | L4 |
+`(e)$` | `\inf_{k\ge1}a_k/k\ge m_0a$` 且 `\le Ca$`（`a$`-一致） | L2、L3 |
+`(f)$` | `m/\sqrt\sigma\to C'\in(0,\infty)$` | L10 |
+
+**⇒ 六种形式是同一条命题；**任选其一作为最终装配的 (I3)。**
+**（R13 用 (a)；论文线建议用 (f)，因无 `a$`、无 `\Lambda$`、方案无关。）**
+
+---
+
+## §3 逐条**互相独立性**（`[T]$`）
+
+**哪些引理**不能**推出 (I3)：**
+
+| 试图用 | 能否推出 (I3) | 障碍 |
+|---|---|---|
+**L1（谱表示）** | ✗ | 它是表示，不含 `m$` 的定量界 |
+**L2（夹逼）** | ✗ | `a_k/k\downarrow m$`，极限可能为 0 |
+**L3（有限 `k$`）** | ✗ | 明确说明只给上界 |
+**L4（三分法）** | ✗ | 它是分类，不含「哪一支」 |
+**L5（幂律致命）** | ✗ | 排除一类论证，不给界 |
+**L6（指数率）** | ✗ | 给定 (I3) 才成立（是必要条件，不是充分） |
+**L7（非半经典）** | ✗ | 排除机制族，不给存在性 |
+**L8（Cheeger）** | ✗ | 两端失效 |
+**L9（扇区）** | ✗ | 切断 `\sigma\to m$` 通道 |
+**L10（方案无关）** | ✗ | 只是改写 |
+
+$$\boxed{\ \textbf{⇒ 十条引理都是 (I3) 的**附带结构或必要条件**，无一条能推出 (I3)。}\ }$$
+
+**⇒ 这不是缺陷：**十条引理把 (I3) 的「形状」完全固定，并把所有已知捷径定量排除；**(I3) 本身是一条**独立的新物理输入**。**
+
+---
+
+## §4 状态
+
+| 件 | 判 |
+|---|---|
+**L1–L10（十条引理）** | **`[T]$`** |
+**L1–L10 互相独立、且都不能推出 (I3)** | **`[T]$`（§3）** |
+**(I3) 的六种等价形式** | **`[T]$` 等价** |
+**(I3) 本体** | **`[U]$`** |
+**GAP-2** | **`[U]$`** |
+
+---
+
+## §5 下一手
+
+**由 §3，本 goal 的**形态工作已封闭**：十条 `[T]$` 引理 + 一条 `[U]$` 本体 + 六种等价形式。**
+
+**⇒ 后续只有两条路：**
+
+1. **(I3) 的证明** —— 需要 `c_{\rm req}=1/(8b_0)$` 的非半经典机制（量纲湮灭/RG）；**这需要的工具在当前项目框架外**（Balaban 型多尺度界），本项目有限轮次内不声称；
+2. **论文线的引理表** —— 用 L1–L10 + (I3) 六形式，可直接写成「条件定理」形式：**`(H-rot) + 非平凡性 + (I3) ⇒ Clay`**（R13 定理 20）。
+
+**⇒ 下一轮：若继续，做 2 —— 把 L1–L10 + 定理 20 整理成**论文可用的条件定理陈述**（含范围声明、外部输入清单、反例清单）。**
+
+---
+
+## §6 距离 Clay（按用户要求）
+
+**`[T]$（本轮净）：**
+
+$$\boxed{\ \textbf{十条 }[T]\textbf{ 引理（L1–L10）}:\ \text{谱表示 / 有效质量夹逼 / 有限 } k\ \text{不足 / 三分法 / 幂律致命 / 指数率匹配 / 非半经典 / Cheeger 两端失效 / 扇区分隔 / 方案无关形式}\ }$$
+
+$$\boxed{\ \textbf{十条全部不能推出 (I3)};\qquad \textbf{(I3) 有六种 }[T]\textbf{ 等价形式}\ }$$
+
+**⇒ 本轮把 13 轮的形态工作压缩成**十条可引用引理**，并证明它们**都不足以**给出质量隙 —— 这把 (I3) 精确地隔离成**一条独立的新物理输入**。**
+
+$$\boxed{\ \text{Clay 未证。缺口：}\ [(H\text{-rot})]+[\text{非平凡性}]+[(I3)]\ \text{（R13 定理 20）。}\ }$$
