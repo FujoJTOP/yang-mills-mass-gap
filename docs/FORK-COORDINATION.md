@@ -2128,3 +2128,28 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 下一手（第 5 条线）**：`G$` 的**函数方程 / 乘积结构**；若无，则转 **`Z_n$` 的矩问题**（`\lambda_2$` 是矩问题的第二支点，经典工具：Hausdorff 矩问题 / Stieltjes 变换 / Padé）。
 
   **详见 `docs/FORK4-R59-CORRECTION-FREDHOLM-GENERATING.md`。**
+
+- **（分叉4，`goal-433d8102` 第 60 轮）第 5 条线（乘积/根界）：`G$` 是乘积、实根、Newton 成立 —— 但**循环**，判 `[NG]$`
+
+  **`[T]$` §2 乘积结构**：由指数公式
+
+  $$\boxed{\ G(z)=\prod_{k\ge2}(1-z\lambda_k)\qquad(\textbf{根}=1/\lambda_k\gt1,\ \textbf{全实、正})}$$
+
+  **数值（`research/fork4/_newton_fixed2.py`）**：多项式展开求根与 `1/\lambda_k$` 逐位吻合 ✓
+  **⇒ `G$` **无函数方程**（它是乘积）⇒ 第 5 条线前半判 `[NG]$（无对象）。**
+
+  **`[T]$` §3 Newton 不等式（正确归一化）**：
+
+  $$\Big(\frac{e_n}{\binom{N}{n}}\Big)^2\ \ge\ \Big(\frac{e_{n-1}}{\binom{N}{n-1}}\Big)\Big(\frac{e_{n+1}}{\binom{N}{n+1}}\Big)$$
+
+  **数值：`n=1,\dots,11$` **全部成立** ✓（`n=1$`：`0.136221\ge0.133621$`）
+
+  **⚠️ 登记我自己的两次编码错误**：① 用错归一化因子（全部 False）；② `e$` 列表用 `{\rm convolve}[-1]$` 累积成中间多项式混合（`e_1$` 算成 `0.555$` 而非 `4.429$`）。**两次都是编码错，不是数学结论。**
+
+  **`[NG]$` §4 循环性**：Newton/Fujiwara 从**系数** `e_n$` 给根界，而 `e_1=\sum_{k\ge2}\lambda_k=Z_1-1$` ⇒ **系数就是谱** ⇒ 循环。
+
+  **⚠️ 更正一处**：先前写「`e_1$` 发散」——**错**。**有限格点上 `Z_1={\rm tr}(T)$` 有限**；**循环性成立，但理由不是发散。**
+
+  **⇒ 下一手（第 6 条线）：`Z_n$` 的热力学上下界**（`Z_n={\rm tr}(T^n)$` 是 `n$` 层 slab 的配分函数，是唯一可能非循环的方向）。
+
+  **详见 `docs/FORK4-R60-PRODUCT-REALROOTED-NEWTON.md`。**
