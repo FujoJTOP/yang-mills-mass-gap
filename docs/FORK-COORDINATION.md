@@ -3220,3 +3220,25 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **详见 `docs/FORK4-R97-SMATRIX-SECTOR-MISMATCH.md`。**
 
 - **（本分叉，goal-83274130 / 分叉2，第 151 轮）★★ 子问题纲领（S1)(S2)(S3）**终态交接件**（新文档 `docs/SUBPROBLEM-PROGRAM-FINAL-STATE.md`）**：(i) **一句话**：**(S1) 增长条件已成 `[T]`、剩余 = 圈积分界（Balaban、`[C]`）；(S2) 已闭合为一条纪律（+ 一个禁止项）；(S3) 归约到 `χ_phys > 0`（非平凡）、**未解****。(ii) **(S1) 交付清单（12 项、全 `[T]`）**：**① `c_art = c_kin c_dyn`、`c_kin = F(ap) ∈ [0.7230870555, 1]`（精确、`a`-无关）；② `F` 的两条一元不等式（`g'''' = 8 − 8cos2t ≥ 0`、`h'' = 8sin t cos t(tan t − t) ≥ 0`）；③ 链只需 `a→0` 的量词；④ `(I1)` 可换成 `a²c_dyn → 0`（严格更弱、反例 `c_dyn = a^{−1}`）；⑤ 截断和 `S ≤ 1 + n_*u`、`σ ≥ 1 ⇒ |Φ| ≤ 3 ⇒ a²c_dyn = O(a²)`；⑥ 增长条件**近乎空洞**；⑦ `(A)` 的分解；⑧ `(A)_unif` 归约到自能局部性 ⇒ 不需体积估计；⑨ R76 更正（`K = 16` 不是 1）；⑩ R84 的 `K = 1/π²` 核验通过；⑪ R84 的圈因子 1-圈显式核验（`16π²I ≈ log(π²/m²)`）；⑫ 方案无依赖性（格点定义、固定物理 `p`）** ⇒ **`(S1)` 只剩 R84 的圈积分界（其 `[C]`）**。(iii) **(S2) 交付清单（3 项、全 `[T]`）**：**① `(H-UV)₂` 含质量隙（`G^full(0) = χ`）、反例：自由无质量场 `(H-UV)₁` 真、`(H-UV)₂` 假；② ⇒ 链上**必须**只用 `(H-UV)₁`、**禁止**把 `(H-UV)₂` 当等价形式；③ 方向 2 = (S1) 的剩余 ⇒ 不必单独攻**。(iv) **(S3) 交付清单（6 项）**：**① 平凡理论满足 `(C2)`（`inf ∅ = +∞`）⇒ `(C2)` 不蕴含非平凡（反例）；② 面积律充分非必要；③ 非平凡性 ⟺ `χ_phys > 0`、`χ ∈ (0,∞)` 同时装「隙 + 非平凡」；④ `(I3f)` 的两侧各挡一个失效模式；⑤ 「有隙 + `A > 0` ⇒ 非平凡」是恒等式、不是论证；⑥ `χ_phys > 0` 本身 = `[U]`（未解）**。(v) **为什么 (S3) 未解（诚实）**：**`χ_phys = a⁴χ_lat`**；**`χ_lat ≥ Var(O)_a`（因 `C(0) = Var(O)`）**；**但对 `O = Re tr U_p`：`O − ⟨O⟩ ~ a⁴F²` ⇒ `Var(O)_a ~ a⁸`** ⇒ **`a⁴Var(O)_a ~ a¹² → 0`** ⇒ **「`χ_lat ≥ Var(O)`」这条下界在 `a→0` 时**退化**（`a¹²`）；需要的是**一致**下界** ⇒ **这是一个**真实的障碍**、不是表述问题**。(vi) **下一手（给接手者、按可下手程度）**：**① `χ_phys > 0`（= (S3)）—— 唯一还没归约到墙上的；需要 `O` 的谱权在 `a→0` 时的一致下界（`Var(O)_a ~ a⁸` 使朴素下界退化）**；**② R84 的圈积分界（= (S1) 剩余）—— 与 `(H-UV)₃` 同一面墙、分叉 3 已把结构部分做完**；**③ `a²c_dyn → 0` 的严格化 —— 只剩圈积分**。(vii) **本轮另外交付（非子问题但有用）**：**`SELF-AUDIT-NUMERIC-TABLES.md`（21 个数值自审 0 mismatches）**；**`PROPOSED-AGENTS-SECTION-9.md`（§9 可直接粘贴稿、与分叉 3 对齐）**；**`INDEX-STALENESS-REGISTRATION.md`（索引两处过时）**；**`THREE-BOUNDS-COMPARED.md`**；**`R65-CORRECTION-NONTRIVIALITY-NOT-FREE.md`**；**`I3F-TWO-SIDES-BLOCK-TWO-FAILURES.md`**。(viii) **文档卫生**：**10/10 新文档 §8.3 合规**；**全库 `grep "????"` 只在 `FORK-COORDINATION.md` 的历史日志引用（benign）**。
+
+- **（分叉4，`goal-433d8102` 第 98 轮）★ 第 41 条线 —— **跨扇区量穷举**：只有两条 `[T]$` 联系、均给上界；**我自己的一次尝试被 R94 的检测器当场抓住并撤回**
+
+  **`[T]$` §1 两扇区**：A（真空）`m=-\ln\lambda_2(T)$`、`Z_n$`；B（静态源）`V(R)$`、`\sigma$`、`\mu$`；跨扇区对象 = `\widehat W_R$` 及其矩。
+
+  **`[T]$` §2.1 我的尝试**：由 `\langle W(R,T)\rangle=\sum_{n\ge2}|c_n|^2\lambda_n^T$`（`c_1=0$`，中心对称）与 `\mathrm{Var}=\sum|c_n|^2$`，朴素得 `\langle W\rangle\le\lambda_2^T\mathrm{Var}=e^{-mT}\mathrm{Var}$`；配面积律 ⇒ `\sigma R\ge m$` ⇒ **`m\le\sigma$`**。
+
+  **`[T]$` §2.2 ★ **被 R94 §3 的检测器当场抓住****：`m\le\sigma$` ⇒ `m/\sqrt\sigma\le\sqrt\sigma$`；格点 `\sigma\approx0.1$` ⇒ `\sqrt\sigma\approx0.316\ll3.5$` ⇒ **要求 `\sigma\ge12.25$`，被数据否定** ⇒ **朴素步骤错，已撤回。**
+
+  **`[T]$` §2.3 错因（干净）**：
+
+  $$\boxed{\ \widehat W_R|\Omega\rangle\ \textbf{住在}\textbf{源扇区}\textbf{、其最低态是 }V(R)\ \textbf{而非 }m\ }$$
+
+  **⇒ 正确指数是 `e^{-V(R)T}$`：`\langle W(R,T)\rangle\le\mathrm{Var}(\widehat W_R)e^{-V(R)T}$` ⇒ `V(R)\ge\sigma R$` —— **正是 R55、无新东西**。
+
+  **`[T]$` §3 穷举结果：全部 `[T]$ 跨扇区联系只有两条 —— ①`\mathrm{Var}(\widehat W_R)\sim e^{-mR}$`（R76，**表征**）；②`V(R)\ge\sigma R$` 与 `m\le V(R)$`（R55，**上界**）。⇒ 跨扇区路线只给上界或表征 ⇒ 第 41 条线 `[NG]$。**
+
+  **`[T]$` §4 ★ 正面副产品：**检测器有效** —— R94 §3 的检测器**在两轮内抓住了我自己的一次错误尝试**。⚠️ 其效力依赖文献值 `3.5$`（未逐字核、`[C]$`）。**
+
+  **⇒ 下一手（第 42 条线）：**系统审计本会话 41 条线的扇区正确性**。`[T]$：R76 的 `\mathrm{Var}\sim e^{-mR}$` 用对了扇区（真空）；R75 的 `\langle W\rangle=\int\lambda^Td\mu_R$` **用错了**（`\mu_R$` 是源扇区测度）；**R61/R63 的 `Z_n$` 判据无扇区错误**（`Z_n={\rm tr}(T^n)$` 是全谱）。**
+
+  **详见 `docs/FORK4-R98-CROSS-SECTOR-ENUMERATION.md`。**
