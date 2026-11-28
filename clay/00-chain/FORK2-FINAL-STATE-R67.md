@@ -1,3 +1,9 @@
+> goal `goal-7ad12799-a8c4-4d44-b546-d93ef2f1a359` · 第 67 轮 · 2026-11-28
+> 状态: [T]（条件定理 + 装配 + 自有定理）；两输入 [U] · 前置: 见文本内引用
+> 若本文件推翻了某结论：见本文末尾的更正块与 `docs/FORK-COORDINATION.md`
+
+---
+
 # 分叉 2 · 最终状态（第 83 轮定稿）
 
 > goal `goal-7ad12799`。**本文取代 `FORK2-CLEAN-STATE.md` 与 `FORK2-FINAL-TECHNICAL-SUMMARY.md` 里的所有 patch 块。**
@@ -617,21 +623,20 @@ $$\boxed{\ \textbf{⇒ 残差 } \sim 0.6/\beta\ \textbf{（有界、}O(1)\textbf
 
 **⇒ 模型类终结定理的结论**完整成立**（且两支都已数值核验）。**
 
-
 ---
 
-> **?? ???????? 114 ???? 2?**
-> ????????????**????**??? `docs/THEOREM-MODEL-CLASS-CLOSURE.md` ?113 ???
+> **⚠️ 全库更正横幅（第 119 轮重发；第 114 轮那一版因编码事故损坏，已替换）**
+> 本文若出现下列任一论证，**均已撤回**，请以 `docs/THEOREM-MODEL-CLASS-CLOSURE.md` §113 为准：
 >
-> 1. **?`k=22/3\notin\mathbb Z` ? ????????** ?? **???**?? 111 ???
->    ???? `n` ??? 1?? `n=3,\ k=11h^\vee=22` ? `2\cdot3\cdot\pi^2/22=2.6917102912=c_{\rm req}`
->    ?**????**?????? ? ??????
-> 2. **sphaleron ??`c_d=6.5797`?** ?? **???**?? 112 ???`6.58<2\pi^2=19.74` **?? Bogomolny**?
->    sphaleron ??? 3D ???????? `\to\infty`??**??** 4D ????????
-> 3. **`\mathcal C=\{0\}\cup\{2n\pi^2/k\}` ?"k-free ???"** ?? **???**?? 111 ???
->    `k` ???? ? ???????? ? ? `\notin[2\pi^2,\infty)` ??? `\notin\{2n\pi^2/k\}`?
+> 1. **「`k=22/3\notin\mathbb Z` ⇒ 所需机制不可能」** —— **已撤回**（第 111 轮）：
+>    该论证把 `n` 固定成 1；取 `n=3,\ k=11h^\vee=22` 得 `2\cdot3\cdot\pi^2/22=2.6917102912=c_{\rm req}`
+>    （**逐位相同**）。数集隶属 ≠ 构型可实现。
+> 2. **sphaleron 行（`c_d=6.5797`）** —— **已撤回**（第 112 轮）：`6.58<2\pi^2=19.74` **违反 Bogomolny**；
+>    sphaleron 是静态 3D 鞍点（欧氏作用量 `\to\infty`），**不是** 4D 有限作用量构型。
+> 3. **`\mathcal C=\{0\}\cup\{2n\pi^2/k\}` 的「k-free 更强版」** —— **已撤回**（第 111 轮）：
+>    `k` 可任意大 ⇒ 该族含任意小正元 ⇒ 从 `\notin[2\pi^2,\infty)` 推不出 `\notin\{2n\pi^2/k\}`。
 >
-> **?????`[T]`?**?`\mathcal C_{\rm phys}=\{0\}\cup[2\pi^2,\infty)`?
-> `c_{\rm req}=2.6917<2\pi^2=19.739` ? `c_{\rm req}\notin\mathcal C_{\rm phys}`?
-> **????? `\rho=S_{\rm req}/S_{\min}=3/22<1`?Bogomolny ?? `Q\ne0` ?????**
-> **?? ??**?Bogomolny ??? `Q\ne0`?`Q=0` ? `c_d\in(0,2\pi^2)` ??????**???????**?
+> **仍成立的（`[T]`）**：`\mathcal C_{\rm phys}=\{0\}\cup[2\pi^2,\infty)`，
+> `c_{\rm req}=2.6917<2\pi^2=19.739` ⇒ `c_{\rm req}\notin\mathcal C_{\rm phys}`；
+> **物理障碍是 `\rho=S_{\rm req}/S_{\min}=3/22<1`（Bogomolny 挡住 `Q\ne0` 的隧穿）。**
+> **⚠️ 限定**：Bogomolny 只排除 `Q\ne0`；`Q=0` 但 `c_d\in(0,2\pi^2)` 的非微扰机制**不被本论证覆盖**。

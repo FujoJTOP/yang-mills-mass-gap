@@ -279,12 +279,17 @@ $$\boxed{\ c_{\rm req}\ \in\ \big(0,\,2\pi^2\big)\ \textbf{（开区间）}\ \Lo
 **⚠️ 故 §4 的结论**不变**，只是**表述**被 §3bis 取代。**
 
 
-> **?? ?????? 106 ???? 2?**??? `m=\ln\frac{1-\sigma_{(1)}/(2\beta)}{1-\sigma_{(2)}/(2\beta)}`?`\sigma_{(1)}\ge\sigma_{(2)}`?
-> ?? `m<0`?**???**??????
-> $$m=\ln\frac{1-\sigma_{(2)}/(2\beta)}{1-\sigma_{(1)}/(2\beta)}+O(e^{-\beta\Delta'})$$
-> ???? `m=-\ln\frac{1-\sigma_{\max}/(2\beta)}{1-\sigma_{\min}/(2\beta)}`
-> ????`T|_P=e^{\beta v_1}(1-\sigma/(2\beta))` ? **`T` ????????**??**? `\sigma`**??
-> **???`m\to0`???**?????? `docs/FORK2-FINAL-STATE-R67.md` ? 106 ??
+> **⚠️ 全库更正横幅（第 120 轮重发）**
+> 本文若出现下列任一论证，**均已撤回**，请以 `docs/THEOREM-MODEL-CLASS-CLOSURE.md` §113 为准：
+>
+> 1. **「`k=22/3\notin\mathbb Z` ⇒ 所需机制不可能」** —— **已撤回**（第 111 轮）：该论证把 `n` 固定成 1；
+>    取 `n=3,\ k=11h^\vee=22` 得 `2\cdot3\cdot\pi^2/22=2.6917102912=c_{\rm req}`（**逐位相同**）。
+> 2. **sphaleron 行（`c_d=6.5797`）** —— **已撤回**（第 112 轮）：`6.58<2\pi^2=19.74` **违反 Bogomolny**。
+> 3. **`\mathcal C=\{0\}\cup\{2n\pi^2/k\}` 的「k-free 更强版」** —— **已撤回**（第 111 轮）。
+>
+> **仍成立的（`[T]`）**：`\mathcal C_{\rm phys}=\{0\}\cup[2\pi^2,\infty)`，
+> `c_{\rm req}=2.6917<2\pi^2=19.739` ⇒ `c_{\rm req}\notin\mathcal C_{\rm phys}`；**物理障碍是 `\rho=S_{\rm req}/S_{\min}=3/22<1`。**
+> **⚠️ 限定**：Bogomolny 只排除 `Q\ne0`。
 
 ---
 

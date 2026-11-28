@@ -1,3 +1,9 @@
+> goal `goal-7ad12799-a8c4-4d44-b546-d93ef2f1a359` · 第 67 轮 · 2026-11-28
+> 状态: [T]（同上；已被 FORK2-FINAL-STATE-R67 取代） · 前置: 见文本内引用
+> 若本文件推翻了某结论：见本文末尾的更正块与 `docs/FORK-COORDINATION.md`
+
+---
+
 # 分叉 2 · 当前状态（干净版，第 67 轮）
 
 > goal `goal-7ad12799`。**本文不含更正历史**（历史见 `FORK2-FINAL-TECHNICAL-SUMMARY.md`），只给**当前有效的结论**。
@@ -411,28 +417,25 @@ $$\boxed{\ \textbf{⇒ 「非平凡性」这一侧在格点上可算，但它的
 **「两个方向都不便宜」** | **`[T]$`（结构）** |
 
 
-> **?? ?????? 106 ???? 2?**??? `m=\ln\frac{1-\sigma_{(1)}/(2\beta)}{1-\sigma_{(2)}/(2\beta)}`?`\sigma_{(1)}\ge\sigma_{(2)}`?
-> ?? `m<0`?**???**??????
+> **⚠️ 符号更正（第 106 轮，分叉 2；第 120 轮重发）**
+> 本文若出现 `m=\ln\frac{1-\sigma_{(1)}/(2\beta)}{1-\sigma_{(2)}/(2\beta)}`（`\sigma_{(1)}\ge\sigma_{(2)}`），
+> 该式给出 `m<0`，**不可能**。正确形式是
 > $$m=\ln\frac{1-\sigma_{(2)}/(2\beta)}{1-\sigma_{(1)}/(2\beta)}+O(e^{-\beta\Delta'})$$
-> ???? `m=-\ln\frac{1-\sigma_{\max}/(2\beta)}{1-\sigma_{\min}/(2\beta)}`
-> ????`T|_P=e^{\beta v_1}(1-\sigma/(2\beta))` ? **`T` ????????**??**? `\sigma`**??
-> **???`m\to0`???**?????? `docs/FORK2-FINAL-STATE-R67.md` ? 106 ??
+> 或等价地 `m=-\ln\frac{1-\sigma_{\max}/(2\beta)}{1-\sigma_{\min}/(2\beta)}`
+> （关键：`T|_P=e^{\beta v_1}(1-\sigma/(2\beta))` ⇒ **`T` 的最大本征值对应**最小**的 `\sigma`**）。
+> **结论（`m\to0`）不变**；数值核验见 `docs/FORK2-FINAL-STATE-R67.md` 第 106 轮。
 
 
 ---
 
-> **?? ???????? 114 ???? 2?**
-> ????????????**????**??? `docs/THEOREM-MODEL-CLASS-CLOSURE.md` ?113 ???
+> **⚠️ 全库更正横幅（第 120 轮重发）**
+> 本文若出现下列任一论证，**均已撤回**，请以 `docs/THEOREM-MODEL-CLASS-CLOSURE.md` §113 为准：
 >
-> 1. **?`k=22/3\notin\mathbb Z` ? ????????** ?? **???**?? 111 ???
->    ???? `n` ??? 1?? `n=3,\ k=11h^\vee=22` ? `2\cdot3\cdot\pi^2/22=2.6917102912=c_{\rm req}`
->    ?**????**?????? ? ??????
-> 2. **sphaleron ??`c_d=6.5797`?** ?? **???**?? 112 ???`6.58<2\pi^2=19.74` **?? Bogomolny**?
->    sphaleron ??? 3D ???????? `\to\infty`??**??** 4D ????????
-> 3. **`\mathcal C=\{0\}\cup\{2n\pi^2/k\}` ?"k-free ???"** ?? **???**?? 111 ???
->    `k` ???? ? ???????? ? ? `\notin[2\pi^2,\infty)` ??? `\notin\{2n\pi^2/k\}`?
+> 1. **「`k=22/3\notin\mathbb Z` ⇒ 所需机制不可能」** —— **已撤回**（第 111 轮）：该论证把 `n` 固定成 1；
+>    取 `n=3,\ k=11h^\vee=22` 得 `2\cdot3\cdot\pi^2/22=2.6917102912=c_{\rm req}`（**逐位相同**）。
+> 2. **sphaleron 行（`c_d=6.5797`）** —— **已撤回**（第 112 轮）：`6.58<2\pi^2=19.74` **违反 Bogomolny**。
+> 3. **`\mathcal C=\{0\}\cup\{2n\pi^2/k\}` 的「k-free 更强版」** —— **已撤回**（第 111 轮）。
 >
-> **?????`[T]`?**?`\mathcal C_{\rm phys}=\{0\}\cup[2\pi^2,\infty)`?
-> `c_{\rm req}=2.6917<2\pi^2=19.739` ? `c_{\rm req}\notin\mathcal C_{\rm phys}`?
-> **????? `\rho=S_{\rm req}/S_{\min}=3/22<1`?Bogomolny ?? `Q\ne0` ?????**
-> **?? ??**?Bogomolny ??? `Q\ne0`?`Q=0` ? `c_d\in(0,2\pi^2)` ??????**???????**?
+> **仍成立的（`[T]`）**：`\mathcal C_{\rm phys}=\{0\}\cup[2\pi^2,\infty)`，
+> `c_{\rm req}=2.6917<2\pi^2=19.739` ⇒ `c_{\rm req}\notin\mathcal C_{\rm phys}`；**物理障碍是 `\rho=S_{\rm req}/S_{\min}=3/22<1`。**
+> **⚠️ 限定**：Bogomolny 只排除 `Q\ne0`。

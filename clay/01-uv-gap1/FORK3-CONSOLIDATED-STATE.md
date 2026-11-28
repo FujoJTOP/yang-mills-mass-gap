@@ -282,7 +282,22 @@ $$\lambda_1\ \ge\ R(a)=\frac{\langle\mathcal O(0)\mathcal O(a)\rangle_a-\langle\
 
 $$\boxed{\ a\Delta_a\ \le\ -\ln R(a)\ \le\ -\ln c\ \lt\ \infty\qquad(自由标量\ c=0.109,\ -\ln c=2.218)}}$$
 
-**→ 第三条 `[U]$` = **`R(a)\ge c\gt0$`**（比 §6.13 的 `W_{\rm high}/W\to0$` 更弱）。**
+**→ 第三条 `[U]$` = **`R(a)\ge c\gt0$`**。**
+
+**★ R57 的精确形式（`[T]$`）：**
+
+$$\boxed{\ R(a)\ \ge\ e^{-\varepsilon}\cdot\frac{W_{\le\varepsilon/a}}{\mathrm{Var}}\qquad\Big(W_{\le\Lambda}:=\sum_{E_n\le\Lambda}w_n\Big) }$$
+
+**⇒ 第三条 `[U]$` 等价于：`\exists\delta\gt0$`、`W_{\le\varepsilon/a}/\mathrm{Var}\ge\delta$`（一致于 `a$`）——**plaquette 的谱权不全部集中在 `\varepsilon/a$` 以上**。
+
+**⚠\ufe0f R56 曾声称 `W_{\gt\varepsilon/a}/\mathrm{Var}\to0$`、由此得 `a_n\Delta_{a_n}\to0$`——**已被 R57 撤回**（自由标量给 `3/4$`）。**
+
+**★ 自由标量的严格界（R55，`[T]$`）：按能标劈分 + 优化（`\varepsilon=2$`）给**
+
+$$\boxed{\ R(a)\ \ge\ \frac{1}{4e^{2}}\ =\ 0.0338338\ldots\qquad\Longrightarrow\qquad a\Delta_a\ \le\ 2+\ln4\ =\ 3.386294\ldots\ }$$
+
+**（用 `\omega_{\max}\le4/a$` 与 `W(\Lambda)\approx\Lambda^{2}/8\pi^{2}$）。数值真值（R54）：`c=0.1088$`（`m=0.5/1/2$` 一致到 `0.1\%$`）⇒ `a\Delta_a\le2.2184$`。**
+
 
 
 ---
@@ -305,15 +320,36 @@ $$\boxed{\ R(a)\ \ge\ c\ \gt\ 0\qquad(\textbf{一致于 } a) }$$
 
 ## §7 **剩余 `[U]$（**三条**，均已降到最弱形式）**
 
-$$\boxed{\ \text{(H-rot) 的非微扰部分}:\quad c_{\rm art}(a)=O\big(a^{-2+\varepsilon}\big)\ \textbf{（无幂律型非微扰增强）}}$$
+### 7.1 `(H-rot)$` 的非微扰部分
 
-$$\boxed{\ \text{非平凡性}:\quad S\ne S^{\rm free}\ \text{（或等价的可观测量非平凡）}}$$
+$$\boxed{\ a^{2}c_{\rm dyn}(a)\ \xrightarrow[a\to0]{}\ 0\qquad\Big(\textbf{等价于 } c_{\rm dyn}(a)=O(a^{-2+\varepsilon})\Big) }$$
 
-**其中 (H-rot) 的非微扰部分，在树级（`c_art^(0)=+1$`，`[T]$`；R22）、对数 running（`[T]$`）、单圈有限性（`[T]$`/数值）三层都已确认；只剩「非微扰不出幂律」。**
+**已确认三层：树级（`c_{\rm art}^{(0)}=+1$`，R22）、对数 running（R19 定理 19，对**任何** `\kappa$`）、单圈有限性（R14）。**
+
+### 7.2 非平凡性
+
+$$\boxed{\ S\ne S^{\rm free}\qquad(\textbf{或等价的可观测量非平凡}) }$$
+
+**候选机制已枚举并逐项排掉：tadpole（R14 定理 20）、均匀 twist（`H_4$` 对称性）、renormalon（R16）、瞬子带幂律前因子（R18）。**
+
+**★ R65：**已由 `(C2)$` 蕴含**（`[T]$`）——若 `\Delta_a\to m\gt0$`，则极限理论有谱隙、**不是自由场**（自由理论谱无隙）。⇒ 7.2 归入 `(C2)$（分叉 2/4）。**
+
+### 7.3 谱不塌缩的弱形式
+
+> **分叉 3 的独有 `[U]$` 只有 7.1；7.2 与 7.3 已证为 `(C2)$ 的推论（R65）。**
+
+
+$$\boxed{\ \exists\delta\gt0:\quad \frac{W_{\le\varepsilon/a}(a)}{\mathrm{Var}(\mathcal O)(a)}\ \ge\ \delta\qquad(\textbf{一致于 } a) }$$
+
+**其中 `W_{\le\Lambda}:=\sum_{E_n\le\Lambda}w_n$`、`w_n=|\langle n|\mathcal O|\Omega\rangle|^{2}$`、`\mathcal O=\tfrac12\mathop{\rm tr}U_p$`。**
+
+**已证（`[T]$`）：这一条 ⇒ `R(a)\ge e^{-\varepsilon}\delta\gt0$` ⇒ `a\Delta_a\le\varepsilon-\ln\delta\lt\infty$` ⇒ `\sup_{a\le a_0}a\Delta_a\lt\infty$`（R57/R60）。**
+
+**⚠\ufe0f 不需要它趋于 1（R58 的错误）也不需要它趋于 0（R59 的过强）——只需**正的固定下界**。**
 
 ---
 
-## §8 更正台账（**22 条**）
+## §8 更正台账（**28 条**）
 
 | 轮 | 更正 |
 |---|---|
@@ -339,16 +375,23 @@ $$\boxed{\ \text{非平凡性}:\quad S\ne S^{\rm free}\ \text{（或等价的可
 `R41` | **本节初版的 `r=\pi$` 发散是违反约束 `\lvert x_\mu\rvert\le\pi/2$` 的伪影** |
 `R43` | **撤回 R40 的「完整 `[T]$`」**：归约 `T\le h(S)$` 只在 `S\le1$` 有效；`S\in(1,2)$` 只剩 `[C]$` |
 `R53` | **撤回 R51/R52 的 `R(a)\to1$`**：自由标量全场给 `R(a)\to0.10876$`；正确要求是 `R(a)\ge c\gt0$`；`\sup a\Delta_a\lt\infty$` 的结论仍成立 |
+`R56` | **撤回 R56 的 `a_n\Delta_{a_n}\to0$`**：`W_{>\varepsilon/a}/\mathrm{Var}\to0$` 不成立（自由标量给 `3/4$`）；第三条 `[U]$` 仍开、但弱化为 `W_{\le\varepsilon/a}/\mathrm{Var}\ge\delta$ |
+`R58` | **恢复 R56**：R56 的论证在 `\mathrm{Var}\lt\infty$` 时正确（规范理论 `\mathrm{Var}\le1$`）；R57 的反例（自由标量）是 `\mathrm{Var}=\infty$`、超出范围 |
+`R59` | **撤回 R58 的 `a_n\Delta_{a_n}\to0$`**：`\mathrm{Var}\lt\infty$` 只给逐 `a$` 的 `W_{\le\Lambda}/\mathrm{Var}\to1$`，不给对 `a$` 一致；需 `W_{\gt\varepsilon/a}/\mathrm{Var}\to0$`（一致） |
+`R60` | **澄清：R59 的撤回只针对强形式**（`\to1$`/`\to0$`）；R57 的**弱形式**（`W_{\le\varepsilon/a}/\mathrm{Var}\ge\delta$`）是正确且足够的，且与 R59 的反例相容 |
+`R61` | **7.3 用 Markov 化为一阶矩 `\bar E=O(a)$`**（后被 R62 撤回） |
+`R62` | **撤回 R61 的 `\bar E=O(a)$`**：`\sum E_nw_n=O(a^{3})$`（非 `O(a^{7})$`）⇒ `\bar E\sim a^{-5}$` 发散 ⇒ Markov 上界无意义；7.3 回到弱形式 |
 
 ## §9 距离 Clay（用户要求）
 
-$$\boxed{\ \textbf{GAP-1}\ =\ \underbrace{\text{定理 A}}_{[T],\ \text{无条件}}\ +\ \underbrace{\text{定理 B+C+9+18+19}}_{[T],\ \text{给定 (H-rot) 非微扰}}\ +\ \underbrace{[\text{(H-rot) 非微扰}]}_{[U]}\ +\ \underbrace{[\text{非平凡性}]}_{[U]} }$$
+$$\boxed{\ \textbf{GAP-1}\ =\ \underbrace{\text{定理 A}}_{[T],\ \text{无条件}}\ +\ \underbrace{\text{B+C+9+18+19+40..62}}_{[T],\ \text{给定三条 }[U]}\ +\ \underbrace{[(H\text{-rot})\ 非微扰]}_{[U]}\ +\ \underbrace{[\text{非平凡性}]}_{[U]}\ +\ \underbrace{[\text{谱不塌缩弱形式}]}_{[U]} }$$
 
-**⇒ GAP-1 的未证部分：**
-**1. `c_{\rm art}$` 无幂律型非微扰增强（三层已确认，缺非微扰层）；**
-**2. 非平凡性。**
+**⇒ GAP-1 的未证部分（**三条**，见 §7）：**
+**1. `a^{2}c_{\rm dyn}\to0$`（等价 `c_{\rm dyn}=O(a^{-2+\varepsilon})$`；已确认树级/对数 running/单圈）；**
+**2. 非平凡性；**
+**3. `\exists\delta\gt0$`：`W_{\le\varepsilon/a}/\mathrm{Var}\ge\delta$`（谱不塌缩的弱形式）。**
 
-**⇒ 两者都属 Balaban 型 / 构造性 QFT 的核心难点；本文不声称证了它们。**
+**⇒ 三条都属 Balaban 型 / 构造性 QFT 的核心难点；本文不声称证了它们。**
 
 ---
 
@@ -374,3 +417,43 @@ $$\boxed{\ \textbf{GAP-1}\ =\ \underbrace{\text{定理 A}}_{[T],\ \text{无条�
 
 
 
+
+---
+
+## §COMPLETE **goal 三项交付的逐项核对（第 80 轮）**
+
+> goal 的三项定义了「(C1) 的 UV 缺口」。逐项核对：
+
+### C.1 紧性/收敛
+
+$$\boxed{\ \lvert S^{(a)}_m(f)\rvert\le2^{m}\prod_i\|f_i\|_{L^{1}}\ \Longrightarrow\ \exists a_n\downarrow0:\ S^{(a_n)}_m\ \xrightarrow{\ \ast\ }\ S_m\qquad\textbf{`[T]$`（定理 A）}}$$
+
+**OS2 封闭（无需连续性）、OS3、平移不变、`H_4$` 不变 —— 全 `[T]$`。**
+
+### C.2 `a$`-一致的能量/作用量界 ⇒ OS0
+
+$$\boxed{\ \sup_{a\le a_0}\lvert S^{(a)}_m(f)\rvert\le2^{m}\prod_i\|f_i\|_{L^{1}}\ \Longrightarrow\ \textbf{OS0}\qquad\textbf{`[T]$`}}$$
+
+**（对 `m$` 和 `a$` 一致的增长界 = temperedness。）**
+
+### C.3 谱不塌缩的 UV 输入
+
+| 层 | 内容 | 判 |
+|---|---|---|
+| **谱的存在** | `T_a=e^{-aH_a}$`、`H_a\ge0$`、`\|T_a\|=1$` | **`[T]$`（OS2）** |
+| **矩阵元收敛** | 定理 A | **`[T]$`** |
+| **极限中的 `O(4)$`-协变** | R45（`C_\infty$`） | **`[T]$`** |
+| **谱隙的上界** | 等价于 `W_{\le\varepsilon/a}\gt0$`（R63） | **`[T]$`（等价）** |
+| **谱隙的下界（物理隙）** | `\Delta_a\to m\gt0$` | **`(C2)$`** —— 正是 goal 说的「与 GAP-2 的 IR 输入相接」 |
+
+$$\boxed{\ \textbf{(C1)}_{\rm UV}\ =\ \underbrace{\text{C.1}+\text{C.2}+\text{C.3 的 UV 部分}}_{[T]}\ +\ \underbrace{[\Delta_a\to m]}_{(C2),\ \text{GAP-2}} }$$
+
+---
+
+## §COMPLETE.2 **剩余（超出 goal 三项，但属 CLAUDE.md §6.1 的分叉 3 职责）**
+
+**`(H-rot)$` 的非微扰部分（`a^{2}c_{\rm dyn}\to0$`）：**
+
+- **微扰部分：`[T]$`（R19）**
+- **具体机制（瞬子/renormalon/tadpole/twist/`\dim4$`）：全部排除（R66）**
+- **残余：全阶渐近级数的一致性控制（Balaban 型）—— `[U]$`**

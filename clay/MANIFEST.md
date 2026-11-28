@@ -1,13 +1,15 @@
 # 🗂️ `clay/` —— 通往 Clay 的证明链：**只读快照**
 
-> **本目录是 `docs/` 中「通往 Clay 证明链」的 40 个文件的**只读副本**。**
-> **原件未移动、未修改。** 本目录用于：给出唯一权威的链、避免在 814 个文件中迷路、并留下一个可校验的快照。
+> **本目录是 `docs/` 中「通往 Clay 证明链」的**只读副本集**（v2.0 起 **54 份**）。**
+> **原件未移动、未修改。** 本目录用于：给出唯一权威的链、避免在 800+ 个文件中迷路、并留下一个可校验的快照。
 >
-> **版本**：`v1.1`（v1.0 = 18:20:07；v1.1 重同步了 8 个被上游改动的文件）
-> **快照时间**：`2026-11-28 18:22:34`
-> **文件数**：40（参与哈希）+ 本文件 + 2 个哈希文件
-> **聚合哈希**（SHA256 of 排序后的 `relpath:sha256` 清单，**排除本文件以免自指**）：`271f6119170e591b8648783ceda24893d8eb4e8ef424472ec74d7ab6a11469c1`
-> 逐文件哈希：`clay/_HASHES.csv`、`clay/_AGGREGATE-SHA256.txt`
+> **版本**：`v2.0`（v1.0 = 18:20:07 / v1.1 = 18:22:34）
+> **快照时间**：`2026-11-28 18:40`（v2.0）
+> **文件数**：54（参与哈希；v1.1 时 40）+ 本文件 + 2 个哈希文件
+> **聚合哈希**：见 `clay/_AGGREGATE-SHA256.txt`（§8 有记录）
+> 逐文件哈希：`clay/_HASHES.csv`
+>
+> **v2.0 主题**：**UV 侧（`clay/01-uv-gap1/`）大更新** —— 从 9 份扩到 **23 份**（第 55–78 轮 + `S1`/`S2`）。见 §1.0 / §2.0 / §2.0bis。
 
 ### 版本历史
 
@@ -15,6 +17,7 @@
 |---|---|---|
 `v1.0` | `18:20:07` | 首次快照（40 文件，聚合 `8e7f5571…`） |
 `v1.1` | `18:22:34` | **上游 8 个文件被分叉更新，已重同步**：`FORK2-CLEAN-STATE`、`FORK2-FINAL-STATE-R67`、`FORK2-FINAL-TECHNICAL-SUMMARY`、`FORK3-CONSOLIDATED-STATE`、`PROOF-C-INFINITY-EXACT`、`REDUCTION-TO-ONE-VARIABLE`、`COMPLETE-DICHOTOMY`、`THEOREM-MODEL-CLASS-CLOSURE`（**后者 16.6 KB → 24.6 KB，新增 §3bis**）；聚合哈希 → `271f6119…`（`INDEX-CANONICAL.md` 追加 §3bis 后） |
+**`v2.0`** | **`18:40`** | **UV 侧大更新**：`clay/01-uv-gap1/` **9 份 → 23 份**（新增 `FORK3-R55`…`R66-71-EXCLUDED` 共 15 份、`S1-FREE-THEORY-EXACT-BOUNDS`、`S2-HUV2-STRICTLY-STRONGER`）；`FORK3-CONSOLIDATED-STATE` 21029→27265 B、`PROOF-C-INFINITY-EXACT` 12800→16215 B、`FORK3-DELIVERABLE-UV-COMPACTNESS` 10164→12857 B；**UV 三条 `[U]`（7.1/7.2/7.3）压成一条（7.1）**；**7.1 失败模式穷举到唯一并被定理 9 排除**；**残余 = 全阶渐近级数控制 `[U]`**；新增自由理论精确界 `[0.7230870555, 1]`、`(H-UV)_2` 禁用令 |
 
 ---
 
@@ -31,6 +34,14 @@
 $$\boxed{\ \textbf{Clay}(G)\ \Longleftarrow\ \underbrace{(H\text{-UV})}_{\textbf{UV},\ [U]}\ \wedge\ \underbrace{(I3f)}_{\textbf{IR},\ [U]}\qquad\forall G\ }$$
 
 **九步装配（S1–S9）全 `[T]`；两输入皆 `[U]`。⇒ Clay 未证。**
+
+### 1.0 ★ `v2.0` 更新：UV 侧的状态变化（第 77–78 轮）
+
+$$\boxed{\ (H\text{-UV})\ \textbf{仍 }[U],\ \textbf{但已从「泛泛 UV 稳定性」压成}\textbf{一个具体项}:\ \textbf{全阶渐近级数控制（Balaban 型）}\ }$$
+
+**三条旧 `[U]`（7.1/7.2/7.3）→ 一条（7.1）；7.1 的失败模式穷举到唯一、且被定理 9 排除。**
+**另有两条 `[T]` 辅助结果：自由理论 `c_{\rm art}` 的精确界 `[0.7230870555,1]`；`(H-UV)_2` 严禁用作输入。**
+**详见 §2.0 / §2.0bis。**
 
 ### 1.1 装配九步（每步的 `[T]` 来源）
 
@@ -55,23 +66,80 @@ $$\exists C:\ |S_O(x)|\le Ce^{-mx}\ \forall x\qquad\Longleftrightarrow\qquad \la
 
 ---
 
-## §2 输入 A：`(H-UV)`（UV）
+## §2 输入 A：`(H-UV)`（UV）—— **边界已压到单一残余项，残余仍 `[U]`**
 
-$$\textbf{(H-UV)}:\quad \sup_a|c_{\rm art}(a)|\lt\infty$$
+$$\textbf{(H-UV)}:\quad \sup_a|c_{\rm art}(a)|\lt\infty\qquad(\equiv\ (H\text{-UV})_1)$$
 
 **等价表述：`\forall R\in O(4):\ \sup_a|S^{(a)}_m(f)-S^{(a)}_m(f\circ R)|\to0`。**
 
+### 2.0 ★ UV 侧最终形态（第 77–78 轮，`v2.0` 新增）
+
+**原来 UV 有**三条** `[U]`（7.1/7.2/7.3）；第 77 轮把它们压成**一条**：**
+
+$$\boxed{\ 7.2\ \textbf{与}\ 7.3\ \textbf{由}\ (C2)\ \textbf{蕴含}\ \Longrightarrow\ \textbf{真正的 UV }[U]\ \textbf{只有 } 7.1:\quad a^{2}c_{\rm dyn}(a)\to0\ }$$
+
+**第 78 轮把 7.1 的失败模式**穷举到唯一**：**
+
+$$a^{2}c_{\rm dyn}=\underbrace{a^{2}}_{[T],\ \text{R22}}+\underbrace{a^{2}O(g^{2})}_{\to0\ (R19\ \text{定理 19},\forall\kappa)}+\underbrace{a^{2}c_{\rm non\text{-}pert}}_{?}$$
+
+| 非微扰源 | `a^2c` | 判 |
+|---|---|---|
+**瞬子** | `e^{-8\pi^{2}/g^{2}}=a^{b}\Rightarrow a^{2+b}\to0` | `[T]` |
+**renormalon** | `\Lambda^{2}a^{2}=O(a^{2})\Rightarrow a^{4}\to0` | `[T]` |
+**tadpole** | `O(4)`-不变 ⇒ 不进 `c_{\rm dyn}` | `[T]` |
+**均匀 twist** | `H_4` 对称性清零 | `[T]` |
+**任意 `\dim4` 混合** | **定理 9（R4）：`H_4`-不变 `\dim4` 规范不变算符只有 `\mathrm{tr}F^{2}\propto\delta` ⇒ 无 `O(4)`-破坏的 `\dim4` 通道 ⇒ 不能给 `a^{-2}` 级** | **`[T]` 排除** |
+
+$$\boxed{\ \textbf{7.1 的失败模式**唯一**（未知 }\dim4\ \textbf{非微扰混合）}\Longrightarrow\textbf{已被定理 9 排除}\ }$$
+
+**⇒ 残余**只剩一样**：**
+
+$$\boxed{\ \textbf{全阶渐近级数的一致性控制（Balaban 型）}\qquad\textbf{`[U]` ← UV 侧现在唯一的 }[U]\ }$$
+
+**⚠️ 诚实引文（分叉3 R66 逐字）：「这是**排除**，不是**证明**：全阶渐近级数的控制仍未做」。**
+**⇒ 所以 `(H-UV)` **仍是 `[U]`** —— 但它已从「泛泛的 UV 稳定性」压成「全阶控制」这一具体项。**
+
+### 2.0bis 两条辅助结果（`[T]`，`v2.0` 新增）
+
+**① 自由理论的 `(H-UV)_1` 是**纯运动学**的（`S1-FREE-THEORY-EXACT-BOUNDS.md`，第 125 轮）：**
+
+$$\boxed{\ \textbf{自由理论}:\ c_{\rm art}(a,p)\in\Big[\tfrac{3(\pi^{2}/4-1)}{(\pi/2)^{4}},\ 1\Big]=[0.723087055483205,\ 1]\quad\forall a\gt0,\ \forall p\in{\rm BZ}\ }$$
+
+$$\boxed{\ \Longrightarrow\quad \sup_{a\gt0}|c_{\rm art}(a)|=1\qquad(a\textbf{-无关的精确值})}$$
+
+**关键结构事实：`c_{\rm art}` 只依赖 `q=ap` ⇒ `a`-无关 ⇒ 纯运动学。两界都最优（上界在 `ap\to0`、下界在 BZ 角）。**
+**⇒ 剩余问题被压成「圈修正系数 `c_n` 是否有界」——正是上面的全阶控制。**
+
+**② `(H-UV)_2` **严禁**用作输入（`S2-HUV2-STRICTLY-STRONGER.md`，第 124 轮）：**
+
+$$(H\text{-UV})_2:\ \sup_{a,p}\|G^{\rm full}_a(p)\|\lt\infty\qquad\textbf{严格强于}\ (H\text{-UV})_1\ \textbf{—— 它含质量隙}$$
+
+**反例（`[T]`）：自由无质量场 `c_{\rm art}\to+1$ ⇒ `(H-UV)_1` 成立；但 `\hat p^{2}(0)=0` ⇒ `G(0)=+\infty` ⇒ `(H-UV)_2` 失败。**
+$$\boxed{\ \textbf{用 }(H-UV)_2\ \textbf{作输入会使 }(C2)\ \textbf{循环}\ \Longrightarrow\ \textbf{链上必须只用 }(H-UV)_1\ }$$
+
+**⚠️ 这也**更正**了分叉3 曾声称的「三种形式互相可推」——`(H-UV)_2` 那一条不成立。**
+
+### 2.1 已闭合的定量部分
+
 | 已知部分 | 内容 | 来源 | 判 |
 |---|---|---|---|
-**定理 A** | 一致界 + 子列收敛 + OS2/OS3/平移/`H_4` 封闭 | `01-uv-gap1/FORK3-CONSOLIDATED-STATE.md` §1 | **`[T]`（无条件）** |
-**定理 B** | `(H\text{-rot})` 以速率 `a^2` 成立 | 同上 §2 | **`[T]`（给定非微扰部分）** |
-**`c_{\rm art}^{(0)}=-\tfrac1{12}`** | 树级系数量值（纯几何，与动力学无关） | 同上 §0 #9（R22 修正 `+1\to-1/12`） | **`[T]`** |
-**`C_\infty=\tfrac14-\tfrac1{\pi^2}`** | 自由传播子的 `a^2` artifact 速率**精确常数** | `01-uv-gap1/PROOF-C-INFINITY-EXACT.md`（分叉2 R89，初等 2 引理） + `01-uv-gap1/FORK3-R45-THEOREM-COMPLETE.md`（分叉3 R45，`\arcsin` 凸性）**两路独立** | **`[T]`** |
-**单圈不阻碍** | `c_4=O(a^4)` ⇒ `a^2\Delta c_{\rm dyn}=O(a^6)\to0` | `01-uv-gap1/FORK3-R38` … `R45` 系列（R26 起步） | **`[T]`** |
-**log-running 已证** | 对任何 `\kappa`，`a^2c_{\rm art}\to0` | `FORK3-R12` 定理 19（见 `FORK3-CONSOLIDATED-STATE.md`） | **`[T]`** |
-**剩余缺口** | **排除 `c_{\rm art}` 的幂律型非微扰增强** | — | **`[U]` ← 这就是 `(H-UV)` 本身** |
+**定理 A** | 一致界 + 子列收敛 + OS2/OS3/平移/`H_4` 封闭；OS0 由同一界给出 | `01-uv-gap1/FORK3-CONSOLIDATED-STATE.md` §1、§COMPLETE C.1–C.2 | **`[T]`（无条件）** |
+**定理 B** | `(H\text{-rot})` 以速率 `a^2` 成立 | 同上 §2 | `[T]`（给定非微扰部分） |
+**`c_{\rm art}^{(0)}=-\tfrac1{12}`** | 树级系数量值（纯几何） | 同上 §0 #9（R22 修正 `+1\to-1/12`） | **`[T]`** |
+**`C_\infty=\tfrac14-\tfrac1{\pi^2}`、`A_\infty=\tfrac18`** | 自由传播子 `a^2` artifact 速率**精确常数** | `PROOF-C-INFINITY-EXACT.md`（分叉2 R89）+ `FORK3-R45-THEOREM-COMPLETE.md`（分叉3 R45）**两路独立** | **`[T]`** |
+**自由理论 `c_{\rm art}` 精确界** | `[0.7230870555,\ 1]`，`a`-无关，`\sup=1` | `S1-FREE-THEORY-EXACT-BOUNDS.md` | **`[T]`** |
+**`(H-UV)_2` 不可用** | 严格强于 `(H-UV)_1`、含质量隙 ⇒ 用作输入会使 `(C2)` 循环 | `S2-HUV2-STRICTLY-STRONGER.md` | **`[T]`** |
+**单圈不阻碍** | `c_4=O(a^4)` ⇒ `a^2\Delta c_{\rm dyn}=O(a^6)\to0` | `FORK3-R38`…`R45` | **`[T]`** |
+**log-running 已证** | 对任何 `\kappa`，`a^2c_{\rm art}\to0` | `FORK3-R12` 定理 19 | **`[T]`** |
+**谱不塌缩的 UV 输入** | `T_a=e^{-aH_a}`、`\|T_a\|=1`；`R(a)\ge e^{-\varepsilon}W_{\le\varepsilon/a}/\mathrm{Var}`；`W_{\le\varepsilon/a}\gt0\Rightarrow a\Delta_a\le\varepsilon`；变分界 `a\Delta_a\le O(\ln(1/a))` | `FORK3-R55`…`R64` | **`[T]`** |
+**7.1 失败模式专属** | 唯一残余 = `\dim4` 非微扰混合，已被定理 9 排除 | `FORK3-R66-71-EXCLUDED.md`（第 78 轮） | **`[T]`（排除）** |
+**7.2 / 7.3 不必独立证** | 由 `(C2)` 蕴含 | `FORK3-R65-BOUNDARY.md`（第 77 轮） | **`[T]`** |
+**剩余** | **全阶渐近级数的一致性控制（Balaban 型）** | 分叉3 R66 逐字：「这是排除，不是证明」 | **`[U]` ← UV 侧唯一剩余** |
 
-**⚠️ 范围**：`(H\text{-rot})` 的充分条件已被减弱为 `a^2c_{\rm art}(a)\to0`（见 `00-chain/CHAIN-UPDATE-AND-CANDIDATE-CLOSURE.md` §1）。**`C_\infty` 属 `(I1)`，与 `(I3f)` 无关**（`02-ir-gap2/FORK4-R44-ALIGN-WITH-CINF.md`）。
+**⚠️ 三条限定：**
+1. **`(H\text{-rot})` 的充分条件已被减弱为 `a^2c_{\rm art}(a)\to0`（`00-chain/CHAIN-UPDATE-AND-CANDIDATE-CLOSURE.md` §1）。**
+2. **`C_\infty` 属 `(I1)\equiv(H-UV)`，与 `(I3f)` 无关**（`FORK4-R44-ALIGN-WITH-CINF.md`）。
+3. **`(H-UV)_2` 严禁用作输入**（`S2` 反例；用它会使 `(C2)` 循环）。**
 
 ---
 
@@ -147,16 +215,17 @@ $$(I3f):\quad \frac{m_{\rm lattice}}{\sqrt{\sigma_{\rm lattice}}}\ \longrightarr
 
 ## §8 核对记录（本快照做了什么检查）
 
-| 检查 | 方法 | 结果 |
+| 检查 | 方法 | 结果（`v2.0`） |
 |---|---|---|
-**① 存在性** | 逐文件 `Test-Path` | **40/40 存在** |
-**② 字节一致** | 逐文件 SHA256（`clay/` vs `docs/`） | **40/40 一致**（快照时刻） |
-**③ 聚合哈希** | 排序 `relpath:sha256` 后取 SHA256 | **`8e7f5571…c62aeb`** |
+**① 存在性** | 逐文件 `Test-Path` | **54/54 存在** |
+**② 字节一致** | 逐文件 SHA256（`clay/` vs `docs/`） | **54/54 一致**（快照时刻 `18:40`，0 moving） |
+**③ 聚合哈希** | 排序 `relpath:sha256` 后取 SHA256（排除 `MANIFEST.md` 自身） | **`fb66736a53a4eff59ca8f67b479fdcd897375d190b8058d1d458fe647851ff8c`** |
 **④ 依赖闭合** | 链上 10 个必需源逐个核 | **10/10 在 `clay/` 中** |
-**⑤ 漏项补入** | 从 `FORK2-CLEAN-STATE`/`INTEGRATED-CHAIN` 的反向引用抽出 | **补入 4 个**：`FIFTH-MECHANISM-ENUMERATION`、`ESCAPE-CONDITION-EXACT`、`CHAIN-UPDATE-AND-CANDIDATE-CLOSURE`、`FORK4-R5-SHARP-FORM-RHO-T` |
-**⑥ 活文件检测** | 复制过程中逐轮比对 | **发现 4 个文件在快照中变动，已重同步 3 轮至稳定（0 moving）** |
+**⑤ 漏项补入** | 从反向引用抽出 | **v1.0 补 4 个**：`FIFTH-MECHANISM-ENUMERATION`、`ESCAPE-CONDITION-EXACT`、`CHAIN-UPDATE-AND-CANDIDATE-CLOSURE`、`FORK4-R5-SHARP-FORM-RHO-T` |
+**⑥ 活文件检测** | 复制过程中逐轮比对 | **v1.0 发现 4 个文件变动、重同步 3 轮至稳定；v1.1 发现 8 个变动、全部重同步** |
+**⑦ `v2.0` UV 扩编** | 第 55–78 轮 + `S1`/`S2` 全部入 `clay/01-uv-gap1/` | **9 → 23 份**；`00-chain` 6 / `01-uv-gap1` 23 / `02-ir-gap2` 4 / `03-model-class` 7 / `04-os-framework` 6 / `05-group-generalization` 5 / `06-fork1-sealed` 2 / 根 4 |
 
-**⚠️ 未做的检查**：**内容一致性**（40 个文件之间的交叉引用、状态标签是否互相矛盾）—— 这需要逐份读，本快照只做了「字节级 + 依赖闭合」。**建议下一步做。**
+**⚠️ 未做的检查**：**内容一致性**（54 个文件之间的交叉引用、状态标签是否互相矛盾）—— 这需要逐份读，本快照只做了「字节级 + 依赖闭合」。**建议下一步做。**
 
 ---
 
@@ -190,6 +259,10 @@ lab 记录（486 个 `ROUND*.md`，编号跨 session 冲突） | `docs/` |
 
 ## §11 一句话
 
-**`clay/` 是这条链的**可校验只读快照**：40 个文件、聚合哈希已记录、依赖闭合已核。**
+**`clay/` 是这条链的**可校验只读快照**：`v2.0` = 54 个文件、聚合哈希 `fb66736a…`、依赖闭合已核、0 moving。**
 
-$$\boxed{\ \textbf{链已闭合成两条 } [U]\ \textbf{输入};\quad \textbf{其余全 } [T];\quad \textbf{Clay 未证}\ }$$
+$$\boxed{\ \textbf{链已闭合成两条 } [U]\ \textbf{输入};\quad \textbf{UV 侧已压成单一残余（全阶控制）};\quad \textbf{其余全 } [T];\quad \textbf{Clay 未证}\ }$$
+
+**UV 侧的一句话状态（`v2.0` 核心）：**
+
+$$\boxed{\ (H\text{-UV})\ \textbf{仍 }[U]\textbf{，但}\textbf{任何具体机制}都已被排除\ \Longrightarrow\ \textbf{只剩全阶渐近级数控制（Balaban 型）}\ }$$

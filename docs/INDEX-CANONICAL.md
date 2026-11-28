@@ -178,3 +178,43 @@ $$\boxed{\ c_{\rm req}=2.691710291206\ \lt\ 2\pi^2=19.7392088022\ \Longrightarro
 **⇒ 结论不变（`c_req ∉ C`），但表述升级。** 引用时请用 §3bis 的 `\mathcal C_{\rm phys}` 写法。**
 
 **（`\rho(G)=3\dim f/(22h^\vee)` 是主对话在 `\beta=2\dim f/g^2` 约定下的等价写法；两者对 `SU(2)` 一致。）**
+
+---
+
+## §1bis ⚠️ **`v2.0` 更新：UV 侧的状态（第 77–78 轮 + `S1`/`S2`）**
+
+**§1 写「两输入皆 `[U]`」仍然成立，但 UV 侧的**形态**已大改：**
+
+$$\boxed{\ \textbf{UV 的三条 }[U]\ (\text{7.1}/\text{7.2}/\text{7.3})\ \longrightarrow\ \textbf{一条}\ (7.1):\quad a^{2}c_{\rm dyn}(a)\to0\ }$$
+
+**依据：`FORK3-R65-BOUNDARY.md`（第 77 轮 `[T]`）—— 7.2 与 7.3 由 `(C2)` 蕴含。**
+
+**7.1 的失败模式已被穷举到**唯一**（`FORK3-R66-71-EXCLUDED.md`，第 78 轮 `[T]`）：**
+
+$$a^{2}c_{\rm dyn}=\underbrace{a^{2}}_{[T]}+\underbrace{a^{2}O(g^{2})}_{\to0,\ \forall\kappa}+\underbrace{a^{2}c_{\rm non\text{-}pert}}_{\textbf{唯一残余}}$$
+
+**四个已知非微扰源（瞬子 / renormalon / tadpole / 均匀 twist）全部 `\to0$ `[T]`；唯一可能的失败模式 = `\dim4$` 非微扰混合，**已被定理 9 排除**（`H_4$`-不变 `\dim4$` 规范不变算符只有 `\mathrm{tr}F^{2}\propto\delta$ ⇒ 无 `O(4)$`-破坏通道）。**
+
+$$\boxed{\ \Longrightarrow\quad \textbf{残余只剩：全阶渐近级数的一致性控制（Balaban 型）}\quad \textbf{`[U]`}\ }$$
+
+**⚠️ 诚实引文（分叉3 R66 逐字）：「这是**排除**，不是**证明**：全阶渐近级数的控制仍未做」。**
+
+### 两条 `[T]` 辅助结果（新）
+
+**① 自由理论 `c_{\rm art}$` 的**精确双边界**（`S1-FREE-THEORY-EXACT-BOUNDS.md`，第 125 轮）：**
+
+$$\boxed{\ c_{\rm art}(a,p)\in[0.723087055483205,\ 1]\quad\forall a\gt0,\ \forall p\in{\rm BZ};\qquad \sup_a|c_{\rm art}|=1\ }$$
+
+**关键：`c_{\rm art}$` 只依赖 `q=ap$` ⇒ `a$`-无关 ⇒ 纯运动学。⇒ 剩余被压成「圈系数 `c_n$` 是否有界」。**
+
+**② `(H-UV)_2$` **严禁**用作输入**（`S2-HUV2-STRICTLY-STRONGER.md`，第 124 轮）：
+
+$$(H\text{-UV})_2:\ \sup_{a,p}\|G^{\rm full}_a(p)\|\lt\infty\quad\textbf{严格强于}\ (H\text{-UV})_1\ \textbf{—— 含质量隙}$$
+
+**反例（`[T]`）：自由无质量场 `c_{\rm art}\to+1$（⇒ `(H-UV)_1$` 成立）但 `G(0)=+\infty$（⇒ `(H-UV)_2$` 失败）。**
+
+$$\boxed{\ \textbf{⇒ 链上必须只用 }(H-UV)_1;\quad \textbf{用 }(H-UV)_2\ \textbf{会使 }(C2)\ \textbf{循环}\ }$$
+
+**⇒ 这也更正了分叉3 曾声称的「三种形式互相可推」—— `(H-UV)_2$` 那一条不成立。**
+
+**详见 `clay/01-uv-gap1/`（v2.0 扩到 23 份）与 `clay/MANIFEST.md` §2.0 / §2.0bis。**
