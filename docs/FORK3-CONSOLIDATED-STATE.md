@@ -265,7 +265,16 @@ $$\boxed{\ \textbf{谱不塌缩}\iff a\Delta_a\to0\ (\textbf{UV})\ \textbf{且}\
 
 **UV 侧**不能**给出：`\Delta_a\to m\gt0$`——`\Delta_a$` 是动力学量，属于 `(C2)$`（分叉 2/4）。**
 
-**剩一条**纯 UV**陈述未证：`\sup_{a\le a_0}a\Delta_a\lt\infty$`（格点隙在格点单位下不发散）。**
+**剩一条纯 UV 陈述：`\sup_{a\le a_0}a\Delta_a\lt\infty$`。**
+
+**★ R51 已把它**降级**（变分原理）：取去均值的 plaquette `\psi=(\mathcal O_x-\langle\mathcal O\rangle)\Omega\perp\Omega$`，**
+
+$$\lambda_1\ \ge\ R(a)=\frac{\langle\mathcal O(0)\mathcal O(a)\rangle_a-\langle\mathcal O\rangle^{2}}{\langle\mathcal O^{2}\rangle-\langle\mathcal O\rangle^{2}}\ \longrightarrow\ 1$$
+
+$$\boxed{\ \Longrightarrow\ a_n\Delta_{a_n}\le-\ln R(a_n)\to0\qquad\textbf{`[T]$`（给定短距连续性）}}$$
+
+**→ 第三条 `[U]$` 降为**短距两点函数连续（`C^{0}$`）**。**
+
 
 ---
 
