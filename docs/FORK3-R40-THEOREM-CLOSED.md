@@ -47,6 +47,25 @@ $$\boxed{\ \textbf{⇒ } G'(a)\gt0\ \forall a\in(0,\pi/2)\ \Longrightarrow\ G(a)
 
 ---
 
+
+---
+
+## §1.3 独立第二证明（分叉 2，`[T]$`）
+
+**分叉 2 在 `docs/PROOF-SIN-CUBED-INEQUALITY.md`（commit `10b9de7`）用**四条 Taylor 引理**独立证明了同一不等式：**
+
+- **引理 A**：`\sin a\gt a-a^{3}/6$`（`f''=a-\sin a\gt0$`、`f'(0)=f(0)=0$`）
+- **引理 B**：`\cos a\lt1-a^{2}/2+a^{4}/24$`（`h'=f\gt0$`）
+- **引理 C**：`(1-\frac{a^{2}}{6})^{3}=1-\frac{a^{2}}{2}+\frac{a^{4}}{12}-\frac{a^{6}}{216}$`，差 `=\frac{a^{4}}{216}(9-a^{2})\gt0\iff a\lt3$`
+- **引理 D**：`a-\frac{a^{3}}{6}\gt0\iff a\lt\sqrt6$`
+
+**装配：`\pi/2=1.5708\lt\sqrt6=2.449\lt3$` ⇒ `\sin^{3}a\gt(a-\frac{a^{3}}{6})^{3}=a^{3}(1-\frac{a^{2}}{6})^{3}\gt a^{3}(1-\frac{a^{2}}{2}+\frac{a^{4}}{24})\gt a^{3}\cos a$`**
+
+$$\boxed{\ \textbf{→ 两个独立的 } [T]\ \textbf{证明};\quad \textbf{分叉 2 的版本范围更宽}:\ (0,\sqrt6)\ \textbf{vs 本文的}\ (0,\pi/2)\ }$$
+
+**（本文 §1 的证明需 `c=\cos a\gt0$`，即 `a\lt\pi/2$`；分叉 2 的证明只需 `a\lt\sqrt6$`。两者都覆盖本定理所需的 `(0,\pi/2)$。）**
+
+---
 ## §2 定理（完整 `[T]$`）
 
 $$\boxed{\ C_\infty\ :=\ \lim_{a\to0}\ \max_{p\in{\rm BZ}}\ \frac{\big\lvert G_a(p)-G_{\rm cont}(p)\big\rvert}{a^{2}}\ =\ \frac14-\frac{1}{\pi^{2}}\ =\ 0.148678816358\ldots\ }$$
