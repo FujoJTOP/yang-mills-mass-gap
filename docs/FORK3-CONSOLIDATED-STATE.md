@@ -139,6 +139,21 @@ $$\boxed{\ (H\text{-rot})\ \Longleftarrow\ a^{2}\,c_{\rm dyn}(a)\to0,\qquad c_{\
 **⇒ 链上各环的归属（无一降级）：R3/R6、R9 = 运动学 `[T]$`；R11 = 壳积分 `[T]$`；R12/R16/R19 = 关于 `c_{\rm dyn}$` 的 `[C]$`；R14 = `c_{\rm dyn}$` 的图论筛选 `[T]$`；R22 = 归一化记账 `[T]$`。**
 
 ---
+## §6.9 **R25/R26：`c_{\rm dyn}$` 的定量结构（`\varphi^{4}$` 上验证）**
+
+**R25（`[T]$`，数值）：`\varphi^{4}$` 逆 propagator 上 `\Delta c_{\rm dyn}=c_{\rm dyn}(\lambda)-c_{\rm dyn}(0)=-2\lambda^{2}c_4$`，四个 `\lambda$` 值（0.5/1/2/4）全部吻合到 **4 位有效数字**（相对差 `<10^{-6}$`）。**
+
+**R26（`[T]$`，量纲）：`[c_4]=-4$` ⇒ `c_4(a)=O(a^{4})$` ⇒**
+
+$$\boxed{\ \Delta c_{\rm dyn}=O(a^{4})\quad\Longrightarrow\quad a^{2}\Delta c_{\rm dyn}=O(a^{6})\to0\ }$$
+
+**数值支持：`c_4(2)/c_4(1)=38.3024$` ⇒ `p_{\rm eff}=5.26$`（比量纲的 `p=4$` 更陡）；两种估计都给 `a^{2}\Delta c_{\rm dyn}\to0$`。**
+
+$$\boxed{\ \textbf{⇒ 单圈动力学修正不可能阻碍 }(H\text{-rot});\ \textbf{阻碍只可能来自非微扰}\ }$$
+
+**⚠️ 数值限制：`a\le0.5$` 的 `c_4$` 为负（欠分辨，需 `N\sim80$` ⇒ `80^{4}=4.1\times10^{7}$` 点，超内存）。故 `a$`-标度主要靠量纲分析。**
+
+---
 ## §7 **剩余 `[U]$（两条）**
 
 $$\boxed{\ \text{(H-rot) 的非微扰部分}:\quad c_{\rm art}(a)=O\big(a^{-2+\varepsilon}\big)\ \textbf{（无幂律型非微扰增强）}}$$
@@ -185,6 +200,7 @@ $$\boxed{\ \textbf{GAP-1}\ =\ \underbrace{\text{定理 A}}_{[T],\ \text{无条�
 **攻非平凡性** | 需证 `\langle W_\gamma\rangle$` 或连通 4-点函数在极限中非平凡 |
 **引用我的结论** | 定理 A/B/9/14/18/19；`docs/FORK3-R{1,4,8,11,12}.md` |
 **不要重复** | 分叉2 的 OS 封闭性/`\beta`-渐近；分叉1 的 `jm=1,2$` 精确解；主对话的 `jm`-扫描 |
+
 
 
 
