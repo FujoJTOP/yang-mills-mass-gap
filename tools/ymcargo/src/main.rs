@@ -9,7 +9,8 @@ fn read_f64(p:&str)->Vec<f64>{ let mut b=Vec::new(); fs::File::open(p).unwrap().
 
 struct Sys { dl:i64, indptr:Vec<i32>, indices:Vec<i32>, data:Vec<f64>,
              offset:Vec<i64>, cnt:Vec<i32>, buf:Vec<i16>, n:usize,
-             i0:Vec<i16>, i1:Vec<i16>, i2:Vec<i16>, i3:Vec<i16>, kg:Vec<f64> }
+             i0:Vec<i16>, i1:Vec<i16>, i2:Vec<i16>, i3:Vec<i16>, kg:Vec<f64>,
+             koff:Vec<i8>, kbase:Vec<i32>, klen:Vec<u16>, stride:usize }
 
 fn build(dir:&str, tj:&[f64]) -> Sys {
     let indptr=read_i32(&format!("{}/indptr.i32",dir));
@@ -43,7 +44,39 @@ fn build(dir:&str, tj:&[f64]) -> Sys {
             i0v[s]=i0 as i16; i1v[s]=i1 as i16; i2v[s]=i2 as i16; i3v[s]=buf[offset[a] as usize+k];
             kg[s]=tj[jv[i0] as usize]*tj[jv[i1] as usize]*tj[jv[i2] as usize]*tj[jv[i3v[s] as usize] as usize]; }
     }
-    Sys{dl,indptr,indices,data,offset,cnt,buf,n,i0:i0v,i1:i1v,i2:i2v,i3:i3v,kg}
+    // precompute koff: for each pair t, for each state s, for each row entry j: index of i3 in target list
+    let pairs6:[(usize,usize);6]=[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)];
+    let a3s=dl*dl;
+    let mut maxl=0usize; for r in 0..dl as usize { let l=(indptr[r+1]-indptr[r]) as usize; if l>maxl { maxl=l; } }
+    eprintln!("[maxl(P2 row nnz)={}]",maxl);
+    let stride=maxl+1;
+    let mut koff=vec![0i8;6*n*stride]; let mut kbase=vec![0i32;6*n]; let mut klen=vec![0u16;6*n];
+    for t in 0..6 { let (mu,nu)=pairs6[t];
+        for st in 0..n {
+            let ii0=i0v[st] as i64; let ii1=i1v[st] as i64; let ii2=i2v[st] as i64; let ii3=i3v[st] as i64;
+            let (a1,a2)=match (mu,nu) { (0,1)=>(ii0,ii1),(0,2)=>(ii0,ii2),(0,3)=>(ii0,ii3),(1,2)=>(ii1,ii2),(1,3)=>(ii1,ii3),_=>(ii2,ii3) };
+            let row=(a1*dl+a2) as usize;
+            let base=kbase[t*n+st];
+            let _=base;
+            let off0=indptr[row] as usize;
+            kbase[t*n+st]=off0 as i32;
+            let l=(indptr[row+1]-indptr[row]) as u16;
+            klen[t*n+st]=l;
+            for j in 0..l as usize {
+                let ptr=off0+j;
+                let sa=indices[ptr] as i64; let na1=sa/dl; let na2=sa%dl;
+                let mut b0=ii0; let mut b1=ii1; let mut b2=ii2; let mut b3=ii3;
+                match mu {0=>b0=na1,1=>b1=na1,2=>b2=na1,_=>b3=na1}
+                match nu {0=>b0=na2,1=>b1=na2,2=>b2=na2,_=>b3=na2}
+                let ap=(b0*a3s+b1*dl+b2) as usize;
+                let o=offset[ap] as usize; let c=cnt[ap] as usize;
+                let mut kk = -1i8;
+                for q in 0..c { if buf[o+q]==b3 as i16 { kk=q as i8; break; } }
+                koff[(t*n+st)*stride+j]=kk;
+            }
+        }
+    }
+    Sys{dl,indptr,indices,data,offset,cnt,buf,n,i0:i0v,i1:i1v,i2:i2v,i3:i3v,kg,koff,kbase,klen,stride}
 }
 
 fn mv(s:&Sys, x:&[f64]) -> Vec<f64> {
@@ -57,19 +90,27 @@ fn mv(s:&Sys, x:&[f64]) -> Vec<f64> {
             let xr=x;
             let h=sc.spawn(move||{
                 let mut loc=vec![0.0f64;n];
+                let tn=t*n;
                 for st in 0..n {
+                    let v=xr[st];
+                    if v==0.0 { continue; }
                     let ii0=s.i0[st] as i64; let ii1=s.i1[st] as i64; let ii2=s.i2[st] as i64; let ii3=s.i3[st] as i64;
                     let (a1,a2)=match (mu,nu) { (0,1)=>(ii0,ii1),(0,2)=>(ii0,ii2),(0,3)=>(ii0,ii3),(1,2)=>(ii1,ii2),(1,3)=>(ii1,ii3),_=>(ii2,ii3) };
-                    let row=(a1*dl+a2) as usize; let xs=xr[st];
-                    if xs==0.0 { continue; }
-                    for ptr in s.indptr[row] as usize .. s.indptr[row+1] as usize {
+                    let row=(a1*dl+a2) as usize;
+                    let off0=s.kbase[tn+st] as usize;
+                    let l=s.klen[tn+st] as usize;
+                    for j in 0..l {
+                        let ptr=off0+j;
                         let sa=s.indices[ptr] as i64; let na1=sa/dl; let na2=sa%dl;
                         let mut b0=ii0; let mut b1=ii1; let mut b2=ii2; let mut b3=ii3;
                         match mu {0=>b0=na1,1=>b1=na1,2=>b2=na1,_=>b3=na1}
                         match nu {0=>b0=na2,1=>b1=na2,2=>b2=na2,_=>b3=na2}
-                        let ap=(b0*a3+b1*dl+b2) as usize; let off=s.offset[ap] as usize; let c=s.cnt[ap] as usize;
-                        for k in 0..c { if s.buf[off+k]==b3 as i16 { loc[off+k]+=s.data[ptr]*xs; break; } }
+                        let ap=(b0*a3+b1*dl+b2) as usize;
+                        let o=s.offset[ap] as usize;
+                        let kk=s.koff[(tn+st)*s.stride+j];
+                        if kk>=0 { loc[o+(kk as usize)]+=s.data[ptr]*v; }
                     }
+                    let _=row;
                 }
                 loc
             });
@@ -79,16 +120,14 @@ fn mv(s:&Sys, x:&[f64]) -> Vec<f64> {
         for h in handles { let loc=h.join().unwrap(); for i in 0..n { acc[i]+=loc[i]; } }
         acc
     })
-}
-
-fn axpy(y:&mut [f64], a:f64, x:&[f64]){ for i in 0..y.len(){ y[i]+=a*x[i]; } }
+}fn axpy(y:&mut [f64], a:f64, x:&[f64]){ for i in 0..y.len(){ y[i]+=a*x[i]; } }
 fn dot(x:&[f64],y:&[f64])->f64{ x.iter().zip(y).map(|(a,b)|a*b).sum() }
 fn nrm(x:&[f64])->f64{ dot(x,x).sqrt() }
 
 fn expm_apply(s:&Sys, coeff:f64, v:&[f64]) -> Vec<f64> {
     // exp(coeff*V) v : plain Taylor, K=45 (sufficient: ||coeff*V||<=3*beta_s)
     let mut w=v.to_vec(); let mut term=v.to_vec();
-    for k in 1..=45i64 {
+    for k in 1..=36i64 {
         let tv=mv(s,&term);
         for i in 0..w.len(){ term[i]=coeff*tv[i]/(k as f64); }
         axpy(&mut w,1.0,&term);
@@ -136,7 +175,7 @@ fn main(){
     let scale= if isV { 1.0 } else { dot(&e0,&mkm) };
     eprintln!("[beta_s={} scale={:.6e} {:.1}s]",betas,scale,t0.elapsed().as_secs_f64());
     // Lanczos on T (k=2)
-    let kv:usize = if isV { 40 } else { 6 };
+    let kv:usize = if isV { 40 } else { if args.len()>4 { args[4].parse().unwrap() } else { 6 } };
     // pseudo-random start (e0 has ZERO overlap with top eigenvectors!)
     let mut st:u64=88172645463325252;
     let mut v0=vec![0.0f64;n];
@@ -187,6 +226,10 @@ fn jacobi_eig(mut a:Vec<Vec<f64>>, n:usize)->Vec<f64>{
     }
     (0..n).map(|i|a[i][i]).collect()
 }
+
+
+
+
 
 
 
