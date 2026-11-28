@@ -57,3 +57,7 @@ docs/paper-final/out.txt
 
 # tool session state
 .mimosa/
+
+# ---- ymstriv dump 导出的大型 CSR 矩阵（可由 _export.py + `ymstriv dump` 重生成，~819MB）----
+research/unconditional/w7/_data_jm*/M_*.f64
+research/unconditional/w7/_data_jm*/M_*.i32

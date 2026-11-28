@@ -61,7 +61,10 @@ for bi,b in enumerate(states):
 M=sp.coo_matrix((vals,(rows,cols)),shape=(nO,nO)).tocsr()
 M=6.0*(sp.diags(inv)@M@sp.diags(inv)); M=(0.5*(M+M.T)).tocsr()
 print("[M built nO=%d nnz=%d %.0fs]"%(nO,M.nnz,time.time()-t0),flush=True)
-ev=eigsh(M,k=24,which="LA",return_eigenvectors=False,ncv=90,tol=1e-11)
+if nO<=3000:
+    ev=np.linalg.eigvalsh(M.toarray())
+else:
+    ev=eigsh(M,k=24,which="LA",return_eigenvectors=False,ncv=90,tol=1e-11)
 ev=np.sort(ev)[::-1]
 print()
 print("=== jm=%d : TOP-24 eigenvalues of V_G in S4-trivial rep (scipy eigsh, independent) ==="%jm)
@@ -73,3 +76,4 @@ while d<len(ev) and (ev[0]-ev[d])<1e-7: d+=1
 print()
 print(">>> top degeneracy (tol 1e-7) = %d ; gap lam1-lam2 = %.8f"%(d, ev[0]-ev[1] if len(ev)>1 else 0))
 print("[DONE %.0fs]"%(time.time()-t0))
+

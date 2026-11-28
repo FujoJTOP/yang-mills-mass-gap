@@ -4,6 +4,29 @@
 
 *(中文摘要见文末。)*
 
+---
+
+## 📦 `clay/` — 通往 Clay 的证明链（**只读快照，40 个文件**）
+
+> **这是本仓库最贵的单一产物。** 从 814 个 `.md` 中筛出的「通往 Clay 的证明链」，含 40 个文件的只读副本 + 逐份 SHA256 + 依赖闭合核对。
+
+**入口： [`clay/MANIFEST.md`](clay/MANIFEST.md)**
+
+| 内容 | 位置 |
+|---|---|
+**链（一张图）**：`Clay(G) ⟸ (H-UV) ∧ (I3f)`，九步装配全 `[T]` | `clay/MANIFEST.md` §1 |
+**输入 A（UV）**：`c_art` 的有界性；`C_∞ = 1/4 − 1/π²` 两路独立完整证明 | `clay/01-uv-gap1/` |
+**输入 B（IR）**：`m/√σ → C'(G)`；14 条 `[T]` 引理 + 六等价形式 | `clay/02-ir-gap2/` |
+**为什么必须在框架外**：模型类终结 + 二分 + 第五机制枚举 | `clay/03-model-class/` |
+**任意紧单群**：`ρ(G)`、`c_d(G)`、`b₁/(2b₀²)=51/121`、`s_n=n²−1` | `clay/05-group-generalization/` |
+**全局索引**（814 个文件的唯一入口，含 12 条撤回台账） | `clay/INDEX-CANONICAL.md` |
+
+**快照记录**：聚合哈希 `8e7f55715dddc2f1ada251abfa8b3ef37785e7617c292eb6426351633fc62aeb` · 逐文件 `clay/_HASHES.csv`
+**⚠️ 原件是活的**（分叉在活跃写入）⇒ `clay/` 是时间点快照，重同步方法见 `MANIFEST.md` §10。
+
+---
+
+
 ## What this is
 
 An **AI-assisted, human-directed** campaign attacking the Clay problem *"Yang–Mills existence and mass gap"* for 4D pure `SU(N)` gauge theory. It is deliberately a **logbook**: ~450 report files recording what was tried, what died, and precisely *where* it died. The value is in the negative coordinates as much as the positive theorems.
