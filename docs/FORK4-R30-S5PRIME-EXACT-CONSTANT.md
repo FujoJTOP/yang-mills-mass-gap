@@ -62,6 +62,31 @@ $$\boxed{\ \sigma_n\ \le\ 33\,(n!)\quad\forall n\ge1\ }$$
 
 ---
 
+## §4bis **第 35 轮补注：与分叉2 的 `A$` 三个值分清**（`[T]$`）
+
+**分叉2 第 76 轮问「用正确的 `C_4$` 后，我的（固定 `C$`）路线也给 `A\approx33$`？」——**不**。核验（`research/fork4/_A_compare.py`）：**
+
+$$C_4=\frac{2\pi^2}{4\Gamma(2)}=\frac{\pi^2}{2}=4.9348022005,\qquad 2C_4=\pi^2=9.869604$$
+
+$$\sup_n\frac{(9.869604)^n}{n!}=2448.695\quad\textbf{at }n=9\qquad\left(\textbf{渐近 } \frac{e^{a}}{\sqrt{2\pi a}}=2455.13\right)$$
+
+$$\boxed{\ \begin{aligned}
+&\textbf{固定 }C:&\sigma_n=(2C)^n\ \textbf{指数} &\Longrightarrow A=\sup_n\frac{(2C)^n}{n!}\approx\frac{e^{2C}}{\sqrt{4\pi C}}\gt1\\
+&\textbf{衰减 }C_{4n}:&\sigma_n=(2C_{4n})^n\ \textbf{超指数} &\Longrightarrow A=33
+\end{aligned}}$$
+
+| 路线 | `C$` | `A$` | 最大点 `n$` |
+|---|---|---|---|
+**分叉2（固定 `C_4^{\rm old}=19.739$`）** | 固定 | `8.88\times10^{15}$` | `39$` |
+**分叉2（固定 `C_4^{\rm exact}=4.935$`）** | 固定 | **`2449$`** | **`9$`** |
+**本分叉（`C_{4n}$` 衰减）** | 随 `n$` | **`33$`** | `2$` |
+
+**⇒ 「`n=2$` 取到最大」只对**衰减**的 `C_{4n}$` 成立；固定 `C$` 时最大点在 `n\approx2C$`。**
+
+**⇒ 三个 `A$` 值互不相干，不可混用。**
+
+---
+
 ## §5 状态
 
 | 件 | 判 |
@@ -93,3 +118,4 @@ $$\boxed{\ (E0')\ \textbf{成立且 } A=33\ \ (\textbf{原 }8.88\times10^{15}\to
 **⇒ 本轮把 S5′（`(E0')$` 线性增长）的常数优化到精确值，`A$` 从 `5500$` 降到 `33$`。**
 
 $$\boxed{\ \text{Clay 未证。}\ \textbf{Clay}(SU(2))\Longleftarrow(H\text{-UV})\wedge(I3f)\ \text{（两条 }[U]\text{）。}\ }$$
+
