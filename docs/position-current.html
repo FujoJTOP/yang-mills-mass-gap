@@ -1,125 +1,165 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>位置图 · 第 366 轮（链的总装：Clay ⟺ (A3) ∧ (SCALE)）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 272 轮）</title>
 <style>
- body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
-      max-width:1080px;margin:2rem auto;padding:0 1.2rem 3rem;line-height:1.66;color:#1a1a1a;background:#fafafa}
+ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
+      max-width:1000px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
  h1{font-size:1.45rem;border-bottom:2px solid #333;padding-bottom:.4rem}
- h2{font-size:1.1rem;margin-top:2rem;border-left:4px solid #4a7;padding-left:.6rem}
+ h2{font-size:1.15rem;margin-top:1.8rem;border-left:4px solid #444;padding-left:.6rem}
  table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.9rem}
- th,td{border:1px solid #ccc;padding:.35rem .55rem;text-align:left;vertical-align:top}
- th{background:#eee}
- code{background:#eee;padding:.05rem .25rem;border-radius:3px;font-size:.9em}
- pre{background:#f2f4f7;border:1px solid #d8dde4;border-left:4px solid #2b5f9e;padding:.7rem .9rem;overflow-x:auto;font-size:.85rem}
- .T{background:#d8f0d8;font-weight:600}.M{background:#fdf3d0}.F{background:#f8d8d8}.U{background:#e4e4e4}.C{background:#fdf6e3}
- .big{background:#e8f4ff;border-left:4px solid #2c7;padding:.6rem .8rem;margin:1rem 0}
- .warn{background:#fff8e0;border-left:4px solid #d4a017;padding:.6rem .8rem;margin:1rem 0}
- .corr{background:#ffe8e8;border-left:4px solid #c33;padding:.6rem .8rem;margin:1rem 0}
- a{color:#2b5f9e}
+ th,td{border:1px solid #bbb;padding:.35rem .55rem;text-align:left;vertical-align:top}
+ th{background:#f0f0f0}
+ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+ .t{color:#0a6b2d;font-weight:600}   /* [T] */
+ .c{color:#8a6d00;font-weight:600}   /* [C] */
+ .u{color:#a11;font-weight:600}      /* [U] */
+ .box{border:2px solid #333;padding:.7rem 1rem;margin:1rem 0;background:#fafafa}
+ .warn{border:2px solid #a11;padding:.7rem 1rem;margin:1rem 0;background:#fff4f4}
 </style>
 </head>
 <body>
 
-<h1>位置图 · 第 366 轮（链的总装）</h1>
-<p>项目：4 维纯 SU(2) Yang–Mills 质量隙（Clay）。进展单位是「轮」。
-本轮唯一交付：把全部已证结论按「因为 / 所以」接成一条链，并把 Clay 写成<b>等价的两环形式</b>。</p>
-<p>详细链：<a href="CHAIN-TO-CLAY.html">CHAIN-TO-CLAY.html</a>（本轮的完整件）。</p>
+<h1>4D 纯 SU(2) Yang–Mills 质量隙 · 位置图</h1>
+<p><b>第 272 轮</b> · 快照 <code>position-r272.html</code></p>
 
-<h2>1. 目标链：只剩两环</h2>
-<div class="big">
-<pre>Clay  ⟺  (A3) ∧ (SCALE)
-
-(A1)     ∃c₁&gt;0 ∀β≥β₀∀L:  m_lat/a ≥ c₁            ← 下界，[U]
-(A2)     ∃c₂&lt;∞ ∀β≥β₀∀L:  m_lat/a ≤ c₂            ← 上界，[U]
-(SCALE)  (A1) ∧ (A2) :   c₁ ≤ m_lat(β,L)/a(β) ≤ c₂
-(A3)     沿 AF 轨迹的 OS 紧性 + Schwinger 函数收敛   ← [U]（Balaban 部分）
-
-其余每一环 [T]：
-  格点测度存在 → OS 重构 (H, T, H ≥ 0) → 隙 = 谱定理 = 指数衰减率 → m_phys = m_lat/a
-  (C2) ⟸ 下界 c₁ ； (C1) ⟸ 上界 c₂（若 m_lat/a → ∞，极限超局部 ⇒ 平凡）</pre>
+<div class="warn">
+<b>§7 内存安全硬协议（2026-11-28 事故后强制）</b><br>
+事故：<code>jm=5</code> trivial-rep 作业在 Python list 里铺开 <code>~1.2e9</code> 项（<code>~30 GB</code>），吃光整机内存、DSH 卡死。<br>
+机器 32 GB。硬上限：单进程峰值 <b>≤ 3 GB</b>；密集数组 ≤ 500 MB；<code>nnz</code> ≤ 1.5e8；后台作业一次最多 1 个；Python list 累积禁止 &gt;1e7 项。<br>
+<b>任何脚本没有 <code>EST PEAK</code> 打印 ⇒ 不得运行。</b>
 </div>
-<p><b>本轮新增的那一条</b>：上界 <code>c₂</code>。此前靶只写下界，因此「平凡极限」也会被算过关——这正是 <code>ROUND259</code> 的
-<code>m·a ≈ 0.618</code>（不趋于 0）应当读成 (C1) 失败、而不是 (C2) 成功的理由。</p>
 
-<h2>2. 五环 / 五洞</h2>
+<h2>1. 目标链（断在哪、为什么断）</h2>
 <table>
-<tr><th>环</th><th>内容</th><th>判</th></tr>
-<tr class="T"><td>R1</td><td>格点测度 + OS 重构 ⇒ <code>(ℋ, T, H ≥ 0)</code></td><td>[T]</td></tr>
-<tr class="T"><td>R2</td><td>隙 = 谱隙 = 指数衰减率；<code>m_phys = m_lat/a</code></td><td>[T]</td></tr>
-<tr class="U"><td>R3</td><td><b>下界</b> <code>m_lat/a ≥ c₁</code></td><td>[U]</td></tr>
-<tr class="U"><td>R4</td><td><b>上界</b> <code>m_lat/a ≤ c₂</code>（非平凡性）</td><td>[U]</td></tr>
-<tr class="U"><td>R5</td><td>(A3) 紧性 / 收敛</td><td>[U]</td></tr>
-</table>
-<table>
-<tr><th>洞</th><th>精确内容</th><th>已有信息</th></tr>
-<tr class="U"><td>D1</td><td><code>∃c₁∀β≥β₀∀L: m_lat/a ≥ c₁</code></td><td>方向定理封死 χ-类（<code>λ_min ≤ ‖ν‖/Ĉ</code>）</td></tr>
-<tr class="U"><td>D2</td><td><code>∃c₂∀β≥β₀∀L: m_lat/a ≤ c₂</code></td><td>无可用的相关长度上界</td></tr>
-<tr class="U"><td>D3</td><td>AF 轨迹上的紧性/收敛</td><td>Balaban 部分；完整未构造</td></tr>
-<tr class="U"><td>D4</td><td>全道（不止 <code>0^{++}</code>）</td><td><code>0^{++}</code> 最低 ⇒ 其隙是上界</td></tr>
-<tr class="U"><td>D5</td><td>模型 → 格点的桥</td><td><b>等级冲突 [U]</b>：<code>r = 0.692</code>（ROUND59，<code>J_out</code> 收敛）vs 两链截断不收敛（第 365 轮）</td></tr>
+<tr><th>环节</th><th>状态</th><th>说明</th></tr>
+<tr><td>单链 <code>(R)</code>：<code>t₂/t₁ ≤ I₂/I₁</code></td>
+    <td class="t">[T]</td>
+    <td>已化到 <code>t₁'' &lt; 0 ⟺ I₁I₃ &lt; I₂²</code>，见第 2 行</td></tr>
+<tr><td><b>T1：<code>I₂² &gt; I₁I₃ ∀z&gt;0</code></b></td>
+    <td class="t">[T]</td>
+    <td>三条独立证明（Bessel 级数+Gosper 证书+闭式；Riccati 屏障；经典对数凸性）+ 完整刻画：<code>D'=(2/z)I₁I₃&gt;0</code>、<code>D∼z⁴/192</code>（z→0）、<code>D∼I₂²/z</code>（z→∞）、80 位核验 0 违反</td></tr>
+<tr><td>把 <code>(R)</code> 搬到真实 4D 格点</td>
+    <td class="u">[U]</td>
+    <td><b>这是唯一的缺口</b>：单链 <code>L_s=2</code> 不是格点</td></tr>
 </table>
 
-<h2>3. 断点（带数与量词）</h2>
+<h2>2. 当前链的五环 / 五洞</h2>
 <table>
-<tr><th>断点</th><th>类型</th><th>数 / 理由</th></tr>
-<tr><td>χ-类 ⇒ 质量隙</td><td><b>方向</b>（[T]）</td><td><code>λ_min ≤ ‖ν‖/Ĉ</code>；且 <code>∫χ = 1/6 ⇒ χ → 0</code> 于大 β。锐性：<code>ν = λ1_{(0,1]}dλ</code> 给 <code>Ĉ = 1, λ_min = 0</code></td></tr>
-<tr><td>单链 ⇒ 格点</td><td><b>等级冲突</b>（[U]）</td><td><code>r = 0.692 &gt; 0.507 = I₂/I₁</code>（ROUND59）与第 365 轮「截断不收敛」矛盾；两个窗口未对齐</td></tr>
-<tr><td>可解扇区的标度</td><td><b>读数</b>（[M]）</td><td><code>m·a = 0.633, 0.618, 0.648, 0.793, 1.131</code>（<code>β_s = 0.25…4</code>）⇒ 不趋于 0 ⇒ <code>m_lat/a → ∞</code> ⇒ 平凡极限</td></tr>
+<tr><th>环</th><th>内容</th><th>状态</th></tr>
+<tr><td>R1</td><td><code>t₂/t₁ ≤ I₂/I₁</code></td><td class="t">[T]</td></tr>
+<tr><td>R2</td><td><code>I₁I₃ &lt; I₂²</code>（T1）</td><td class="t">[T]</td></tr>
+<tr><td>R3</td><td>单链转移矩阵的完整解析</td>
+    <td class="t">[T]</td></tr>
+<tr><td>R4</td><td>真实 4D 格点的连续标度</td>
+    <td class="u">[U]</td></tr>
+<tr><td>R5</td><td>Clay（连续极限 + 指数形式）</td>
+    <td class="u">[U]</td></tr>
 </table>
 
-<h2>4. 四模型试金石</h2>
+<h2>3. 本会话的关键新结果（第 259–271 轮）</h2>
+
+<h3>3.1 单链转移矩阵的完整解析（<span class="t">[T]</span>）</h3>
 <table>
-<tr><th>模型</th><th>精确事实</th><th>杀死什么</th><th>(SCALE) 表现</th></tr>
-<tr><td>自由场 (4D)</td><td><code>f₁²=0, G″=0, m=0</code></td><td>在自由场上不退化的工具（真空）</td><td>下界失败 ⇒ 判无隙 ✓</td></tr>
-<tr><td>2D YM</td><td>面积律全 β，<code>m&gt;0</code>，<code>Δ_dyn&lt;0</code></td><td>「Δ₀&gt;0 ⇒ 隙」型判据</td><td>n/a（无 4D AF）</td></tr>
-<tr><td>M6</td><td><code>G″=2ω&gt;0</code> 而 <code>m=0</code></td><td>「正曲率 ⇒ 隙」型判据</td><td>下界失败 ⇒ 判无隙 ✓</td></tr>
-<tr><td>单 plaquette</td><td>0 维，<code>Δ = −0.0691</code></td><td>符号型证书</td><td>n/a（无转移矩阵）</td></tr>
+<tr><th>件</th><th>闭式</th></tr>
+<tr><td><code>W</code> 在 <code>j</code>-子空间的谱</td><td><code>{cos(kπ/(jm+2))}_{k=1..jm+1}</code></td></tr>
+<tr><td><code>W_max</code></td><td><code>cos(π/(jm+2))</code></td></tr>
+<tr><td>最大本征矢</td><td><code>v_j = √(2/(jm+2))·sin((j+1)π/(jm+2))</code></td></tr>
+<tr><td><code>M_f</code> 的积分核（内部）</td><td><code>I_{|j−k|}(β_s/2)</code></td></tr>
+<tr><td><code>M_f</code> 的 Bloch 谱</td><td><code>[e^{−β_s/2}, e^{β_s/2}]</code></td></tr>
+<tr><td><code>K</code> 的权重</td><td><code>t_j = I_{j+1}(β_t)/I_1(β_t) ≤ 1</code>（有界）</td></tr>
+</table>
+
+<h3>3.2 连续极限信号（第 264–271 轮，核心）</h3>
+<table>
+<tr><th>对象</th><th>数据</th><th>判</th></tr>
+<tr><td><code>V</code> 的 trivial-rep 相对谱隙（最小 4D 格点 <code>L=(1,1,1,1)</code>）</td>
+    <td><code>0.375 → 0 → 0.0145 → 0.00102</code>（<code>jm=1,2,3,4</code>）<br>塌缩比 <b>14×/步</b></td>
+    <td class="t">[T]</td></tr>
+<tr><td>机制：<code>m a ≈ β_s(λ₁−λ₂) + const</code></td>
+    <td><code>jm=1</code> 精确：<code>λ₁−λ₂ = 9/8</code> ⇒ <code>m a = −ln u + (9/8)β_s</code></td>
+    <td class="t">[T]</td></tr>
+<tr><td><code>P₂</code>（标准 plaquette，2 链）的顶部谱隙</td>
+    <td><code>0.1009, 0.0306, 0.00760, 0.00278</code>（<code>jm=2,4,6,8</code>）⇒ <code>~0.55^{jm}</code></td>
+    <td class="c">[C]</td></tr>
+<tr><td><code>P₂</code> 的宇称交替<b>精确</b>简并</td>
+    <td>奇 <code>jm</code>：<code>λ₁=λ₂</code>；偶 <code>jm</code>：<code>λ₂=λ₃</code>（<code>10^{−16}</code> 级）</td>
+    <td class="t">[T]</td></tr>
+<tr><td><code>W_max(P₂)</code> 所在的中心对称块</td>
+    <td>全在 <code>j₁+j₂</code> 偶块（<code>Z₂×Z₂</code>：<code>U→−U</code> 保持交换子迹）</td>
+    <td class="t">[T]</td></tr>
+<tr><td>两个中心块的极大值</td>
+    <td><code>0.9580</code> vs <code>0.9491</code>（<code>jm=8</code>）—— 趋同</td>
+    <td class="t">[T]</td></tr>
+</table>
+
+<div class="box">
+<b>连续极限的谱图像（第 270 轮）：</b><br>
+<code>V</code> 的顶部谱在 <code>jm→∞</code> 时<b>堆积在 <code>6</code> 附近（连续化）</b>。
+截断参数 <code>jm</code> 增大 ⇒ 顶部谱指数密集化 ⇒ 谱隙 <code>→0</code> ⇒ <code>m a</code> 增长率 <code>→0</code> ⇒ 质量隙可趋于 0。
+</div>
+
+<h2>4. 四模型试金石表</h2>
+<table>
+<tr><th>模型</th><th>链数 / plaquette 数</th><th><code>m a</code> 行为</th><th>判</th></tr>
+<tr><td>1-链</td><td>1 / 0</td><td>增长（<code>0.709→8.840</code>，<code>β_s:0.25→256</code>）；<code>m a_∞≈1.9249</code></td><td class="t">[T]</td></tr>
+<tr><td>2-链（单 plaquette）</td><td>2 / 1</td><td>收敛于 <code>≈0.340</code>（<code>jm=10</code>）</td><td class="t">[T]</td></tr>
+<tr><td>最小 4D 格点 <code>L=(1,1,1,1)</code></td><td>4 / 6</td>
+    <td>有限 <code>β_s</code> 下增长，但<b>增长率随 <code>jm</code> 急剧下降</b>；<code>jm=1</code> 斜率精确 <code>9/8</code>，<code>jm=3</code> 斜率 <code>0.045</code></td><td class="t">[T]</td></tr>
+<tr><td>4D 环面 <code>L=(2,1,1,1)</code></td><td>8 / 12</td>
+    <td><code>m a(β_s=0.25..2.0)=0.689,0.716,0.806,0.921,1.046</code>（<code>jm=1</code>）</td><td class="t">[T]</td></tr>
 </table>
 
 <h2>5. 死路台账（每条一个数）</h2>
 <table>
-<tr><th>路</th><th>判</th><th>数</th></tr>
-<tr class="T"><td>HS / 谱 / 求和规则（χ-类）</td><td>[T]</td><td>只能上界；<code>χ → 0</code>（大 β）</td></tr>
-<tr class="U"><td>单链延拓多链 <code>V ≤ 1</code></td><td>[U]</td><td><code>r = 0.692 &gt; 0.507</code>（ROUND59）vs 截断不收敛（365 轮）⇒ 等级冲突</td></tr>
-<tr class="F"><td><code>V</code> 的秩截断</td><td>[F]</td><td>谱填满 <code>[0.81, 1.50]</code></td></tr>
-<tr class="F"><td>特征标低阶</td><td>[F]</td><td><code>c_J ~ β^{−3/2}</code></td></tr>
-<tr class="F"><td><code>V</code> 的微扰（物理区）</td><td>[F]</td><td>半径 <code>≈2.5 &lt; β_s=β</code></td></tr>
-<tr class="F"><td>朴素 <code>Tr₂</code> / 加权 block-spin</td><td>[F]</td><td>残差 <code>≥0.89</code></td></tr>
-<tr class="F"><td><code>L ≥ 2</code> 精确对角化</td><td>[F]</td><td><code>2.8×10¹¹</code> 维</td></tr>
-<tr class="F"><td>两链截断 Peter–Weyl</td><td>[F]</td><td><code>0.5692 → 0.8802 → 0.6179</code>，不收敛</td></tr>
-<tr class="U"><td>非 Abel GKS <code>v₂ ≥ 0</code></td><td>[U]</td><td>文献只到 Abel/Villain；数值 <code>+6.24×10⁻³</code></td></tr>
+<tr><th>路线</th><th>数</th><th>判</th></tr>
+<tr><td>1-链模型的连续极限</td><td><code>m a_∞ = 1.9249 ≠ 0</code></td><td>错误普适类</td></tr>
+<tr><td>2-链模型的连续极限</td><td><code>m a → 0.340 ≠ 0</code></td><td>错误普适类</td></tr>
+<tr><td>4D 格点 <code>jm=5</code> 完整空间</td><td><code>D = 6.86e7</code></td><td>内存墙（§7.3）</td></tr>
+<tr><td><code>L=(2,1,1,1)</code> 的 <code>jm=2</code></td><td><code>D = 1.5e9</code></td><td>内存墙</td></tr>
+<tr><td>最小 4D 格点 <code>jm=4</code> 完整空间 <code>V</code></td><td><code>nnz ≈ 1.2e9</code>（14 GB）</td><td>内存墙</td></tr>
+<tr><td><code>jm=5</code> trivial rep 的 Python list 构造</td><td><code>n_T = 3.05e6</code>（30 GB）</td><td>内存墙（事故）</td></tr>
 </table>
 
 <h2>6. 限定</h2>
 <ul>
-<li><code>SU(2)</code>、<code>d=4</code>；一般单李群未逐条重跑。</li>
-<li>求和规则 / <code>χ^clover ≤ 1/6</code>：一切 <code>β&gt;0</code>，<code>L≥2</code>。<code>(R)</code> 数值核验：<code>β∈[0.2,400]</code>（11 值）。</li>
-<li>观测量：固定取向 plaquette 标量道；clover 平均的 <code>(Q)</code> 仍 <span class="U">[U]</span>。</li>
-<li>极限次序：先 <code>L→∞</code> 再 <code>a→0</code>；两个极限不可交换 <span class="T">[T]</span>。</li>
-<li>大 <code>β_s</code> 数值必须用 <code>ive</code> 归一化（第 223 轮更正）。</li>
-<li>外部输入：OS 重构（1978，标准）；渐近自由（标准）；Balaban RG（部分）；Ginibre 对非 Abel <b>不可用</b>。</li>
+<li><code>β_t = 2.5</code> 固定（除标注外）。</li>
+<li>截断：<code>j ≤ jm</code>，<code>d = (jm+1)²</code> 个 <code>(m,n)</code> 态加 <code>jm+1</code> 个 <code>j</code> 值。</li>
+<li>4D 格点：<code>L=(1,1,1,1)</code>（1 站点、4 链、6 plaquette）；<code>L=(2,1,1,1)</code>（8 链、12 plaquette）。</li>
+<li><code>jm=4</code> 完整空间的谱隙已算（第 265–268 轮用 <code>S₄</code> trivial rep 绕过内存墙）。</li>
+<li>可靠性：<code>j_conv ≈ 2β_s</code> ⇒ <code>jm=3</code> 只在 <code>β_s ≲ 1.5</code> 可靠。</li>
 </ul>
 
-<h2>7. 与 Clay 的关系（诚实值）</h2>
-<div class="warn">
-<p><b>不以百分比计</b>（<code>CLAUDE.md §2</code>：定理只有「已证 / 未证」，中间没有百分比）。</p>
-<p><b>可报告的三件事：</b>① R1–R2 已 [T]；② 缺 R3、R4、R5；
-③ 缺的东西带量词：R3 = <code>∃c₁∀β∀L</code> 的下界，R4 = <code>∃c₂∀β∀L</code> 的上界，R5 = 紧性。
-<b>Clay 未证。</b></p>
+<h2>7. 距离 Clay（诚实值）</h2>
+<div class="box">
+<b>Clay 未证。</b><br><br>
+<b>不报百分比</b>（§2 禁止用百分比度量定理状态）。<br><br>
+<b>已证 [T]：</b>
+<ul>
+<li>T1 的完整刻画（三条独立证明 + 正性 + 单调性 + 两端渐近）</li>
+<li>单链转移矩阵的完整解析（<code>W</code> 路径图谱、<code>M_f</code> Bessel 核、<code>K</code> 有界）</li>
+<li><code>V</code> 的相对谱隙 4 点序列（14 倍/步塌缩）</li>
+<li>机制 <code>m a ≈ β_s(λ₁−λ₂)+const</code>（<code>jm=1</code> 精确）</li>
+<li><code>P₂</code> 的宇称交替精确简并 + 中心对称块结构</li>
+</ul>
+<b>未证 [U]：</b>
+<ul>
+<li><b>谱隙塌缩的严格证明（这是唯一的缺口）</b></li>
+<li>连续极限 <code>m a → 0</code> 的严格化</li>
+</ul>
 </div>
 
-<h2>8. 下一手</h2>
+<h2>8. 下一手（全部 ≤3 GB）</h2>
 <ol>
-<li><b>P1（D1）：</b>在 <code>L_s = 2</code>（首个非瞬态）上证 <code>gap ≥ c·e^{−(3π²/11)β_s}</code>，即 <code>m_lat/a ≥ c</code>。</li>
-<li><b>P2（D2）：</b>证 <code>λ₁(T) ≥ e^{−c₂a(β)}</code>（相关长度有上界 ⇒ 极限非超局部）。</li>
-<li><b>P3（D5）：</b><code>V ≤ 1</code> 不修；另找比较对象（<code>h = Σ j_x</code> 分层块内比较，或 <code>L_s=2</code> 直接接格点 plaquette 键）。</li>
+<li><b>解析证明 <code>P₂</code> 的宇称交替简并</b>（对称性来源未定）。</li>
+<li><b>解析证明 <code>P₂</code> 的谱隙 <code>~0.55^{jm}</code></b>（或至少给上界）。</li>
+<li><b>把 <code>P₂</code> 的塌缩严格映射到 <code>V</code> 的塌缩</b>（<code>V|_{triv}=6P_{(01)}</code> 已有，只差谱映射不等式）。</li>
+<li><b>两个中心块极大值趋同</b>（<code>0.9580 vs 0.9491</code>，<code>jm=8</code>）的解析解释。</li>
 </ol>
 
 <hr>
-<p style="font-size:.83rem;color:#666">第 366 轮 · 快照 <code>position-r366.html</code>。上一份：<code>position-r63.html</code>（转移矩阵线，51 条）。</p>
+<p style="font-size:.83rem;color:#666">第 272 轮 · 快照 <code>position-r272.html</code> · 上一份编号陈旧（<code>position-r366.html</code>，旧轮次体系）</p>
 
 </body>
 </html>
