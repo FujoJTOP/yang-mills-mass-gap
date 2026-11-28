@@ -255,6 +255,20 @@ $$\boxed{\ \Phi\Big(\frac\pi4\Big)=\frac{8}{\pi}=2.5464790895\gt1\ }$$
 
 ---
 
+## §6.12 **谱不塌缩的 UV 输入（R50）**
+
+$$\boxed{\ T_a=e^{-aH_a},\quad H_a\ge0,\quad \|T_a\|=1\quad(\textbf{谱在 }[0,1])\qquad\textbf{`[T]$`（由 OS2）}}$$
+
+$$\boxed{\ \textbf{谱不塌缩}\iff a\Delta_a\to0\ (\textbf{UV})\ \textbf{且}\ \Delta_a\to m\gt0\ (\textbf{IR}) }$$
+
+**UV 侧给出（全 `[T]$`）：`H_a\ge0$`、`\|T_a\|=1$`、`T_a$` 矩阵元收敛（定理 A）、极限中的 `O(4)$`-协变性（R45）。**
+
+**UV 侧**不能**给出：`\Delta_a\to m\gt0$`——`\Delta_a$` 是动力学量，属于 `(C2)$`（分叉 2/4）。**
+
+**剩一条**纯 UV**陈述未证：`\sup_{a\le a_0}a\Delta_a\lt\infty$`（格点隙在格点单位下不发散）。**
+
+---
+
 ## §7 **剩余 `[U]$（两条）**
 
 $$\boxed{\ \text{(H-rot) 的非微扰部分}:\quad c_{\rm art}(a)=O\big(a^{-2+\varepsilon}\big)\ \textbf{（无幂律型非微扰增强）}}$$
