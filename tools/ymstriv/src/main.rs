@@ -87,6 +87,33 @@ fn main(){
     let mut kg=vec![0.0f64;nO];
     for s in 0..n { let o=orbit_of[s] as usize;
         if kg[o]==0.0 { kg[o]=tj[jv[i0v[s] as usize] as usize]*tj[jv[i1v[s] as usize] as usize]*tj[jv[i2v[s] as usize] as usize]*tj[jv[i3v[s] as usize] as usize]; } }
+    // --- estimate lambda_max of M by power iteration, then use M - lam_max*I to avoid overflow ---
+    let mut lam_max = 0.0f64;
+    {
+        let mut v0=vec![0.0f64;nO];
+        let mut st2:u64=99887766554433u64;
+        for i in 0..nO { st2^=st2<<13; st2^=st2>>7; st2^=st2<<17; v0[i]=((st2>>11) as f64)/((1u64<<53) as f64)-0.5; }
+        let mut nn=(v0.iter().map(|x|x*x).sum::<f64>()).sqrt(); for i in 0..nO { v0[i]/=nn; }
+        for _ in 0..200 {
+            let mut y=vec![0.0f64;nO];
+            for i in 0..nO { let xi=v0[i]; if xi==0.0 {continue;} for k in p[i] as usize..p[i+1] as usize { y[ci[k] as usize]+=cd[k]*xi; } }
+            nn=(y.iter().map(|x|x*x).sum::<f64>()).sqrt();
+            if nn < 1e-300 { break; }
+            for i in 0..nO { v0[i]=y[i]/nn; }
+            lam_max=nn;
+        }
+        // Rayleigh quotient
+        let mut y=vec![0.0f64;nO];
+        for i in 0..nO { let xi=v0[i]; if xi==0.0 {continue;} for k in p[i] as usize..p[i+1] as usize { y[ci[k] as usize]+=cd[k]*xi; } }
+        lam_max=v0.iter().zip(&y).map(|(a,b)|a*b).sum::<f64>();
+    }
+    eprintln!("[lam_max(M)={:.10}]",lam_max);
+    let mvr_s = |x:&Vec<f64>| -> Vec<f64> {
+        let mut y=vec![0.0f64;nO];
+        for i in 0..nO { let xi=x[i]; if xi==0.0 {continue;} for k in p[i] as usize..p[i+1] as usize { y[ci[k] as usize]+=cd[k]*xi; } }
+        for i in 0..nO { y[i]-=lam_max*x[i]; }
+        y
+    };
     // matvec on reduced space
     let mvr = |x:&[f64]| -> Vec<f64> {
         let mut y=vec![0.0f64;nO];
@@ -95,12 +122,12 @@ fn main(){
     };
     let expm_apply = |v:&Vec<f64>, c:f64| -> Vec<f64> {
         let mut w=v.clone(); let mut term=v.clone();
-        for k in 1..=kexp { let tv=mvr(&term); for i in 0..nO { term[i]=c*tv[i]/(k as f64); } for i in 0..nO { w[i]+=term[i]; } }
+        for k in 1..=kexp { let tv=mvr_s(&term); for i in 0..nO { term[i]=c*tv[i]/(k as f64); } for i in 0..nO { w[i]+=term[i]; } }
         w
     };
     let isV = a.len()>6 && a[6]=="v";
     let mk = |v:&Vec<f64>| -> Vec<f64> {
-        if isV { return mvr(v); }
+        if isV { return mvr_s(v); }
         let w=expm_apply(v,0.5*beta_s); let z:Vec<f64>=(0..nO).map(|i|kg[i]*w[i]).collect(); expm_apply(&z,0.5*beta_s) };
     // scale
     let mut e0=vec![0.0f64;nO];
@@ -146,5 +173,7 @@ fn main(){
     println!("beta_s={} beta_t={} nO={} t1={:.12e} t2={:.12e} r={:.12} ma={:.10}",beta_s,beta_t,nO,t1,t2,t2/t1,-(t2/t1).ln());
     eprintln!("[DONE {:.1}s]",t0.elapsed().as_secs_f64());
 }
+
+
 
 

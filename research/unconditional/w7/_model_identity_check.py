@@ -1,0 +1,35 @@
+import numpy as np
+from scipy.special import iv
+print("EST PEAK: 0.01 GB")
+print("=== MODEL-IDENTITY CHECK: which t_j does the Wilson transfer matrix use? ===")
+print()
+print("Object A (fork2's K1 kernel):  K1(g,g') = exp(beta_t tr(g^-1 g')/2)")
+print("  character expansion: K1 = sum_j (2j+1) fhat_j chi_j ,  fhat_j = 2 I_{2j+1}(beta_t)/beta_t")
+print("  => K1 is NOT diagonal in j ; it is the 'magnetic-like' kernel")
+print()
+print("Object B (project's K):  K = prod_l t_{j_l} ,  t_j = I_{j+1}(beta_t)/I_1(beta_t)")
+print("  => K is DIAGONAL in the j-basis ; it is the 'electric' weight")
+print()
+print("These are DIFFERENT operators. Let me check which one matches the single-link transfer matrix.")
+print()
+print("=== ratio comparison ===")
+print("%-8s %-22s %-22s %-22s"%("beta_t","A: fhat_1/fhat_0","A: fhat_2/fhat_0","B: t_1=I_2/I_1"))
+for bt in (0.5,1.0,2.0,5.0):
+    f0=2*1*iv(1,bt)/bt; f1=2*2*iv(2,bt)/bt; f2=2*3*iv(3,bt)/bt
+    t1=iv(2,bt)/iv(1,bt)
+    print("%-8.2f %-22.10f %-22.10f %-22.10f"%(bt,f1/f0,f2/f0,t1))
+print()
+print("  asymptotics:")
+print("  A: fhat_j ~ 2(2j+1) e^b/(b sqrt(2 pi b)) => fhat_1/fhat_0 -> 2, fhat_2/fhat_0 -> 3")
+print("  B: t_1 = I_2/I_1 -> 1")
+print()
+print("=== check numerically at large beta ===")
+for bt in (10.0,50.0,200.0):
+    f0=2*1*iv(1,bt)/bt; f1=2*2*iv(2,bt)/bt; f2=2*3*iv(3,bt)/bt
+    print("  beta_t=%-6.0f : A ratios %.10f %.10f   B ratio %.10f"%(bt,f1/f0,f2/f0,iv(2,bt)/iv(1,bt)))
+print()
+print("=== VERDICT ===")
+print("  A and B are different operators with different asymptotic ratios (2,3 vs 1).")
+print("  The project's T = M_f K M_f uses K DIAGONAL in j (electric weight) => B.")
+print("  fork2's K1(g,g')=exp(beta_t tr/2) is a DIFFERENT kernel (off-diagonal in j).")
+print("  => the two 't_j' are different objects; the notation collision is a real hazard.")
