@@ -1,0 +1,128 @@
+# 分叉3 · **最终状态固化**（第 13 轮末）：GAP-1 的完整链 + 逐条 `[T]/[U]$` + 全部数字的单一复算
+
+> 分叉3（goal `goal-d3cebe0c`）。本文把 R1–R13 的结果**收在一处**，并在**单一脚本里重算全部关键数字**（`research/fork3/_consolidated_verify.py`）。
+> **结论一句话：GAP-1 = 定理 A（`[T]$` 无条件）+ 定理 B（`[T]$` 给定 (H-rot) 的非微扰部分）+ 两条 `[U]$`。**
+
+---
+
+## §0 复算结果（一次跑完，全部一致）
+
+| # | 数字 | 值 | 出处 |
+|---|---|---|---|
+`1$` | `A(a,p)\big/\big(-\tfrac{a^2}{12}\sum p^4\big)$（`a=10^{-2}/10^{-3}$`） | `0.999999730526$` / `1.000000048776$` | R3/R6 |
+`2$` | `A(2a)/A(a)$` | `3.999996759761$` / `3.999999796211$` | R9 |
+`3$` | `H_4$`-不变 rank-2 张量零空间维数 / `\propto\delta$` | `1$` / `True$` | R4（定理 9） |
+`4$` | `\max_p\lvert G_a-G_{\rm cont}\rvert/a^{2}$`（`a=0.125/0.0625/0.03125$`） | `0.142067$`/`0.142660$`/`0.142808$`（严格界 `\pi^2/12=0.8225$`） | R8（定理 14） |
+`5$` | `\int_{\Lambda/2}^{\Lambda}\frac{d^4k}{(2\pi)^4}\frac{1}{k^4}$` | `\frac{\ln2}{8\pi^{2}}=0.008778811597$` | R11（定理 18） |
+`6$` | `a^{2}c_{\rm art}$`（`\kappa=0.0088$`，`k=8/16/32/64$`） | `1.64\times10^{-5}$`/`2.56\times10^{-10}$`/`6.10\times10^{-20}$`/`3.39\times10^{-39}$` | R12（定理 19） |
+`7$` | `\varphi^{4}$` 单圈 artifact `c_4$` | `4.4183\times10^{-5}$`（比树级 `-5.30\times10^{-4}$`） | R13 |
+
+---
+
+## §1 定理 A（**无条件 `[T]$`**）：`(H-conv)$` 的紧性部分
+
+$$\boxed{\ \big\lvert S^{(a)}_m(f)\big\rvert\le2^{m}\prod_i\|f_i\|_{L^{1}}\ \Longrightarrow\ \exists a_{n_k}\downarrow0:\ S^{(a_{n_k})}_m\xrightarrow{\mathcal S'}S_m\ }$$
+
+**证明：`\mu_a$` 概率测度 + `\lvert W_\gamma\rvert\le2$` ⇒ 一致界；Banach–Alaoglu ⇒ 子列弱-* 收敛。∎**
+
+**同时 `[T]$`：OS2 弱-* 封闭（**无需连续性**）、OS3、平移不变、`H_4$` 不变。**
+
+---
+
+## §2 定理 B（`[T]$` **给定** `(H-rot)$ 的非微扰部分）：`(H-rot)\Rightarrow$ GAP-1
+
+### 2.1 运动学（`[T]$`，与动力学完全无关）
+
+$$\widehat p^{2}(p)=\frac{4}{a^{2}}\sum_\mu\sin^{2}\!\Big(\frac{ap_\mu}{2}\Big)=p^{2}-\frac{a^{2}}{12}\sum_\mu p_\mu^{4}+O(a^{4}p^{6})$$
+
+$$\widehat p^{2}\ge\frac{p^{2}}{\pi^{2}}\qquad(|ap_\mu|\le\pi)$$
+
+**⇒ `O(4)$`-破坏部分 `=a^{2}\cdot\big(-\tfrac{1}{12}\sum p_\mu^{4}\big)+O(a^{4})$。**
+
+### 2.2 定理 9（`[T]$）：没有 `\dim4$` 的 `O(4)$`-破坏通道
+
+**`H_4$`-不变、`O(4)$`-破坏、维数 4 的规范不变算符**不存在**（rank-2 不变张量只有 `c\delta$`）。**
+**⇒ 无 `\dim6\to\dim4$` 的 `a^{-2}$` 混合。**
+
+### 2.3 结论
+
+$$(H\text{-rot})\ \Longleftarrow\ a^{2}c_{\rm art}(a)\xrightarrow[a\to0]{}0\ \Longleftarrow\ c_{\rm art}(a)=O\big(a^{-2+\varepsilon}\big)$$
+
+---
+
+## §3 定理 19（`[T]$）：对数型 running 下 `a^2c_{\rm art}\to0$ 对**任何** `\kappa$` 成立
+
+$$c_{\rm art}(a_k)\sim c_{\rm art}(a_0)\,k^{\kappa/(8b_0\ln2)},\qquad a_k^{2}=a_0^{2}4^{-k}$$
+
+$$\boxed{\ a_k^{2}c_{\rm art}(a_k)=a_0^{2}c_{\rm art}(a_0)\,4^{-k}k^{\kappa/(8b_0\ln2)}\xrightarrow[k\to\infty]{}0\quad(\forall\kappa\in\mathbb R)\ }$$
+
+**数值（`\kappa=-0.88$`，比实际大 100 倍）：`k=8/16/32/64$` 给 `1.25\times10^{-8}$`/`1.79\times10^{-14}$`/`3.89\times10^{-25}$`/`1.98\times10^{-45}$`。**
+
+---
+
+## §4 定理 C（`[T]$，自由情形完整）：`(H-rot)$` 有严格速率与常数
+
+$$\boxed{\ \lvert G_a(p)-G_{\rm cont}(p)\rvert\le C a^{2},\quad C\le\frac{\pi^{2}}{12}\approx0.822;\qquad \big\lvert\langle G_a-G_a\circ R,f\rangle\big\rvert\le2Ca^{2}\|\widehat f\|_1}$$
+
+**实测 `C=0.1428$`–`0.1439$`。**
+
+---
+
+## §5 定理 18（`[T]$）：单圈 `\kappa$` 的解析值
+
+$$\kappa=\frac{\ln2}{8\pi^{2}}=0.0087788116\qquad(\textbf{sharp-cutoff 版；对数收敛})$$
+
+---
+
+## §6 定理 17'（`[T]$ 给定 (H-1)，用法修正版）：界
+
+**R10 原界作废（`\sum_k g^2$` 对数发散，R12 撤回）；正确的用法是 `a^{2}c_{\rm art}\to0$`（定理 19），不需要 `\sup\lvert c_{\rm art}\rvert\lt\infty$。**
+
+---
+
+## §7 **剩余 `[U]$（两条）**
+
+$$\boxed{\ \text{(H-rot) 的非微扰部分}:\quad c_{\rm art}(a)=O\big(a^{-2+\varepsilon}\big)\ \textbf{（无幂律型非微扰增强）}}$$
+
+$$\boxed{\ \text{非平凡性}:\quad S\ne S^{\rm free}\ \text{（或等价的可观测量非平凡）}}$$
+
+**其中 (H-rot) 的非微扰部分，在树级（`-1/12$`，`[T]$`）、对数 running（`[T]$`）、单圈有限性（`[T]$`/数值）三层都已确认；只剩「非微扰不出幂律」。**
+
+---
+
+## §8 更正台账（**8 条**）
+
+| 轮 | 更正 |
+|---|---|
+`1$` | 分叉2 的 OS1 `[T]$` → `[U]$`（`H_4$` 有限） |
+`2$` | 反例 `\widehat C(p)=1/(p^{2}+\cdots)$` 反射正性不显然 → 换广义自由场 |
+`5$` | 数值脚本漏 `a^{-2}$` 归一化 |
+`7$` | 澄清 `c_{\rm art}$` 只在 `\beta\to\infty$` 端有定义 |
+`8$` | 分母压 `m^{4}$` 得 `O(a^{-2})$` → 改用 `\widehat p^{2}\ge p^{2}/\pi^{2}$` |
+`10$` | 澄清 R9 的「RG 不变」实为维数论证 |
+`11$` | 澄清 `\kappa=\ln2/(8\pi^{2})$` 是 sharp-cutoff 版 |
+`12$` | **撤回 R10 定理 17 的界**（`\sum_k g^2$` 对数发散）⇒ 换 `a^{2}c_{\rm art}\to0$` |
+
+---
+
+## §9 距离 Clay（用户要求）
+
+$$\boxed{\ \textbf{GAP-1}\ =\ \underbrace{\text{定理 A}}_{[T],\ \text{无条件}}\ +\ \underbrace{\text{定理 B+C+9+18+19}}_{[T],\ \text{给定 (H-rot) 非微扰}}\ +\ \underbrace{[\text{(H-rot) 非微扰}]}_{[U]}\ +\ \underbrace{[\text{非平凡性}]}_{[U]} }$$
+
+**⇒ GAP-1 的未证部分：**
+**1. `c_{\rm art}$` 无幂律型非微扰增强（三层已确认，缺非微扰层）；**
+**2. 非平凡性。**
+
+**⇒ 两者都属 Balaban 型 / 构造性 QFT 的核心难点；本文不声称证了它们。**
+
+---
+
+## §10 下一位接手者的入口
+
+| 想做什么 | 从这里开始 |
+|---|---|
+**验证任何数字** | `research/fork3/_consolidated_verify.py`（一次跑完全部 §0 的表） |
+**攻 (H-rot) 非微扰** | 单步 blocking 的非 Gaussian 部分（(H-1b)，R10 §5） |
+**攻非平凡性** | 需证 `\langle W_\gamma\rangle$` 或连通 4-点函数在极限中非平凡 |
+**引用我的结论** | 定理 A/B/9/14/18/19；`docs/FORK3-R{1,4,8,11,12}.md` |
+**不要重复** | 分叉2 的 OS 封闭性/`\beta`-渐近；分叉1 的 `jm=1,2$` 精确解；主对话的 `jm`-扫描 |
