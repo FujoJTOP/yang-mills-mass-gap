@@ -235,6 +235,26 @@ $$\boxed{\ \Delta c_{\rm dyn}\ =\ -2\lambda^{2}c_4(m,N)\qquad\textbf{对每个 }
 **⇒ 收敛的 `m\ge1$` 上 `c_4\gt0$`、`\Delta c_{\rm dyn}\lt0$`（动力学修正使 `c_{\rm dyn}$` 减小）。**
 
 ---
+## §6.11 **各向异性常数 `A_\infty=\frac18$`（R41–R48）**
+
+$$\boxed{\ A_\infty:=\lim_{a\to0}\max_{\lvert p\rvert=\lvert p'\rvert}\frac{\big\lvert G_a(p)-G_a(p')\big\rvert}{a^{2}}=\frac18\ }$$
+
+**七步链（全 `[T]$`）：**
+
+1. **换元 `x=ap/2$` ⇒ `\frac{\lvert G_a(p)-G_a(p')\rvert}{a^{2}}\to\frac{\lvert S-S'\rvert}{4SS'}$**（`\lvert x\rvert=\lvert x'\rvert=r$`）
+2. **`A_\infty=\max_r\frac{\lvert S_{\max}-S_{\min}\rvert}{4S_{\max}S_{\min}}$**
+3. **`S_{\max}=4\sin^{2}(r/2)$**（Schur-凹，R41）
+4. **`r\le\pi/2$`：`S_{\min}=\sin^{2}r$` ⇒ `f=\frac{1}{16\cos^{2}(r/2)}$`，递增到 `\frac18$`**（R42）
+5. **`r\gt\pi/2$`：`S_{\min}\ge\max\big(1,\frac{4r^{2}}{\pi^{2}}\big)$`**（`\sin^{2}u\ge\frac{4u^{2}}{\pi^{2}}$`，R46）
+6. **⇒ `f\le h(r)$`；`h'\lt0\iff\Phi(u)\gt1$`（`u=r/2$`）**（R47）
+7. **`\Phi(u)=\frac{\pi^{2}\tan u\sin^{2}u}{4u^{3}}$` 递增：`\frac{d}{du}\ln\Phi=\frac{2}{\sin2u}+2\cot u-\frac{3}{u}\ge4-\frac{12}{\pi}=0.1803\gt0$**（R48）
+
+$$\boxed{\ \Phi\Big(\frac\pi4\Big)=\frac{8}{\pi}=2.5464790895\gt1\ }$$
+
+**等号在 `r=\pi/2$`、`x_1=(\pi/2,0,0,0)$`（`S=1$`）与 `x_2=(\pi/4,\pi/4,\pi/4,\pi/4)$`（`S=2$`）：`f=\frac{\lvert2-1\rvert}{4\cdot2\cdot1}=\frac18$`。**
+
+---
+
 ## §7 **剩余 `[U]$（两条）**
 
 $$\boxed{\ \text{(H-rot) 的非微扰部分}:\quad c_{\rm art}(a)=O\big(a^{-2+\varepsilon}\big)\ \textbf{（无幂律型非微扰增强）}}$$
