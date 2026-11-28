@@ -81,6 +81,13 @@ $$\boxed{\ \textbf{GAP-2}\ \Longleftrightarrow\ \exists m_0\gt0:\quad \inf_{k\ge
 **`{\rm Var}(q)$`（plaquette 方差）** | **只给上界** | **启发式 `m\approx2{\rm Var}/(\chi_L-{\rm Var})$` 的数值比 `m$` 大 `1.72$`–`3.99$` 倍（6 测度）；`m\ge2{\rm Var}$` 被 `\delta_{1.5}$` 否证 | R36 |
 **曲率 / LSI（`\Gamma_2`）** | **项目已关闭** | **`\Gamma_2={\rm Ric}_{\mathcal A}+{\rm Hess}_{\mathcal A}S_W\approx-2.0\lt0$`（YM）；自由 Maxwell `\ge0$` 但只认证自由格点隙 | 注册表 A5 / R43 |
 
+**⚠️ 第 45 轮归因更正：上表 8 类里 **6 类与项目已有的「H1 七路」重叠**（`docs/yang-mills-frontier.md` §18：Q1 非阿贝尔红外界 `[NG]`、Q4 Bakry–Émery+`\Gamma_2`、Q6 逻辑地位、Q7 第六物种）。
+
+$$\boxed{\ gap\Rightarrow H1\ (\textbf{项目 Q6 已证})\quad\Longrightarrow\quad \textbf{证不出 }H1\textbf{ 的工具也证不出 }gap\qquad(\textbf{逆否})\ }$$
+
+**⇒ 本表的价值**不在**「路线穷尽」（大部分项目已做过），而在**把它们用 `\rho(T)`/`m` 语言重写 + 给出 `c_{\rm req}`、`A=33`、方案无关形式**。详见 `docs/FORK4-R45-ATTRIBUTION-CORRECTION.md`。
+
+
 $$\boxed{\ \textbf{六类工具全部定量失效。要求的东西被压到一条}:\quad c_d=\frac{1}{8b_0}\ \textbf{的机制}\ }$$
 
 **⇒ 这**不是**「无路可走」：它是把搜索空间从「六类工具」压到「一类机制」，且该机制已被**四条独立路线**（分叉2 第 13/16、分叉3 的 UV、R7、R12）定位为**量纲湮灭/RG**。**
