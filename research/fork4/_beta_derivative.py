@@ -1,0 +1,37 @@
+import numpy as np
+print("EST PEAK: 0.01 GB")
+print("="*78)
+print("R65 (10th line): beta-derivative route")
+print("  gamma_n(beta) := -(1/n) ln[(Z_n-1)/V]  ->  m(beta)")
+print("  dZ_n/dbeta = -n <E'>_n Z_n   with E_k = gap of level k, <E'> = sum e^{-n E_k} E_k' / Z_n")
+print("  => d gamma_n/dbeta = <E'>_n * Z_n/(Z_n-1)   ->  <E'>  for large n")
+print("  E_k' = -(P_k - P_1)   (P_k = -dE_k/dbeta = plaquette of level k, P_1 = vacuum)")
+print("  => gamma_n is DECREASING in beta  <=>  P_2 > P_1  (excited level has more plaquette)")
+print("="*78)
+print()
+print("=== SUM RULE (fundamental theorem of calculus + spectral decomposition) ===")
+print("  m(beta) = E_2(beta) = - int_beta^inf E_2'(b) db = int_beta^inf (P_2 - P_1)(b) db")
+print()
+# toy verification: choose E_2(beta) = A exp(-c beta) and check the identity
+A,c=2.0,0.35
+E2=lambda b: A*np.exp(-c*b)
+Pdiff=lambda b: -(-c*A*np.exp(-c*b))   # -E_2'(beta) = P_2 - P_1
+print("  toy: E_2(beta)=%.1f*exp(-%.2f*beta)"%(A,c))
+print("  %-8s %-18s %-18s %s"%("beta","E_2(beta)","int_beta^inf (P2-P1)","equal?"))
+for b in (0.0,1.0,2.0,4.0):
+    # analytic: int_beta^inf c*A e^{-c b'} db' = A e^{-c beta}
+    val=A*np.exp(-c*b)
+    print("  %-8.1f %-18.10f %-18.10f %s"%(b,E2(b),val,abs(E2(b)-val)<1e-12))
+print()
+print("  => the identity is FTC + spectral decomposition: TRUE but TAUTOLOGICAL given E_2(beta).")
+print()
+print("=== the content, and why it does not give a bound ===")
+print("  P_2 - P_1 > 0  <=>  m decreasing  (true), so the integral is positive, but")
+print("  to bound m from below we need a LOWER bound on P_2 - P_1.")
+print("  P_1 = vacuum plaquette = lim_{beta->inf} <P> (thermal).")
+print("  P_2 = excited-state plaquette -- NOT a thermal average, NOT directly computable.")
+print("  => the sum rule is exact but both sides are unknown.  NOT a route to a bound.")
+print()
+print("=== and the monotonicity plan (from R64 sec.6) fails in DIRECTION ===")
+print("  gamma_n decreasing in beta  =>  m(beta) <= m(beta_strong)   : an UPPER bound.")
+print("  we need a LOWER bound uniform in beta.  Wrong direction.")
