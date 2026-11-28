@@ -60,9 +60,9 @@ $$\boxed{\ \textbf{Gaussian（}\lambda=0\textbf{）}: \|G''-m^2\|_{\max}=5.5\tim
 
 **R47 §3 写「`m_0^4=m_k^2\prod(1-r_j)$` 是 `(I3f)$` 的正确代数形状」。**本轮代数复核**：**
 
-**由 `m_0^2=m_k^2\prod/b^{2k}$` 与 `b^k=1/m_0$`（`k$` 的定义）：**
+**⚠️ 第 49 轮更正：正确式是 `m_0^2=m_k^2/(b^{2k}\prod)`（`\prod` 在**分母**）。由它与 `b^k=1/m_0`：**
 
-$$m_0^2=m_k^2\prod\cdot m_0^2\quad\Longrightarrow\quad 1=m_k^2\prod\quad\Longrightarrow\quad m_k^2=\frac{1}{\prod(1-r_j)}$$
+$$m_0^2=\frac{m_k^2\,m_0^2}{\prod}\quad\Longrightarrow\quad 1=\frac{m_k^2}{\prod}\quad\Longrightarrow\quad m_k^2=\prod(1-r_j)$$
 
 $$\boxed{\ \textbf{⇒ 该式**确定的是 }m_k\ (\textbf{在 }b^k a\textbf{ 尺度上的质量}),\ \textbf{不是 }m_0;\quad m_0\ \textbf{恒等地消掉}\ }$$
 
