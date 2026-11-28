@@ -98,12 +98,15 @@ fn main(){
         for k in 1..=kexp { let tv=mvr(&term); for i in 0..nO { term[i]=c*tv[i]/(k as f64); } for i in 0..nO { w[i]+=term[i]; } }
         w
     };
-    let mk = |v:&Vec<f64>| -> Vec<f64> { let w=expm_apply(v,0.5*beta_s); let z:Vec<f64>=(0..nO).map(|i|kg[i]*w[i]).collect(); expm_apply(&z,0.5*beta_s) };
+    let isV = a.len()>6 && a[6]=="v";
+    let mk = |v:&Vec<f64>| -> Vec<f64> {
+        if isV { return mvr(v); }
+        let w=expm_apply(v,0.5*beta_s); let z:Vec<f64>=(0..nO).map(|i|kg[i]*w[i]).collect(); expm_apply(&z,0.5*beta_s) };
     // scale
     let mut e0=vec![0.0f64;nO];
     { let mut best=0usize;
       for s in 0..n { if i0v[s]==0 && i1v[s]==0 && i2v[s]==0 && i3v[s]==0 { best=orbit_of[s] as usize; break; } }
-      e0[best]=1.0; }    let w0=mk(&e0); let mut sc=0.0; for i in 0..nO { sc+=w0[i]*kg[i]*w0[i]; }
+      e0[best]=1.0; }    let w0=mk(&e0); let mut sc=0.0; for i in 0..nO { sc+=w0[i]*kg[i]*w0[i]; } if isV { sc=1.0; }
     eprintln!("[reduced nO={} scale={:.6e} {:.1}s]",nO,sc,t0.elapsed().as_secs_f64());
     // Lanczos
     let mut st:u64=88172645463325252;
@@ -137,9 +140,11 @@ fn main(){
         }}
     }
     let mut ev:Vec<f64>=(0..m).map(|i|h[i][i]).collect(); ev.sort_by(|x,y|y.partial_cmp(x).unwrap());
-    eprintln!("[lanczos ev: {:?}]",&ev[..m.min(6)]);
+    eprintln!("[lanczos ev: {:?}]",&ev[..m.min(8)]);
+    { let mut dg=Vec::new(); for i in 1..m.min(8) { dg.push(ev[i]-ev[i-1]); } eprintln!("[gaps: {:?}]",dg); }
     let t1=ev[0]; let t2=if m>1 {ev[1]} else {0.0};
     println!("beta_s={} beta_t={} nO={} t1={:.12e} t2={:.12e} r={:.12} ma={:.10}",beta_s,beta_t,nO,t1,t2,t2/t1,-(t2/t1).ln());
     eprintln!("[DONE {:.1}s]",t0.elapsed().as_secs_f64());
 }
+
 
