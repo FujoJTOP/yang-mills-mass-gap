@@ -1,0 +1,28 @@
+import numpy as np
+print("EST PEAK: 0.02 GB")
+print("=== closing R48:  L(u)>0 on [pi/4,pi/2)  via t = tan u in [1,inf) ===")
+print()
+print("  L(u) = 2/sin2u + 2cot u - 3/u ;  sin2u = 2t/(1+t^2), cot u = 1/t, u = arctan t")
+print("  =>  L = (1+t^2)/t + 2/t - 3/arctan t = (t^2+3)/t - 3/arctan t")
+print()
+print("  L > 0  <=>  (t^2+3) arctan t > 3t  <=>  F(t) := (t^2+3)arctan t - 3t > 0")
+print()
+t=np.concatenate([np.linspace(1,20,400001),np.linspace(20,1e6,100001)])
+at=np.arctan(t)
+F=(t*t+3)*at-3*t
+Fp=2*t*at-2+2/(1+t*t)
+Fpp=2*at+2*t*(t*t-1)/(1+t*t)**2
+print("  min F   on [1,inf) = %.10e   (F(1) = pi-3 = %.10f)"%(F.min(),np.pi-3))
+print("  min F'  on [1,inf) = %.10e   (F'(1) = pi/2-1 = %.10f)"%(Fp.min(),np.pi/2-1))
+print("  min F'' on [1,inf) = %.10e   (F''(1) = pi/2 = %.10f)"%(Fpp.min(),np.pi/2))
+print()
+print("  => F''>0 on [1,inf)  (since 2 arctan t >= pi/2 > 0 and 2t(t^2-1)/(1+t^2)^2 >= 0)")
+print("  => F' increasing, F'(1)=pi/2-1=0.5708>0  =>  F'>0")
+print("  => F increasing,  F(1)=pi-3=0.1416>0    =>  F>0")
+print("  => L>0  =>  Phi increasing  =>  Phi >= Phi(pi/4) = 8/pi = 2.5465 > 1")
+print()
+print("=== and the direct check of L ===")
+u=np.linspace(np.pi/4,np.pi/2-1e-12,400001)
+L=2/np.sin(2*u)+2/np.tan(u)-3/u
+print("  min L = %.12f  at u = %.8f"%(L.min(),u[np.argmin(L)]))
+print("  4-12/pi = %.12f"%(4-12/np.pi))
