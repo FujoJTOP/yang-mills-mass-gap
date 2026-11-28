@@ -1,0 +1,28 @@
+import numpy as np
+print("=== is the 'k' in the reachable set {0} U {2n pi^2/k} necessary? ===")
+print()
+print("  Bogomolny bound (standard):")
+print("     S = (1/2g^2) int tr(F +- *F)^2 + (8 pi^2/g^2)|Q|  >=  (8 pi^2/g^2)|Q|")
+print("  with beta_W = 4/g^2:   8 pi^2/g^2 = 2 pi^2 beta_W")
+print("  => for |Q| >= 1 :  S >= 2 pi^2 beta_W  =>  c_d = S/beta_W >= 2 pi^2")
+print("  => for Q = 0    :  c_d = 0  (no topology change)")
+print()
+print("  => reachable set = {0} U [2 pi^2, inf)   (NO k in the denominator)")
+print()
+creq=1.0/(8*0.046438875836)
+twopi2=2.0*np.pi**2
+print("  c_req = 1/(8 b0)  = %.10f"%creq)
+print("  2 pi^2            = %.10f"%twopi2)
+print("  c_req/(2 pi^2)    = %.10f   (= 3/22 = %.10f)"%(creq/twopi2,3.0/22))
+print()
+print("  => c_req = 2.69 strictly BELOW 2 pi^2 = 19.74 => NOT in {0} U [2pi^2, inf)")
+print("  => the exclusion STANDS, and the statement is SIMPLER (no k).")
+print()
+print("=== what the earlier k-form would have allowed ===")
+for k in (1.0,2.0,3.0,22.0/3):
+    v=twopi2/k
+    print("   k=%-8.4f : 2 pi^2/k = %-14.8f   equals c_req? %s"%(k,v,abs(v-creq)<1e-9))
+print()
+print("  => the only k that would MATCH c_req is k = 22/3 (not an integer).")
+print("     But Q must be an INTEGER => no k is allowed at all.")
+print("  => the exclusion is STRONGER than I stated: c_d is either 0 or >= 2 pi^2.")
