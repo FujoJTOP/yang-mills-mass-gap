@@ -1,0 +1,137 @@
+# 模型类终结定理（可引用版）
+
+> goal `goal-7ad12799` / 分叉 2，第 40 轮。
+> 本文把第 24–39 轮的结果合成**一条定理 + 一张可达集表**，供论文线与各分叉引用。
+> **范围**：`M_fKM_f$` 框架、**有限体积**（有限 `L$` 和/或 `jm$`-截断）。**不涉及** Clay 本身。
+
+---
+
+## §0 记号与假设
+
+**转移矩阵**
+
+$$T(\beta)\ =\ M_f(\beta)\,K(\beta)\,M_f(\beta),\qquad M_f=e^{\beta_sV/2},\qquad V=\sum_{p}P_p,\qquad P_p=\tfrac12{\rm tr}(UUU^{-1}U^{-1})$$
+
+**假设：**
+
+**(H1)** **`V$` 与 `\beta$` 无关**（或 `V(\beta)=V_0+O(1/\beta)$`），**自伴有界**，谱 `v_1\ge v_2\ge\cdots$`。**
+
+**(H2)** **`K(\beta)$` 在 `V$` 的本征基下对角，`k_i(\beta)=1-\frac{s_i}{2\beta}+O(\beta^{-2})$`，`0\lt s_i\lt S\lt\infty$`。**
+
+**（Wilson 的 `t_j=I_{j+1}/I_1$` 满足 (H2)：`s_{j}=j^2+2j$`。）**
+
+**记 `m_{\rm lattice}(\beta):=-\ln(\lambda_2(T)/\lambda_1(T))$`，`a(\beta)\sim c_1\Lambda^{-1}e^{-\beta/(8b_0)}\beta^{b_1/(2b_0^2)}$`。**
+
+---
+
+## §1 定理 1（二分，`[T]$`）
+
+$$\boxed{\ \begin{aligned}
+\textbf{(A)}\ v_1\gt v_2\ \textbf{且简单}:\quad & m_{\rm lattice}(\beta)\ =\ \beta\,(v_1-v_2)\ +\ O(1)\ \longrightarrow\ \infty\\[4pt]
+\textbf{(B)}\ v_1\ \textbf{重数}\ d\ge2:\quad & m_{\rm lattice}(\beta)\ =\ \frac{\sigma_{(2)}-\sigma_{(1)}}{2\beta}\ +\ O(\beta^{-2})\ \longrightarrow\ 0
+\end{aligned}\ }$$
+
+**其中 `\sigma_{(1)}\le\sigma_{(2)}$` 是 `P\,{\rm diag}(s)\,P|_P$` 的最小两个本征值（`P$` = `V$` 的顶本征投影）。**
+
+**证明**：**(A)** `\lambda_j(T)=e^{\beta v_j}(c_j+O(1))$`；**(B)** `\lambda_j(T)=e^{\beta v_{\max}}(\mu_j+O(1))$`，`\mu={\rm eig}(PKP|_P)$`，再代入 (H2)。 $\blacksquare$**
+
+**（(B) 的系数在第 14 轮数值验证：预测 `5.08804409$` vs 实测 `5.0876544688$`。）**
+
+---
+
+## §2 定理 2（MK 不变性，`[T]$`）
+
+**Migdal–Kadanoff blocking 把 `(V,K(\beta))\mapsto(V,K(\beta'))$`——**`V$` 的算符结构不变**（有效作用量仍是同一个 plaquette 和，只是耦合 `\beta\to\beta'$`）。**
+
+$$\boxed{\ \Delta_{\rm MK}(\beta)\ \equiv\ \Delta_0\qquad\Longrightarrow\qquad \text{MK}\ \textbf{永不离开 (A) 支}\ }$$
+
+**证明**：MK 递推 `\hat f_j(\beta')=[\hat f_j(\beta)]^{2^{d-1}}$` 只改**权重**（单 plaquette 的特征标系数），不改算符 `V$`。 $\blacksquare$**
+
+---
+
+## §3 定理 3（隧穿的作用量界，`[T]$）
+
+**设某机制给出 `\Delta\sim e^{-c_d\beta}$`。**
+
+### 3.1 连续统拓扑对象
+
+**`S=\frac{8\pi^2}{k g^2}$`，`\beta=4/g^2$` ⇒ `S=\frac{2\pi^2}{k}\beta$`。**
+
+$$\boxed{\ \frac{c_d}{c_{\rm req}}=\frac{2\pi^2/k}{1/(8b_0)}=\frac{16\pi^2b_0}{k}=\frac{11N}{3k},\qquad c_{\rm req}=\frac{1}{8b_0}=\frac{6\pi^2}{11N}\ }$$
+
+| 对象 | `k$` | `c_d=\frac{2\pi^2}{k}$` | **`c_d/c_{\rm req}=11N/(3k)$**` |
+|---|---|---|---|
+**瞬子** | `1$` | `19.7392$` | `22/3=7.3333$` |
+**sphaleron** | `3$` | `6.5797$` | `22/9=2.4444$` |
+**`I\bar I$` streamline** | `[1/2,1]$` | `[19.74,39.48]$` | `[7.33,14.67]$` |
+**所需** | `22/3$` | `2.6917$` | `1$` |
+
+**⇒ 所需 `k=22/3$` **非整数**；且所需作用量 `S_{\rm req}=\frac{10.7668}{g^2}$` **低于 Bogomolny 下界 `\frac{8\pi^2}{g^2}=\frac{78.9568}{g^2}$**（`S_{\rm req}/S_{\min}=3/22$）。**
+
+### 3.2 格点错位
+
+**最小 `Q=1$` 的均匀 twist（`U(1)$` 嵌 `SU(2)$`，`\theta_p=2\pi/N_p$`）：**
+
+$$c_d=N_p\Big(1-\cos\frac{\pi}{N_p}\Big)\ \longrightarrow\ \frac{\pi^2}{12L^4}\ \longrightarrow\ 0$$
+
+**⇒ 错位给 `c_d\to0$`。**
+
+---
+
+## §4 ★ 推论（模型类终结，`[T]$`）
+
+**把 §1–§3 合起来：`M_fKM_f$` 框架内四条机制给出的 `c_d$` 是**
+
+$$\boxed{\ \mathcal C\ :=\ \{0\}\ \cup\ \Big\{\frac{2n\pi^2}{k}\ :\ n\in\mathbb Z_{\ge1},\ k\in\tfrac12\mathbb Z_{\gt0}\Big\}\ }$$
+
+**而**
+
+$$\boxed{\ c_{\rm req}=\frac{6\pi^2}{11N}\ \notin\ \mathcal C\qquad(\textbf{匹配需 }k=\tfrac{11N}{3},\ \textbf{SU(2) 时 }22/3\notin\mathbb Z)\ }$$
+
+**⇒ 四条机制全部给出错误的数量级：**
+
+| 机制 | `c_d$` | `m_{\rm lattice}/a$` | 判 |
+|---|---|---|---|
+**对称性保护** | `0$` | `\to\infty$` | **平凡** |
+**格点错位** | `\to0$` | `\to\infty$` | **平凡** |
+**sphaleron** | `6.5797$` | `\to0$` | **无隙** |
+**瞬子 / `I\bar I$`** | `\ge19.74$` | `\to0$` | **无隙** |
+**MK** | **`\Delta$` 不流（保持 (A) 或 (B)）** | `\to\infty$` | **平凡** |
+
+---
+
+## §5 与分叉 4 的窗口**自洽**（`[T]$`）
+
+**分叉 4（`FORK4-R2`）：可用界窗口 `c=\frac{1}{8b_0}$` **精确**；`c\lt\frac{1}{8b_0}$` 时该界与非平凡性上界矛盾。**
+
+**⇒ 本分叉的 `c_d=0$`（或 `\to0$`）落在 `c\lt c_{\rm req}$` ⇒ 按分叉 4 该界**不能成立**（理论平凡）⇒ **与本分叉的 `m/a\to\infty$` 一致** ✓**
+
+**⇒ 两条独立路线结论一致。**
+
+---
+
+## §6 范围与限制（必须与定理同时引用）
+
+1. **有限体积**：定理 1 用到 `V$` 的**离散谱**；无穷体积下 `{\rm range}(V)=O(L^4)\to\infty$`、谱连续 ⇒ **定理 1 不适用**（第 27 轮）。
+2. **`M_fKM_f$` 在无穷体积只是形式分解**（`\|V\|\le6L^4\to\infty$` ⇒ `M_f$` 无界；第 28 轮）。
+3. **Bogomolny 是连续统结果**；格点错位通道已单独处理（§3.2）。
+4. **`(H1)$` 的 `\beta$`-流动**：若 `V(\beta)=V_0+O(1/\beta)$`，定理 1 仍成立（第 25 轮）。
+5. **本文不使用也不证明 Clay**；`(C2)$` 仍 `[U]$`。
+
+---
+
+## §7 可引用的一句话
+
+$$\boxed{\ \textbf{在 } M_fKM_f\ \textbf{模型类内（有限体积、}V\ \textbf{固定或 }O(1/\beta)\textbf{-流动），质量隙的指数率只能取 }\{0\}\cup\{2n\pi^2/k\}\textbf{，与 }c_{\rm req}=\frac{6\pi^2}{11N}\textbf{ 不相交}\ }$$
+
+---
+
+## §8 外部输入清单
+
+| 输入 | 类型 | 核过 |
+|---|---|---|
+**Bessel 渐近 `t_j=1-\frac{j^2+2j}{2\beta}+O(\beta^{-2})$**` | **`[T]$`（标准）** | **第 13 轮数值** |
+**Min–max / 扰动论** | **`[T]$`（标准）** | — |
+**Bogomolny 下界 `S\ge\frac{8\pi^2}{g^2}|Q|$**` | **`[T]$`（文献）** | **连续统；格点另处理** |
+**`\pi_3(SU(2))=\mathbb Z$`** | **`[T]$`（标准）** | — |
+**MK 递推 `\hat f_j(\beta')=[\hat f_j(\beta)]^{2^{d-1}}$**` | **`[T]$`（文献）** | **第 16 轮** |
