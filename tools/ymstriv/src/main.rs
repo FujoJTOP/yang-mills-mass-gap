@@ -82,6 +82,17 @@ fn main(){
     // normalize
     let inv:Vec<f64>=osize.iter().map(|&s| 1.0/(s as f64).sqrt()).collect();
     for k in 0..ci.len(){ let i=rowv[k].0 as usize; let j=ci[k] as usize; cd[k]*= 6.0*inv[i]*inv[j]; }
+    if a.len()>6 && a[6]=="dump" {
+        use std::io::Write;
+        let mut f1=std::fs::File::create(format!("{}/M_indptr.i32",dir)).unwrap();
+        for v in &p { f1.write_all(&v.to_le_bytes()).unwrap(); }
+        let mut f2=std::fs::File::create(format!("{}/M_indices.i32",dir)).unwrap();
+        for v in &ci { f2.write_all(&v.to_le_bytes()).unwrap(); }
+        let mut f3=std::fs::File::create(format!("{}/M_data.f64",dir)).unwrap();
+        for v in &cd { f3.write_all(&v.to_le_bytes()).unwrap(); }
+        println!("dumped nO={} nnz={}", nO, ci.len());
+        return;
+    }
     // KG diagonal per orbit
     let tj=tj_of(beta_t,dl as usize-1);
     let mut kg=vec![0.0f64;nO];
@@ -251,6 +262,7 @@ fn main(){
     println!("beta_s={} beta_t={} nO={} t1={:.12e} t2={:.12e} r={:.12} ma={:.10}",beta_s,beta_t,nO,t1,t2,t2/t1,-(t2/t1).ln());
     eprintln!("[DONE {:.1}s]",t0.elapsed().as_secs_f64());
 }
+
 
 
 
