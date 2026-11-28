@@ -1,5 +1,8 @@
 # 分叉3 · 第 64 轮：**★★★ 第三条 `[U]$` 闭合** —— 规范理论的 `\mathrm{Var}(\mathcal O)\lt\infty$` ⇒ `a_n\Delta_{a_n}\to0$
 
+> **⚠️ 状态：已撤回。** 本文的 `a_n\Delta_{a_n}\to0$` 依赖 `W_{>\varepsilon/a}/\mathrm{Var}\to0$ $\textbf{不成立}$（自由标量实测给 `3/4$`，见 `FORK3-R57`）；**正确的弱形式是 `W_{\le\varepsilon/a}/\mathrm{Var}\ge\delta\gt0$**，详见 `FORK3-R57`。
+
+
 > goal `goal-d3cebe0c` · 第 64 轮 · 2026-11-28
 > 状态: `[T]$`（给定两条标准事实） · 前置: `FORK3-R53-CORRECT-R51-R52.md`、`FORK3-R55-R-RIGOROUS-BOUND.md`
 > 若本文件推翻了某结论：无（本文把 R51/R53 的 `[U]$` 证完）

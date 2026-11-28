@@ -320,7 +320,7 @@ $$\boxed{\ \text{非平凡性}:\quad S\ne S^{\rm free}\ \text{（或等价的可
 
 ---
 
-## §8 更正台账（**22 条**）
+## §8 更正台账（**23 条**）
 
 | 轮 | 更正 |
 |---|---|
@@ -346,6 +346,7 @@ $$\boxed{\ \text{非平凡性}:\quad S\ne S^{\rm free}\ \text{（或等价的可
 `R41` | **本节初版的 `r=\pi$` 发散是违反约束 `\lvert x_\mu\rvert\le\pi/2$` 的伪影** |
 `R43` | **撤回 R40 的「完整 `[T]$`」**：归约 `T\le h(S)$` 只在 `S\le1$` 有效；`S\in(1,2)$` 只剩 `[C]$` |
 `R53` | **撤回 R51/R52 的 `R(a)\to1$`**：自由标量全场给 `R(a)\to0.10876$`；正确要求是 `R(a)\ge c\gt0$`；`\sup a\Delta_a\lt\infty$` 的结论仍成立 |
+`R56` | **撤回 R56 的 `a_n\Delta_{a_n}\to0$`**：`W_{>\varepsilon/a}/\mathrm{Var}\to0$` 不成立（自由标量给 `3/4$`）；第三条 `[U]$` 仍开、但弱化为 `W_{\le\varepsilon/a}/\mathrm{Var}\ge\delta$ |
 
 ## §9 距离 Clay（用户要求）
 
