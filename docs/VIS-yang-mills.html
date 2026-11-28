@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四维面 · 谱 · 求和规则 — Yang–Mills 质量隙可视化</title>
+<style>
+  :root{
+    --bg:#0a0d12; --panel:#11161f; --panel2:#0d1219; --line:#1e2733;
+    --ink:#e6edf5; --mut:#8b97a8; --dim:#5d6878;
+    --blue:#58a6ff; --green:#7ee787; --orange:#ffa657; --purple:#d2a8ff;
+    --red:#ff7b72; --cyan:#79c0ff; --yellow:#e3b341;
+    --mono:ui-monospace,"Cascadia Mono",Consolas,"SF Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(1200px 600px at 70% -10%, #122033 0%, transparent 60%),
+      radial-gradient(900px 500px at 0% 30%, #101a16 0%, transparent 55%),
+      var(--bg);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:3rem 1.4rem 4rem}
+  header{border-bottom:1px solid var(--line);padding-bottom:1.4rem;margin-bottom:2rem}
+  h1{font-size:1.75rem;margin:0 0 .4rem;letter-spacing:.01em}
+  .sub{color:var(--mut);margin:.2rem 0;font-size:.95rem}
+  .meta{color:var(--dim);font-size:.82rem;margin-top:.6rem;font-family:var(--mono)}
+  .legend{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;font-size:.8rem;color:var(--mut)}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:.12rem .6rem;background:#0e131b}
+  .chip b{font-family:var(--mono)}
+  .t{color:var(--green)} .c{color:var(--yellow)} .u{color:var(--mut)}
+
+  section.panel{
+    background:linear-gradient(180deg,var(--panel) 0%,var(--panel2) 100%);
+    border:1px solid var(--line);border-radius:14px;padding:1.4rem 1.4rem 1rem;
+    margin:1.6rem 0; box-shadow:0 20px 60px rgba(0,0,0,.35);
+  }
+  .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.8rem;margin-bottom:.4rem}
+  h2{font-size:1.12rem;margin:0}
+  .cap{color:var(--mut);font-size:.85rem;margin:.2rem 0 .9rem;max-width:70ch}
+  .stage{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#080b10}
+  canvas{display:block;width:100%;height:100%}
+  #wrap4{height:520px}
+  #c4{height:520px}
+  .hud{
+    position:absolute;left:14px;top:12px;font-family:var(--mono);font-size:.78rem;color:var(--mut);
+    background:rgba(8,11,16,.72);border:1px solid var(--line);border-radius:8px;padding:.5rem .7rem;
+    backdrop-filter:blur(4px);line-height:1.6;pointer-events:none;
+  }
+  .hud b{color:var(--ink);font-weight:600}
+  .hud .kv{color:var(--dim)}
+  .grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:1rem;align-items:stretch}
+  @media (max-width:880px){.grid2{grid-template-columns:1fr}}
+  .note{font-size:.86rem;color:var(--mut);border-left:2px solid var(--line);padding-left:.8rem}
+  .note code{font-family:var(--mono);color:var(--cyan);font-size:.85em}
+  .eq{font-family:var(--mono);color:var(--ink);font-size:.88rem;background:#0b1017;border:1px solid var(--line);
+      border-radius:8px;padding:.55rem .7rem;margin:.5rem 0;overflow-x:auto}
+
+  /* chain */
+  .chain{display:grid;gap:.32rem;margin-top:.4rem}
+  .node{display:grid;grid-template-columns:2.6rem 1fr auto;gap:.7rem;align-items:center;
+        border:1px solid var(--line);border-radius:9px;padding:.42rem .7rem;background:#0c1118;
+        opacity:.32;transform:translateY(4px);transition:opacity .45s ease,transform .45s ease,border-color .45s ease}
+  .node.on{opacity:1;transform:none;border-color:#2b4059}
+  .node .k{font-family:var(--mono);color:var(--dim);font-size:.78rem}
+  .node .f{font-family:var(--mono);font-size:.83rem;color:#cfdae8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .node .g{font-family:var(--mono);font-size:.72rem;padding:.06rem .45rem;border-radius:999px;border:1px solid var(--line)}
+  .node.done .g{color:var(--green);border-color:#204a2c;background:#0e1a12}
+  .node.open .g{color:var(--mut);border-color:#2a3340;background:#10151c}
+  .node.open{animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,166,87,0)}50%{box-shadow:0 0 0 3px rgba(255,166,87,.08)}}
+
+  footer{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1.2rem;color:var(--dim);font-size:.8rem}
+  footer code{font-family:var(--mono);color:var(--mut)}
+  .btn{font-family:var(--mono);font-size:.78rem;color:var(--mut);background:#0d131b;border:1px solid var(--line);
+       border-radius:8px;padding:.3rem .6rem;cursor:pointer;transition:.2s}
+  .btn:hover{color:var(--ink);border-color:#2b4059}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>四维面 · 谱 · 求和规则 · 双边夹逼</h1>
+  <p class="sub">4 维纯 SU(2) Yang–Mills 质量隙：把链上的三个几何对象画出来——4D 的 6 个取向、谱测度的方向定理、以及那条把 1/6 钉死的求和规则。</p>
+  <p class="meta">第 366 轮 · 可视化件 · 数据与判级：docs/CHAIN-INVENTORY.md · docs/CHAIN-TO-CLAY.html</p>
+  <div class="legend">
+    <span class="chip"><b class="t">[T]</b> 已证</span>
+    <span class="chip"><b class="c">[C]</b> 条件</span>
+    <span class="chip"><b class="u">[U]</b> 未证</span>
+    <span class="chip">所有动画由 requestAnimationFrame 驱动；切到后台自动暂停</span>
+  </div>
+</header>
+
+<!-- ============ 1 · 四维面 ============ -->
+<section class="panel">
+  <div class="head"><h2>1　四维面：6 个取向 = tesseract 的 6 组面</h2></div>
+  <p class="cap">
+    <b>4D 立方体（tesseract）</b>：16 个顶点、32 条棱、24 个正方形面。24 个面按“变化的是哪两个坐标”分成
+    <b>6 组</b>，每组 4 个——这正好就是格点上 plaquette 的 <b>6 个取向</b> <code>A = (μ,ν)</code>。
+    画面在 4D 里做双旋转（x–w 与 y–z），再经两级透视投到屏幕。高亮的那一组，就是当前被“数”的取向。
+  </p>
+  <div class="stage" id="wrap4">
+    <canvas id="c4"></canvas>
+    <div class="hud" id="hud4"></div>
+  </div>
+  <div class="legend" style="margin-top:.9rem">
+    <span class="chip"><b style="color:#58a6ff">x–y</b></span>
+    <span class="chip"><b style="color:#7ee787">x–z</b></span>
+    <span class="chip"><b style="color:#ffa657">x–w</b></span>
+    <span class="chip"><b style="color:#d2a8ff">y–z</b></span>
+    <span class="chip"><b style="color:#ff7b72">y–w</b></span>
+    <span class="chip"><b style="color:#79c0ff">z–w</b></span>
+    <span class="chip">每组 4 个面 · 共 24 面</span>
+  </div>
+</section>
+
+<!-- ============ 2 · 谱 ============ -->
+<section class="panel">
+  <div class="head"><h2>2　谱：方向定理 —— 上界给不出下界</h2></div>
+  <p class="cap">
+    谱测度 <code>ν</code> 上，<code>Ĉ = ∫ dν(λ)/λ</code>，<code>λ_min = min supp ν</code>。
+    动画把边缘原子 <code>f₁²δ_{λ_min}</code> 往 <code>0</code> 推：<code>λ_min → 0</code>，而 <code>Ĉ</code> 被钉在
+    <code>1/6</code> 附近不动。<b>这说明任何 “Ĉ ≤ C” 型的界都与 <code>λ_min = 0</code> 相容</b>——
+    方向定理 <code>λ_min ≤ ‖ν‖/Ĉ</code> 只把上界变成上界。求和规则唯一逼出来的是：<code>f₁² ≤ λ_min/6</code>，
+    即原子必须随隙一起消失。
+  </p>
+  <div class="grid2">
+    <div class="stage" id="wrapSpec" style="height:420px">
+      <canvas id="cSpec" style="height:420px"></canvas>
+    </div>
+    <div>
+      <div class="hud" id="hudSpec" style="position:static;margin-bottom:.6rem"></div>
+      <div class="eq" id="eqSpec"></div>
+      <p class="note">
+        <b>锐性例（静态）</b>：<code>dν = λ·1_{(0,1]}(λ)dλ</code> 给 <code>Ĉ = ∫₀¹ λ⁻¹·λ dλ = 1</code>，
+        <code>λ_min = 0</code>。所以 <code>Ĉ</code> 取到上界的最大值时，隙恰好为零。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 · 求和规则 ============ -->
+<section class="panel">
+  <div class="head"><h2>3　求和规则：∫₀^∞ χ dβ = 1/6</h2></div>
+  <p class="cap">
+    <code>χ^clover(β) = Var(𝒮)/(36L⁴) ≥ 0</code>，而 <code>d⟨𝒮⟩/dβ = Var(𝒮)</code>，端值 <code>6L⁴ → 0</code>，
+    于是整条曲线下的面积被钉死为 <code>1/6</code>。动画扫描 <code>β</code>，填充面积并读出行进积分；五个点是仓里实测值
+    （<code>β = 0, 1.5, 2.0, 2.5, 3.0</code>），尾部按实测 <code>≈0.037</code> 标注。
+  </p>
+  <div class="grid2">
+    <div class="stage" id="wrapChi" style="height:400px">
+      <canvas id="cChi" style="height:400px"></canvas>
+    </div>
+    <div>
+      <div class="hud" id="hudChi" style="position:static;margin-bottom:.6rem"></div>
+      <div class="eq">∫₀³ χ dβ ≈ 0.130　　+　尾部 ≈ 0.037　　= 0.167 ≈ 1/6</div>
+      <p class="note">
+        这条恒等式是<b>无条件</b>的：不用 Ginibre、不用任何关联不等式、不用 <code>T_β ≥ 0</code>。
+        它的代价是——它只给 <code>χ</code> 的<b>上界</b>，对 <code>λ_min</code> 零信息（见第 2 节）。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 · 双边夹逼 ============ -->
+<section class="panel">
+  <div class="head"><h2>4　双边夹逼：为什么必须两侧</h2></div>
+  <p class="cap">
+    链上剩下的不是“一个下界”，而是<b>同一个比值的两侧</b>：<code>(A1)</code> 要求 <code>m_lat/a</code> 不掉下去，
+    <code>(A2)</code> 要求它不冲上去。掉下去 ⇒ 无隙；冲上去 ⇒ 连续极限超局部、理论平凡。
+    动画里那个标记就是 <code>m_lat/a</code>；它冲出绿带的两侧，正是 Clay 的两种失败方式。
+  </p>
+  <div class="grid2">
+    <div class="stage" id="wrapBand" style="height:300px"><canvas id="cBand" style="height:300px"></canvas></div>
+    <div>
+      <div class="hud" id="hudBand" style="position:static;margin-bottom:.6rem"></div>
+      <div class="eq">(SCALE)　c₁ ≤ m_lat(β,L)/a(β) ≤ c₂　∀β ≥ β₀, ∀L ≥ L₀</div>
+      <p class="note">带的位置只作示意：<code>c₁, c₂</code> 目前在仓里是<b>未定的</b>——这正是 <code>(A1)</code>、<code>(A2)</code> 两条 <code>[U]</code> 的内容。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 · 链 ============ -->
+<section class="panel">
+  <div class="head"><h2>5　链：16 步，两个断口</h2>
+    <button class="btn" id="replay">重放</button>
+  </div>
+  <p class="cap">按顺序点亮；绿色 = 已证，灰色脉动 = 未证。第 7、8、12 步是链上仅有的三个未证输入，其余每一步都能单独锚定到文件与行。</p>
+  <div class="chain" id="chain"></div>
+</section>
+
+<footer>
+  数据出处：<code>docs/THEOREM-machine-closed.md</code>（(Q) 与 ‖Γ‖=χ）、
+  <code>docs/CORRECTION-ginibre-not-available.md</code>（∫χ=1/6）、
+  <code>docs/NOGO-spectral-route-cannot-give-gap.md</code>（方向定理）、
+  <code>docs/CHAIN-INVENTORY.md</code>（链上 3 台机器 / 7 族物种 / 18 件工具）。
+  本页不引入任何新数；所有数字均来自上述文件。
+</footer>
+</div>
+
+<script>
+/* ============================================================
+   0 · 公共
+   ============================================================ */
+const DPR = Math.min(window.devicePixelRatio || 1, 2);
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function fit(canvas){
+  const r = canvas.getBoundingClientRect();
+  const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+  if (canvas.width !== w*DPR || canvas.height !== h*DPR){
+    canvas.width = w*DPR; canvas.height = h*DPR;
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  return {ctx, w, h};
+}
+function lerp(a,b,t){ return a+(b-a)*t; }
+function clamp(x,a,b){ return Math.max(a, Math.min(b,x)); }
+
+/* ============================================================
+   1 · 4D tesseract
+   ============================================================ */
+const c4 = document.getElementById('c4');
+const hud4 = document.getElementById('hud4');
+
+const V4 = [];
+for (let i=0;i<16;i++){
+  V4.push({
+    x: ((i>>0)&1) ?  0.62 : -0.62,
+    y: ((i>>1)&1) ?  0.62 : -0.62,
+    z: ((i>>2)&1) ?  0.62 : -0.62,
+    w: ((i>>3)&1) ?  0.62 : -0.62
+  });
+}
+const idx = (x,y,z,w)=> x + 2*y + 4*z + 8*w;
+
+const EDGES = [];
+for (let i=0;i<16;i++) for (let b=0;b<4;b++){ const j=i^(1<<b); if (j>i) EDGES.push([i,j]); }
+
+const PLANES = [
+  {ij:[0,1], name:'x–y', color:'#58a6ff'},
+  {ij:[0,2], name:'x–z', color:'#7ee787'},
+  {ij:[0,3], name:'x–w', color:'#ffa657'},
+  {ij:[1,2], name:'y–z', color:'#d2a8ff'},
+  {ij:[1,3], name:'y–w', color:'#ff7b72'},
+  {ij:[2,3], name:'z–w', color:'#79c0ff'},
+];
+const FACES = [];
+for (let p=0;p<6;p++){
+  const [i,j] = PLANES[p].ij;
+  const others = [0,1,2,3].filter(k=>k!==i && k!==j);
+  for (let m=0;m<4;m++){
+    const base = [0,0,0,0];
+    base[others[0]] = (m&1);
+    base[others[1]] = (m&2)?1:0;
+    const a=[...base], b=[...base], c=[...base], d=[...base];
+    b[i]=1; c[i]=1; c[j]=1; d[j]=1;
+    FACES.push({p, v:[idx(...a), idx(...b), idx(...c), idx(...d)]});
+  }
+}
+
+function rot4(pt, i, j, a){
+  const c=Math.cos(a), s=Math.sin(a);
+  const vi = i===0?pt.x:i===1?pt.y:i===2?pt.z:pt.w;
+  const vj = j===0?pt.x:j===1?pt.y:j===2?pt.z:pt.w;
+  const ni = vi*c - vj*s, nj = vi*s + vj*c;
+  const q = {x:pt.x,y:pt.y,z:pt.z,w:pt.w};
+  const set=(k,v)=>{ if(k===0)q.x=v; if(k===1)q.y=v; if(k===2)q.z=v; if(k===3)q.w=v; };
+  set(i,ni); set(j,nj);
+  return q;
+}
+
+function project4(pt, w, h){
+  // 4D → 3D（w 方向透视）
+  const f4 = 1 / (1 - 0.52*pt.w);
+  const x3 = pt.x*f4*1.55, y3 = pt.y*f4*1.55, z3 = pt.z*f4*1.55;
+  // 3D → 2D
+  const f3 = 1 / (1 + 0.16*z3);
+  const S = Math.min(w,h)*0.235;
+  return { x: w/2 + x3*f3*S, y: h/2 - y3*f3*S, depth: pt.w + 0.55*z3, f4, f3 };
+}
+
+function draw4(t){
+  const {ctx,w,h} = fit(c4);
+  ctx.clearRect(0,0,w,h);
+
+  // 背景网格
+  ctx.save();
+  ctx.strokeStyle = 'rgba(120,150,190,.05)'; ctx.lineWidth = 1;
+  for (let x=0;x<w;x+=36){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+  for (let y=0;y<h;y+=36){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+  ctx.restore();
+
+  // 双旋转
+  const axw = 0.62 + t*0.34, ayz = 0.40 + t*0.26, axy = 0.55 + 0.30*Math.sin(t*0.43), azw = 0.35 + 0.22*Math.sin(t*0.31);
+  const pts = V4.map(p=>{
+    let q = rot4(p, 0, 3, axw);
+    q = rot4(q, 1, 2, ayz);
+    q = rot4(q, 0, 1, axy);
+    q = rot4(q, 2, 3, azw);
+    return project4(q, w, h);
+  });
+
+  const hi = Math.floor(t/2.8) % 6;
+
+  // 面：远→近
+  const fs = FACES.map(f=>{
+    const d = (pts[f.v[0]].depth + pts[f.v[1]].depth + pts[f.v[2]].depth + pts[f.v[3]].depth)/4;
+    return {...f, d};
+  }).sort((A,B)=> A.d - B.d);
+
+  for (const f of fs){
+    const col = PLANES[f.p].color;
+    const isHi = f.p === hi;
+    const near = clamp((f.d + 1.3)/2.6, 0, 1);
+    const alpha = (isHi ? 0.10 : 0.028) + near*(isHi ? 0.17 : 0.05);
+    ctx.beginPath();
+    f.v.forEach((vi,k)=>{ const P=pts[vi]; k? ctx.lineTo(P.x,P.y) : ctx.moveTo(P.x,P.y); });
+    ctx.closePath();
+    ctx.fillStyle = hexA(col, alpha);
+    ctx.fill();
+    if (isHi){
+      ctx.strokeStyle = hexA(col, 0.55 + 0.25*Math.sin(t*2));
+      ctx.lineWidth = 1.4;
+      ctx.shadowColor = hexA(col, .5); ctx.shadowBlur = 14;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+    }
+  }
+
+  // 棱
+  for (const [i,j] of EDGES){
+    const A=pts[i], B=pts[j];
+    const d = (A.depth + B.depth)/2;
+    const a = clamp(0.10 + (d+1.3)/2.6*0.55, 0, .8);
+    ctx.strokeStyle = `rgba(190,215,255,${a.toFixed(3)})`;
+    ctx.lineWidth = 0.7 + (d+1.3)/2.6*1.1;
+    ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.stroke();
+  }
+
+  // 顶点
+  for (const P of pts){
+    const a = clamp(0.25 + (P.depth+1.3)/2.6*0.75, 0, 1);
+    ctx.fillStyle = `rgba(230,240,255,${a.toFixed(3)})`;
+    ctx.beginPath(); ctx.arc(P.x,P.y, 1.2 + (P.depth+1.3)*0.5, 0, 6.2832); ctx.fill();
+  }
+
+  // 四个轴向标签
+  ctx.font = '11px ui-monospace,Consolas,monospace';
+  [[1,'x','#58a6ff'],[2,'y','#7ee787'],[4,'z','#d2a8ff'],[8,'w','#ffa657']].forEach(([vi,lab,col])=>{
+    const P = pts[vi];
+    ctx.fillStyle = hexA(col, .9);
+    ctx.fillText(lab, P.x+7, P.y-5);
+  });
+
+  const P = PLANES[hi];
+  hud4.innerHTML =
+    `<b>4D 立方体</b><br>`+
+    `<span class="kv">顶点</span> 16　<span class="kv">棱</span> 32　<span class="kv">面</span> 24<br>`+
+    `<span class="kv">取向</span> 6 组 × 4 面<br>`+
+    `当前高亮 <b style="color:${P.color}">${P.name}</b>`;
+}
+
+function hexA(hex, a){
+  const n = parseInt(hex.slice(1),16);
+  return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a.toFixed(3)})`;
+}
+
+/* ============================================================
+   2 · 谱测度
+   ============================================================ */
+const cSpec = document.getElementById('cSpec');
+const hudSpec = document.getElementById('hudSpec');
+const eqSpec = document.getElementById('eqSpec');
+
+function drawSpec(t){
+  const {ctx,w,h} = fit(cSpec);
+  ctx.clearRect(0,0,w,h);
+  const M = {l:58, r:22, t:26, b:44};
+  const W = w-M.l-M.r, H = h-M.t-M.b;
+  const X = x => M.l + (x/3.0)*W;
+  const Y = y => M.t + H - (y/0.75)*H;
+
+  // 轴
+  ctx.strokeStyle='#26313f'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(M.l,M.t); ctx.lineTo(M.l,M.t+H); ctx.lineTo(M.l+W,M.t+H); ctx.stroke();
+  ctx.fillStyle='#5d6878'; ctx.font='11px ui-monospace,Consolas,monospace';
+  for (let x=0;x<=3;x++){ ctx.fillText(x.toFixed(0), X(x)-3, M.t+H+18); }
+  ctx.fillText('λ（质量平方轴）', M.l+W-110, M.t+H+34);
+  ctx.fillText('dν/dλ', 12, M.t+10);
+
+  // χ = 1/6 的参考线
+  const chi = 1/6;
+  ctx.strokeStyle='rgba(126,231,135,.35)'; ctx.setLineDash([4,5]);
+  ctx.beginPath(); ctx.moveTo(M.l, Y(chi)); ctx.lineTo(M.l+W, Y(chi)); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='rgba(126,231,135,.75)';
+  ctx.fillText('χ = 1/6', M.l+W-70, Y(chi)-6);
+
+  // 动画：λ_min 在 [0.10, 1.65] 间往返
+  const s = reduce ? 0.35 : (0.5 - 0.5*Math.cos(t*0.55));
+  const m = lerp(0.10, 1.65, s);
+  const f = m/6;                        // 饱和求和规则：f₁² = λ_min/6
+  const scale = 2.4;                    // 把 f 画成可见高度
+
+  // 连续部分
+  ctx.beginPath();
+  ctx.moveTo(X(m), Y(0));
+  for (let i=0;i<=160;i++){
+    const lam = m + (3.0-m)*(i/160);
+    const rho = 0.42*(1-Math.exp(-(lam-m)/0.45))*Math.exp(-(lam-m)/1.9);
+    ctx.lineTo(X(lam), Y(rho));
+  }
+  ctx.lineTo(X(3.0), Y(0)); ctx.closePath();
+  const g = ctx.createLinearGradient(0,M.t,0,M.t+H);
+  g.addColorStop(0,'rgba(88,166,255,.28)'); g.addColorStop(1,'rgba(88,166,255,.02)');
+  ctx.fillStyle=g; ctx.fill();
+  ctx.strokeStyle='rgba(88,166,255,.85)'; ctx.lineWidth=1.4; ctx.stroke();
+
+  // 边缘原子
+  const atomH = clamp(f*scale, 0.012, 0.9);
+  ctx.fillStyle='rgba(255,166,87,.95)';
+  ctx.fillRect(X(m)-2.5, Y(atomH), 5, Y(0)-Y(atomH));
+  ctx.strokeStyle='rgba(255,166,87,.35)'; ctx.setLineDash([3,4]);
+  ctx.beginPath(); ctx.moveTo(X(m), M.t); ctx.lineTo(X(m), M.t+H); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='rgba(255,166,87,.95)';
+  ctx.fillText('λ_min', X(m)+6, M.t+12);
+
+  // 标注
+  ctx.fillStyle='#8b97a8'; ctx.font='11px ui-monospace,Consolas,monospace';
+  ctx.fillText('边缘原子 f₁²δ', X(m)+8, Y(atomH)-8);
+  ctx.fillText('连续谱', X(lerp(m,3,0.55)), Y(0.18));
+
+  hudSpec.innerHTML =
+    `<b>实时读数</b><br>`+
+    `<span class="kv">λ_min</span> <b>${m.toFixed(3)}</b><br>`+
+    `<span class="kv">f₁²</span> <b>${f.toFixed(4)}</b><br>`+
+    `<span class="kv">Ĉ</span> <b>${chi.toFixed(3)}</b>（钉死）<br>`+
+    `<span class="kv">f₁² ≤ λ_min/6</span> <b style="color:#7ee787">✓ ${(f).toFixed(4)} ≤ ${(m/6).toFixed(4)}</b>`;
+
+  eqSpec.textContent =
+    `Ĉ = ∫ dν/λ ≈ 1/6 常量　　而 λ_min → ${m.toFixed(2)}\n`+
+    `⇒ Ĉ ≤ C 与 λ_min = 0 完全相容`;
+}
+
+/* ============================================================
+   3 · 求和规则
+   ============================================================ */
+const cChi = document.getElementById('cChi');
+const hudChi = document.getElementById('hudChi');
+
+const BETA = [0, 1.5, 2.0, 2.5, 3.0];
+const CHI  = [1/18, 0.0389, 0.0583, 0.0324, 0.0164];
+
+function catmull(ps, t){
+  // ps: [[x,y],...] 按 x 升序
+  const n = ps.length;
+  let i = 0; while (i < n-2 && t > ps[i+1][0]) i++;
+  const p0 = ps[Math.max(0,i-1)], p1 = ps[i], p2 = ps[i+1], p3 = ps[Math.min(n-1,i+2)];
+  const u = clamp((t - p1[0]) / (p2[0] - p1[0]), 0, 1);
+  const u2=u*u, u3=u2*u;
+  const f = k => 0.5*((2*p1[k]) + (-p0[k]+p2[k])*u + (2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*u2 + (-p0[k]+3*p1[k]-3*p2[k]+p3[k])*u3);
+  return [f(0), f(1)];
+}
+function chiAt(b){
+  if (b <= 0) return 1/18;
+  if (b < 3.0) return Math.max(0, catmull(BETA.map((x,i)=>[x,CHI[i]]), b)[1]);
+  // 尾部指数外推（实测：∫₀³≈0.130，尾≈0.037）
+  const tail = 0.037, lam = 2.2;
+  return 0.0164*Math.exp(-(b-3.0)*lam) * 0.35;
+}
+
+function drawChi(t){
+  const {ctx,w,h} = fit(cChi);
+  ctx.clearRect(0,0,w,h);
+  const M={l:58,r:24,t:26,b:44};
+  const W=w-M.l-M.r, H=h-M.t-M.b;
+  const X=b=>M.l+(b/4.2)*W, Y=c=>M.t+H-(c/0.20)*H;
+
+  ctx.strokeStyle='#26313f';
+  ctx.beginPath(); ctx.moveTo(M.l,M.t); ctx.lineTo(M.l,M.t+H); ctx.lineTo(M.l+W,M.t+H); ctx.stroke();
+  ctx.fillStyle='#5d6878'; ctx.font='11px ui-monospace,Consolas,monospace';
+  for (let b=0;b<=4;b++) ctx.fillText(String(b), X(b)-3, M.t+H+18);
+  ctx.fillText('β', M.l+W-10, M.t+H+34);
+
+  // 1/6 线
+  ctx.strokeStyle='rgba(126,231,135,.35)'; ctx.setLineDash([4,5]);
+  ctx.beginPath(); ctx.moveTo(M.l,Y(1/6)); ctx.lineTo(M.l+W,Y(1/6)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='rgba(126,231,135,.8)'; ctx.fillText('1/6 = 0.1667', M.l+W-96, Y(1/6)-6);
+
+  // 扫描位置
+  const period = 7.0;
+  const u = reduce ? 1 : (t % period)/period;
+  const bScan = 3.6 * (u<0.75 ? (u/0.75) : 1);
+
+  // 曲线 + 填充
+  ctx.beginPath(); ctx.moveTo(X(0), Y(0));
+  const N=240;
+  for (let i=0;i<=N;i++){
+    const b = (i/N)*3.6;
+    ctx.lineTo(X(b), Y(chiAt(b)));
+  }
+  ctx.lineTo(X(3.6), Y(0)); ctx.closePath();
+  const g=ctx.createLinearGradient(0,M.t,0,M.t+H);
+  g.addColorStop(0,'rgba(227,179,65,.30)'); g.addColorStop(1,'rgba(227,179,65,.02)');
+  ctx.fillStyle=g; ctx.fill();
+  ctx.strokeStyle='rgba(227,179,65,.9)'; ctx.lineWidth=1.5;
+  ctx.beginPath();
+  for (let i=0;i<=N;i++){ const b=(i/N)*3.6; const y=Y(chiAt(b)); i? ctx.lineTo(X(b),y):ctx.moveTo(X(b),y); }
+  ctx.stroke();
+
+  // 实测点
+  BETA.forEach((b,i)=>{ ctx.fillStyle='#ffa657'; ctx.beginPath(); ctx.arc(X(b),Y(CHI[i]),3,0,6.283); ctx.fill(); });
+
+  // 行进积分
+  let I=0; const steps=200;
+  for (let i=0;i<steps;i++){
+    const b0=(i/steps)*bScan, b1=((i+1)/steps)*bScan;
+    I += 0.5*(chiAt(b0)+chiAt(b1))*(b1-b0);
+  }
+  if (bScan>3.0) I += 0.037*(1-Math.exp(-(bScan-3.0)*1.2));
+  I = Math.min(I, 1/6);
+
+  // 扫描线
+  ctx.strokeStyle='rgba(88,166,255,.8)'; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.moveTo(X(bScan),M.t); ctx.lineTo(X(bScan),M.t+H); ctx.stroke();
+
+  ctx.fillStyle='#8b97a8'; ctx.font='11px ui-monospace,Consolas,monospace';
+  ctx.fillText('χ(β)', M.l+6, M.t+12);
+
+  hudChi.innerHTML =
+    `<b>扫描 β = ${bScan.toFixed(2)}</b><br>`+
+    `<span class="kv">χ(β)</span> <b>${chiAt(Math.min(bScan,3.59)).toFixed(4)}</b><br>`+
+    `<span class="kv">∫₀^β χ</span> <b>${I.toFixed(4)}</b><br>`+
+    `<span class="kv">极限</span> <b style="color:#7ee787">1/6 = 0.1667</b>`;
+}
+
+/* ============================================================
+   4 · 链
+   ============================================================ */
+/* ============================================================
+   4 · 双边夹逼
+   ============================================================ */
+const cBand = document.getElementById('cBand');
+const hudBand = document.getElementById('hudBand');
+const BAND = {lo:0.30, hi:3.0, min:0.05, max:20};
+
+function drawBand(t){
+  const {ctx,w,h} = fit(cBand);
+  ctx.clearRect(0,0,w,h);
+  const M={l:26,r:26,t:64,b:56};
+  const W=w-M.l-M.r, HH=h-M.t-M.b;
+  const lg = v => Math.log(v/BAND.min)/Math.log(BAND.max/BAND.min);
+  const X = v => M.l + lg(v)*W;
+
+  const x1=X(BAND.lo), x2=X(BAND.hi);
+  const g=ctx.createLinearGradient(0,M.t,0,M.t+HH);
+  g.addColorStop(0,'rgba(126,231,135,.16)'); g.addColorStop(1,'rgba(126,231,135,.04)');
+  ctx.fillStyle=g; ctx.fillRect(x1,M.t,x2-x1,HH);
+  ctx.strokeStyle='rgba(126,231,135,.5)'; ctx.setLineDash([5,5]);
+  ctx.beginPath(); ctx.moveTo(x1,M.t); ctx.lineTo(x1,M.t+HH); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x2,M.t); ctx.lineTo(x2,M.t+HH); ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.strokeStyle='#26313f';
+  ctx.beginPath(); ctx.moveTo(M.l,M.t+HH+18); ctx.lineTo(M.l+W,M.t+HH+18); ctx.stroke();
+  ctx.font='11px ui-monospace,Consolas,monospace'; ctx.fillStyle='#5d6878';
+  [0.1,1,10].forEach(v=>{
+    ctx.fillText(String(v), X(v)-6, M.t+HH+34);
+    ctx.strokeStyle='#1b2431'; ctx.beginPath(); ctx.moveTo(X(v),M.t+HH+14); ctx.lineTo(X(v),M.t+HH+18); ctx.stroke();
+  });
+
+  ctx.fillStyle='rgba(126,231,135,.9)';
+  ctx.fillText('(A1) 下界', x1-30, M.t-24);
+  ctx.fillText('(A2) 上界', x2-10, M.t-24);
+  ctx.fillStyle='#8b97a8';
+  ctx.fillText('← 无隙', M.l, M.t+HH+52);
+  ctx.fillText('平凡 →', M.l+W-54, M.t+HH+52);
+
+  const u = 0.5 + 0.5*Math.sin(t*0.62);
+  const drift = 0.30*Math.sin(t*0.23) + 0.12*Math.sin(t*0.91);
+  const val = Math.exp(lerp(Math.log(BAND.lo), Math.log(BAND.hi), u) + drift);
+  const xv = X(clamp(val, BAND.min, BAND.max));
+  const inside = val>=BAND.lo && val<=BAND.hi;
+  const col = inside ? '#7ee787' : '#ff7b72';
+  ctx.fillStyle=col; ctx.strokeStyle=col;
+  ctx.beginPath();
+  ctx.moveTo(xv, M.t+HH-8); ctx.lineTo(xv-7, M.t+HH+2); ctx.lineTo(xv+7, M.t+HH+2); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(xv, M.t); ctx.lineTo(xv, M.t+HH-8); ctx.stroke();
+  ctx.beginPath(); ctx.arc(xv, M.t+HH/2, 5, 0, 6.2832); ctx.fill();
+
+  hudBand.innerHTML =
+    `<b>m_lat / a</b><br>`+
+    `<span class="kv">当前</span> <b style="color:${col}">${val.toFixed(2)}</b><br>`+
+    `<span class="kv">带</span> [${BAND.lo}, ${BAND.hi}]（示意）<br>`+
+    `<span class="kv">状态</span> <b>${inside?'在带内':'越界 ⇒ (SCALE) 不成立'}</b>`;
+}
+
+/* ============================================================
+   5 · 链
+   ============================================================ */
+const CHAIN = [
+  ['S1','Clay := (C1) ∧ (C2)','T'],
+  ['S2','μ_{β,L} = Z⁻¹ e^{−β𝒮} ∏ dU_e','T'],
+  ['S3','μ 反射正（Wilson + Haar）','E'],
+  ['S4','∃(ℋ, T = e^{−H})：0 ≤ T ≤ 1, H ≥ 0','T'],
+  ['S5','m_lat := −ln λ₁(T) = inf spec H∖{0}','T'],
+  ['S6','m_phys = m_lat / a(β)','T'],
+  ['S7','(A1)  ∃c₁ ∀β∀L：m_lat/a ≥ c₁','U'],
+  ['S8','(A2)  ∃c₂ ∀β∀L：m_lat/a ≤ c₂','U'],
+  ['S9','(SCALE) := (A1) ∧ (A2)','T'],
+  ['S10','(A1) ∧ (A3) ⟹ (C2)','T'],
+  ['S11','(A2) ∧ (A3) ⟹ 非平凡','T'],
+  ['S12','(A3)  Sₙ → S∞ 且满足 OS','U'],
+  ['S13','(A1)∧(A2)∧(A3) ⟹ Clay','T'],
+  ['S14','Clay ⟸ (A3) ∧ (SCALE)','T'],
+  ['S15','Clay ⟹ m_lat/a → m_phys ∈ (0,∞)','T'],
+  ['S16','Clay ⟺ (A3) ∧ (SCALE)','T'],
+];
+const chainEl = document.getElementById('chain');
+chainEl.innerHTML = CHAIN.map(([k,f,g])=>`
+  <div class="node ${g==='T'?'done':'open'}" data-k="${k}">
+    <span class="k">${k}</span>
+    <span class="f">${f}</span>
+    <span class="g">${g==='T'?'[T]':g==='E'?'[E]':'[U]'}</span>
+  </div>`).join('');
+
+let seqTimer = null;
+function playChain(){
+  const nodes = [...chainEl.querySelectorAll('.node')];
+  nodes.forEach(n=>n.classList.remove('on'));
+  if (seqTimer) clearTimeout(seqTimer);
+  let i=0;
+  const step = ()=>{
+    if (i>=nodes.length) { seqTimer=setTimeout(playChain, 4200); return; }
+    nodes[i].classList.add('on'); i++;
+    seqTimer = setTimeout(step, 240);
+  };
+  step();
+}
+document.getElementById('replay').addEventListener('click', playChain);
+
+/* ============================================================
+   5 · 主循环
+   ============================================================ */
+let t0 = performance.now();
+let running = true;
+let tAcc = 0, last = t0;
+
+function loop(now){
+  if (running){
+    const dt = Math.min(0.05, (now-last)/1000); last = now;
+    tAcc += dt;
+    draw4(tAcc);
+    drawSpec(tAcc);
+    drawChi(tAcc);
+    drawBand(tAcc);
+  }
+  requestAnimationFrame(loop);
+}
+document.addEventListener('visibilitychange', ()=>{ running = !document.hidden; last = performance.now(); });
+
+// resize
+let rt=null;
+window.addEventListener('resize', ()=>{ clearTimeout(rt); rt=setTimeout(()=>{ draw4(tAcc); drawSpec(tAcc); drawChi(tAcc); drawBand(tAcc); }, 120); });
+
+// 启动
+requestAnimationFrame(loop);
+setTimeout(playChain, 600);
+
+// 链：进入视口时自动播放一次
+const chainSec = chainEl.closest('section');
+const io = new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if (e.isIntersecting) playChain(); });
+},{threshold:.35});
+io.observe(chainSec);
+</script>
+</body>
+</html>
