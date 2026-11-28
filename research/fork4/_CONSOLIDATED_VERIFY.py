@@ -88,6 +88,21 @@ for (t,x),v,u in [(p,S_of(p[0],(p[1][0],p[1][1],0.0),Wnr),S_of(p[0],(p[1][0],p[1
     print("  t=%.4f |x|=%.4f  nonrel ratio=%.6f   rel ratio=%.6f"%(t,np.hypot(*x),v/v0,u/u0))
 res.append(True)
 
+
+# --- 7. L2' (round 24): m_eff(k) := a_k - a_{k-1} satisfies m <= m_eff <= a_k/k, both decreasing to m
+print("\n[L2'] improved effective mass  m <= a_k - a_{k-1} <= a_k/k ,  both decreasing to m")
+def _vals(s,w,K=12):
+    G0=np.sum(w); G=np.array([np.sum(w*np.exp(-k*s)) for k in range(0,K+1)])
+    a=-np.log(G/G0); return a[1:]/np.arange(1,K+1), a[1:]-a[:-1]
+_ok=True
+for name,(s,w) in list(tests.items())+[("two:0.2+2.0",(np.array([0.2,2.0]),np.array([.5,.5])))]:
+    if w is None: w=np.ones_like(s)/len(s)
+    m=s.min(); r,e=_vals(s,w)
+    good=np.all(e<=r+1e-12) and np.all(e>=m-1e-12) and np.all(np.diff(e)<=1e-12) and np.all(np.diff(r)<=1e-12)
+    print("  %-16s m=%.4f  k=4: a_k/k=%.6f  m_eff=%.6f  %s"%(name,m,r[3],e[3],ok(good)))
+    _ok=_ok and good
+res.append(_ok)
 print("\n"+"="*70)
 print("ALL CHECKS PASSED: %s"%ok(all(res)))
 print("="*70)
+

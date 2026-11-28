@@ -44,6 +44,14 @@ $$\boxed{\ m\ \le\ \frac{a_k}{k}\ \le\ S:=\sup{\rm supp}\,\nu,\qquad \frac{a_k}{
 **依赖**：无（`\Gamma(k)=\int e^{-ks}d\nu$` 的初等性质 + Laplace 法）。
 **检验**：4 个测度 × 7 个 `k$` 零违反（`research/fork4/_effective_mass_form.py`）。
 
+**★ 第 24 轮加强（L2′，`[T]$`）**：**有效质量更紧**。令 `m_{\rm eff}(k):=a_k-a_{k-1}=\ln\big(\Gamma(k-1)/\Gamma(k)\big)$`（`a_0=0`）：
+
+$$\boxed{\ m\ \le\ m_{\rm eff}(k)\ \le\ \frac{a_k}{k}\qquad(\forall k\ge1),\qquad m_{\rm eff}(k)\Big\downarrow m\ }$$
+
+**证明**：`\ln\Gamma(k)$` 凸 ⇒ `a_k$` 凹 ⇒ 差 `d_k=a_k-a_{k-1}$` 递减 ⇒ 平均 `a_k/k=\frac1k\sum_{j\le k}d_j\ge d_k$ ✓；`d_k\ge m$` 由 `\Gamma(k-1)\ge e^{m}\Gamma(k)$` ✓；极限由 Laplace 法 ✓。
+**数值**（`research/fork4/_L2prime_eff.py`）：`\{0.2,2.0\}$` 等权 `k=4$` 时 `a_k/k=0.3731$` 而 `m_{\rm eff}=0.2038$`（真值 `0.2$`）—— **紧 14.5 倍**；3000 个随机未归一化测度：`m_{\rm eff}\le a_k/k$` 零违反、两者单调性零违反。
+**⇒ L3 的上界随之变紧**：只用 `\{\Gamma(k)\}_{k\le K}$` 只能推出 `m\le m_{\rm eff}(K)\le a_K/K$`（**仍是上界**，L3 结论不变且加强）。
+
 **⚠️ 第 22 轮补注**：上界 `a_k/k\le S$` 只在 `S:=\sup{\rm supp}\,\nu\lt\infty$` 时有内容；**若 `S=\infty$`（连续谱无上界）该半句为空**。
 **但 `m=\inf_{k\ge1}a_k/k$` 与单调性 `a_k/k\downarrow m$` **不依赖** `S\lt\infty$`**（前者用 Laplace 法、后者用 `k\mapsto\ln\Gamma(k)$` 的凸性）⇒ **L2 的实质（`m` 的变分刻画）在无界谱下仍成立。**
 
@@ -208,6 +216,7 @@ $$\boxed{\ \textbf{十条全部不能推出 (I3)};\qquad \textbf{(I3) 有六种 
 **⇒ 本轮把 13 轮的形态工作压缩成**十条可引用引理**，并证明它们**都不足以**给出质量隙 —— 这把 (I3) 精确地隔离成**一条独立的新物理输入**。**
 
 $$\boxed{\ \text{Clay 未证。缺口：}\ [(H\text{-rot})]+[\text{非平凡性}]+[(I3)]\ \text{（R13 定理 20）。}\ }$$
+
 
 
 
