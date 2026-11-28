@@ -88,14 +88,14 @@ fn mv(s:&Sys, x:&[f64], use_koff:bool) -> Vec<f64> {
     let pairs:[(usize,usize);6]=[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)];
     let ns=s.nsplit;
     let mut out=vec![0.0f64;n];
-    thread::scope(|sc|{
-        let mut handles=Vec::new();
-        for t in 0..6 {
-            let (mu,nu)=pairs[t];
+    for t in 0..6 {
+        let (mu,nu)=pairs[t];
+        let partials: Vec<Vec<f64>> = thread::scope(|sc|{
+            let mut hs=Vec::new();
             for chunk in 0..ns {
-                let lo = n*chunk/ns; let hi = n*(chunk+1)/ns;
+                let lo=n*chunk/ns; let hi=n*(chunk+1)/ns;
                 let xr=x;
-                let h=sc.spawn(move||{
+                hs.push(sc.spawn(move||{
                     let mut loc=vec![0.0f64;n];
                     let tn=t*n;
                     for st in lo..hi {
@@ -133,14 +133,13 @@ fn mv(s:&Sys, x:&[f64], use_koff:bool) -> Vec<f64> {
                         }
                     }
                     loc
-                });
-                handles.push(h);
+                }));
             }
-        }
-        let mut acc=vec![0.0f64;n];
-        for h in handles { let loc=h.join().unwrap(); for i in 0..n { acc[i]+=loc[i]; } }
-        acc
-    })
+            hs.into_iter().map(|h| h.join().unwrap()).collect()
+        });
+        for loc in partials { for i in 0..n { out[i]+=loc[i]; } }
+    }
+    out
 }fn axpy(y:&mut [f64], a:f64, x:&[f64]){ for i in 0..y.len(){ y[i]+=a*x[i]; } }
 fn dot(x:&[f64],y:&[f64])->f64{ x.iter().zip(y).map(|(a,b)|a*b).sum() }
 fn nrm(x:&[f64])->f64{ dot(x,x).sqrt() }
@@ -285,6 +284,7 @@ fn jacobi_eig(mut a:Vec<Vec<f64>>, n:usize)->Vec<f64>{
     }
     (0..n).map(|i|a[i][i]).collect()
 }
+
 
 
 
