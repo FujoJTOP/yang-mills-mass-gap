@@ -241,11 +241,17 @@
 <div class="step"><span class="conn">所以</span><span class="tag">全程幂次 · <span class="chip gT">[T]</span></span></div>
 <div class="eqwrap">\[ L_s=1:\qquad \text{隙}=1-r(\beta_s)\ge 1-u\approx\frac{3}{2\beta} \]<span class="no">(43)</span></div>
 
-<div class="step"><span class="conn">得到</span><span class="tag">4D 环面读数 · <span class="chip gM">[M]</span></span></div>
-<div class="eqwrap">\[ m_{\mathrm{lat}}=O(1)\quad(\beta_s\to\infty)\qquad\Longrightarrow\qquad \frac{m_{\mathrm{lat}}}{a(\beta)}\to\infty \]<span class="no">(44)</span></div>
+<div class="step"><span class="conn">得到</span><span class="tag">极限顺序修正 · <span class="chip gC">[C]</span></span></div>
+<div class="eqwrap">\[ ma(\infty,\beta_s):\quad 1.3196\ \to\ 1.0907\ \to\ 0.4188\quad(\beta_s=0.5,1.0,2.0),\qquad \approx 0\ \text{at}\ \beta_s\approx2.47 \]<span class="no">(44)</span></div>
+<p class="note" style="font-size:.86rem;color:#5d6570">
+  第 295 轮：正确的顺序是 <b>先 jm→∞、再 β_s→∞</b>；固定 jm 先取 β→∞ 会得到无规律的
+  <code>(0, 0.442, 0, 0.122, ∞)</code>，那是顺序错误造成的假象（第 293–294 轮已修正）。
+  三个 β 上 ma 随 jm 严格单调下降（3/3），几何外推 <code>r = 0.029 / 0.304 / 0.563 &lt; 1</code> 到 jm=∞。
+  但两条外推（jm 几何尾、β_s 二次）都未证，故此行记 <b>[C]</b>。
+</p>
 
-<div class="step"><span class="conn">所以</span><span class="tag"><span class="chip gT">[T]</span></span></div>
-<div class="eqwrap">\[ \text{违 }(\mathrm{A2})\qquad\Longrightarrow\qquad \text{该扇区的连续极限超局部}\quad\bigl(\mathrm{C1}\ \text{平凡}\bigr) \]<span class="no">(45)</span></div>
+<div class="step"><span class="conn">所以</span><span class="tag"><span class="chip gC">[C]</span> 旧结论已撤回</span></div>
+<div class="eqwrap">\[ \text{“}(A2)\text{ 被违反”取决于极限顺序；固定 jm 的读数不能作为 }(\mathrm{C1})\text{ 平凡的证据} \]<span class="no">(45)</span></div>
 
 <div class="step"><span class="conn">设</span></div>
 <div class="eqwrap">\[ \text{桥}:\qquad V\le1\qquad(\text{单链结果延拓到多链}) \]<span class="no">(46)</span></div>
