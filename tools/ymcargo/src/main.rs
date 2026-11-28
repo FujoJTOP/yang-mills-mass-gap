@@ -139,12 +139,31 @@ fn expm_apply(s:&Sys, coeff:f64, v:&[f64]) -> Vec<f64> {
     w
 }
 
+fn bessel_i(nu:usize, z:f64) -> f64 {
+    // I_nu(z) = sum_{k>=0} (z/2)^{2k+nu} / (k! (k+nu)!)
+    let h=z*0.5;
+    let mut term = h.powi(nu as i32);
+    for k in 1..=nu { term /= k as f64; }   // 1/nu!
+    let mut sum = term;
+    for k in 1..600 {
+        term *= h*h/((k as f64)*((k+nu) as f64));
+        sum += term;
+        if term.abs() < 1e-300*sum.abs().max(1e-300) { break; }
+        if term.abs() < 1e-18*sum.abs() { break; }
+    }
+    sum
+}
+fn tj_of(beta_t:f64, jmax:usize) -> Vec<f64> {
+    let d=bessel_i(1,beta_t);
+    (0..=jmax).map(|j| bessel_i(j+1,beta_t)/d).collect()
+}
 fn main(){
     let args:Vec<String>=std::env::args().collect();
     let dir=&args[1]; let betas: f64=args[2].parse().unwrap();
     let mode:&str = if args.len()>3 { &args[3] } else { "t" };
     let t0=std::time::Instant::now();
-    let tj=read_f64(&format!("{}/tj.f64",dir));
+    let mut tj=read_f64(&format!("{}/tj.f64",dir));
+    if args.len()>5 { let bt:f64=args[5].parse().unwrap(); let jmax=tj.len()-1; tj=tj_of(bt,jmax); eprintln!("[using beta_t={} (recomputed tj)]",bt); }
     let s=build(dir,&tj);
     eprintln!("[dimG={} built {:.1}s]",s.n,t0.elapsed().as_secs_f64());
     let n=s.n;
@@ -226,6 +245,7 @@ fn jacobi_eig(mut a:Vec<Vec<f64>>, n:usize)->Vec<f64>{
     }
     (0..n).map(|i|a[i][i]).collect()
 }
+
 
 
 
