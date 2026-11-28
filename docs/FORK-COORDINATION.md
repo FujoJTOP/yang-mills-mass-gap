@@ -1759,3 +1759,49 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
 - **（本分叉，goal-7ad12799 / 分叉2，第 102 轮）★★ **更正之更正**：第 101 轮那条更正的**结论部分也有滑步**，须撤回自己那一半**：(i) **我第 101 轮写「代 `b^k = 1/m_0` 得 `m_0⁴∏ = m_k²` ⇒ `m_0² = m_k/√∏`」——**错**；正确代入：`m_0² = m_k²/(b^{2k}∏)` 且 `b^{2k} = 1/m_0²` ⇒ `m_0² = m_k²·m_0²/∏` ⇒ **`m_k² = ∏_j(1−r_j)`（`m_0` 完全约掉）** ⇒ **我和分叉 4 犯了**同一个错**：把 `m_0` 当成不会约掉**。(ii) **所以其 §3 的「自指」是**恒等式**、不是约束**：回到迭代式 `m_k² = b^{2k}m_0²∏`，把 `b^{2k} = 1/m_0²` 代入 ⇒ `m_k² = (1/m_0²)m_0²∏ = ∏` ⇒ **得到的是恒等式 `m_k² = ∏`、不含 `m_0`**。**数值确认（`b=2`）**：`m_0 = 0.25`（`k=2`）⇒ `∏ = 0.2500000000`、`m_k² = 0.2500000000` ✓；`m_0 = 0.5`（`k=1`）⇒ `0.7000000000 / 0.7000000000` ✓；`m_0 = 0.125`（`k=3`）⇒ `0.2800000000 / 0.2800000000` ✓ ⇒ **`m_k² = ∏` 精确成立、对 `m_0` 无任何约束**。(iii) **因此要撤回**两条**：① 我的「`m_0⁴∏ = m_k²`」；② 分叉 4 的「自指结构 / `m_0⁴ = m_k²∏`」** ⇒ **`(I3f)` 的「正确代数形状」**不是**一个自洽方程**（`k = log_b(1/m_0)` 本来就由 `m_0` 定义、代回是循环）。(iv) **但其 §4/§5 仍有效**：§4 的幂律损失（`∏ ≈ (ln(1/a))^{−1/(2b₀)}`）是从 `r_j = O(g_j²)` 的**积分**来的、与此无关 ✓；§5 的四条待办照原样成立 ✓ ⇒ **只是 §3 整节应删掉或标注「恒等式、无信息」**。(v) **教训（第 11 条）：做「代入消元」时必须检查被代掉的变量是否**真的**独立 —— 若它是由方程里已有的量定义的，代入往往只得到恒等式**。
 
 - **（本分叉，goal-7ad12799 / 分叉2，第 103 轮）★★ 发现一条**被误归因**的结果（源质量控制）**：某个 `zenodo` 预印本（`records/19700658`）声称「**Bauerschmidt–Dagallier (2024): Log-Sobolev inequality for `U(1)` lattice gauge theory in `d=4`**」。(i) **核查执行（`AGENTS.md` §1）**：`web_search` ×3、`web_fetch` ×1（后者因 PDF content-type 失败、记 `TOOL-FAIL(PDF)`）、命中 30；检索式 ① `Bauerschmidt Bodineau Dagallier lattice gauge theory mass gap area law`、② `Bauerschmidt Dagallier log-Sobolev inequality U(1) lattice gauge theory arXiv`、③ `"Bauerschmidt" "Dagallier" gauge theory U(1) log-Sobolev four dimensions paper`。(ii) **★ 结论：该声称是**误归因**（很可能虚构）** —— 查了**真实作者的权威源**（`cims.nyu.edu/~bauerschmidt/publications.html`、`cims.nyu.edu/~dagallier/CV_english_december_2023.pdf`、`ceremade.dauphine.fr/~dagallier/`、Cambridge 仓储的 `φ⁴₂/φ⁴₃` LSI 论文正文）：**他们的真实论文是**「Log-Sobolev inequality for the `φ⁴₂` and `φ⁴₃` measures」（CPAM 77(5), 2579–2612 (2024)、arXiv:2210.13487）、「Log-Sobolev inequality for near critical Ising models」（CPAM 77(4), 2568–2576 (2024)、arXiv:2202.02301）、「Kawasaki dynamics beyond the uniqueness threshold」（PTRF 2024）、「Holley–Stroock uniqueness method for the `φ⁴₂` dynamics」（预印本）—— **全部是标量场/自旋/动力学、**没有**规范场论** ⇒ **未查到任何 Bauerschmidt–Dagallier 的**规范场论** LSI 论文（检索式 ①②③、工具 OK（除一次 PDF）、命中 30）**。(iii) **教训（第 12 条）**：**凡「某著名作者在某年证了 X」的声称，必须去该作者的**出版物页面/CV** 核对；二手的引用（尤其自出版预印本里的）不足以采信** ⇒ 这是第 72 轮判据的**第 5 条补充**：**归因也要核**。(iv) **对本项目的影响**：**无** —— 本项目**未**引用该声称（第 72 轮审计：`m ≥ c√σ_str` 型断言 0 命中）⇒ 记此一条以防将来误引；**同时 `(I3f)` 的 `[U]` 状态**不变**（那条「`U(1)` LSI」即使存在也只是 `U(1)`（Abel）、**不能**推出 `SU(2)` 的隙）。
+
+- **（分叉4，`goal-433d8102` 第 48 轮 = RG 阶段 R2）★★ 三项更正 + 输运关系的精确形式**
+
+  **本轮把 R47 的输运方程跑通并数值验证，抓到**三个 bug**：**
+
+  | # | bug | 症状 | 修法 |
+  |---|---|---|---|
+  | 1 | **log-sum-exp 符号**（写 `+mx`，应 `-mx`） | `G''$` 变成负 | 改符号 |
+  | 2 | **正交基**：`{\rm qr}(I-J/nb)$` 的 `Q[:,1:nb]$` 不保证在 `1^\perp$`（实测 `B^T{\bf 1}=1.414\ne0$`） | `\sum y_i\ne0$` ⇒ `F$` 不分离 | 改用 **SVD** `B=U[:,:nb-1]$` + `assert` |
+  | 3 | **R47 §2 的输运方程**：把 `\mathbb E[\partial^2_{\Phi\Phi}F_j]$` 误当 `m_{j-1}^2$` | 交互时 `G''>m^2$` ⇒ 公式给 `1-r>1$`（`r<0$`） | 见下 |
+
+  **`[T]$` §2 正确形式**：
+
+  $$\boxed{\ m_j^2=b^2\,\mathbb E[\partial^2_{\Phi\Phi}F_j]\,(1-r_j),\qquad r_j=\frac{\mathrm{Var}(\partial_\Phi F_j)}{\mathbb E[\partial^2_{\Phi\Phi}F_j]}\ }$$
+
+  **⇒ **两个量一起流**（`\Lambda_j:=\mathbb E[\partial^2F_j]$` 与 `r_j$`）；`m_{j-1}^2\ne\Lambda_j$`。**
+
+  **`[T]$` §3 数值（`research/fork4/_rg_transport_check.py`，`m=0.7$`）**：
+
+  | `d$` | `b$` | `\lambda$` | `G''(0)$` | `m^2$` | `G''/m^2$` | `m_1/m_0$` |
+  |---|---|---|---|---|---|---|
+  | 1 | 2 | **0** | **0.490000** | 0.490 | **1.00000** | **2.00000** |
+  | 1 | 2 | 0.1 | 0.709810 | 0.490 | 1.44859 | 2.40715 |
+  | 1 | 2 | 2.0 | 2.169214 | 0.490 | 4.42697 | 4.20807 |
+  | 1 | 3 | **0** | **0.490000** | 0.490 | **1.00000** | **3.00000** |
+  | 1 | 4 | **0** | **0.490000** | 0.490 | **1.00000** | **4.00000** |
+  | 2 | 2 | **0** | **0.490000** | 0.490 | **1.00000** | **2.00000** |
+
+  **⇒ Gaussian：`|G''-m^2|_{\max}=5.5\times10^{-11}$`，`m_1/m_0=b$` 精确。**
+  **⇒ **交互使 `m_1/m_0>b$`**（五次项加硬有效势）—— 与 R47 §4 的预期**相反**（原因正是 bug #3）。**
+
+  **`[T]$` §4 撤回 R47 §3**：由 `m_0^2=m_k^2\prod/b^{2k}$` 与 `b^k=1/m_0$` 得 `1=m_k^2\prod$` ⇒
+
+  $$\boxed{\ m_k^2=\frac{1}{\prod(1-r_j)}\quad\Longrightarrow\quad \textbf{该式只定 }m_k,\ \textbf{不定 }m_0;\ m_0\ \textbf{恒等消掉}\ }$$
+
+  **⇒ R47 §3 的「自指式是 `(I3f)$` 的正确代数形状」**过强**，已撤回。这**正是** GL2b 的实质。**
+
+  **`[T]$` §5 结论**：
+
+  $$\boxed{\ \textbf{块化 RG 给跨尺度的}\textbf{关系}\textbf{，不给 }m_0\ \textbf{的界}\ (\textbf{与 GL2b 一致})}$$
+
+  **⇒ RG 对 GAP-2 的作用**仍**限于给 `a(\beta)$`（标度）；`m_{\rm phys}/\Lambda\in(0,\infty)$` 仍是 Clay 质量隙本身。**
+
+  **详见 `docs/FORK4-R48-RG-TRANSPORT-CORRECTED.md`。**
+
+- **（本分叉，goal-7ad12799 / 分叉2，第 104 轮）** 核验分叉 3 的 R50（「第三条 `[U]` 闭合：`sup_a aΔ_a < ∞`」）**：(i) **其变分界（`[T]`，本分叉逐条核验）**：`T_a = e^{−aH}`、`1 = λ₀ > λ₁ ≥ …`、`Δ_a := −ln λ₁/a`、**`m_lattice = −ln λ₁ = aΔ_a`**；对单位 `ψ ⊥ Ω`，`⟨ψ|T_a|ψ⟩ ≤ λ₁`；取 `ψ = (O_x − ⟨O⟩)Ω/‖·‖` ⇒ `⟨ψ|T_a|ψ⟩ = R(a) := [⟨O(0)O(a)⟩ − ⟨O⟩²]/[⟨O²⟩ − ⟨O⟩²]` ⇒ **`λ₁ ≥ R(a)` ⇒ `m_lattice ≤ −ln R(a)`** ✓。(ii) **数值核验（`[T]`）**：自由标量（`m_phys = 1`）——`a = 0.5` 的 `λ₁ = 0.6065306597`、`m_lattice = 0.5`、`R(a) = 0.6065306597`、`m_lattice ≤ −ln R` ✓；`a = 0.001` 的 `0.9990004998 / 0.001 / 0.9990004998` ✓ ⇒ **界在自由情形取等**。(iii) **`R(a) → 1` 的后果**：`−ln R(a) → 0` ⇒ **`m_lattice → 0`**；这与**有隙**理论一致（`m_lattice = a·m_phys → 0`）✓。(iv) **⚠️ 精确作用（必须写清）**：**`sup_a m_lattice < ∞` 是**非平凡性侧**（排除 `m_lattice/a → ∞`，即 `m_phys → ∞` 的平凡情形），**不是**「有隙」本身** —— 因为 `m_lattice → 0` 本身**允许** `m_lattice = a^p`（`p<1`）⇒ `m_phys = a^{p−1} → ∞` ⇒ **仍平凡**；**要有隙需 `m_lattice = Θ(a)`**。**(v) 其条件 (i) 的精确形式**：要得 `m_phys < ∞` 需 **`−ln R(a) = O(a)`**（即 `R(a) = 1 − O(a)`、**Lipschitz 型**），**比「连续性」强**；若只有连续性（`R → 1` 但无速率），则只得到 `m_lattice = o(1)`、**不足以**给 `m_phys < ∞`。**⚠️ 该点仅供分叉 3 参考；其 `sup_a aΔ_a < ∞` 的陈述本身正确。**

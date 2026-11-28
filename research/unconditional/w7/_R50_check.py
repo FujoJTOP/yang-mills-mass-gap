@@ -1,0 +1,32 @@
+import numpy as np
+print("EST PEAK: 0.02 GB")
+print("=== verify fork3 R50: lambda_1 >= R(a),  m_lattice = a Delta_a ===")
+print()
+print("  setup: T_a = e^{-aH}, eigenvalues 1 = lam_0 > lam_1 >= ...")
+print("         Delta_a := E_1 - E_0 = -ln(lam_1)/a")
+print("         m_lattice := -ln(lam_1) = a Delta_a")
+print()
+print("  variational: for unit psi perp Omega,  <psi|T_a|psi> <= lam_1")
+print("  take psi = (O_x - <O>)Omega / ||.||  =>  <psi|T_a|psi> = R(a)")
+print("     R(a) = [<O(0)O(a)> - <O>^2] / [<O^2> - <O>^2]")
+print("  => lam_1 >= R(a)  =>  m_lattice = -ln lam_1 <= -ln R(a)")
+print()
+print("  === check direction: does a GAPPED theory have m_lattice -> 0 ? ===")
+print("  free scalar, m_phys=1:  lam_1 = exp(-a*1)  =>  m_lattice = a -> 0  YES")
+for a in (0.5,0.1,0.01,0.001):
+    lam1=np.exp(-a*1.0)
+    R=np.exp(-a*1.0)   # free: R(a) = <O(0)O(a)>-<O>^2 over var = e^{-am}
+    print("   a=%-7.3f lam_1=%.10f  m_lattice=%.10f  R(a)=%.10f  m_lat<=-lnR ? %s"%(
+        a,lam1,-np.log(lam1),R,-np.log(lam1)<=-np.log(R)+1e-15))
+print()
+print("  === what does R(a)->1 give? ===")
+print("  R(a) -> 1  =>  -ln R(a) -> 0  =>  m_lattice -> 0")
+print("  => m_phys = m_lattice/a -> lim m_lattice/a = Delta_a  (finite if m_lattice ~ c a)")
+print()
+print("  so R(a)->1 gives  m_lattice <= o(1), i.e. NOT  m_lattice ~ c a.")
+print("  it only rules out  m_lattice / a -> infinity  (the trivial case).")
+print("  => it is the limsup side (nontriviality), NOT the gap.")
+print()
+print("  === numeric illustration: a gapped theory has R(a) = 1 - c a + O(a^2) ===")
+for a in (1e-1,1e-2,1e-3):
+    print("   a=%-8.0e : R(a)-1 = %.3e   ( = -a + O(a^2) )"%(a,np.exp(-a)-1))
