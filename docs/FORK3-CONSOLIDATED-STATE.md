@@ -284,6 +284,13 @@ $$\boxed{\ a\Delta_a\ \le\ -\ln R(a)\ \le\ -\ln c\ \lt\ \infty\qquad(自由标�
 
 **→ 第三条 `[U]$` = **`R(a)\ge c\gt0$`**（比 §6.13 的 `W_{\rm high}/W\to0$` 更弱）。**
 
+**★ 自由标量的严格界（R55，`[T]$`）：按能标劈分 + 优化（`\varepsilon=2$`）给**
+
+$$\boxed{\ R(a)\ \ge\ \frac{1}{4e^{2}}\ =\ 0.0338338\ldots\qquad\Longrightarrow\qquad a\Delta_a\ \le\ 2+\ln4\ =\ 3.386294\ldots\ }$$
+
+**（用 `\omega_{\max}\le4/a$` 与 `W(\Lambda)\approx\Lambda^{2}/8\pi^{2}$）。数值真值（R54）：`c=0.1088$`（`m=0.5/1/2$` 一致到 `0.1\%$`）⇒ `a\Delta_a\le2.2184$`。**
+
+
 
 ---
 
