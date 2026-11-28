@@ -278,7 +278,7 @@ $$\lambda_1\ \ge\ R(a)=\frac{\langle\mathcal O(0)\mathcal O(a)\rangle_a-\langle\
 
 $$\boxed{\ \Longrightarrow\ a_n\Delta_{a_n}\le-\ln R(a_n)\to0\qquad\textbf{`[T]$`（给定短距连续性）}}$$
 
-**→ 第三条 `[U]$` 降为**短距两点函数连续（`C^{0}$`）**。**
+**→ 第三条 `[U]$` 降为**短距两点函数连续（`C^{0}$`）**；再降为 §6.13 的 `W_{\rm high}/W\to0$`。**
 
 
 ---
@@ -297,7 +297,7 @@ $$\boxed{\ R(a)\to1\ \Longleftarrow\ \frac{W_{\rm high}(a)}{W}\to0\quad(\textbf{
 
 ---
 
-## §7 **剩余 `[U]$（两条）**
+## §7 **剩余 `[U]$（**三条**，均已降到最弱形式）**
 
 $$\boxed{\ \text{(H-rot) 的非微扰部分}:\quad c_{\rm art}(a)=O\big(a^{-2+\varepsilon}\big)\ \textbf{（无幂律型非微扰增强）}}$$
 
