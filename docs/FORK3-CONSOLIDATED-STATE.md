@@ -167,7 +167,7 @@ $$\boxed{\ (H\text{-rot})\ \Longleftarrow\ a^{2}\,c_{\rm dyn}(a)\to0,\qquad c_{\
 
 $$\boxed{\ \Delta c_{\rm dyn}=O(a^{4})\quad\Longrightarrow\quad a^{2}\Delta c_{\rm dyn}=O(a^{6})\to0\ }$$
 
-**数值支持：`c_4(2)/c_4(1)=38.3024$` ⇒ `p_{\rm eff}=5.26$`（比量纲的 `p=4$` 更陡）；两种估计都给 `a^{2}\Delta c_{\rm dyn}\to0$`。**
+**⚠️ R26 当时的「数值支持」`c_4(2)/c_4(1)=38.3024$` ⇒ `p_{\rm eff}=5.26$` 是**欠分辨**的（`N=20$` 固定）—— 已被 R30 撤销，正确值是 `p=4.0241$`（见下）。**
 
 $$\boxed{\ \textbf{⇒ 单圈动力学修正不可能阻碍 }(H\text{-rot});\ \textbf{阻碍只可能来自非微扰}\ }$$
 
@@ -237,6 +237,7 @@ $$\boxed{\ \textbf{GAP-1}\ =\ \underbrace{\text{定理 A}}_{[T],\ \text{无条�
 **攻非平凡性** | 需证 `\langle W_\gamma\rangle$` 或连通 4-点函数在极限中非平凡 |
 **引用我的结论** | 定理 A/B/9/14/18/19；`docs/FORK3-R{1,4,8,11,12}.md` |
 **不要重复** | 分叉2 的 OS 封闭性/`\beta`-渐近；分叉1 的 `jm=1,2$` 精确解；主对话的 `jm`-扫描 |
+
 
 
 
