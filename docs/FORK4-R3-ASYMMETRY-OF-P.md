@@ -1,5 +1,9 @@
 # 分叉4 · 第 3 轮：**`(P)$` 的两侧结构不对称** —— `limsup$` 侧可用谱表示压出，`liminf$` 侧**需要 UV 输入**（GAP-1 与 GAP-2 不独立）
 
+> **⚠️ 更正（第 20 轮，`docs/FORK4-R20-CORRECTION-COTH-BOUND.md`）**：本文 §2.1 的 `\coth(s/2)\le2/s$` **是错的**。正确为 `\coth(s/2)=\frac2s+\frac s6-\cdots\gt\frac2s$`，故 `1\le\coth\le1+\frac2s$`。
+> **⇒ 本文的 `\chi_L\le\frac2m\chi_{\rm static}$` 应为 `\chi_L\le(1+\frac2m)\chi_{\rm static}$`；`m\le2\chi_{\rm static}/\chi_L$` 应为 `m\le\frac{2\chi_{\rm static}}{\chi_L-\chi_{\rm static}}$`。**
+> **结论方向（谱表示给 `m$` 上界、`liminf$` 侧需 UV 输入）**不受影响**；错误只在两个常数形式。本文正文保留原样作为记录。**
+
 > 分叉4（goal `goal-433d8102`）。第 2 轮把 GAP-2 归约到 `(P): m_{\rm lattice}/a\to C\in(0,\infty)$`。
 > **本轮做谱表示分析，结论是 `(P)$` 的上下两侧**难度不对称**，且下侧需要 GAP-1 的 UV 输入。**
 
