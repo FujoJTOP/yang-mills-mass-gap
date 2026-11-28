@@ -1,5 +1,8 @@
 # 分叉3 · 第 67 轮：**★★★ 第三条 `[U]$` 对规范理论闭合** —— R56 恢复，R57 的反例在适用范围外
 
+> **⚠️ 状态：已撤回。** 本文的 `a_n\Delta_{a_n}\to0$` 需 `W_{\gt\varepsilon/a}/\mathrm{Var}\to0$ 对 `a$` **一致**；`\mathrm{Var}\lt\infty$` 只给**逐 `a$`** 的 `W_{\le\Lambda}/\mathrm{Var}\to1$`。见 `FORK3-R59-CORRECT-R58.md`。
+
+
 > goal `goal-d3cebe0c` · 第 67 轮 · 2026-11-28
 > 状态: `[T]$`（规范理论，`\mathrm{Var}\lt\infty$） · 前置: `FORK3-R56-SPECTRAL-CLOSED.md`、`FORK3-R57-CORRECT-R56.md`
 > **恢复** `FORK3-R56` 的 `a_n\Delta_{a_n}\to0$`，并把 `FORK3-R57` 的反例降级为「适用范围外」，依据 §2
