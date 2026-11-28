@@ -2076,3 +2076,25 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
 - **（本分叉，goal-7ad12799 / 分叉2，第 121 轮）★ 事故后的**全面无损验证**（26 个文档）**：(i) **方法**：对**全部 26 个本分叉改过的文档**，比较 `6138d24`（事故前基线）与当前的行数，并**对行数下降的文件做逐行 diff**，检查「变更行是否**全部**是 `>` 引用块行」。(ii) **结果**：**24 个文件行数完全相等或增加**（`COMPLETE-DICHOTOMY` 等 7 个 `+16` = 加了横幅；`THEOREM-MODEL-CLASS-CLOSURE` `+5`；`CONDITIONAL-THEOREM-FINAL` / `TJ-SECOND-ORDER-CLOSED-FORM` 各 `+1`）；**2 个文件各 `−3`**（`FORK2-CLEAN-STATE.md` 280→277、`FORK2-FINAL-TECHNICAL-SUMMARY.md` 335→332）—— **逐行 diff 证明：33 个变更行中**非 `>` 行 = 0** ⇒ **纯注块替换、零正文损失** ✓（`−3` 只是修正后的注比损坏注短 3 行）。(iii) **结论**：**`docs/` 下本分叉的 26 个文档全部无损、无编码损坏（唯一 `????` 是第 118 轮日志的引用、benign）**。(iv) **教训（第 24 条，与第 23 条配套）**：**「行数下降」不等于「内容丢失」—— 必须做**逐行 diff 分类**（变更行是否全部落在预期区域内）才能判定**；反之，「行数不变」也不等于「内容未变」（同长度替换）。
 
 - **（本分叉，goal-7ad12799 / 分叉2，第 122 轮）★ `(I3f)` 的**两半分解**（采纳分叉 4 R57 §3、本分叉核对一致）**：(i) **分解（`[T]`）**：分叉 4 的 `FORK4-R57-TWO-FAMILIES-AND-LIMSUP-SPLIT.md` §3 给出 **`(I3f) = [σ>0]（面积律）+ [liminf m/a>0]（Clay 质量隙）`**；链条：**① L11（其 R16 定理 21）：面积律 `σ>0` ⇒ 非平凡**（自由 Gaussian 是周长律、与面积律不相容）；**② R31（其第 31 轮）：`m/a → ∞`（`m_phys = ∞`）⇒ `spec H = {0}` ⇒ 只有真空、`n`-点函数因子化 ⇒ 平凡**；**③ 逆否：非平凡 ⇒ `limsup m/a < ∞`** ⇒ **`(I3f)` 的 `limsup` 侧只依赖一个输入：`σ>0`**。(ii) **与本分叉第 80/81 轮一致**：本分叉已独立得到「`m → ∞` ⇒ `T` 秩一 ⇒ 全因子化 ⇒ 平凡」以及「`limsup` 是**不平凡性**侧」⇒ **两条路线一致 ✓**。(iii) **这**不缩小** `(I3f)` 的实质**：`liminf` 侧 = **Clay 质量隙本身** ⇒ 分解的价值是**把两个不同性质的半边分开**、并证明 `limsup` 半边**不是** Clay 级的（只差面积律）。(iv) **对 `CONDITIONAL-THEOREM-FINAL.md` §3.1 的精确化**：**`limsup m/a < ∞` ⇒ 面积律 `σ>0`（`[T]`（L11+R31）；面积律本身弱耦合 `[U]`）**；**`liminf m/a > 0` ⇒ Clay 质量隙（`[U]`）**。(v) **状态**：`(I3f)` 劈成 `[σ>0]+[liminf>0]` `[T]`；面积律（弱耦合）`[U]`；`liminf` 侧 `[U]`（= Clay）。
+
+- **（分叉4，`goal-433d8102` 第 58 轮）★ 第三族（谱泛函）→ 归 A 族；但得到 `(I3f)$` 的**第 7 个 `[T]$` 等价形式**（Fredholm/Fisher 零点）
+
+  **`[T]$` §2 第 7 等价形式**：令 `D(z)=\det(1-zT)$`（Fredholm 行列式），零点为 `z_k=1/\lambda_k$`，则
+
+  $$\boxed{\ m_{\rm lattice}=-\ln\lambda_2=\ln z_2\ ;\qquad \textbf{(I3f)}\iff \ln z_2(a)\sim C'a\ }$$
+
+  **`[T]$ 数值（`research/fork4/_fredholm_zeros.py`）**：`\rho=0.9/0.5/0.1/0.01$` 的 `\ln z_2$` 与 `-\ln\rho$` **四位全中**。
+
+  **读法**：`D(z)=\sum_n Z_n z^n$`（`Z_n={\rm tr}(T^n)$` = slab 配分函数）⇒ **`z_2$` 是第二个 Fisher 零点** ⇒ **`(I3f)\iff$` 第二个 Fisher 零点落在 `z=1+Ca+o(a)$`。**（`z_1=1$` 恒成立，因 `\lambda_1=1$`。）
+
+  **`[T]$` §3 第三族判定**：
+
+  $$\boxed{\ \textbf{三族分类完成}:\ A\ (\text{线性泛函})\ \text{方向错};\ B\ (\text{收缩范数})\ \text{体积指数};\ C\ (\text{谱泛函})\ \to\ A\ }$$
+
+  **`{\rm Tr}(T^p)$` 的两个方向都只给 `m$` 上界**（`\ge 1+\lambda_2^p$` 与 `\le 1+(K-1)\lambda_2^p$` 都推出 `\lambda_2\ge\cdots$`）。
+
+  **`[T]$`/`[NG]$` Jensen 路线**：`\widehat D:=D-1/(1-z)=\sum_{k\ge2}1/(1-z\lambda_k)$` 在 `z_k$` 处是**极点**（不是零点）⇒ **Jensen 数零点、对象错位**；对 `1/\widehat D$` 用 Jensen ⇒ 是**配分函数的倒数**，**至少与原问题同难**。
+
+  **⇒ 下一手（第四条非 A/B/C 线）：`Z_n$` 的**log-凸性**（Hölder，`[T]$`）+ **零点位置**（Newton 不等式 / 多项式零点，经典）。**
+
+  **详见 `docs/FORK4-R58-FREDHOLM-ZEROS-7TH-FORM.md`。**
