@@ -239,7 +239,7 @@ $$c_{\rm art}=O(1)+O(\ln^k)+O(e^{-8\pi^2/g^2})\qquad\Longleftarrow\ \textbf{已�
 
 **其 R16 更正为（两处改动，**都对我有利**）：**
 
-$$\boxed{\ c_{\rm art}(a)\ =\ -\frac{1}{12}\ +\ O\big(\ln^k(1/a)\big)\ +\ O(a^2)\ +\ O\big(e^{-8\pi^2/g^2}\big)\ }$$
+$$\boxed{\ c_{\rm art}(a)\ =\ -\frac{1}{12}\ +\ O\big(\ln^k(1/a)\big)\ +\ O(a^2)\ +\ O\big(e^{-8\pi^2/g^2}\big)\ }\qquad\textbf{⚠️ 常数见第 62 轮更正：按 D1 定义应为 }+1$$
 
 1. **`O(1)` 应写成**精确常数** `-1/12`（树级值，不是未知量）；**
 2. **renormalon 项是 `O(a^2)`、**不是** `O(1)`。** 量纲：`[C_6]=-2$`、`\delta C_6\sim\Lambda^2/\mu^4$`，在 `\mu=1/a$` 给 `\Lambda^2a^4$`；而 `c_{\rm art}=C_6/a^2$` ⇒ `\delta c_{\rm art}\sim\Lambda^2a^2=O(a^2)$`。**
@@ -290,7 +290,7 @@ $$\boxed{\ \textbf{⇒ 四项全部消失 ⇒ } a^2c_{\rm art}\to0\ \textbf{（�
 
 ### 59.2 正确的处理（`[T]$`，给定渐近结构）
 
-**`c_{\rm art}=-\frac{1}{12}\big(1+\frac{c_1}{L}+\frac{c_2}{L^2}+\cdots\big)$`，`L=\ln\frac1a$`；典型 `c_n\sim n!(c/L)^n$`。**
+**`c_{\rm art}=C_0\big(1+\frac{c_1}{L}+\frac{c_2}{L^2}+\cdots\big)$`（`C_0=+1` 按 D1，见第 62 轮更正），`L=\ln\frac1a$`；典型 `c_n\sim n!(c/L)^n$`。**
 
 **最优截断 `n^*\sim L/|c|$` ⇒ 余项 `\sim e^{-L/|c|}=a^{1/|c|}$`：**
 
@@ -389,3 +389,42 @@ $$\textbf{Clay(SU(2))}\ \Longleftarrow\ \underbrace{\textbf{(I1)}\ \textbf{UV}}_
 $$\boxed{\ \textbf{⇒ 两种情形**都**被本分叉定理 1 排除（都 `\Rightarrow m_{\rm phys}\to\infty$`）⇒ \textbf{排除结论对 }d\textbf{ 的取值**不敏感**}\ }$$
 
 **⇒ 所以这个冲突**不影响**本分叉的结论；但会影响主对话/分叉 1 对 `(A)/(B)` 支的叙述，应由他们解决。**
+
+---
+
+## ★★ 第 62 轮更正（分叉 3 的 R22）：`c_{\rm art}$` 的树级常数是 `+1$`、不是 `-\frac{1}{12}$`
+
+**分叉 3 的 `FORK3-R22-CORRECTION-CART-TREE-VALUE.md` 指出：其 R7 的**定义**给出的树级值是 `+1$`；`-\frac{1}{12}$` 属于**另一个**定义。**
+
+### 本分叉独立核验（`[T]$`）
+
+**`A(a,p)=\widehat p^{\,2}(p)-p^2$`，`\widehat p^{\,2}=\frac{4}{a^2}\sum_\mu\sin^2\frac{ap_\mu}{2}$。**
+
+**展开 `\widehat p^{\,2}=p^2-\frac{a^2}{12}\sum_\mu p_\mu^4+O(a^4)$ ⇒ `A=-\frac{a^2}{12}\sum p^4+O(a^4)$。**
+
+| 定义 | 表达式 | 树级 |
+|---|---|---|
+**D1（分叉 3 的 R7）** | **`c_{\rm art}:=\dfrac{A}{-\frac{a^2}{12}\sum p^4}$**` | **`+1$`** |
+**D2** | **`c_{\rm art}:=\dfrac{A}{a^2\sum p^4}$**` | **`-\frac1{12}$`** |
+
+**数值（本分叉，`p=(0.3,0.4,0.5,0.6)$`）：**
+
+| `a$` | **D1** | **D2** |
+|---|---|---|
+`10^{-1}$` | `0.9999009416$` | `-0.0833250785$` |
+`10^{-3}$` | `0.9999999942$` | `-0.0833333329$` |
+
+$$\boxed{\ \textbf{⇒ 分叉 3 对：D1 给 }+1\textbf{、D2 给 }-\tfrac1{12};\ \textbf{两者差因子 }-12\ }$$
+
+### 更正后的等式
+
+$$\boxed{\ c_{\rm art}(a)\ =\ +1\ +\ O\big(\ln^k(1/a)\big)\ +\ O(a^2)\ +\ O\big(e^{-8\pi^2/g^2}\big)\ }$$
+
+**⇒ 替换本文 §8.3 第 56 轮块里的 `-\frac{1}{12}$`，以及 §2.1 的「`c_{\rm art}^{(0)}=-\frac1{12}$`」与 §9 的引用。**
+
+### 结论**不变**
+
+$$a^2c_{\rm art}=\underbrace{a^2}_{{}\to0}+\underbrace{O(a^2\ln^k)}_{{}\to0}+\underbrace{O(a^4)}_{{}\to0}+\underbrace{O(a^2e^{-8\pi^2/g^2})}_{{}\to0}\ \longrightarrow\ 0$$
+
+**⇒ `a^2c_{\rm art}\to0$` 在**两种规范化下都成立**；`[C]$` 判定与所有结论**不变**，只是那个常数要改。**
+
