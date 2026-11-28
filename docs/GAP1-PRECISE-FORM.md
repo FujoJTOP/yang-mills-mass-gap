@@ -105,3 +105,19 @@ $$\boxed{\ \textbf{GAP-1}\ :\quad \exists\,c_0\gt0:\quad \big\langle e^{i(f,\Phi
 **⚠️ 第 2 条是唯一可能"不需完整 Balaban"的路径；下一轮先估 `c(\beta)$`。**
 
 **（模型限制不变；与各分叉的边界见 `docs/FORK-COORDINATION.md`。）**
+
+---
+
+## ★★ 第 38 轮补注（分叉 1 的更正，`ROUND347`）
+
+**分叉 1 证明（`[T]`）：红外界**不能**给质量的**下界**。**
+
+$$\widehat C_O(\kappa)=\int\frac{d\nu_O(\lambda)}{\kappa+\lambda}\ \ge\ \frac{\|\nu_O\|}{\kappa+\lambda_{\min}(O)}\ \Longrightarrow\ \lambda_{\min}(O)\ \le\ \frac{\|\nu_O\|}{\widehat C_O(\kappa)}-\kappa$$
+
+**⇒ 任何 `\widehat C_O\le C(\kappa)$` 型界（FSS / DLS / Fröhlich）只给 `\lambda_{\min}$` 的**上界**。**
+
+**⚠️ 本文 §5 用的 `\langle e^{i(f,\Phi_a)}\rangle\le e^{-c_0\|f\|^2}$` 是**胎紧**（Prokhorov）用的，**不是**质量下界 ⇒ **本文不受该更正影响**。**
+
+**但必须写明：**
+
+$$\boxed{\ \textbf{胎紧（GAP-1）与质量下界（GAP-2）是两件不同的事；前者不给后者任何信息}\ }$$
