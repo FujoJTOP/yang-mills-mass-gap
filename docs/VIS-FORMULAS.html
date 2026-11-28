@@ -50,7 +50,7 @@
 <header>
   <h1>公式动画画廊</h1>
   <p class="sub">链上的每一条公式、每一件工具都有自己的一段动画：左边是它在做什么，右边是它的判级。示意性的曲线在卡片里标了「示意」；带数字的卡片用的是仓里实测值。</p>
-  <p class="meta">第 366 轮 · 49 个图 · 数据更新至第 295 轮 · docs/CHAIN-INVENTORY.md · docs/CHAIN-TO-CLAY.html　·　<a href="VIS-yang-mills.html">← 回到场景版</a></p>
+  <p class="meta">第 366 轮 · 51 个图 · 数据更新至第 295 轮 · docs/CHAIN-INVENTORY.md · docs/CHAIN-TO-CLAY.html　·　<a href="VIS-yang-mills.html">← 回到场景版</a></p>
   <div class="legend">
     <span class="chip"><b style="color:var(--green)">[T]</b> 已证</span>
     <span class="chip"><b style="color:var(--mut)">[U]</b> 未证</span>
@@ -70,7 +70,7 @@
 <div class="grid" id="gTool"></div>
 
 <footer>
-  49 个图按链的顺序排列：S1–S16 是主链，(A1)/(A2)/(SCALE) 是三个缺口，其余是链上工具；T11/R292/R293 三张已并入第 295 轮的极限顺序修正。
+  51 个图：S1–S16 是主链，(A1)/(A2)/(N₀)/(SCALE) 是缺口，其余是链上工具与 3 台机器；T11/R292/R293/R294 已并入第 293–295 轮的极限顺序与 jm=6 修正。
   曲线若标「示意」，只表达形状（单调性、等号、不相交），不是数值结论。
 </footer>
 </div>
@@ -430,7 +430,7 @@ const CARDS = [
 
 /* ---------- T11 m·a 读数 ---------- */
 {code:'T11', title:'m·a：极限顺序', g:'t', f:'先 jm→∞，再 β_s→∞',
- note:'第 295 轮：三个 β 上 ma 随 jm 严格下降，几何外推（r<1）到 jm=∞；二次外推在 β_s≈2.47 归零 [C]。',
+ note:'第 295 轮：三个 β 上 ma 随 jm 严格下降，几何外推（r<1）到 jm=∞；二次外推在 β_s≈2.47 归零 [C]。jm=6 在正确顺序下未算（约 900 s，超时）。',
  draw(ctx,w,h,t){
    const b={l:24,t:10,w:w-34,h:h-46};
    axes(ctx,b);
@@ -476,29 +476,62 @@ const CARDS = [
    txt(ctx,'ln(μ₁/μ₂) = 0.442', b.l+92, base-h2-6, `rgba(126,231,135,${0.6+0.4*p})`,10);
    txt(ctx,'μ₁=μ₂ ⟺ ma=0', b.l+92, base-h2+12, '#5d6878',8);
  }},
-{code:'R293', title:'错误的顺序', g:'t', f:'固定 jm 先取 β→∞ ⟹ (0, 0.442, 0, 0.122, ∞)',
- note:'第 293–294 轮的五值无规律，是极限顺序造成的假象；第 295 轮已修正。',
+{code:'R293', title:'错误的顺序（jm=1…6）', g:'t', f:'固定 jm 先取 β→∞ ⟹ (0, 0.442, 0, 0.122, ∞)',
+ note:'第 293–294 轮：jm=6（dim 2.71e6）顶部不简并 ⇒ ma→∞；这条序列是极限顺序造成的假象，第 295 轮已修正。',
  draw(ctx,w,h,t){
-   const b={l:18,t:14,w:w-30,h:h-34};
-   const vals=[0,0.442,0,0.122,null];
+   const b={l:16,t:12,w:w-28,h:h-36};
+   const items=[
+     {jm:1, v:null, lab:'平凡'},
+     {jm:2, v:0},
+     {jm:3, v:0.442},
+     {jm:4, v:0},
+     {jm:5, v:0.122},
+     {jm:6, v:Infinity},
+   ];
    const base=b.t+b.h, H=b.h-10;
    axes(ctx,b);
-   vals.forEach((v,i)=>{
-     const x=b.l+10+i*((b.w-14)/5);
-     if(v===null){
+   items.forEach((it,i)=>{
+     const x=b.l+8+i*((b.w-12)/6);
+     if(it.v===Infinity){
        const pulse=0.5+0.5*Math.sin(t*2);
-       ctx.strokeStyle=`rgba(255,123,114,${0.5+0.5*pulse})`; ctx.lineWidth=1.6;
-       ctx.beginPath(); ctx.moveTo(x,base); ctx.lineTo(x,base-H*0.92); ctx.stroke();
-       ctx.beginPath(); ctx.moveTo(x-4,base-H*0.92+6); ctx.lineTo(x,base-H*0.92); ctx.lineTo(x+4,base-H*0.92+6); ctx.stroke();
-       txt(ctx,'∞', x-3, base-H*0.92-4, '#ff7b72',11);
+       ctx.strokeStyle=`rgba(255,123,114,${0.5+0.5*pulse})`; ctx.lineWidth=1.8;
+       ctx.beginPath(); ctx.moveTo(x,base); ctx.lineTo(x,base-H*0.95); ctx.stroke();
+       ctx.beginPath(); ctx.moveTo(x-4,base-H*0.95+6); ctx.lineTo(x,base-H*0.95); ctx.lineTo(x+4,base-H*0.95+6); ctx.stroke();
+       txt(ctx,'∞', x-3, base-H*0.95-4, '#ff7b72',11);
+     } else if(it.v===null){
+       txt(ctx,'—', x-2, base-8, '#5d6878',10);
      } else {
-       const hh=Math.max(2,(v/0.5)*H);
-       ctx.fillStyle= v===0? 'rgba(126,231,135,.35)':'rgba(210,168,255,.6)';
+       const hh=Math.max(2,(it.v/0.5)*H);
+       ctx.fillStyle= it.v===0? 'rgba(126,231,135,.35)':'rgba(210,168,255,.65)';
        ctx.fillRect(x-7, base-hh, 14, hh);
-       txt(ctx, v===0?'0':v.toFixed(3), x, base+12, '#8b97a8',9,'center');
+       txt(ctx, it.v===0?'0':it.v.toFixed(3), x, base+11, '#8b97a8',8,'center');
      }
-     txt(ctx,'jm='+(i+1), x, base+24, '#5d6878',8,'center');
+     txt(ctx,'jm='+it.jm, x, base+23, '#5d6878',8,'center');
    });
+ }},
+
+{code:'R294', title:'jm = 6：顶部不简并', g:'t', f:'λ₁ = 5.0311184（重数 1），间隙 1.04e−2',
+ note:'第 293/294 轮：dim = 2,708,920；顶部孤立 ⇒ t₂/t₁ → 0 ⇒ 固定 jm 下 ma 发散。',
+ draw(ctx,w,h,t){
+   const b={l:22,t:14,w:w-36,h:h-38};
+   const vals=[5.0311184,5.02075333,5.01201063,5.0120065,5.00103904,4.99977239];
+   const lo=4.9985, hi=5.0325;
+   const Y=v=>b.t+(1-(v-lo)/(hi-lo))*b.h;
+   ctx.strokeStyle='#1b2431'; ctx.beginPath(); ctx.moveTo(b.l,b.t); ctx.lineTo(b.l,b.t+b.h); ctx.stroke();
+   vals.forEach((v,i)=>{
+     const y=Y(v);
+     ctx.strokeStyle = i===0? '#ff7b72' : (i<4? '#58a6ff':'#3d4a5c');
+     ctx.lineWidth = i===0? 2 : 1.2;
+     ctx.beginPath(); ctx.moveTo(b.l+4,y); ctx.lineTo(b.l+b.w-4,y); ctx.stroke();
+   });
+   const y0=Y(vals[0]), y1=Y(vals[1]);
+   ctx.save(); ctx.setLineDash([3,3]); ctx.strokeStyle='rgba(255,123,114,.55)';
+   ctx.beginPath(); ctx.moveTo(b.l+b.w*0.55,y0); ctx.lineTo(b.l+b.w*0.55,y1); ctx.stroke(); ctx.restore();
+   txt(ctx,'gap 1.04e−2', b.l+b.w*0.57, (y0+y1)/2+3, '#ff7b72',8);
+   txt(ctx,'λ₁ 重数 1', b.l+8, y0+13, '#ff7b72',9);
+   txt(ctx,'dim 2.71e6', b.l+b.w-62, b.t+b.h-3, '#8b97a8',8);
+   const p=0.5+0.5*Math.sin(t*1.8);
+   glowDot(ctx, b.l+b.w*0.3, y0, 3, `rgba(255,123,114,${0.5+0.5*p})`);
  }},
 {code:'T12', title:'桥的反例（等级冲突）', g:'u', f:'r = 0.692 > 0.507 = I₂/I₁',
  note:'ROUND59 判收敛；第 365 轮判两链截断不收敛 ⇒ 现记 [U]，不是 [F]。',
@@ -930,6 +963,10 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ pain
 </script>
 </body>
 </html>
+
+
+
+
 
 
 

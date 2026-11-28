@@ -209,7 +209,7 @@
       <div class="eq">ma(∞,β_s) ≈ 1.4772 − 0.2438 β_s − 0.1427 β_s²　⟹　0 at β_s ≈ 2.4747</div>
       <p class="note">
         直接数据是双向单调（3/3 + 3/3）；<code>jm</code> 只有 3 点、<code>β_s</code> 只有 3 点，
-        所以「归零」本身是外推，不是定理。旧读数（<code>ROUND259</code>，固定 jm、反序）已由第 295 轮取代。
+        所以「归零」本身是外推，不是定理。旧读数（<code>ROUND259</code>，固定 jm、反序）已由第 295 轮取代。注意 <code>jm=6</code> 只完成了「固定 jm」那一侧（dim 2.71e6、顶部重数 1 ⇒ ma 发散）；正确顺序下它<b>未算</b>（约 900 s 超时）。
       </p>
     </div>
   </div>
@@ -770,6 +770,7 @@ io.observe(chainSec);
 </script>
 </body>
 </html>
+
 
 
 
