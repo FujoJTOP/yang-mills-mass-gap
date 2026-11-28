@@ -282,7 +282,15 @@ $$\lambda_1\ \ge\ R(a)=\frac{\langle\mathcal O(0)\mathcal O(a)\rangle_a-\langle\
 
 $$\boxed{\ a\Delta_a\ \le\ -\ln R(a)\ \le\ -\ln c\ \lt\ \infty\qquad(自由标量\ c=0.109,\ -\ln c=2.218)}}$$
 
-**→ 第三条 `[U]$` = **`R(a)\ge c\gt0$`**（比 §6.13 的 `W_{\rm high}/W\to0$` 更弱）。**
+**→ 第三条 `[U]$` = **`R(a)\ge c\gt0$`**。**
+
+**★ R57 的精确形式（`[T]$`）：**
+
+$$\boxed{\ R(a)\ \ge\ e^{-\varepsilon}\cdot\frac{W_{\le\varepsilon/a}}{\mathrm{Var}}\qquad\Big(W_{\le\Lambda}:=\sum_{E_n\le\Lambda}w_n\Big) }$$
+
+**⇒ 第三条 `[U]$` 等价于：`\exists\delta\gt0$`、`W_{\le\varepsilon/a}/\mathrm{Var}\ge\delta$`（一致于 `a$`）——**plaquette 的谱权不全部集中在 `\varepsilon/a$` 以上**。
+
+**⚠\ufe0f R56 曾声称 `W_{\gt\varepsilon/a}/\mathrm{Var}\to0$`、由此得 `a_n\Delta_{a_n}\to0$`——**已被 R57 撤回**（自由标量给 `3/4$`）。**
 
 **★ 自由标量的严格界（R55，`[T]$`）：按能标劈分 + 优化（`\varepsilon=2$`）给**
 
