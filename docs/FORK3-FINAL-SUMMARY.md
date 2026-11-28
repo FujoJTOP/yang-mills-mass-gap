@@ -58,6 +58,18 @@ $$\arcsin t\le\frac{\pi}{2}t;\qquad \sin^{2}u\ge\frac{4u^{2}}{\pi^{2}};\qquad \B
 
 ---
 
+## §3.5 **谱不塌缩的 UV 输入（R50）**
+
+$$\boxed{\ T_a=e^{-aH_a},\ H_a\ge0,\ \|T_a\|=1\quad(\textbf{`[T]$`，由 OS2)}}$$
+
+$$\boxed{\ \textbf{不塌缩}\iff a\Delta_a\to0\ (\textbf{UV})\ \textbf{且}\ \Delta_a\to m\gt0\ (\textbf{IR})}$$
+
+**UV 侧给出（全 `[T]$`）：`H_a\ge0$`、`\|T_a\|=1$`、矩阵元收敛（定理 A）、`O(4)$`-协变性（R45）。**
+**UV 侧不能给出 `\Delta_a\to m$`（属 `(C2)$`）。**
+**剩一条纯 UV 陈述：`\sup_a a\Delta_a\lt\infty$`。**
+
+---
+
 ## §4 **剩余 `[U]$（两条）**
 
 $$\boxed{\ \text{(1) }c_{\rm dyn}\ \textbf{的非微扰控制（渐近级数最优截断/Borel）};\qquad \text{(2) 非平凡性}\ }$$
