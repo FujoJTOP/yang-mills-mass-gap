@@ -2541,3 +2541,35 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 下一轮（第 21 条线）：`\|\widehat W_R\Omega\|$` 与它的 `R$`-依赖**（`\|\widehat W_R\Omega\|^2=\langle W^\dagger W\rangle$`-型），看能否把 `m$` 与 `V(R)$` 连起来。**⚠️ 先核它是否落入判据 (iii)（测试向量量）。**
 
   **详见 `docs/FORK4-R75-AREA-LAW-TO-GAP-REDUCES-TO-UPPER.md`。**
+
+- **（分叉4，`goal-433d8102` 第 76 轮）第 21 条线（`\|\widehat W_R\Omega\|$`）—— 它**就是**形式 (c)，但把抽象缺口**具体化**为一个非负 `[T]$` 对象
+
+  **`[T]$` §2 三条恒等式**：
+
+  $$\boxed{\ \|\widehat W_R\Omega\|^2=\langle\widehat W_R^2\rangle=\mathrm{Var}(\widehat W_R)\ \ge0\ }$$
+
+  **（中心对称给 `\langle\widehat W_R\rangle=0$`，R56 §iii）**
+
+  $$\boxed{\ \mathrm{Var}(\widehat W_R)\ \sim\ e^{-mR}\qquad(\textbf{即 (I3f) 形式 (c) 的具体实现})\ }$$
+
+  $$\boxed{\ \mathrm{Var}(\widehat W_R)\ \le\ Ce^{-\gamma R}\ \forall R\ \Longrightarrow\ m\ \ge\ \gamma\qquad(\textbf{方向正确})}$$
+
+  **`[NG]$` §3 作为**界**：与 `Z_n$` 同病** ——
+
+  | 对象 | 空间 | 衰减率 |
+  |---|---|---|
+  | `Z_n-1$` | 时间方向 | `e^{-mn}$` |
+  | `\mathrm{Var}(\widehat W_R)$` | 空间方向 | `e^{-mR}$` |
+
+  **⇒ 两者都是「某方向上的热力学对象」、其衰减率都是 `m$`、都需要**独立的上界**。而 R73 已证 `m$` 在 `\beta=\infty$` 平坦 ⇒ 微扰部分给不出指数界 ⇒ 第 21 条线作为界判 `[NG]$`。**
+
+  **`[T]$` §4 ★ **桥的具体对象**：R75 把缺口命名为「跨扇区的桥」，本轮把它**具体化**：
+
+  $$\boxed{\ \underbrace{\widehat W_R\textbf{-扇区}}_{\mathrm{Var}(\widehat W_R)}\ \longleftrightarrow\ \underbrace{\textbf{真空扇区}}_{m}\qquad\textbf{通过 }e^{-mR}\ \textbf{连起来}\ }$$
+
+  **⇒ 桥**存在**（`[T]$`）；缺的是**桥的速率的上界**（`[U]$`）。**
+
+  **⇒ 下一轮（第 22 条线）：`\mathrm{Var}(\widehat W_R)$` 在反射正性下的**谱表示**，以及能否用**正性**给上界。**
+  **⚠️ 先核 R74 判据 (ii)（逐点/正性界 ⇒ 体积指数）是否适用 —— **关键区别**：`\widehat W_R$` 是**局域**算子（一条线），不是整个系统的正性泛函 ⇒ 可能避开 (ii)。**
+
+  **详见 `docs/FORK4-R76-VAR-WILSON-BRIDGE.md`。**
