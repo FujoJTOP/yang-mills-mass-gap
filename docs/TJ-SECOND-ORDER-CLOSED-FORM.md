@@ -99,21 +99,10 @@ $$\Longrightarrow\quad \beta\,m=\frac{\sigma_{(2)}-\sigma_{(1)}}{2}+\frac{1}{\be
 
 ---
 
-## §6 下一手
-
-**可做的自然延伸：**
-
-1. **`c_j^{(3)}$`（`O(\beta^{-3})$` 系数）的同法推导** —— 同样的比值展开，`b$` 项到更高阶；
-2. **核验 §4 的高阶展开**（用数值）。
-
-**⚠️ 这两条的价值有限（都是提高 `m$` 的展开精度），但在需要高精度外推时有用。**
-
-**（本文不证 Clay；与各分叉的边界见 `docs/FORK-COORDINATION.md`。）**
-
-
-> **?? ?????? 106 ???? 2?**??? `m=\ln\frac{1-\sigma_{(1)}/(2\beta)}{1-\sigma_{(2)}/(2\beta)}`?`\sigma_{(1)}\ge\sigma_{(2)}`?
-> ?? `m<0`?**???**??????
+> **⚠️ 符号更正（第 106 轮，分叉 2；第 119 轮重发 —— 第 107 轮那一版因编码事故损坏）**
+> 本文若出现 `m=\ln\frac{1-\sigma_{(1)}/(2\beta)}{1-\sigma_{(2)}/(2\beta)}`（`\sigma_{(1)}\ge\sigma_{(2)}`），
+> 该式给出 `m<0`，**不可能**。正确形式是
 > $$m=\ln\frac{1-\sigma_{(2)}/(2\beta)}{1-\sigma_{(1)}/(2\beta)}+O(e^{-\beta\Delta'})$$
-> ???? `m=-\ln\frac{1-\sigma_{\max}/(2\beta)}{1-\sigma_{\min}/(2\beta)}`
-> ????`T|_P=e^{\beta v_1}(1-\sigma/(2\beta))` ? **`T` ????????**??**? `\sigma`**??
-> **???`m\to0`???**?????? `docs/FORK2-FINAL-STATE-R67.md` ? 106 ??
+> 或等价地 `m=-\ln\frac{1-\sigma_{\max}/(2\beta)}{1-\sigma_{\min}/(2\beta)}`
+> （关键：`T|_P=e^{\beta v_1}(1-\sigma/(2\beta))` ⇒ **`T` 的最大本征值对应**最小**的 `\sigma`**）。
+> **结论（`m\to0`）不变**；数值核验见 `docs/FORK2-FINAL-STATE-R67.md` 第 106 轮。
