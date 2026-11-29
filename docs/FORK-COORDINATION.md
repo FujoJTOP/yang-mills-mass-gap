@@ -4595,3 +4595,43 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 下一手（第 50 轮）：**`\Delta C$` 的下界**。若在某 `\beta_t$` 区间上给 `\Delta C$` 一个**与 `L$` 无关**的下界 ⇒ 得 `L$`-一致的 `m$` 下界。这是本轮之后**唯一剩下**的路。**
 
   **详见 `docs/FORK4-R153-C-OPERATOR-NO-FACTOR-2.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 154 轮）★★★ **R117 的两条梯度恒等式都不成立** —— `\beta_t$` 方向是 **Hadamard 积**；`\beta_s$` 方向**符号错**
+
+  **`[T]$` §1 `\beta_t$` 方向**：`\partial_{\beta_t}K(l,l')=(\sum_\ell l_\ell l'_\ell)K(l,l')$` ⇒ `\partial_{\beta_t}K=\mathbf C\odot K$`（**Hadamard**），**不是** `C^{\rm op}K$`。**数值（`(2,2)$`、`\beta_t=0.7$`、`h=10^{-5}$`）**：`\|\partial_{\beta_t}K-{\rm Hadamard}\|=3.8\times10^{-5}$` ✓ vs `\|\partial_{\beta_t}K-C^{\rm op}K\|=6.8\times10^{5}$` ✗。
+
+  $$\boxed{\ \textbf{⇒ 只有 Hadamard 积正确};\quad \textbf{R117 §2 的 } \beta_t\ \textbf{恒等式不成立}\ }$$
+
+  **⇒ Hadamard 积不能化为固定算子的期望 ⇒ **没有** `\beta_t$` 方向的梯度恒等式 ⇒ **R153 §3–§4 作废**。**
+
+  **`[T]$` §2 `\beta_s$` 方向**：`\partial_{\beta_s}T=\Sigma T+T\Sigma$`（对称）⇒ `\partial_{\beta_s}\lambda_k=2\lambda_k\langle\Sigma\rangle_k$` ✓；但数值（`(2,2)$`、`\beta_s=1$`）给 `dm/d\beta_s=+0.00248212$`、而 `2(\langle\Sigma\rangle_1-\langle\Sigma\rangle_2)=-0.00248212$` ⇒ **符号相反** ⇒ **R117 §1 的符号错**。**
+
+  **`[T]$` §3 **连带作废**：R117 §1、§2、§3（积分表示）、R119 的玩具验证、R153 §3–§4。**保留**：R153 §1（`C$` 是算子）、§2（`\langle C\rangle_1=0$` 精确）—— 与梯度恒等式无关。**
+
+  **⇒ 本会话可靠资产见 `docs/FORK4-R154-GRADIENT-IDENTITIES-REFUTED.md` §4。**
+
+  **详见 `docs/FORK4-R154-GRADIENT-IDENTITIES-REFUTED.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 155 轮）★★★ **SU(2) 的 `m_\infty$` 与 `L$` 无关** —— 撤回 R151 的 `1/L^2$` 与 R152 的「必须 `L$`-依赖」；**下界路线被救回**（`L$`-一致）
+
+  **`[T]$` §1 **R151 两处错误**：①假设 `K|_{\rm flat}$` 是 `SU(2)^V$` 上的卷积 —— 但平直扇区上 `c_\ell=\tfrac12{\rm tr}(u_x^{-1}u_{x+\mu}h^{-1}_{x+\mu}u^{-1}_{x+\mu}u_xh_x)$` 含 `u$` 的**共轭** ⇒ **不是 `h$` 的函数** ⇒ **不是卷积**；②直接用场变量 `g_x$`、**没除规范群**。**
+
+  **`[T]$` §2 **规范不变平坦扇区与 `L$` 无关**：平坦位形 = 纯规范；规范不变量 = **holonomy** `h_\mu=P\exp(\oint A)$`；`d$` 维环面上有 `2d$` 个（`d=4$` 时 8 个），模整体共轭 ⇒ **有限维紧流形**（维数 `21$`）、与 `L$` 无关。**
+
+  $$\boxed{\ \textbf{⇒ SU(2) 的 }m_\infty\ \textbf{是 }L\textbf{-无关的}\ }$$
+
+  **`[T]$` 对比：`Z_2$` 的 `\|{\rm flat}\|=2^{V+1}$` 随 `V$` 增长 ⇒ 只有 `Z_2$` 才有 `L$`-依赖。**
+
+  **`[T]$` §3 **撤回 R152 §4**：其论证「`m_\infty$` 若 `L$`-无关且为正 ⇒ 禁止 `m\to0$` ⇒ 违反 D2」—— 错在 **`m_\infty$` 依赖 `\beta$**：`m_\infty(\beta)\to0$` 当 `\beta\to\infty$`（R149：`e^{-4d\beta}$`）⇒ 与 D2 相容 ✓**
+
+  **`[T]$` §4 ★ **下界路线救回**：
+
+  $$\boxed{\ m(\beta,\beta)\ \ge\ m_\infty(\beta)\qquad(\textbf{SU(2)}:\ L\textbf{-一致})\ }$$
+
+  **前提（R136 的单调性，2020 次数值）**独立于**已被撤回的梯度恒等式 ✓**
+
+  **⇒ **本会话第一次**得到一条对 SU(2) 且 `L$`-一致的下界。**
+
+  **⇒ 下一手（第 52 轮）：`m_\infty(\beta)$` 的显式 `\beta$`-依赖（holonomy 模空间上的谱）。**
+
+  **详见 `docs/FORK4-R155-SU2-M-INFINITY-L-INDEPENDENT.md`。**
