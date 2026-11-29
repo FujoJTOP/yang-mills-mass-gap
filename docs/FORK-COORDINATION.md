@@ -5054,3 +5054,21 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⚠️ 重申：本 goal 只给 `c_2$` 与存在性、**不给** `c_1\neq0$`；而本轮进一步说明连这个「只给」也是多余的。**
 
   **详见 `docs/FORK4U-R187-GAP1-NO-INDEPENDENT-CONTENT.md`。**
+
+- **（分叉4，R187–R188，第 86 轮）★★★★ **`(I3f)$` 严格难于 Clay 的质量隙**；**靶应收缩为 `m_{\rm lattice}\ge c\,a$`（= 质量隙）**，`\to C'$` 是多余的标度极限
+
+  **R187（`[T]$`）**：量纲给 `m_{\rm phys}/\sqrt{\sigma_{\rm phys}}=m_{\rm lattice}/\sqrt{\sigma_{\rm lattice}}$`（无量纲）；若 `C'\gt0$` 且禁闭，则 `m_{\rm phys}=C'\sqrt{\sigma_{\rm phys}}\gt0$` ⇒ **`(I3f)\Longrightarrow$` 质量隙**。所以
+
+  $$\boxed{\ (I3f)=\underbrace{m_{\rm phys}\gt0}_{=\ \textbf{Clay (b)}}+\underbrace{\frac{m_{\rm phys}}{\sqrt{\sigma_{\rm phys}}}\ \textbf{有极限}}_{\textbf{额外的标度极限}}\ }$$
+
+  **⇒ `(I3f)$` **严格难于** Clay 的质量隙；且**没有更弱的中间形式**（任何给质量隙的陈述都必须 `m_{\rm lattice}\gtrsim a$`）。**
+
+  **R188（`[T]$`，**规格修正**）**：Clay 只需要 (i) `\lambda_2\le1-c\,a$` ⟺ `m_{\rm lattice}\ge c\,a$` ⟺ 质量隙；(ii) `\to C'$` 严格更强。**而 goal 的「核心」写的就是 (i) ⇒ 核心是对的、只有 `\to C'$` 多余。**
+
+  $$\boxed{\ \textbf{靶}:\quad m_{\rm lattice}\ \ge\ c\,a\quad(\textbf{= 质量隙})\ }$$
+
+  **`[T]$` 而 R167/R168/R172/R173 四条不可能性定理**正是关于 (i)** 的 ⇒ 它们说的是「**局域/谱/割集工具类不能证明 `m_{\rm lattice}\ge c\,a$`**」，即**关于质量隙本身**、不是关于一个过强的靶。**
+
+  **`[T]$` 但这**不**意味着 Clay 不可证 —— 只意味着**某一类工具不行**；`§1.0` 明令关闭一类 ≠ 关闭全部。**
+
+  **详见 `docs/FORK4-R187-I3F-HARDER-THAN-MASSGAP.md`、`docs/FORK4-R188-TARGET-SPEC-CORRECTION.md`。**
