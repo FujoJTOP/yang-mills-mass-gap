@@ -1,0 +1,30 @@
+import numpy as np
+print("EST PEAK: 0.02 GB")
+print("=== fork3's two corrections: (F) free theory C->1 ; (M) 1-loop model C->1+ln p0^2 ===")
+print()
+p0=np.array([0.3,0.4,0.5,0.6]); S4=np.sum(p0**4); p02=np.sum(p0**2)
+a_=0.1
+print("  (F) TRUE FREE THEORY: Gamma_a = phat^2 , Gamma_cont = p^2  => Pi = 0")
+print("      C = (phat^2 - p^2)/(-?a^2/12) sum p^4) -> 1")
+print("  %-10s %-18s %-16s"%("a","phat^2-p^2","C"))
+for a in (0.2,0.1,0.05,0.025):
+    ph2=(4/a**2)*np.sum(np.sin(a*p0/2)**2)
+    delta=ph2-p02
+    C=delta/(-(a**2/12)*S4)
+    print("  %-10.4f %-18.6e %-16.10f"%(a,delta,C))
+print("  => C -> 1 exactly (the kinematic identity) -- matches fork3's 0.99960/0.99990/0.99998")
+print()
+print("  (M) ONE-LOOP MODEL: Pi = p^2 ln p^2  (this is what my round-157/159 table used)")
+print("      C -> 1 + ln p0^2 = %.8f"%(1+np.log(p02)))
+for a in (0.2,0.1,0.05):
+    ph2=(4/a**2)*np.sum(np.sin(a*p0/2)**2)
+    diff=ph2*np.log(ph2)-p02*np.log(p02)
+    print("  a=%-6.3f : C = %.8f"%(a,diff/(-(a**2/12)*S4)))
+print()
+print("  => my earlier table matched (M), NOT the free theory.  fork3 is right.")
+print()
+print("  === and the connection to my round-125 result c_art in [0.7231,1] ===")
+print("  c_art := (phat^2 - p^2)/(-(a^2/12) sum p^4) = F(ap)   <- my round-125 object")
+print("  c_dyn := c_art / c_kin ,  c_kin = F(ap)  =>  c_dyn = 1 (free theory)")
+print("  => the free theory has c_dyn = 1 and c_art = F(ap) in [0.7231,1] -- DIFFERENT objects")
+print("  => fork3's (F) 'C -> 1' is c_dyn ; my round-125 bracketed c_art.")
