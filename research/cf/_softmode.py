@@ -1,0 +1,25 @@
+import numpy as np, io, sys
+sys.stdout=io.TextIOWrapper(sys.stdout.buffer,encoding='utf-8',errors='replace')
+OUT=open("research/cf/_softmode.out","w",encoding="utf-8")
+def P(*a):
+    s=" ".join(str(x) for x in a); OUT.write(s+"\n"); OUT.flush(); print(s)
+P("dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3 -> 3+1D")
+P("  WHY the region Poincare constant CANNOT be bounded by oscillation:")
+P("  at a PURE-GAUGE minimum (q_P=1), the Hessian of S_Lambda is  beta * (-D^2) on the region.")
+P("  the lowest non-gauge eigenvalue of -D^2 on a region of diameter R is (pi/R)^2")
+P("  => c_Lambda ~ R^2 / (beta (pi/R)^2 * ...) => c_Lambda ~ R^2/beta : GROWS like R^2.")
+P("  compare a MASSIVE Gaussian: Hessian = -D^2 + m^2 => c_Lambda ~ 1/(beta m^2) : BOUNDED.")
+P("  => bounded c_Lambda  <=>  the field has a mass  <=>  the conclusion we want.")
+P("EST PEAK: ~0.1 GB")
+P("")
+P("  numerical illustration: lowest eigenvalue of -D^2 on a box of side R (Dirichlet)")
+P("  %-6s %-16s %-16s"%("R","(pi/R)^2","c ~ R^2/(beta pi^2) at beta=2.5"))
+for R in (2,4,8,16,32,64,128):
+    lam=(np.pi/R)**2
+    P("  %-6d %-16.6e %-16.6e"%(R,lam,R*R/(2.5*np.pi**2)))
+P("")
+P("  the R^2 growth is EXACTLY the free massless field. Any bound that is uniform in Lambda")
+P("  must therefore EXCLUDE the soft modes, i.e. must already know there is a mass.")
+P("")
+P("  CONCLUSION: Zegarlinski's hypothesis (c_Lambda bounded uniformly) is, for Gaussian models,")
+P("  EQUIVALENT to the mass gap.  It is a RESTATEMENT, not a reduction.")
