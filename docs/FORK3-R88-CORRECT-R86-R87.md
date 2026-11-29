@@ -1,5 +1,8 @@
 # 分叉3 · 第 103 轮：**⚠️ 更正我自己的 R86/R87** —— `(G)$` 在我的表述里**是**良定的；`\ln^{n}$` 属另一个展开
 
+> **⚠️ 状态：部分撤回。** 本文 §2.2 的 `\mathcal C(a,0)=1/12$` **错误**：我在 `\Pi_a=\hat p^{2}\ln\hat p^{2}$` 中丢掉了 `\hat p^{2}\to p^{2}$` 外面的项；正确是 `\mathcal C=1+\ln p^{2}\to-\infty$`。见 `FORK3-R89-CORRECT-R88-CA0.md`。
+
+
 > goal `goal-b6167876-5205-414e-8bfa-8c7aec1e6b92` · 第 23 轮（收尾后核查）· 2026-11-28
 > 状态: `[T]$`（更正） · 前置: `FORK3-R86-GOAL-FINAL.md`、`FORK3-R87-REFUTE-LOG-O1.md`、分叉2 的 `docs/LOG-REFUTATION-ACCEPTED-WORSE-CONSEQUENCE.md`（commit `364ee20`）
 > **撤回** R86 §3.2 / R87 §4 的「`(G)$` 的陈述不完整」，依据 §1
