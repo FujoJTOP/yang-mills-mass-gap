@@ -4879,3 +4879,23 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 退路 A（扇区存在但对 `m$` 无约束）已确认。**
 
   **详见 `docs/FORK4S-R174-176-SECTOR-REFUTED.md`。**
+
+- **（分叉4-σ，`goal-ca72659a` 第 4 轮）★★★ **`(I\sigma)` 交付 #1、#2 完成** —— 4D `Z_2$` 自对偶点**闭式** `\beta_c=\tfrac12\ln(1+\sqrt2)$`；**自对偶机制必去禁闭**、**SU(2) 无此机制**
+
+  **`[T]$` §1 交付 #1（闭式）**：4D `Z_2$` 自对偶 `\tanh\beta^*=e^{-2\beta}$`，相变在自对偶点 ⇒ `\tanh\beta_c=e^{-2\beta_c}$`；令 `x=\tanh\beta_c$` 解出 `x=\sqrt2-1$` ⇒
+
+  $$\boxed{\ \beta_c=\tfrac12\ln(1+\sqrt2)=0.4406867935\ldots\ }$$
+
+  **数值验证 `\tanh\beta_c-e^{-2\beta_c}=5.2\times10^{-15}$`。推论：`\sigma\gt0\iff\beta\lt\beta_c$`；`\beta\gt\beta_c$` 时 `\sigma=0$`。4D Ising 的 `K_c$` 与 `\beta_c$` **相等**（同一数）。**
+
+  **`[C]$` 4D Ising `2^4$`（16 自旋、65536 位形）的磁化：`K=0.05,0.20,0.40$` 给 `1.23e-3,2.80e-3,1.05e-2$` —— 太小看不到转变，只作定性参考。**
+
+  **`[T]$` §3 ★ 交付 #2（排除定理）：设 4D 规范理论有对偶 `\beta\mapsto\beta^*$`（严格递减、`\beta^*(\infty)=0$`）且 `\sigma(\beta)=$`（对偶模型在 `\beta^*$` 处的序参量），则 `\sigma(\beta)\to0$` 当 `\beta\to\infty$`：因为 `\beta^*\to0$` 使对偶模型处于**无序相**。**
+
+  $$\boxed{\ \textbf{⇒ 任何自对偶机制都}\textbf{强制}\textbf{在 }\beta_c\ \textbf{处去禁闭};\quad SU(2)\ \textbf{无此机制}\ }$$
+
+  **SU(2) 非阿贝尔 ⇒ 无 `G^*=G$` 的群对偶（`Z_2^*=Z_2$` 是阿贝尔特例）；中心 `Z_2$` 只给 1-形式对称性、不给配分函数对偶。**
+
+  **⇒ 若 SU(2) 在全部 `\beta$` 禁闭，则 `\sigma\gt0$` **不可能**有自对偶起源。这是**排除性**陈述，不声称 `\sigma\gt0$`。**
+
+  **详见 `docs/FORK4S-R179-SEL-DUAL-POINT-AND-EXCLUSION.md`。**
