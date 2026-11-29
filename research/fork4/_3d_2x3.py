@@ -42,7 +42,7 @@ def transfer(Lx,Ly,beta):
             n11=m10*R01+m11*R11
             R00,R01,R10,R11=n00,n01,n10,n11
     tr=R00+R11
-    sx=U[:,:Ly].sum(axis=1).astype(np.float64)
+    sx=U[:,:2*Ly].sum(axis=1).astype(np.float64)
     T=np.exp(beta*sx[:,None])*tr*np.exp(beta*sx[None,:])
     T=TV[:,None]*T*TV[None,:]
     return (T+T.T)/2
