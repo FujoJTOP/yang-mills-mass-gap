@@ -425,3 +425,53 @@ $$\ln m_{\rm lattice}=-\frac{3\pi^2}{11}\beta+\ln C+o(1),\qquad C=\frac{m_{\rm p
 ### 11.6 **本会话最大教训（已升为宪法 §7）**
 
 **任何关于 `T$` 的谱的结论，必须先检验 `K$` 是否真的逐链分解；首项在指数小的量上给**相反**的指数。**
+
+---
+
+## §12 构造性场论路线（第 34–40 轮，`CF1`–`CF6`）
+
+> 用户 2026-11-28 指令：路径转向构造性场论，完成后回到 Clay，不设时间限制。
+
+### 12.1 【`[T]`】C-1 不需要重证
+
+**Wilson 格点规范测度的反射正性 = Osterwalder–Seiler 1978。对任意紧致群、任意 `\beta`、任意 `L`。**
+
+**`[T]` 撤回一个错误推理：「`M_f` 对角正 + `K\ge0` 逐元 ⇒ 反射正」。entrywise 正 ≠ PSD（反例 `[[1,2],[2,1]]`）。反射正性用的是**反射分解**，不是 `K` 的谱。**
+
+### 12.2 【`[T]`】物理质量 = `-\ln\lambda_2(\hat T)$`，不是 `-\ln\lambda_2(T)$`
+
+**`FORK4-R196` 说 `\lambda_2(T)` 是全谱隙（含规范模）。OS 重构给物理 Hilbert 空间 `\mathcal H$`，`\hat T=PTP$`，规范模被商掉。**
+
+**`[T]` 关键不等式（方向重要）：**
+
+$$\lambda_2(\hat T)\ \le\ \lambda_2(T)\qquad\Longrightarrow\qquad -\ln\lambda_2(\hat T)\ \ge\ -\ln\lambda_2(T)$$
+
+**⇒ 全谱隙是物理质量的**下界**。`FORK4` 系列所有 `-\ln\lambda_2(T)` 的结果都是物理质量的下界。**
+
+### 12.3 【`[T]`】精确 `K` 的显式结构（本会话最可复用的工具）
+
+**`SU(2)` Itzykson–Zuber 闭式（数值核验到蒙卡精度）：**
+
+$$\int dU\,e^{\beta\sum_i\frac12\mathrm{tr}(UB_i)}=\frac1\pi\int_0^{2\pi}\sin^2\frac t2\,e^{\beta W\cos\frac t2}\frac{\sinh(\beta\sin\frac t2|V|)}{\beta\sin\frac t2|V|}dt$$
+
+**其中 `W=\sum_iw_i$`、`V=\sum_i\vec v_i$`（四元数）。**
+
+**⇒ `K=\prod_x\mathcal K(W_x,V_x)$`，只依赖每 site 的 4 个实数；`\mathcal K\ge1$`、`\mathcal K(0,0)=1` 精确。**
+
+**`[T]` 渐近：`\ln\mathcal K=\beta\sqrt{W^2+V^2}+O(\ln\beta)$`（鞍点；`\beta=8$` 时比值实测 `0.66$`–`0.76$`）。**
+
+### 12.4 【`[T]`】凸性不够
+
+**`\ln K$` 对链变量凸（`\sqrt{W^2+V^2}$` 凸 + `(W,V)$` 线性）；但 `-\ln M_f=\beta_s\sum_p(1-\frac12\mathrm{tr}U_p)$` 在 `\theta_p\to\pi$` 不凸。**
+
+**⇒ 全作用量既非凸也非凹 ⇒ 凸性单独给不出 `T$` 的谱界。**
+
+**下一手：`M_f$` 的非凸只出现在测度极小处 ⇒ 截断 + 尾部估计。**
+
+### 12.5 唯一的未知数
+
+**`-\ln\lambda_2(T)$` 在**精确核**下的标度。**
+
+**`[T]` 已知它**不是** `\prod\lambda_2(k_\ell)$`（那个只对重叠截断成立，已撤回）。**
+
+**`[U]` 它到底是 `1/\beta$` 还是 `a$`-量级 —— 未算。这是构造性场论路线的第一个真实数字。**
