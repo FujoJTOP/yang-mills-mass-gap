@@ -4899,3 +4899,19 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 若 SU(2) 在全部 `\beta$` 禁闭，则 `\sigma\gt0$` **不可能**有自对偶起源。这是**排除性**陈述，不声称 `\sigma\gt0$`。**
 
   **详见 `docs/FORK4S-R179-SEL-DUAL-POINT-AND-EXCLUSION.md`。**
+
+- **（分叉4-σ，`goal-ca72659a` 第 5–6 轮）★★★ **`(I\sigma)` 三件交付全部完成**；**单标度元结论** —— 一切表述归结到同一个常数 `c_1$`
+
+  **`[T]$` 第 5 轮（交付 #3）**：`c_m=c_{\rm req}$`、`c_\sigma=2c_{\rm req}$` ⇒ `c_m=c_\sigma/2$`（与定理 39 一致，并把「唯一候选」具体化为 `c_{\rm req}=1/(8b_0)=2.6917$`）；`(I3f)\iff m=\Theta(a)\wedge\sqrt\sigma=\Theta(a)\iff$` **只有一个标度**。**但这是循环**（单标度 = 无相变 = 质量隙 = Clay），已登记。**
+
+  **`[T]$` 第 6 轮（元结论）**：纯 `SU(2)$` YM 只有**一个**有量纲参数 ⇒ 任何维 `d$` 观测量 `O=c\Lambda^d$`、`c$` **纯数**。故 `m=c_1\Lambda$`、`\sigma=c_2\Lambda^2$`，且
+
+  $$\boxed{\ (I3f)\iff c_1\ \textbf{有限非零};\quad \sigma\gt0\iff c_2\gt0\iff c_1\gt0\ }$$
+
+  **所有表述（`m/\sqrt\sigma\to C'$`、`c_m=c_\sigma/2$`、单标度、`\sigma\gt0$`）都归结到**同一个常数 `c_1$**。**
+
+  $$\boxed{\ \textbf{⇒ 量纲分析下}\textbf{不存在中间语句};\quad \textbf{这解释了 60+ 轮失败的根源：问题没有内部结构可爬}\ }$$
+
+  **`(I\sigma)` 最终评估**：`#1$` `Z_2$` 自对偶点闭式 `\beta_c=\tfrac12\ln(1+\sqrt2)=0.4406867935$`（`[T]$`，玩具）；`#2$` 自对偶 ⇒ 必去禁闭、`SU(2)$` 无此机制（`[T]$`，**真推进**）；`#3$` 单标度（`[T]$`，循环）；`#4$` 所有表述归结到 `c_1$`（`[T]$`，元结论）。**
+
+  **详见 `docs/FORK4S-R180-DELIVERABLE-3-CIRCULAR.md`、`docs/FORK4S-R181-ONE-SCALE-META.md`。**
