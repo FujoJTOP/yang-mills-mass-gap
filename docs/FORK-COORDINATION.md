@@ -4140,3 +4140,25 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 下一手（第 25 轮）：把 `cI-T$` 的 SoS 结构**直接写出来**、不经 MPS（4D 无 MPS 定理）。候选：`cI-T=\sum_i(c_iI-|v_i\rangle\langle v_i|)+[\text{键耦合补偿}]$`；第一步证对角部分（秩 1 局域、显然），再给补偿的候选形式。**
 
   **详见 `docs/FORK4-R130-GAUGE-LIKE-AREA-LAW.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 131 轮）★★ **精确同余结构** `M_f^{-1/2}TM_f^{-1/2}=M_f^{1/2}KM_f^{1/2}$`；**但同余不保谱（自我更正）**；**SoS 的「积 vs 和」障碍**
+
+  **`[T]$` §1 精确同余**（`M_f$` 对角正定）：
+
+  $$\boxed{\ M_f^{-1/2}\,T\,M_f^{-1/2}\ =\ M_f^{1/2}\,K\,M_f^{1/2}\ =:\ \widetilde A\ }$$
+
+  **数值核验 `\|LHS-RHS\|=2.008\times10^{-15}$`。等价形式：`cI-T\ge0\iff cM_f^{-1}-K\ge0$`（数值 `-8.6015$` 与 `-2.3806$` **同号**）。**
+
+  **`[T]$` §2 ⚠️ **自我更正**：本轮脚本曾写「同谱（因 `M_f$` 正定）」——**错**。**Sylvester 只保惯性、不保本征值**；数值 `\max|\lambda_k(T)-\lambda_k(\widetilde A)|=5.342$` ⇒ **不同谱** ⇒ 该分支作废。**
+
+  **`[T]$` §3 ★ **SoS 的积 vs 和障碍**：`T=M_f(\prod_bK_b)M_f$` 是**局部算子之积**，而 `\sum_bA_b^*A_b$` 是**之和** ⇒
+
+  $$\boxed{\ \textbf{「}cI-T=\sum_bA_b^*A_b\textbf{」是}\textbf{积 = 和}\textbf{的方程};\quad \textbf{只对}\textbf{无挫折}\ T\ \textbf{成立}\ }$$
+
+  **对**一般** `T$`：不成立（R129 体积律判据从纠缠侧证实）；对**规范型**：R130 证其落在**面积律类** ⇒ 必要条件满足 ⇒ **可能**成立、**但未构造**。**
+
+  **`[T]$` §4 同余能给的唯一边界**：`M^{1/2}KM^{1/2}\le\|K\|M$` ⇒ `\lambda_2(T)\le\|K\|\lambda_2(M_f)$`（数值 `2.2414\le17.8197$` ✓）；**但规范理论的 `M_f$` 连续谱 ⇒ `\lambda_2(M_f)=\lambda_1(M_f)$` ⇒ 空洞。**
+
+  **⇒ 下一手（第 26 轮）：把**乘积展开为和**。若 `K_b=I+\epsilon_b$`，则 `\prod_bK_b=I+\sum_b\epsilon_b+\cdots$` ⇒ `T$` 是**键的幂级数**。**靶：在 `\beta_t\ll1$` 的**首阶**上验证 `cI-T$` 的局域 SoS 是否存在** —— 若存在 ⇒ 有归纳起点；若不存在 ⇒ 障碍在首阶就显现。**
+
+  **详见 `docs/FORK4-R131-CONGRUENCE-NOT-SPECTRUM.md`。**
