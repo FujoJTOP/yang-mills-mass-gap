@@ -3899,3 +3899,25 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 被积函数**必须为负**（与玩具相反）。`[T]$` 候选机制：`K$` 是**乘积核** `\prod_\ell e^{\beta_tc_\ell}$`（非距离核），其非对角元对应"**翻转若干条链**" ⇒ 第二态可能是**单链翻转**态、其 `\Sigma$` 期望**更低** ⇒ `\langle\Sigma\rangle_2\gt\langle\Sigma\rangle_1$` ⇒ 与 `(I3f)$` 相容。**
 
   **详见 `docs/FORK4-R120-SIGN-NO-FLIP-TENSION.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 121 轮）★★ **乘积核 ⇒ 单链翻转态**；交换模型有**一阶跃迁**、符号在跃迁处翻转 ⇒ 符号由**非交换性**控制；**更正 R117 §5**
+
+  **`[T]$` §1 乘积核 ⇒ 第二态 = **单链翻转****：`K=\prod_\ell\kappa_\ell$` ⇒ 本征态是乘积态（按 `(j_1,\dots,j_N)$`）⇒ `\lambda_2=t_{1/2}$` ⇒ 第二态 = 一条链在 `j=1/2$`。且 `\langle g\rangle=0$` 在 `j=0$`、`\ne0$` 在 `j=1/2$` ⇒ **翻转链的 `\Sigma$` 贡献更大**。
+
+  **`[T]$` §2 交换模型（`\Sigma$` 与 `K$` 交换）：`\ln\lambda(k)=k(2\beta_s\sigma+\ln t)$` ⇒ 在**
+
+  $$\beta_s^*=-\frac{\ln t}{2\sigma}=0.602\qquad(t=0.3,\ \sigma=1)$$
+
+  **处**一阶跃迁**；`\beta_s\lt\beta_s^*$` 时 `\langle\Sigma\rangle_1-\langle\Sigma\rangle_2=-1$`（`(I3f)$` 需要的方向），`\gt\beta_s^*$` 时 `+1$`。**
+
+  **`[T]$` §3 ⚠️ **交换模型不能决定规范理论**：模型的 `[\Sigma,K]=0$`，而规范理论里 `\Sigma$` 是 **plaquette** 的、`K$` 是**链**的 ⇒ `[\Sigma,K]\ne0$` ⇒ **跃迁与符号翻转是交换性的产物**。**
+
+  **`[T]$` §4 ⚠️ **更正 `FORK4-R117` §5**：R117 说「`\partial_{\beta_s}m=0$` 在 `\beta_s=0$`」（依据 `T=K$` 不依赖 `\beta_s$`）—— **错**：
+
+  $$\boxed{\ \frac{dT}{d\beta_s}\Big|_{\beta_s=0}=\Sigma K+K\Sigma\ne0\quad(\textbf{因 }[\Sigma,K]\ne0);\quad \partial_{\beta_s}m|_0=2(\langle\Sigma\rangle_1-\langle\Sigma\rangle_2)|_0\ \textbf{一般不零}\ }$$
+
+  **（§2 表格直接证实：`\beta_s=0$` 时差 `=-1\ne0$`。）**
+
+  **⇒ 下一手（第 9 轮）：算 `[\Sigma,C]$` 的**代数结构**（`C=\sum_\ell c(g_\ell,g'_\ell)$` 是链的、`\Sigma$` 是 plaquette 的；`K\approx1+\beta_tC$` 时 `[\Sigma,K]\approx\beta_t[\Sigma,C]$`）。**⚠️ 单 plaquette 是主对话独占模型（`§6.1`）⇒ 只算**代数结构**、不算数值。**
+
+  **详见 `docs/FORK4-R121-PRODUCT-KERNEL-AND-NONCOMMUTATIVITY.md`。**
