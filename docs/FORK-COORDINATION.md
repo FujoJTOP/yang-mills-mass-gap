@@ -3983,3 +3983,31 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 下一手（第 12 轮）：用 `{\rm Re\,tr}(U_1U_2U_3U_4)$` 在链基的**特征标展开**（`1/2\otimes1/2\otimes1/2\otimes1/2$` 的 CG 系数）算 `\langle\Sigma\rangle_1-\langle\Sigma\rangle_2$` 的**符号** —— **纯群论、不需数值**。**
 
   **详见 `docs/FORK4-R124-SIGN-IS-KERNEL-DEPENDENT.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 125 轮）★★★ **纯群论：`\Sigma$` 在偶扇区是纯非对角**；两级截断符号**恒正**（`(I3f)$` 在此失败）——**但截断漏掉奇扇区**
+
+  **`[T]$` §1 融合规则**：`\Sigma=\sum_p\chi_{1/2}(U_1U_2U_3U_4)$`；而
+
+  $$\tfrac12\otimes\tfrac12\otimes\tfrac12\otimes\tfrac12=0\oplus1\oplus2\quad(\textbf{只有整数自旋})\ \Longrightarrow\ j=\tfrac12\ \textbf{不在乘积}$$
+
+  **⇒ `\langle\text{all-}\tfrac12|\Sigma|\text{all-}\tfrac12\rangle=0$` ⇒ 在两级截断 `\{\text{all-}0,\text{all-}\tfrac12\}$` 里 `\Sigma=v\sigma_x$`（**纯非对角**）。**
+
+  **`[T]$` §2 **闭式两级解**（`c=\cosh(\beta_sv)$`、`s=\sinh(\beta_sv)$`、`K={\rm diag}(1,t)$`）：
+
+  $$T=\begin{pmatrix}c^2+s^2t & cs(1+t)\\ cs(1+t) & s^2+c^2t\end{pmatrix},\qquad T_{00}-T_{11}=(1-t)\cosh(2\beta_sv)\ \gt\ 0$$
+
+  **且 `{\rm tr}\Sigma=0$` ⇒ `\langle\Sigma\rangle_2=-\langle\Sigma\rangle_1$` **精确**。数值：`v=0.3,\beta_s=1$` 给 `T_{00}-T_{11}=+0.7000$`、`\langle\Sigma\rangle_1=+0.229059$`；`v=3,\beta_s=2$` 给 `+3.000000$`。**
+
+  $$\boxed{\ \textbf{⇒ 两级截断符号}\textbf{恒为正} \Longrightarrow (I3f)\ \textbf{在此失败}\ }$$
+
+  **`[T]$` §3 ★★ **但两级截断有致命缺陷**：它只含**偶数个 `1/2$`**（`0$` 或 `4$`）。而**
+
+  $$\tfrac12\otimes\tfrac12\otimes\tfrac12=\tfrac12\oplus\tfrac32\quad(\textbf{含 }\tfrac12!)$$
+
+  **⇒ **奇扇区（`1$` 或 `3$` 条链在 `j=1/2$`）有 `\Sigma$` 的非零对角元**，被截断**完全漏掉**；且 `K$` 在奇扇区的权 `t^1,t^3\gt t^4$` ⇒ **更重要**。**
+
+  **⇒ 下一手（第 13 轮）：**含奇扇区的三维截断** `\{\text{all-}0,\ \text{one-}1/2,\ \text{all-}1/2\}$`：`one-1/2$` 态有 `s_1\ne0$`（`\Sigma$` 对角）⇒ **符号可以变**。算 `\langle\Sigma\rangle_1-\langle\Sigma\rangle_2$` 作为 `(v_1,v_2,s_1,t,\beta_s)$` 的函数；若存在 `s_1$` 使符号为负 ⇒ `(I3f)$ 与规范理论**相容**。**
+
+  **⇒ 这是**第一次**把符号问题化为**一个有限维、可算、且群论上正确**的模型。**
+
+  **详见 `docs/FORK4-R125-CG-OFFDIAGONAL-AND-TRUNCATION-DEFECT.md`。**
