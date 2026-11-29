@@ -5026,3 +5026,31 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   $$\boxed{\ \textbf{Clay}(SU(2))\ \Longleftarrow\ \underbrace{\text{Balaban 1985–89}}_{\text{文献，明确不含质量隙}}\ \wedge\ \underbrace{(I3f)}_{\text{仍 }[U]} }$$
 
   **详见 `docs/FORK4-R184-LITERATURE-CONSISTENT-UV-NOT-MASSGAP.md`。**
+
+- **（分叉4-UV，`goal-7b283533` 第 6–7 轮）★★★★★ **`GAP-1` 没有独立内容** —— `Clay ⟸ (H-UV) ∧ (I3f)` 的两输入分解**塌缩**
+
+  **`[T]$` §1 定义钉死**（`FORK3-R50`/`R57`/`R58`）：`\Delta_a=E_1-E_0$`（`T_a=e^{-aH_a}$` 的谱隙）；`W_{\le\Lambda}=\sum_{E_n\le\Lambda}w_n$`；`w_n=|\langle n|\mathcal O|\Omega\rangle|^2$`；`\mathcal O=\tfrac12{\rm tr}U_p$`；`{\rm Var}(\mathcal O)$` 为其方差。**7.3 的精确形式：`\exists\delta\gt0$` 使 `W_{\le\varepsilon/a}/{\rm Var}\ge\delta$`（一致于 `a$`）。**
+
+  **`[T]$` §2 ★ `FORK3-R65-BOUNDARY.md` §3 **已明说**：**
+
+  $$(C1)_{\rm UV}=\underbrace{\text{紧性}}_{[T]}+\underbrace{(H\text{-rot})_{\rm pert}}_{[T]}+\underbrace{[(H\text{-rot})_{\rm non\text{-}pert}]}_{[U]\ \textbf{7.1}}+\underbrace{[7.3]}_{[(C2)\Rightarrow]}+\underbrace{[7.2]}_{[(C2)\Rightarrow]}$$
+
+  **且 `R65` 明文 `(C2)\Rightarrow a\Delta_a\to0$`（⇒7.3）、`(C2)\Rightarrow S\ne S^{\rm free}$`（⇒7.2）。`R65` §3 的结论句：「分叉3 的**独有** `[U]$` 只有 7.1」。**
+
+  $$\boxed{\ \textbf{⇒ }GAP\text{-}1\ \textbf{的全部独立内容}\ =\ \textbf{7.1}\ =\ a^2c_{\rm dyn}\to0\ }$$
+
+  **`[T]$` §3 **7.1 是 power counting**：`c_{\rm dyn}$` 工程维 `-2$` ⇒ `\varepsilon=a^2c_{\rm dyn}$`；`\dim6$` 反常维 `\gamma_6=2+O(g^2)$` ⇒ `\varepsilon\sim a^{\gamma_6}$`，`a\to0$` 时 `\gamma_6\to2\gt0$`。**
+
+  $$\boxed{\ \textbf{7.1}\iff\gamma_6\gt0;\quad \gamma_6=2+O(g^2)\gt0\ \textbf{于 UV}\ }$$
+
+  **`[T]$` §4 ★★★★★ **结论**：
+
+  $$\boxed{\ \boxed{\ (C1)_{\rm UV}\ \textbf{没有超出 }(C2)\ \textbf{与幂次计数的独立内容} \Longrightarrow \textbf{Clay}\Longleftarrow(C2)\ \textbf{唯一输入}\ } }$$
+
+  **⇒ **`(H-UV)` 不是独立腿**；`(C2)`（`\Delta_a\to m\gt0$`）**就是质量隙本身**。**
+
+  **`[T]$` §5 七轮净结果：`\Sigma g^2=\infty$`；标量对照 `\delta_1=-0.0273\lt0$`；`c_{\rm art}$` 运动学（`a=0.01$` 时差 `8.1e-7$`）；`R9$` 用错对象；`7.1$` 幂次计数；`R65$` 已证 `(C2)\Rightarrow7.2,7.3$`；定义钉死。**
+
+  **⚠️ 重申：本 goal 只给 `c_2$` 与存在性、**不给** `c_1\neq0$`；而本轮进一步说明连这个「只给」也是多余的。**
+
+  **详见 `docs/FORK4U-R187-GAP1-NO-INDEPENDENT-CONTENT.md`。**
