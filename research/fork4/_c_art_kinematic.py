@@ -1,0 +1,35 @@
+import numpy as np
+print("EST PEAK: 0.02 GB")
+print("="*78)
+print("R185 (round 3): is R9's c_art DYNAMICAL or KINEMATIC ?")
+print("="*78)
+print()
+print("  R9 defines:  c_art(a) := A(a,p) / ( -(a^2/12) sum_mu p_mu^4 )")
+print("               A(a,p) = Ahat^2(p) - p^2 ,  Ahat^2 = (1/a^2) sum_mu 4 sin^2(a p_mu/2)")
+print()
+print("  [T] Ahat^2(p) is the BARE lattice dispersion.  Its Taylor expansion is")
+print("         Ahat^2(p) = p^2 - (a^2/12) sum p_mu^4 + (a^4/360) sum p_mu^6 - ...
+print("      so  c_art(a) = 1 - (a^2/30) (sum p^6)/(sum p^4) + O(a^4)")
+print("      i.e. c_art -> 1 as a -> 0, for EVERY p.  it is a TAYLOR COEFFICIENT.")
+print()
+p=np.array([0.3,0.2,0.1,0.05])
+def c_art(a,p):
+    A2=sum(4*np.sin(a*pi/2)**2 for pi in p)/a**2
+    A=A2-np.sum(p**2)
+    return A/(-a**2/12*sum(pi**4 for pi in p))
+print("  numeric check (p=(0.3,0.2,0.1,0.05)):")
+print("  %-12s %-20s %-20s"%("a","c_art(a)","predicted 1-(a^2/30)*(S6/S4)"))
+S4=sum(pi**4 for pi in p); S6=sum(pi**6 for pi in p)
+for a in (1e-1,5e-2,2e-2,1e-2,5e-3,1e-3):
+    print("  %-12.4f %-20.12f %-20.12f"%(a,c_art(a,p),1-(a**2/30)*S6/S4))
+print()
+print("  => c_art is a fixed function of a: its a->0 limit is 1 for every p.")
+print("     it does NOT run; there is no dynamics in it.")
+print()
+print("  === therefore R9 Theorem 15 is a TAUTOLOGY ===")
+print("  'c_art(2a) = c_art(a)' cannot hold exactly (the a^2 correction differs),")
+print("  and in the limit a->0 BOTH sides are 1.  so the statement is trivial:")
+print("  %-10s %-16s %-16s %-10s"%("a","c_art(a)","c_art(2a)","equal?"))
+for a in (1e-2,5e-3,1e-3,5e-4):
+    x=c_art(a,p); y=c_art(2*a,p)
+    print("  %-10.5f %-16.12f %-16.12f %-10s"%(a,x,y,"YES" if abs(x-y)<1e-6 else "NO (diff %.2e)"%abs(x-y)))

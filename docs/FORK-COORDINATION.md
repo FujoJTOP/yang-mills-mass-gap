@@ -4953,3 +4953,25 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **`[T]$` §4 诚实清单**：数据**不能**证明 `(I3f)`（外推非证明）、不能给 `L`-一致下界、不能替代 `(H-UV)`。作用只有两个：确认靶对、校准 D1。
 
   **详见 `docs/FORK4S-R182-EXTERNAL-SU2-DATA.md`。**
+
+- **（分叉4-UV，`goal-7b283533` 第 2–5 轮）★★★ **`R9` 打错了 `GAP-1` 的条目** —— `7.1` 是 power counting（几乎平凡），真正的硬项是 `7.3`
+
+  **`[T]$` §1 `GAP-1$` 的**原文**（`FORK3-DELIVERABLE-UV-COMPACTNESS.md` §F.5）：`7.1$` `a^2c_{\rm dyn}(a)\to0$`；`7.2$` `S\ne S^{\rm free}$`；`7.3$` `a\Delta_a=O(1)$`（⟺ `W_{\le\varepsilon/a}\gt0$`）。**
+
+  **`[T]$` §2 **`R9$` 的替换错误**：`R9$` 用的 `c_{\rm art}$` 是 `\widehat p_a^2-p^2$` 的 **Taylor 系数（运动学、恒 `\to1$`、不跑动）**；而 7.1 要的是 `c_{\rm dyn}$`（`\dim6$` 算符的系数、动力学、跑动）。**两者不同 ⇒ 定理 16 证明的不是 7.1。**
+
+  **`[T]$` §3 **逐条复核 `R9$`**：定理 15（`c_{\rm art}(2a)=c_{\rm art}(a)$`）是 **Taylor 恒等式的 `O(a^2)$` 阶**，有限 `a$` 时**不等**（`a=0.01$`：`0.999999730526$` vs `0.999998920466$`，差 `8.1\times10^{-7}$`）⇒ **作废**；定理 16 对**不跑动**的量递推 ⇒ **空洞**；`\Sigma_k g(2^ka)^2\lt\infty$` **为假**（被积函数 `\sim1/(k\ln2)$`，对数发散，且项本身增长）⇒ **撤回**；正确界是 `(a_0/a)^{0.585}$`。**
+
+  **`[T]$` §4 ★ **`7.1$` 就是 power counting**：`c_{\rm dyn}$` 工程维 `-2$` ⇒ `\varepsilon=a^2c_{\rm dyn}$`；`\dim6$` 算符反常维 `\gamma_6=2+O(g^2)$` ⇒ `\varepsilon\sim a^{\gamma_6}$`，`a\to0$` 时 `\gamma_6\to2\gt0$`：**
+
+  $$\boxed{\ \textbf{7.1}\iff\gamma_6\gt0;\quad \gamma_6=2+O(g^2)\gt0\ \textbf{于 UV} \Longrightarrow \textbf{7.1 在 UV 是 power counting}\ }$$
+
+  **`[T]$` §5 ★★★ **真正的硬项是 7.3**：`a\Delta_a=O(1)$` 是**上界**方向（`FORK3` R63 已证 `W_{\le\varepsilon/a}\gt0\Rightarrow a\Delta_a\le\varepsilon$`），而 `FORK3` §F.6 自查说「`5$` 次撤回在 7.3 这条链上」。**
+
+  $$\boxed{\ \textbf{⇒ }(H\text{-}1)\ \textbf{不是正确的靶};\quad \textbf{正确的靶是 }7.3\ }$$
+
+  **`[T]$` §6 五轮净结果：`\Sigma g^2=\infty$`；标量对照 `\delta_1=-0.0273\lt0$`；`c_{\rm art}$` 运动学；`R9$` 用错对象；**`7.1$` 近乎平凡、硬项是 `7.3`**。**
+
+  **⚠️ 重申：本 goal 只给 `c_2$` 与存在性，**不给** `c_1\neq0$`。**
+
+  **详见 `docs/FORK4U-R184-186-R9-WRONG-ITEM.md`。**
