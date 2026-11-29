@@ -501,3 +501,17 @@ $$\int dU\,e^{\beta\sum_i\frac12\mathrm{tr}(UB_i)}=\frac1\pi\int_0^{2\pi}\sin^2\
 **`[U]$ `C-2$` 需要一个比 `\chi$`-界更强的关联不等式。**
 
 **`[U]$ `C-3$`（连续极限）、`C-4$`（重构）未开始。**
+
+### 12.8 【`[T]`】更正 §5 的一条死路理由（第 56–58 轮）
+
+**goal §5 记「红外界 + `\chi_L\le1$`：`\beta\approx2.42$` 处与 `\chi_\infty\propto\xi^4$` 矛盾」—— 该**理由已作废**（`CF17`）。**
+
+**`[T]$ 实测（`THEOREM-machine-closed.md` 第 121、128 行）：`\chi^{\rm fixed}(L=4,\beta=2.5)=0.09315$`、`\chi^{\rm clover}=0.031267$`、`\chi(2.5)=0.0324$`。**
+
+**`[T]$ ⇒ `\chi_L\approx0.03$`–`0.09$`，**远小于 1**，不随 `\xi^4$` 增长。我 `CF16$` 的 `\chi_\infty\approx21$` 错约 200 倍（假设了关联全正）。**
+
+**`[T]$ 真实机制：`\sum_{x\ne0}\mathrm{Cov}\approx-0.06$`（由 `\chi_L-\mathrm{Var}(q_0)$` 得）⇒ **离对角关联净和为负**，`q_P$` 的两点函数被所有 `J^{PC}$` 通道叠加而抵消。**
+
+**`[T]$ ⇒ **死路仍成立，但理由须改为：**`\chi$`-界因正负抵消而小，**不含 `m$` 的信息**（不是「`\chi$` 太大」。）**
+
+**`[T]$ 另：`\chi_L=-\frac{1}{L^4}\frac{d\langle Q^{(A)}\rangle}{d\beta}$` 的符号无关问题 —— 第 127 行实测 `\Delta\langle Q\rangle/\Delta\beta$` 在 `\beta\in[1.5,3.0]$` 上为 `-70.6,-80.3,-34.5$`（负），故 `\chi_L\gt0$`；`Q^{(A)}$` 不是 `\sum q_P$`，`\langle Q\rangle$` 是**下降**的。**
