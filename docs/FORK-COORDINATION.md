@@ -4796,3 +4796,19 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⚠️ 这不是「到底」（§1.0）—— 这是**范围声明**：本分叉的路线空间被系统性穷尽，剩下的路属于分叉3。**
 
   **详见 `docs/FORK4-R164-NINTH-SPECIES-COMPLEX-BETA-CIRCULAR.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 166–167 轮）★★ **瓶颈 = `V_2$` 的节线割**（R166）；但 **Cheeger 的紧性杀死它的界**（R167）—— 「紧则空、松则弱」
+
+  **`[T]$` R166 数据**：节线割 `\Phi$` 是**最小**的（与几何割差 `10^2$`–`10^9$`）、且是**唯一随 `\beta_s$` 下降**的候选（`0.0969\to0.00993$`）⇒ **瓶颈 = `V_2$` 的节线割**；几何割**不是**瓶颈（它们随 `\beta$` 反而**变大**：`9.97\to3.49\times10^7$`）。**
+
+  **`[T]$` R167 `\Phi_{\rm nodal}/{\rm gap}$` 的值**（`(2,2)$`，`\beta_t\backslash\beta_s$`）：`0.5$` 行给 `1.883,\ 1.776,\ 1.182,\ 1.004$`；`1.0$` 行给 `4.141,\ 6.264,\ 1.531,\ 1.020$`；`1.5$` 行给 `61.44,\ 52.61,\ 1.731,\ 1.150$` ⇒ **从 61 降到 1.004、永不等于 1** ⇒ R166 的「6 位吻合」是**单点巧合**。**
+
+  **`[T]$` ★ **自败结构**：`{\rm gap}\ge\Phi^2/2$` 且 `\Phi\approx{\rm gap}$` ⇒ `{\rm gap}\ge{\rm gap}^2/2\iff{\rm gap}\le2$` ⇒ **平凡真、零信息**；而 `(I3f)$` 关心 `{\rm gap}\sim10^{-3}$` ⇒ **完全无力**。**
+
+  $$\boxed{\ \textbf{紧则空、松则弱} \Longrightarrow \textbf{Cheeger 在任何区间都不给非平凡下界}\ }$$
+
+  **`[T]$` §3 ★ **一般排除原理**：
+
+  $$\boxed{\ \textbf{任何形如 }f({\rm gap})\ge\Phi\ \textbf{且}\ f({\rm gap})\le{\rm gap}\ \textbf{的界都不能给非平凡下界};\quad \textbf{非平凡下界必须谱无关}\ }$$
+
+  **详见 `docs/FORK4-R166-NODAL-CUT-IS-BOTTLENECK.md`、`docs/FORK4-R167-CHEEGER-SELF-DEFEATING.md`。**
