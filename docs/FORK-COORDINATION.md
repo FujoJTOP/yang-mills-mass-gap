@@ -3921,3 +3921,23 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 下一手（第 9 轮）：算 `[\Sigma,C]$` 的**代数结构**（`C=\sum_\ell c(g_\ell,g'_\ell)$` 是链的、`\Sigma$` 是 plaquette 的；`K\approx1+\beta_tC$` 时 `[\Sigma,K]\approx\beta_t[\Sigma,C]$`）。**⚠️ 单 plaquette 是主对话独占模型（`§6.1`）⇒ 只算**代数结构**、不算数值。**
 
   **详见 `docs/FORK4-R121-PRODUCT-KERNEL-AND-NONCOMMUTATIVITY.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 122 轮）★★★ **`[\Sigma,C]$` 广延（`24L^4$` 相接对）；`\beta_s=0$` 处符号**稳健为负**（`(I3f)$` 需要）；交叉点 `\beta_s^*\sim\frac{3}{2\beta\delta\sigma}=O(1/\beta)$** ⇒ **可量化的张力 + 三个明确出口**
+
+  **`[T]$` §1 `[\Sigma,C]=\sum_{p,\ell}[{\rm Re\,tr}U_p,c_\ell]$`（只留相接对）；4D 计数 `4N_p=6N=24L^4$`（**广延**）；每个对易子支集 `\le5$` 条链。**⚠️ 广延性本身不决定符号。**
+
+  **`[T]$` §2 两级模型（**带** `[\Sigma,K]\ne0$`，`\Sigma=\begin{pmatrix}s_0&v\\v&s_1\end{pmatrix}$`、`K={\rm diag}(1,t)$`）：`\beta_s=0$` 处符号**对一切 `v\in[0,1]$` 都是负**（`-1.000$`）⇒ `\partial_{\beta_s}m|_0\lt0$` ⇒ `m$` 一开始随 `\beta_s$` **下降** ⇒ **与 `(I3f)$` 相容**；**但存在交叉点 `\beta_s^*(v)$`，`v$` 越大越早。**
+
+  **`[T]$` §3 ★ **交叉点的标度**（关键）：交叉条件 `\beta_s^*\delta\sigma\sim-\ln t_{1/2}$`；而 `-\ln t_{1/2}=\frac{3}{2\beta}+O(\beta^{-2})$`（取 `\beta_t=\beta$`）⇒
+
+  $$\boxed{\ \beta_s^*\ \sim\ \frac{3}{2\beta\,\delta\sigma}\ =\ O(1/\beta)\ }$$
+
+  **⇒ 物理线 `\beta_s=\beta$` 上 `\beta/\beta_s^*\sim2\beta^2\delta\sigma/3\gg1$` ⇒ **物理点在交叉点之后很远的 `+$` 区** ⇒ `\langle\Sigma\rangle_1\gt\langle\Sigma\rangle_2$`。**
+
+  **`[C]$` §4 张力**：若物理点 `+$`，则 `\partial_{\beta_s}m\gt0$` ⇒ `m(\beta,\beta)\ge-\ln t_{1/2}(\beta)\sim\frac{3}{2\beta}$` ⇒ 与 `m\sim e^{-c\beta}$` **矛盾**。**
+
+  **⚠️ 三条**出口**（都要核）：(a) `\delta\sigma$` 的标度（最可能）；(b) `t_{1/2}\to1$` 的展开在 `\beta_t=\beta$` 时的适用性；(c) 交叉后 `\lambda_2$` 是否仍是单链翻转态。**
+
+  **⇒ 下一手（第 10 轮）：判 `\delta_p$`（单 plaquette 在翻转链上的期望差）的**符号与标度**。`[T]$ 单链翻转改变相接的 6 个 plaquette ⇒ `\delta\sigma=6\delta_p$`。⚠️ `\delta_p$` 的**数值**属主对话独占模型（`§6.1`），**只判符号与是否随 `\beta$` 衰减**。**`[T]$` 若 `\delta_p=O(1)$` ⇒ 张力成立、`(I3f)$` 需修正；若 `\delta_p=O(1/\beta^p)$` ⇒ `\beta_s^*$` 可能 `\to\infty$` ⇒ 张力解除。**
+
+  **详见 `docs/FORK4-R122-CROSSOVER-SCALING-TENSION.md`。**
