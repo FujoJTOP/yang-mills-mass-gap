@@ -3395,3 +3395,31 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 四项都满足前四条、但**都没有已知的 `m\ge F(Q)$`**。⇒ 第 47 条线：在 `\chi_t$` 与 `\langle P\rangle$` 上找这条不等式。**
 
   **详见 `docs/FORK4-R103-MOMENT-ROUTE-CLOSURE.md`。**
+
+- **（分叉4，`goal-433d8102` 第 104 轮）★ 第 47 条线 —— **四个候选量上都没有 `m\ge F(Q)$`**
+
+  **`[T]$` §1 先过过滤器（F1–F6）**：候选形态 `m\ge F(Q)$`（`Q\in\{\sigma,\chi_t,\langle P\rangle,\lambda_{\min}\}$`、`F$` 不含 `m$`）：**F1 通过**（强度量之间的不等式、非「选对象读衰减」）；**F2 通过**（非微扰量）；**F3 通过**（强度量）；**F4 通过**；**F5 待定**；**F6 通过**（`F$` 不含 `m$`）。
+
+  $$\boxed{\ \textbf{⇒ 形态}\textbf{过五关};\quad \textbf{问题变成}\textbf{纯存在性}:\ \textbf{这样的 }F\ \textbf{存在吗？}\ }$$
+
+  **`[T]$` §2 逐个候选：都**没有**已知不等式**：
+  - **`\chi_t$`**：`\chi_t\sim\Lambda^4$`、`m\sim\Lambda$` ⇒ 若存在则是**纯数之间**的；已知只有 Witten–Veneziano（**含夸克**），**纯 YM 无**。
+  - **`\langle P\rangle$`**：唯一 `[T]$ 联系是 R65 的 `m=\int_\beta^\infty(P_2-P_1)d\beta'$`，而 `P_2-P_1=dm/d\beta$` ⇒ **同义反复**。
+  - **`\sigma$`**：唯一 `[T]$ 联系是 R55 的 `m\le V(R)$` —— **方向上界**、`\mu$` 发散。
+  - **`\lambda_{\min}$`（Dirac）**：纯 YM **无费米子** ⇒ 无 Dirac 算子。
+
+  **`[T]$` §3 反常给的是**真空能量**、不是 `m$**：`\langle T^\mu_\mu\rangle=\frac{\beta(g)}{2g}\langle F^2\rangle$` ⇒ `\varepsilon=-\frac{\beta}{8g}\langle F^2\rangle$`，且 `\langle F^2\rangle\approx\frac2{a^4}(1-\langle P\rangle)$` ⇒ 反常连 `\langle P\rangle$` 与 `\varepsilon$`、**不连 `m$`**。
+
+  **`[NG]$` §4 第 47 条线判死**：四个候选都过五关、但**都没有** `m\ge F(Q)$`。**⚠️ 不是 `F$` 不存在，而是**已知 `[T]$ 关系里没有一条是这个形态**。
+
+  **`[T]$` §5 缺口的精确表述**：
+
+  $$\boxed{\ \textbf{缺}:\quad \exists\,Q\in\{\sigma,\chi_t,\langle P\rangle\}:\quad m\ge F(Q)\quad(\textbf{纯数不等式，对全部 }\beta)\ }$$
+
+  **`[T]$` 这类关系在 QFT 里**极少**（已知的都是对称性/反常强制）；**纯 YM 中无一例** ⇒ `F$` 若存在，它**本身就是新的物理事实**（像 `\sigma=1/(2\pi\alpha')$`）。
+
+  **`[T]$` §7 下一手的约束**：由 R73（`m$` 在 `\beta=\infty$` 平坦），`C'$` **不可**由微扰常数确定 ⇒ `F$` 若存在，**不能**把 `C'$` 与微扰常数（如 `\langle P\rangle$` 的 `c_1$`）联系起来。
+
+  **⇒ 下一手（第 48 条线）：先核这一点（`C'$` 与微扰常数的独立性）。**
+
+  **详见 `docs/FORK4-R104-NO-INEQUALITY-ON-CANDIDATES.md`。**
