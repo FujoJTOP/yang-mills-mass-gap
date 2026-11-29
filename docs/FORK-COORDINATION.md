@@ -4524,3 +4524,30 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 下一手（第 47 轮）：**SU(2) 平直扇区的自旋波展开** —— `g_x=\exp(i\theta_x\cdot\sigma/2)$`、小 `\theta$`、`C=\sum_\ell\frac12{\rm tr}(u_\ell u'^\dagger_\ell)$` 展开到二次阶 ⇒ 谐振子谱 ⇒ 最低模 `\omega\sim1/L$`；若 `\omega\propto1/L$` ⇒ `m_\infty$` 有 `1/L$` 因子 ⇒ 体积依赖回来（与 R142 的温和体积效应一致）。**
 
   **详见 `docs/FORK4-R150-THETA-TIGHT-Z2-SPECIFIC.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 151 轮）★★★ **SU(2) 平直扇区有软模** ⇒ `m_\infty\propto\beta_t/L^2$`（**多项式**，不是指数）—— 本会话**第一个对 SU(2) 有效的定量下界**
+
+  **`[T]$` §1 SU(2) 的平直扇区是**连续流形**（`g_x\in SU(2)$` 纯规范）⇒ **有软模（自旋波）**；而 `Z_2$` 的是**有限集**（`2^{V+1}$`）⇒ **无软模**。**
+
+  **`[T]$` §2 二次展开（精确到 `\theta^2$`）**：`g_x=\exp(i\theta_x\cdot\sigma/2)$`、`\Delta\theta_\ell=\theta_{x+\mu}-\theta_x$` ⇒
+
+  $$\tfrac12{\rm tr}\big(u_\ell u'^\dagger_\ell\big)=1-\tfrac18\big|\Delta\theta_\ell-\Delta\theta'_\ell\big|^2+O(\theta^3)$$
+
+  **`[T]$` §3 `[C]$` 高斯近似**（`\beta_t\gg1$`）：
+
+  $$\boxed{\ m_\infty\ \approx\ \frac{3d\,\pi^2}{L^2}\beta_t\ =\ \frac{12\pi^2}{L^2}\beta_t\quad(d=4)\ }$$
+
+  **`[T]$` §4 ★ **多项式，不是指数**：
+
+  | 群 | `m_\infty$` 的标度 |
+  |---|---|
+  | **`Z_2$`（离散）** | **`e^{-4d\,\beta_t}$`** |
+  | **`SU(2)$`（连续）** | **`\propto\beta_t/L^2$`** |
+
+  **⇒ `Z_2$` 的困境（指数 `16$` vs 靶 `2.69$`）**不出现在 SU(2)**；且 `\beta_t/L^2\gg e^{-2.69\beta}$`（`\beta$` 大时）✓**
+
+  **⚠️ `[T]$` 但 `\propto1/L^2$` ⇒ **不是 `L$`-一致** ⇒ 体积墙以**多项式**形式回来。`(I3f)$` 要 `\lim_{a\to0}\lim_{L\to\infty}$`，而 `\beta/L^2\to0$` 于 `L\to\infty$` ⇒ **压不住**。**
+
+  **⇒ 下一手（第 48 轮）：**不经过软模的 `L$`-无关下界**。唯一没被体积墙击中的结构是 **`m$` 关于 `\beta_s$` 的单调性**（R136，它与 `L$` 无关）；需查能否配上 `L$`-无关的锚点（`\beta_t$` 方向的单调性 R115 只给上界方向）。**
+
+  **详见 `docs/FORK4-R151-SU2-SOFT-MODES-POLYNOMIAL.md`。**
