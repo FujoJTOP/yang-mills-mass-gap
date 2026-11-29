@@ -61,7 +61,9 @@ $$\boxed{\ \exists\,a_{n_k}\downarrow0:\quad S^{(a_{n_k})}_m\xrightarrow{\ \math
 $$\boxed{\ \textbf{(H-UV)}:\quad \sup_{a}\ \big\lVert S_{\rm eff}(a)\big\rVert_{\rm local}\ \lt\ \infty\ }$$
 
 **读法：格点理论在**能标 `1/a$`** 的有效作用量，其局域算符展开的系数**对 `a$` 一致有界**。**
-**等价的具体形式（本项目用过的三种，互相可推）：**
+**⚠️ 已撤回：不是「互相可推」。** `(H\text{-}UV)_2$` **严格强于** `(H\text{-}UV)_1$`（它含质量隙：`G(0)=\chi$`）；自由无质量场给 `(H\text{-}UV)_1$` 真、`(H\text{-}UV)_2$` 假。链上只能用 `(H\text{-}UV)_1$`。见 `FORK3-R99-CORRECT-HUV2.md`。
+
+**具体形式（三种，**强弱不同**）：**
 
 | 形式 | 内容 |
 |---|---|
