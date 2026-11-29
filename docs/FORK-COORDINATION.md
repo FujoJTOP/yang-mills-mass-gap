@@ -5143,3 +5143,31 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⚠️ 一处重大概念更正**（`R232`，已登记 `INDEX-CANONICAL` §3 的 R11）：`R229`/`R230`/`R231` 用固定 `L$` 的变分界 `m\le L_{\min}\sigma$` 推 `m/\sqrt\sigma\to0$`，但 `(I3f)$` 的次序是 `\lim_{a\to0}\lim_{L\to\infty}$`，而 `L\sigma\to\infty$` ⇒ 该论证**无信息**；2D 的结论保留（理由改为 `m/\sqrt\sigma\to\infty$`），3D 的解析证明**失效**（回到 `[C]$`）。
 
   **五项交付的逐条答复见 `docs/FORK4M-DELIVERABLES-ANSWERED.md`；最终分类见 `docs/FORK4M-R233-FINAL-CLASSIFICATION-CORRECTED.md`。**
+
+- **（分叉4-M，`goal-c6bc4919` 第 49–55 轮）★★★ **三个新 bug（#6/#7/#8）与 `\sigma_{3D}$` 的首个下界**
+
+  **`[T]` bug #6（`R245`）**：`L_x=2$` 的梯子把 `(xt)$` 项写成 `(a_0+a_1)v_0v_1$`（**对称**），正确是 `a_0v_1v_0+a_1v_0v_1$`（行指标 `v_{x+1}$`、列指标 `v_x$`，**非对称**）。`L_y=2$` 同迹（巧合），`L_y\ge3$` 分歧。**修正值 `m(2\times3)=0.3732$`（旧 `0.0500$` 错）⇒ 结论反转**。
+
+  **`[T]` bug #7（`R246`）**：把 **2D** 的 `\sigma=-\ln\tanh\beta$` 当 **3D** 的 `\sigma$`。证据：`\beta=1$` 的 `2\times3$` 若用 `2\sigma_{2D}$` 会得 `m/(2\sigma)\gt1$`，与变分界 `2\sigma_{3D}\ge m$` 矛盾 ⇒ **`\sigma_{3D}\gt\sigma_{2D}$`**。
+
+  **`[T]` bug #8（`R247`）**：`m(1\times L_y)=L_y\sigma$` **错** —— 实际**振荡**，且奇数 `L_y$` 收敛到 `2\sigma_{2D}=0.5446829378$`（`L_y=3$` 与 `L_y=5$` 逐位相同）⇒ `L_x=1$` **退化为 2D**，不能提取 `\sigma_{3D}$`。
+
+  **`[T]` 修正后**（`R245`–`R248`，广义梯子已通过 `3\times1$`/`2\times2$`/`4\times1$` 三个**稠密**对照）：
+
+  | 切片 | `m$`（`\beta=1$`） |
+  |---|---|
+  | `2\times2$` | `8.23914228\times10^{-2}$` |
+  | `2\times3$` | `0.373171$` |
+  | `3\times1$` | `5.5113\times10^{-3}$` |
+  | `3\times2$` | `1.4106\times10^{-2}$` |
+  | `4\times1$` | `8.2599\times10^{-4}$` |
+
+  **`[T]` `m$` 随切片**增大**（`L_x=2$`：`0.0824\to0.3732$`；`L_x=3$`：`0.0055\to0.0141$`）⇒ 与 `m(\infty)\gt0$` 相容。**
+
+  **`[T]` `\sigma_{3D}$` 的首个严格下界**（变分）：`\sigma_{3D}(1)\ \ge\ m(2\times3)/2\ =\ 0.186586$`。
+
+  **`[U]` 3D 的判定**：`\sigma_{3D}(\beta)$` 无精确式 ⇒ `m/\sqrt\sigma$` 的 `\beta\to\infty$` 行为未知 ⇒ 3D 仍在类外/类内的判定 `[U]$`。**
+
+  **`[T]` 2D 的判定不变**：`m=L_x\sigma$` 精确（三个 `\beta$` 验证）⇒ `m/\sqrt\sigma\to\infty$` ⇒ **2D `Z₂$` 不在类里**（`[T]$`）。**
+
+  **详见 `docs/FORK4M-R245-MAJOR-RETRACTION-3D.md`、`R246`、`R247`、`R248`。**
