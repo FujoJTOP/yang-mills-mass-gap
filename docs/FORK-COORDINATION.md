@@ -3835,3 +3835,35 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 第 6 轮必须先核：弱耦合端 (P3) 是否成立。若成立 ⇒ `(I3f)$` 在弱耦合端被推翻。**
 
   **详见 `docs/FORK4-R118-SHARP-FALSIFIABLE-CONSEQUENCE.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 119 轮）★★★ **恒等式在可算玩具上精确成立**；玩具的**自然序**是 `\langle\Sigma\rangle_1\gt\langle\Sigma\rangle_2$` 且 `m$` **上升** ⇒ **`(I3f)$` 要求反常序**
+
+  **`[T]$` §1 玩具（`T(\beta_s)=MKM$`、`M={\rm diag}(e^{\beta_s\sigma_i})$`、`\sigma=(2,1)$`、`K=\begin{pmatrix}1&0.5\\0.5&1\end{pmatrix}$`）**：
+
+  | `\beta_s$` | `m$` | `dm/d\beta_s$`（数值） | `2(\langle\Sigma\rangle_1-\langle\Sigma\rangle_2)$` | `\langle\Sigma\rangle_1$` | `\langle\Sigma\rangle_2$` |
+  |---|---|---|---|---|---|
+  | 0.5 | 1.51784085 | 1.44312255 | **1.44312255** | 1.860781 | 1.139219 |
+  | 1 | 2.36131544 | 1.84035757 | **1.84035757** | 1.960089 | 1.039911 |
+  | 4 | 8.28784984 | 1.99966440 | **1.99966440** | 1.999916 | 1.000084 |
+  | 8 | 16.28768213 | 1.99999989 | **1.99999989** | 2.000000 | 1.000000 |
+
+  $$\boxed{\ \textbf{⇒ 恒等式}\textbf{逐位精确成立}\ }$$
+
+  **`[T]$` §2 **自然序 + `m$` 上升**：`\langle\Sigma\rangle_1\gt\langle\Sigma\rangle_2$` ⇒ `dm/d\beta_s\gt0$` ⇒ `m$` 从 `1.518$` 增到 `16.288$`（随 `\beta_s$` 线性上升）；且 `\langle\Sigma\rangle_1\to2=\sigma_{\max}$`、`\langle\Sigma\rangle_2\to1$` —— 两态**锁定**在 `\Sigma$` 的本征值上。**
+
+  **⚠️ 更正本轮脚本的**叙述文字**（它写「m DECREASES」「`\langle\Sigma\rangle_1\lt\langle\Sigma\rangle_2$`」—— 与它自己打印的数值相反）。**数值对、文字错，已更正。**（同类：R29/R39/R48/R81/R101。）**
+
+  **`[T]$` §3 ★★ **`(I3f)$` 要求反常序**：
+
+  $$\boxed{\ \textbf{(I3f)}\ \Longrightarrow\ \langle\Sigma\rangle_1\ \lt\ \langle\Sigma\rangle_2\ (\textbf{激发态 plaquette 更大});\quad \textbf{玩具的自然序相反}\ }$$
+
+  | 若规范理论 | 则 |
+  |---|---|
+  | `\langle\Sigma\rangle_1\gt\langle\Sigma\rangle_2$`（自然序） | `m$` 随 `\beta_s$` 上升 ⇒ `m\ge\frac{3}{2\beta}$` ⇒ **`(I3f)$ 假** |
+  | `\langle\Sigma\rangle_1\lt\langle\Sigma\rangle_2$` | 与 `(I3f)$` 相容 |
+
+  **`[T]$` §5 ⇒ 下一手（第 7 轮）：**算 `\langle\Sigma\rangle_1-\langle\Sigma\rangle_2$` 的**符号**，在 `\beta_t\gg1$`（`K$` 强对角）与 `\beta_t\ll1$`（弱对角）两种情形**。**`[T]$` 规范理论的 `K=\prod_\ell e^{\beta_tc_\ell}$` **强对角**（`c=1$` 在对角）⇒ `T$` 的 Perron 态**强烈集中**在 `M_f$` 最大处 = `\Sigma$` 最大处 ⇒ **自然序更可能** ⇒ **`(I3f)$ 受威胁** —— 除非 `\beta_t$` 大时 `K$` 的非对角结构翻转它。**
+
+  **⇒ 这是本会话第一次有一个**能决定 `(I3f)$ 真假**的具体计算。**
+
+  **详见 `docs/FORK4-R119-IDENTITY-VERIFIED-NATURAL-ORDER.md`。**
