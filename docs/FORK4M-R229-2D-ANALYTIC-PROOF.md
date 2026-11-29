@@ -73,3 +73,11 @@ $$\boxed{\ \textbf{2D }Z_2\ \textbf{不在 }(I3f)\ \textbf{类里}:\ \textbf{解
 $$\boxed{\ 2D\ Z_2:\ m\le L_{\min}\sigma\ \Longrightarrow\ \frac{m}{\sqrt\sigma}\to0\quad(\textbf{解析})}$$
 
 $$\boxed{\ \text{Clay 未证。}\ c_1\neq0\ \text{仍 }[U].\ }$$
+
+---
+
+## ⚠️ 【已被 R232 作废】
+
+**本文件 §2 的「解析证明」使用了**固定 `L$* 的变分界 `m\le L_{\min}\sigma$`，但 `(I3f)$` 的极限次序是 `\lim_{a\to0}\lim_{L\to\infty}$`（先 `L\to\infty$`），而 `L\sigma\to\infty$` ⇒ **该论证在热力学极限下无信息**。**
+
+**⇒ 本文件的「解析证明」**作废**；2D 的结论（不在类里）保留，但理由改为 `m/\sqrt\sigma\to\infty$`（见 `FORK4M-R232`、`FORK4M-R233`）。**
