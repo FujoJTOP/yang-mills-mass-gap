@@ -1,0 +1,36 @@
+import numpy as np
+print("EST PEAK: 0.02 GB")
+print("=== is R98's target equivalent to (H-UV)_1 ?  and how much weaker is it REALLY ? ===")
+print()
+print("  (H-UV)_1:   sup_a |c_art(a)| < inf")
+print("  chain:      c_art = c_kin * c_dyn ,  c_kin = F(a p) in [0.7231, 1]  (round 125, [T])")
+print("  => c_art bounded  <=>  c_dyn bounded  (uniform in a), since c_kin in [0.7231,1]")
+print()
+print("  R98:        c_dyn = Phi(g(a)) + Delta(a),   Phi bounded,  Delta = o(a^-2)")
+print()
+print("  === implication either way ===")
+print("  (H-UV)_1  =>  c_dyn = O(1)  =>  Delta = c_dyn - Phi = O(1).")
+print("  => (H-UV)_1 implies Delta = O(1).")
+print()
+print("  R98 only gives Delta = o(a^-2), which ALLOWS Delta = a^-1 (diverging).")
+print("  => R98 does NOT imply (H-UV)_1.")
+print()
+print("  => R98 is STRICTLY WEAKER than (H-UV)_1, but by how much?")
+print()
+print("  %-22s %-16s %-16s %-14s"%("condition on Delta","a^2 Delta","c_dyn bounded?","vs (H-UV)_1"))
+for lab,fn,note in [("O(1)  [=(H-UV)_1 level]",lambda a:1.0,"equivalent"),
+                    ("o(a^-2)  [R98]",    lambda a:a**-1.5,"weaker"),
+                    ("a^-1",              lambda a:a**-1,"allowed by R98"),
+                    ("a^-2",              lambda a:a**-2,"NOT allowed")]:
+    a=1e-6
+    print("  %-22s %-16.3e %-16s %-14s"%(lab,a*a*fn(a),"yes" if fn(a)<=1 else "no",note))
+print()
+print("  => the gap between (H-UV)_1 (Delta=O(1)) and R98 (Delta=o(a^-2)) is 2 POWERS of a in Delta.")
+print("     (NOT 4: the 4 was Delta=O(a^2) vs Delta=O(a^-2), i.e. Symanzik vs threshold.)")
+print()
+print("  === so fork3's accounting correction is right, and my '4 powers' was a different comparison ===")
+print("  my claim (round 166):   Delta from O(a^2) to o(a^-2)  => 4 powers   [correct, but")
+print("                          that was the reduction from SYMANZIK to the threshold]")
+print("  the REAL net gain vs (H-UV)_1:  Delta from O(1) to o(a^-2) => 2 powers")
+print()
+print("  => the two reductions, net of (H-UV)_1, are worth 2 powers, not 4.")
