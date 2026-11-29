@@ -3811,3 +3811,27 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 下一手（第 117 轮）：**沿 `\beta_s$` 方向做精确插值** —— 算 `\frac{\partial m}{\partial\beta_s}$ 的符号与大小。**`[T]$` 可用 `T=M_fKM_f$` 的算子恒等式 `\frac{dT}{d\beta_s}=2(\sum_p{\rm Re\,tr}U_p)M_fKM_f$`-型 ⇒ 一阶微扰；**⚠️ 先核 F2 是否适用（这是 `\beta_s$` 方向、不是 `1/\beta$` 展开）。**
 
   **详见 `docs/FORK4-R116-EXACT-BOUNDARY-FORMULAS.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 118 轮）★★★ **`(I3f)$` 与梯度恒等式 + plaquette 最大性**矛盾 ⇒ `(I3f)$` 强制一个**反常的 plaquette 序**（**可检验、可能推翻 `(I3f)$`**）
+
+  **`[T]$` §1 两条精确梯度恒等式**（`T=M_fKM_f$` 对称 ⇒ 一阶微扰**精确**）：
+
+  $$\boxed{\ \frac{\partial m}{\partial\beta_s}=2\big(\langle\Sigma\rangle_1-\langle\Sigma\rangle_2\big);\qquad \frac{\partial m}{\partial\beta_t}=2\big(\langle C\rangle_1-\langle C\rangle_2\big)\ }$$
+
+  **`[T]$` §2 精确积分表示**：`m(\beta,\beta)=-\ln t_{1/2}(\beta)+2\int_0^\beta(\langle\Sigma\rangle_1-\langle\Sigma\rangle_2)d\beta_s'$`，**基点在完全解出的 `\beta_s=0$` 切片上。**
+
+  **`[T]$` §3 ★★★ **尖锐矛盾**：三个前提 —— (P1) `m=\Theta(a)=e^{-c_{\rm req}\beta}$`（=`(I3f)$` 本身）；(P2) `-\ln t_{1/2}(\beta)=\frac{3}{2\beta}+O(\beta^{-2})$`（`[T]$`）；(P3) 弱耦合端 `\langle\Sigma\rangle_1\approx2N_p$` 是上界 ⇒ `\langle\Sigma\rangle_1\ge\langle\Sigma\rangle_2$`。**
+
+  **⇒ (P3) 成立则积分 `\ge0$` ⇒ `m\ge\frac{3}{2\beta}$` —— **与 (P1) 矛盾**（`e^{-c\beta}\ll1/\beta$`）。**
+
+  **`[T]$` §3.3 推论**：
+
+  $$\boxed{\ \textbf{(I3f)}\ \Longrightarrow\ \langle\Sigma\rangle_1\lt\langle\Sigma\rangle_2\ (\textbf{激发态 plaquette 反常大});\qquad 2\int_0^\beta(\langle\Sigma\rangle_1-\langle\Sigma\rangle_2)d\beta_s'=-\frac{3}{2\beta}+O(e^{-c_{\rm req}\beta})\ }$$
+
+  **`[T]$` §4 **可检验的预言**：`P_2\gt P_1$` 且积分 `=\frac{3}{2\beta}+o(1/\beta)$`。**`[C]$`（文献未逐字核）：格点上激发态的 plaquette 密度**通常**被认为**小于**真空的（更"粗糙"）⇒ **若如此，则 `(I3f)$` 为假**。⇒ **必须核。**
+
+  **`[T]$` §6 **关键澄清**：(P3) 的论据（`\langle\Sigma\rangle_1\approx2N_p$` 上界）**只在弱耦合端成立** ⇒ §3.2 的矛盾**只在弱耦合端**有效；且 `P_1-P_2$` 在 **`\beta_s=0$`（精确 `[T]$`）与自由极限（`[T]$`，二次型 + Gaussian 态）两端都为零** ⇒ 中间可变号。**
+
+  **⇒ 第 6 轮必须先核：弱耦合端 (P3) 是否成立。若成立 ⇒ `(I3f)$` 在弱耦合端被推翻。**
+
+  **详见 `docs/FORK4-R118-SHARP-FALSIFIABLE-CONSEQUENCE.md`。**
