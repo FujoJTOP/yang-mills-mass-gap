@@ -4571,3 +4571,27 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 下一手（第 49 轮）：**必须留在同一 `L$` 内**的下界。精确梯度恒等式（R117）与精确边界公式（R116）**不含 `L$` 的极限**；但 R133 已证被积函数**无点态符号** ⇒ 需**积分层次**（非点态）的下界，且**不能**经过 `\beta_s$` 积分回到 `m_\infty$`（那会循环）。**
 
   **详见 `docs/FORK4-R152-FAILED-RETRACTION-SOFT-MODES-PHYSICAL.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 153 轮）★★★ **`C$` 必须是算子**；**`\langle C\rangle_1=0$` 精确**；**梯度恒等式无因子 2**（更正 R117）—— 由此得到**第一条被积函数有确定符号的精确表示**
+
+  **`[T]$` §1 `C$` 是**算子**：`K=\prod_\ell e^{\beta_tc_\ell}$`、`c_\ell$` 的核 `(c_\ell)_{ll'}=l_\ell l'_\ell$` ⇒ `\partial_{\beta_t}K=C^{\rm op}K$`、`C^{\rm op}=\sum_\ell c_\ell$`（核 `\sum_\ell l_\ell l'_\ell$`）。**其对角是常数 `n$`** ⇒ 若取乘子 `C=n$` 会得 `\langle C\rangle_1=\langle C\rangle_2$`（错）。**
+
+  **`[T]$` §2 `\langle C\rangle_1=0$` **精确**：`C^{\rm op}=\sum_\ell s_\ell s_\ell^{\sf T}$` ⇒ `\langle V|C^{\rm op}|V\rangle=\sum_\ell(s_\ell^{\sf T}V)^2$`；数值（`(2,2)$`、`\beta_s=1$`、全 `\beta_t$`）给**精确 0$**；原因：顶本征向量与每个单链向量正交（`\beta_s=0$` 时顶向量是全 1、`s_\ell^{\sf T}\mathbf 1=\sum_l l_\ell=0$`）。**
+
+  **`[T]$` §3 ⚠️ **更正 `FORK4-R117` §2**：`\partial_{\beta_t}\lambda_k=\lambda_k\langle C\rangle_k$` ⇒
+
+  $$\boxed{\ \frac{\partial m}{\partial\beta_t}=\langle C\rangle_1-\langle C\rangle_2\quad(\textbf{无因子 }2)\ }$$
+
+  **`\beta_s$` 方向因 `\partial_{\beta_s}T=\Sigma T+T\Sigma$`（对称）而**确有**因子 2 ⇒ 只有 `\beta_t$` 式多写了 2。**符号自洽**：`\langle C\rangle_1=0$`、`\langle C\rangle_2\ge0$` ⇒ `\partial_{\beta_t}m\le0$` ✓（`m$` 从 `\beta_t=0$` 的 `\infty$` 降到 `\infty$` 的 `0$`）。**
+
+  **`[T]$` §4 ★ **第二条精确表示，被积函数正**：
+
+  $$\boxed{\ m(\beta_s,\beta_t)=\int_{\beta_t}^{\infty}\Delta C\,d\beta_t',\qquad \Delta C:=\langle C\rangle_2-\langle C\rangle_1\ \ge\ 0\ }$$
+
+  **⇒ 比 R117 的第一条**更强**：被积函数**有确定符号**，而 `\langle\Sigma\rangle_1-\langle\Sigma\rangle_2$` 无（R133）。**
+
+  **`[C]$` §5 数值一致性**：梯形积分给 `11.53$`、而 `m(0.2)-m(3)=1.517$` —— 差 7.6 倍；但 `m$` 在 `[0.2,0.5]$` 内从 `1.517$` 掉到 `0.357$` ⇒ 梯形不适用 ⇒ **未证实也未否证**。**
+
+  **⇒ 下一手（第 50 轮）：**`\Delta C$` 的下界**。若在某 `\beta_t$` 区间上给 `\Delta C$` 一个**与 `L$` 无关**的下界 ⇒ 得 `L$`-一致的 `m$` 下界。这是本轮之后**唯一剩下**的路。**
+
+  **详见 `docs/FORK4-R153-C-OPERATOR-NO-FACTOR-2.md`。**
