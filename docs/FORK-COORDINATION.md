@@ -4680,3 +4680,29 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 下一手（第 55 轮）：**严格定义并计算 `\Phi$` 的指数**（不用代理）—— 唯一剩下的可判定量。**
 
   **详见 `docs/FORK4-R157-HILBERT-METRIC-BETA-S-BLIND.md`、`docs/FORK4-R158-SEVEN-SPECIES-UNIFIED.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 159 轮）★★★ **`\kappa=4d=16$` 判定成立** —— 软模代价 `\propto L^{d-2}$`，`d\ge3$` 时随体积增长 ⇒ 4D 中软模**有隙**；**撤回 R151 的 `1/L^2$`（归一化错误）**
+
+  **`[T]$` §1 软模代价**：由 `c_\ell=1-\tfrac18|\Delta\theta_\ell-\Delta\theta'_\ell|^2$`、最低模 `k=2\pi/L$` ⇒
+
+  $$\Delta C=\tfrac18N_{\rm links}k^2=\tfrac18\cdot2dV\cdot\Big(\frac{2\pi}{L}\Big)^2=\frac{d(2\pi)^2}{4}L^{d-2}$$
+
+  | `d$` | `\Delta C$` | 行为 |
+  |---|---|---|
+  | 2 | `2\pi^2\approx19.7$` | **常数** |
+  | 3 | `\propto L$` | 增长 |
+  | 4 | `4\pi^2L^2$` | **增长** |
+
+  $$\boxed{\ \textbf{⇒ 对 }d\ge3,\ \textbf{软模的代价}\textbf{随体积增长} \Longrightarrow \textbf{软模不是软模}\ }$$
+
+  **`[T]$` §2 ⚠️ **撤回 `FORK4-R151` §3**：它把 `\lambda_2/\lambda_1=\exp(-\beta_t\Delta C)$` 写成 `\exp(-\beta_t\cdot\text{const}/L^2)$` —— 那是**每格点代价**、不是**总代价** ⇒ **归一化错误**。正确：`m_\infty\propto\beta_tL^{d-2}$`（**增长**），与「`m$` 随 `L$` 降」**矛盾** ⇒ 进一步支持 R156 对 R155 的降级（`m_\infty$` 不是 `m$` 下界的正确方向）。**
+
+  **`[T]$` §3 ★ **判定**：4D 中软模有隙 ⇒ 瓶颈由**硬模**决定；硬模 = 中心翻转 `g_x\to-g_x$` ⇒ 影响 `2d$` 条链、每条 `c$` 变号 ⇒ `\Delta C=4d$`：
+
+  $$\boxed{\ \boxed{\ \kappa=4d=16\quad(\textbf{4D})\ }\ }$$
+
+  **`[T]$` §4 后果**：`m\gtrsim e^{-16\beta}$`、而 `(I3f)$` 要 `e^{-2.6917\beta}$` ⇒ **指数比 `5.94$`**；与 `Z_2$` 的 `R149` **一致** ⇒ **SU(2) 与 `Z_2$` 在这一点上相同。**
+
+  **⇒ 下一手（第 56 轮）：**换模** —— 从格点自旋波换到**规范不变（holonomy）模**（R155 的模空间、代价 `O(1)$`），看是否给 `2.6917$`。**
+
+  **详见 `docs/FORK4-R159-KAPPA-IS-4d.md`。**
