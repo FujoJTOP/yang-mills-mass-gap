@@ -3785,3 +3785,29 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 下一手（第 116 轮）：确定 `m$` 依赖的是 `\beta_s$`、`\beta_t$` 还是组合 —— 用 RG/量纲定。**⚠️ 单调性只给平凡界（同 R69 的方向陷阱），必须用**非单调**结构。**
 
   **详见 `docs/FORK4-R115-GRID2-ANISOTROPY-OPPOSITE-LIMITS.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 116 轮）★★ `\beta_s=0$` 与 `\beta_t=0$` 两端有**精确**公式；强耦合隙是**对数**、弱耦合是**指数**；**更正 R115 §3.2**
+
+  **`[T]$` §1 `t_{1/2}=I_2/I_1=\beta_t/4+O(\beta_t^3)$（数值六位：`\beta_t=0.02$` 给比值 `0.999983$`；`0.5$` 给 `0.989743$`）。**
+
+  **`[T]$` §2.1 **`\beta_s=0$` 精确**：`M_f=1$` ⇒ `T=K=\kappa^{\otimes N}$` ⇒ 本征值 `\prod_\ell t_{j_\ell}$` ⇒
+
+  $$\boxed{\ m(0,\beta_t)\ =\ -\ln t_{1/2}(\beta_t)\qquad(\textbf{精确，无近似})\ }$$
+
+  **`[T]$` §2.2 **`\beta_t=0$` 精确**：`K(g,g')=1$` ⇒ `K$` 是 all-ones（**秩 1**）⇒ `T=M_fKM_f$` 秩 1 ⇒ `m(\beta_s,0)=\infty$`。**
+
+  **`[T]$` §2.3 **强耦合隙是**对数****：`m(0,\beta_t)=-\ln(\beta_t/4)+O(\beta_t^2)$`（`\beta_t=0.02,0.1,0.5$` 给 `5.298317,\ 3.688879,\ 2.079442$`）；而弱耦合是**指数** `e^{-c_{\rm req}\beta}$` ⇒
+
+  $$\boxed{\ \textbf{⇒ }m(\beta)\ \textbf{是}\textbf{对数}\to\textbf{指数}\ \textbf{的跨越};\quad \textbf{跨越点 }\beta\sim O(1)\ }$$
+
+  **`[T]$` §3 ⚠️ **更正 `FORK4-R115` §3.2**：R115 说「`\beta_s\to\infty$` ⇒ `M_f$` 集中 ⇒ `T\to$` 秩 1 ⇒ `m\to\infty$`」—— **这是错的**：集中只使**支集**变小，而支集**仍是无穷维**（`U_p\approx1$` 的邻域）⇒ **不是**秩 1。**
+
+  **`[T]$` 正确的 `\beta_s\to\infty$`（Hamiltonian 极限）：`T\approx PKP$`（`P$` = 真空邻域投影）⇒**
+
+  $$\boxed{\ \textbf{[C]}\quad \lim_{\beta_s\to\infty}m(\beta_s,\beta_t)\ =\ -\ln t_{1/2}(\beta_t)\ }$$
+
+  **⇒ **与 `\beta_s=0$` 端相同的极限** ⇒ `m$` 在 `\beta_s$` 方向**不是单调的**（两端同值、中间有极大）。**
+
+  **⇒ 下一手（第 117 轮）：**沿 `\beta_s$` 方向做精确插值** —— 算 `\frac{\partial m}{\partial\beta_s}$ 的符号与大小。**`[T]$` 可用 `T=M_fKM_f$` 的算子恒等式 `\frac{dT}{d\beta_s}=2(\sum_p{\rm Re\,tr}U_p)M_fKM_f$`-型 ⇒ 一阶微扰；**⚠️ 先核 F2 是否适用（这是 `\beta_s$` 方向、不是 `1/\beta$` 展开）。**
+
+  **详见 `docs/FORK4-R116-EXACT-BOUNDARY-FORMULAS.md`。**
