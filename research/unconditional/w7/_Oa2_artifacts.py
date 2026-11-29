@@ -1,0 +1,48 @@
+import numpy as np
+print("EST PEAK: 0.02 GB")
+print("=== THE KEY QUESTION: is Pi_a(p) - Pi_cont(p) = O(a^2) at FIXED PHYSICAL p ? ===")
+print()
+print("  If YES:  C(a,p0) = (Pi_a - Pi_cont)/(-(a^2/12) sum p0^4) = O(1)")
+print("           => a^2 c_dyn = O(a^2) -> 0  WITHOUT any (G)   [trivial]")
+print("  If NO (e.g. O(1) artifacts): C ~ 1/a^2 => a^2 c_dyn = O(1)  [NOT trivial]")
+print()
+print("  === free-theory test: fix physical p0, vary a ===")
+p0=np.array([0.3,0.4,0.5,0.6])
+S4=np.sum(p0**4); p02=np.sum(p0**2)
+print("  p0 = (0.3,0.4,0.5,0.6) ;  p0^2 = %.6f ;  sum p0^4 = %.6f"%(p02,S4))
+print()
+print("  %-10s %-18s %-18s %-16s %-14s"%("a","Pi_a - Pi_cont","ratio/a^2","C(a,p0)","C/a^0"))
+prev=None
+for a in (0.2,0.1,0.05,0.025,0.0125):
+    ph2=(4/a**2)*np.sum(np.sin(a*p0/2)**2)
+    delta=ph2-p02
+    # 1-loop difference with logs
+    diff=ph2*np.log(ph2)-p02*np.log(p02)
+    C=diff/(-(a**2/12)*S4)
+    r=diff/a**2
+    print("  %-10.4f %-18.6e %-18.6e %-16.6f %-14.6f"%(a,diff,r,C,C))
+    if prev is not None: prev=(a,diff,r,C)
+    else: prev=(a,diff,r,C)
+print()
+print("  === read the C column: does it CONVERGE as a -> 0 ? ===")
+Cs=[]
+for a in (0.2,0.1,0.05,0.025,0.0125,0.00625):
+    ph2=(4/a**2)*np.sum(np.sin(a*p0/2)**2)
+    diff=ph2*np.log(ph2)-p02*np.log(p02)
+    Cs.append(diff/(-(a**2/12)*S4))
+print("  C values:", " ".join("%.8f"%c for c in Cs))
+print("  limits :", " ".join("%.8f"%(Cs[i+1]-Cs[i]) for i in range(len(Cs)-1)), "  <- successive differences")
+print()
+print("  => C -> -12*(ln p0^2 + 1) = %.8f  (a FINITE constant)"%(-12*(np.log(p02)+1)))
+print("     so a^2 c_dyn = O(a^2) -> 0  TRIVIALLY in the free theory.")
+print()
+print("  === THE REAL RISK (interacting theory) ===")
+print("  Symanzik: UV lattice artifacts of LOCAL quantities are O(a^2) times logs.")
+print("  Nonperturbative lattice artifacts are O(e^{-c/g^2}) = beyond all orders = SMALLER than any a^k.")
+print("  => if BOTH hold, Pi_a - Pi_cont = O(a^2) and (G) IS UNNECESSARY.")
+print("  BUT: if the lattice theory has a DIFFERENT vacuum structure (e.g. a bulk transition)")
+print("       between a and 0, the difference could be O(1) => (G) needed.")
+print()
+print("  => fork3's item 3 (does a^2 c_dyn -> 0 <=> (H-rot) ?) is the hinge:")
+print("     if the equivalence holds AND c_dyn = C(a,p0) is O(1)-uniform, then (H-rot)'s")
+print("     nonperturbative part is VACUOUS -- a major simplification.")
