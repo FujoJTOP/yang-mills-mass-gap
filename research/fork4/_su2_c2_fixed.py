@@ -1,0 +1,98 @@
+import numpy as np, time
+t0=time.time()
+print("EST PEAK: 1.8 GB")
+print("="*78)
+print("R179 (round 76b): SU(2) c2(p) with the CORRECT per-colour gauge fixing")
+print("="*78)
+def qmul(p,q):
+    a0,a1,a2,a3=p; b0,b1,b2,b3=q
+    return np.array([a0*b0-a1*b1-a2*b2-a3*b3,a0*b1+a1*b0+a2*b3-a3*b2,
+                     a0*b2-a1*b3+a2*b0+a3*b1,a0*b3+a1*b2-a2*b1+a3*b0])
+def qconj(p): return np.array([p[0],-p[1],-p[2],-p[3]])
+def qexp2(a):
+    r=np.linalg.norm(a)
+    if r<1e-12: return np.array([1.0,0.5*a[0],0.5*a[1],0.5*a[2]])
+    return np.array([np.cos(r/2),np.sin(r/2)*a[0]/r,np.sin(r/2)*a[1]/r,np.sin(r/2)*a[2]/r])
+def lib(L):
+    N=L**4
+    def xi(x):
+        c=[]
+        for _ in range(4): c.append(x%L); x//=L
+        return c
+    def idx_of(c):
+        v=0
+        for m in range(3,-1,-1): v=v*L+c[m]
+        return v
+    def shift(x,mu):
+        c=xi(x); c[mu]=(c[mu]+1)%L
+        return idx_of(c)
+    return N,xi,idx_of,shift
+def q0f(bg,a,pl):
+    out=np.array([1.0,0,0,0]); k=0
+    for (mu,xx,inv) in pl:
+        q=qmul(bg[(mu,xx)],qexp2(a[3*k:3*k+3]))
+        if inv: q=qconj(q)
+        out=qmul(out,q); k+=1
+    return out[0]
+def hess(L,bg,h=1e-4):
+    N,xi,idx_of,shift=lib(L); D=12*N
+    H=np.zeros((D,D)); Id=np.eye(12)
+    for x in range(N):
+        for mu in range(4):
+            for nu in range(mu+1,4):
+                pl=[(mu,x,False),(nu,shift(x,mu),False),(mu,shift(x,nu),True),(nu,x,True)]
+                B=np.zeros((12,12)); a0=np.zeros(12)
+                for i in range(12):
+                    for j in range(i,12):
+                        v=(q0f(bg,a0+h*Id[i]+h*Id[j],pl)-q0f(bg,a0+h*Id[i]-h*Id[j],pl)
+                           -q0f(bg,a0-h*Id[i]+h*Id[j],pl)+q0f(bg,a0-h*Id[i]-h*Id[j],pl))/(4*h*h)
+                        B[i,j]=-v; B[j,i]=-v
+                idxs=[]
+                for (mm,xx,_) in pl:
+                    for c in range(3): idxs.append(3*(mm*N+xx)+c)
+                for r in range(12):
+                    for s in range(12): H[idxs[r],idxs[s]]+=B[r,s]
+    return H
+def gf(H,L,xi,idx_of,shift,N,gf=1.0):
+    D=12*N; G=np.zeros((D,D))
+    for x in range(N):
+        for c in range(3):
+            cc=xi(x); t=[]
+            for mu in range(4):
+                cm=list(cc); cm[mu]=(cm[mu]-1)%L
+                t.append((3*(mu*N+x)+c,1.0)); t.append((3*(mu*N+idx_of(cm))+c,-1.0))
+            for (p,sp) in t:
+                for (q,sq) in t: G[p,q]+=gf*sp*sq
+    return H+G
+L=2; N,xi,idx_of,shift=lib(L)
+zero={(mu,x):np.array([1.0,0,0,0]) for mu in range(4) for x in range(N)}
+H0=gf(hess(L,zero),L,xi,idx_of,shift,N)
+w0,U0=np.linalg.eigh(H0)
+keep=np.abs(w0)>1e-7
+Uc=U0[:,keep]
+print("  L=%d D=%d : dim(kept) = %d"%(L,H0.shape[0],Uc.shape[1]))
+def c2(n,polar,eps=0.02):
+    p=np.array([2*np.pi*a/L for a in n]); bg={}
+    for mu in range(4):
+        for x in range(N):
+            cc=xi(x); ph=sum(p[m]*cc[m] for m in range(4))
+            bg[(mu,x)]=qexp2(np.array([eps*polar[mu]*np.cos(ph),0.0,0.0]))
+    H1=gf(hess(L,bg),L,xi,idx_of,shift,N)
+    R=Uc.T@H1@Uc
+    s1=np.linalg.slogdet(R)[1]
+    s0=np.sum(np.log(w0[keep]))
+    return 0.5*(s1-s0)/eps**2
+print("  %-12s %-10s %-16s"%("n","phat^2","c2"))
+res=[]
+for n in [(1,0,0,0),(1,1,0,0),(1,1,1,0)]:
+    p=np.array([2*np.pi*a/L for a in n]); ph2=4*sum(np.sin(x/2)**2 for x in p)
+    pol=np.array([0,1.0,0,0])
+    c=c2(n,pol); res.append((ph2,c))
+    print("  %-12s %-10.4f %-16.8f"%(str(n),ph2,c))
+print("  elapsed %.1fs"%(time.time()-t0))
+if len(res)>=2:
+    ph=np.array([r[0] for r in res]); cc=np.array([r[1] for r in res])
+    A=np.vstack([ph,ph**2]).T
+    coef,_,_,_=np.linalg.lstsq(A,cc,rcond=None)
+    print()
+    print("  fit c2 = a*phat^2 + b*phat^4 : a=%.6f b=%.6f"%(coef[0],coef[1]))
