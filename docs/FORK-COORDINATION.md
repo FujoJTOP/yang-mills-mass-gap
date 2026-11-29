@@ -4706,3 +4706,29 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 下一手（第 56 轮）：**换模** —— 从格点自旋波换到**规范不变（holonomy）模**（R155 的模空间、代价 `O(1)$`），看是否给 `2.6917$`。**
 
   **详见 `docs/FORK4-R159-KAPPA-IS-4d.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 160 轮）★★★ **holonomy 模在 4D 也有隙**（`\Delta C_{\rm hol}\propto L^{d-3}$`）；**「16 vs 2.69」是范畴错误**；靶**收紧为指数相等**
+
+  **`[T]$` §1 holonomy 模代价**：`h_\mu=P\exp(\oint A)$` 是 `L$` 条链之积；改变 `\delta$` ⇒ 每链变 `\delta/L$`；受影响 plaquette = 环绕该环的**管** `O(L^{d-1})$` ⇒
+
+  $$\Delta C_{\rm hol}\sim L^{d-1}\Big(\frac{\delta}{L}\Big)^2=\delta^2L^{\,d-3}$$
+
+  | `d$` | `\Delta C_{\rm hol}$` | 行为 |
+  |---|---|---|
+  | 2 | `\propto1/L$` | 软 |
+  | 3 | 常数 | 边界 |
+  | **4** | **`\propto L$`** | **增长 ⇒ 有隙** |
+
+  **`[T]$` §2 统一**：4D 中两种候选软模（自旋波 `\propto L^2$`、holonomy `\propto L$`）**都随 `L$` 增长** ⇒ `d\ge3$` 时**没有离域软模** ⇒ `\kappa=4d=16$` **稳健**。物理原因：横向体积因子 `L^{d-1}$` 压倒梯度 `1/L^2$`。
+
+  **`[T]$` §3 ★ **范畴纠正**：`4d=16$` 是**几何/UV** 量（格点中心翻转的能量代价）；`2.6917=1/(8b_0)$` 是**单圈重整化群**系数（`a\sim e^{-c_{\rm req}\beta}$` 里的 `a$` 是格点间距）⇒ **不同类型的数、不应相等**。**`R159` §4 的「指数比 `5.94$`」作废（算术对、解释错）。**
+
+  **`[T]$` §4 正确的对应**：`m_{\rm phys}=m_{\rm lattice}/a$`；`m_{\rm lattice}\sim e^{-c\beta}$`、`a\sim e^{-c_{\rm req}\beta}$` ⇒ `m_{\rm phys}\sim e^{-(c-c_{\rm req})\beta}\Lambda$` ⇒
+
+  $$\boxed{\ (I3f)\ \textbf{要求 }c=c_{\rm req}=2.6917\ (\textbf{指数}\textbf{精确相等}),\ \textbf{不是「}c<\ \textbf{它」}\ }$$
+
+  **`[T]$` §6 **收紧后的判定**：`m_{\rm phys}$` 有限 ⟺ `c=c_{\rm req}$`；而 §2 给 `\kappa=4d=16\ne2.69$` ⇒ **`(I3f)$ 与几何瓶颈不相容** ⇒ **必须找到 A：一个不是离域模、却能降低 `\kappa$` 的机制**（否则 Clay 命题为假）。**
+
+  **⇒ 下一手（第 57 轮）：找 A。**
+
+  **详见 `docs/FORK4-R160-HOLONOMY-GAPPED-CATEGORY-ERROR.md`。**
