@@ -1,0 +1,28 @@
+import numpy as np
+print("EST PEAK: 0.02 GB")
+print("=== fork3: chain uses (A) Phi(g)= sum c_n g^{2n}; c_n carry no ln.  Is that exact? ===")
+print()
+print("  the (A) decomposition is  c_dyn(a) = Phi(g(a))  -- EXACTLY ?")
+print("  c_dyn(a) is a lattice quantity; Phi(g) is defined by c_dyn = Phi(g).")
+print("  => (A) is a DEFINITION of Phi, valid only if c_dyn depends on a ONLY through g(a).")
+print("  but c_dyn also carries explicit lattice artifacts O(a^2) (Symanzik).")
+print()
+print("  => the honest form is:   c_dyn(a) = Phi(g(a)) + O(a^2)")
+print()
+print("  === and the chain only needs a^2 x that ===")
+b0=0.046438875836
+print("  %-10s %-12s %-14s %-16s %-16s"%("a","L","g^2=1/(2b0L)","g^2 c_1","a^2(1+g^2 c_1)+a^4"))
+c1=np.log(4)+1
+for a in (1e-2,1e-3,1e-4,1e-6):
+    L=np.log(1/a); g2=1/(2*b0*L)
+    print("  %-10.0e %-12.3f %-14.6f %-16.6e %-16.6e"%(a,L,g2,g2*c1,a*a*(1+g2*c1)+a**4))
+print()
+print("  => a^2 c_dyn = a^2 Phi(0) + O(a^2 g^2) + O(a^4) -> 0   [T]")
+print()
+print("  === so fork3 is right that c_n carry no ln, but the reason the chain works is")
+print("      TWO things, not one ===")
+print("      (i)  Phi bounded near g=0           (the essential input)")
+print("      (ii) the artifacts are O(a^2)       (Symanzik, so they cannot spoil (i))")
+print()
+print("  => and (ii) is again Symanzik.  So the target set does NOT shrink: it is still")
+print("     Symanzik + boundedness.  (c-prime) is genuinely unnecessary, as fork3 says.")
