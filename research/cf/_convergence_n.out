@@ -1,0 +1,15 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  CONVERGENCE in the (a,b,c) quadrature order n: does m converge as n grows ?
+  n=6 (108 pts), n=10 (300), n=14 (588) ; N_w=500 (kernel noise is common to all)
+EST PEAK: ~0.9 GB
+
+n      N       lambda0          lambda1          ratio          m             
+6      108     1.39657439e+00   7.71410388e-01   0.55235897     0.59355714    
+10     300     1.38324722e+00   7.58952326e-01   0.54867439     0.60025011    
+14     588     1.37489348e+00   7.49424857e-01   0.54507849     0.60682548    
+
+  Richardson extrapolation (m = m_inf + c/n^2):
+    m_inf (from n=10,14) = 0.58682539
+    m_inf (from n=6,10)  = 0.58309939
+
+  total 46s

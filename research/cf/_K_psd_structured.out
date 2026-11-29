@@ -1,0 +1,27 @@
+dimcheck (CLAUDE.md 7.7): d_s=1, L=2 -> NL=d_s*L^d_s=2 ; plaq=C(1,2)*L=0? no: d_s=1 has no plaquette
+  CAREFUL: for d_s=1 there is NO spatial plaquette. len(plaq)=C(1,2)*L=0.
+  so the d_s=1 toy has no spatial plaquettes; only the TIME plaquettes enter K.
+  use d_s=2 instead: NL=2*4=8, plaq=C(2,2)*4=4.
+
+  using d_s=2, L=2 : NL=8  plaq=4  tp=8
+
+=== structured family: flat + twist phi in [0,pi] around sigma_3 in direction 0 ===
+  the twist changes the spatial plaquette values => K should show real structure
+beta=0.5 : mean|M|=1.458944e+00  spread(max-min)/mean=0.2691
+   lambda_max=1.458953e+01  n*mean(M)=1.458944e+01  ratio=1.0000
+   lambda_min=-2.306508e-02  lambda_min/lambda_max=-1.581e-03  mean err=6.256e-03  #eig<-3err=1
+   M[0,0] (flat,flat)=1.652432e+00   M[0,n-1] (flat,twisted pi)=1.278147e+00
+
+beta=1.0 : mean|M|=4.598589e+00  spread(max-min)/mean=1.0348
+   lambda_max=4.599674e+01  n*mean(M)=4.598589e+01  ratio=1.0002
+   lambda_min=-3.530843e-01  lambda_min/lambda_max=-7.676e-03  mean err=6.443e-02  #eig<-3err=2
+   M[0,0] (flat,flat)=7.206547e+00   M[0,n-1] (flat,twisted pi)=2.544068e+00
+
+beta=2.0 : mean|M|=3.333451e+02  spread(max-min)/mean=3.1602
+   lambda_max=3.414126e+03  n*mean(M)=3.333451e+03  ratio=1.0242
+   lambda_min=-1.809522e+02  lambda_min/lambda_max=-5.300e-02  mean err=2.407e+01  #eig<-3err=2
+   M[0,0] (flat,flat)=1.077037e+03   M[0,n-1] (flat,twisted pi)=2.358479e+01
+
+=== reading ===
+  if spread >> MC noise and lambda_max/(n mean) << 1, the test finally has power.
+  a negative eigenvalue beyond noise would falsify K>=0.

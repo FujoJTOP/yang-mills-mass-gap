@@ -1,0 +1,11 @@
+dimcheck: NL=3*2^3=24 ; plaq=C(3,2)*8=24 ; tp=24 ; d*L^d=64 (NOT exponentiated)
+EST PEAK: ~1.0 GB
+
+beta   Var(O)         c(1)/c(0)      r(1)   (m/beta)
+1.00   1.7685e-05     5.553501e-04   7.4959   (7.496)  [74s]
+1.20   1.5369e-06     8.707759e-05   9.3487   (7.791)  [48s]
+1.40   1.3686e-07     1.540885e-05   11.0806  (7.915)  [47s]
+
+=== reading ===
+  CF86/CF116 predict the F[delta] rate r = 4k = 12 (k=3). if m/beta -> 12 the q-correlator
+  inherits that rate. if m/beta saturates elsewhere, m and r are different objects.

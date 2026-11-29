@@ -1,0 +1,16 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  Rayleigh-Ritz with f1=1, f2=S-<S>: compute the 2x2 matrix M and mu_1
+  rigorous chain (CF265): lambda_0 >= R(f1) ; lambda_1 <= mu_1 ; so m >= -ln(mu_1/R(f1))
+EST PEAK: ~1.0 GB
+  N=40000 outer pairs, N_w=200 W-samples
+  <S> (Haar) = 0.598889 ; S range [0.0000, 1.9987]
+
+=== beta=1.00 : the 2x2 RR matrix ===
+   M = [[1.82552220e+00, -2.32948933e-01],[-2.32948933e-01, 6.70905905e-02]]
+   eigenvalues: mu_1 = 1.85585883e+00 ; mu_2 = 3.67539575e-02
+   R(f1)=M_11 = 1.82552220e+00
+   mu_1/R(f1) = 1.016618   (must be < 1 for a positive m bound)
+   RIGOROUS: m >= -ln(mu_1/R(f1)) = -0.016481
+   compare: grid m (CF235) = 0.604715 ; CF245 = 0.589
+
+  total 5s

@@ -1,0 +1,9 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  STRUCTURAL CHECK: N_P = C(d_s,2) L^{d_s} ; for d_s=1 it is 0 => trivial model => d_s>=2 required
+  BEST 2+1D value: 684-point (theta,psi) grid + DETERMINISTIC w-quadrature
+EST PEAK: ~1.2 GB
+  outer grid 684 points
+
+quad             NW     lambda0        lambda1        m           
+(8,8,12)         768    2.08468958     1.16535700     0.581592    
+(10,10,16)       1600   2.11097412     1.17657451     0.584542    

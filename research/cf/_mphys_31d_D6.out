@@ -1,0 +1,15 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL_space=3 ; plaq=C(3,2)*1^3=3 ; tp=3  => TRUE 3+1D
+  PHYSICAL GAP 3+1D, L=1, HIGHER D (5,6) to settle the beta=2 non-convergence
+EST PEAK: ~0.9 GB
+
+D    beta   m_full         m_phys_est     M_phys        
+5    1.00   0.33289936     0.74168814     4.462223      
+5    2.00   0.03003154     0.05920300     2.142908      
+
+6    1.00   0.33289936     0.62682874     3.771194      
+6    2.00   0.03003154     0.06477097     2.344446      
+
+7    1.00   0.33289936     0.35519356     2.136953      
+7    2.00   0.03003154     0.03339240     1.208669      
+
+  total 23s

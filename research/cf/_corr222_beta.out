@@ -1,0 +1,66 @@
+EST PEAK: 1.6 GB
+N=16777216  n_tp=24  n_plaq=24
+ 
+=== beta=0.30 === lam0=2.90586840e+07 <q>=0.3321856499 ||v||=9.432140e-01  [51s]
+  n=1   -ln|C|/n=12.68996171    localslope=
+  n=2   -ln|C|/n=13.04598307    localslope=0.356021
+  n=3   -ln|C|/n=13.24947810    localslope=0.203495
+  n=4   -ln|C|/n=13.34890551    localslope=0.099427
+  n=5   -ln|C|/n=13.40670006    localslope=0.057795
+  n=6   -ln|C|/n=14.15768530    localslope=0.750985
+  n=7   -ln|C|/n=15.13136749    localslope=0.973682
+  n=8   -ln|C|/n=15.86716695    localslope=0.735799
+  n=9   -ln|C|/n=16.17870862    localslope=0.311542
+  n=10  -ln|C|/n=16.30941992    localslope=0.130711
+  n=11  -ln|C|/n=16.36519565    localslope=0.055776
+  n=12  -ln|C|/n=16.44259904    localslope=0.077403
+  n=13  -ln|C|/n=16.47531251    localslope=0.032713
+  n=14  -ln|C|/n=16.53511013    localslope=0.059798
+  n=15  -ln|C|/n=16.60360154    localslope=0.068491
+  n=16  -ln|C|/n=16.63021999    localslope=0.026618
+  n=17  -ln|C|/n=16.64160927    localslope=0.011389
+  n=18  -ln|C|/n=16.68736488    localslope=0.045756
+  n=19  -ln|C|/n=16.72325302    localslope=0.035888
+  n=20  -ln|C|/n=16.74815323    localslope=0.024900
+ 
+=== beta=0.50 === lam0=5.71461160e+07 <q>=0.9363652768 ||v||=3.510272e-01  [51s]
+  n=1   -ln|C|/n=15.40143704    localslope=
+  n=2   -ln|C|/n=15.75219584    localslope=0.350759
+  n=3   -ln|C|/n=15.81155425    localslope=0.059358
+  n=4   -ln|C|/n=15.82237792    localslope=0.010824
+  n=5   -ln|C|/n=15.82468032    localslope=0.002302
+  n=6   -ln|C|/n=15.82529293    localslope=0.000613
+  n=7   -ln|C|/n=15.82879201    localslope=0.003499
+  n=8   -ln|C|/n=15.92973624    localslope=0.100944
+  n=9   -ln|C|/n=16.30244771    localslope=0.372711
+  n=10  -ln|C|/n=16.65618228    localslope=0.353735
+  n=11  -ln|C|/n=16.94906860    localslope=0.292886
+  n=12  -ln|C|/n=17.20132024    localslope=0.252252
+  n=13  -ln|C|/n=17.68126470    localslope=0.479944
+  n=14  -ln|C|/n=17.45644028    localslope=-0.224824
+  n=15  -ln|C|/n=17.47163231    localslope=0.015192
+  n=16  -ln|C|/n=17.48783192    localslope=0.016200
+  n=17  -ln|C|/n=17.51076668    localslope=0.022935
+  n=18  -ln|C|/n=17.52590550    localslope=0.015139
+  n=19  -ln|C|/n=17.54159993    localslope=0.015694
+  n=20  -ln|C|/n=17.55576591    localslope=0.014166
+ 
+=== beta=0.70 === lam0=5.22960179e+09 <q>=0.9975852078 ||v||=6.945324e-02  [51s]
+  n=1   -ln|C|/n=17.21132786    localslope=
+  n=2   -ln|C|/n=17.39094893    localslope=0.179621
+  n=3   -ln|C|/n=17.51074147    localslope=0.119793
+  n=4   -ln|C|/n=19.31704714    localslope=1.806306
+  n=5   -ln|C|/n=20.89345179    localslope=1.576405
+  n=6   -ln|C|/n=21.87617885    localslope=0.982727
+  n=7   -ln|C|/n=22.11097770    localslope=0.234799
+  n=8   -ln|C|/n=22.13962280    localslope=0.028645
+  n=9   -ln|C|/n=22.15851799    localslope=0.018895
+  n=10  -ln|C|/n=22.17091466    localslope=0.012397
+  n=11  -ln|C|/n=22.17832707    localslope=0.007412
+  n=12  -ln|C|/n=22.18977724    localslope=0.011450
+  n=13  -ln|C|/n=22.19593015    localslope=0.006153
+  n=14  -ln|C|/n=22.20992481    localslope=0.013995
+  n=15  -ln|C|/n=22.21350309    localslope=0.003578
+  n=16  -ln|C|/n=22.21227575    localslope=-0.001227
+  n=17  -ln|C|/n=22.22428155    localslope=0.012006
+  n=18  -ln|C|/n=22.23696166    localslope=0.012680

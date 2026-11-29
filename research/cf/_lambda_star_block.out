@@ -1,0 +1,19 @@
+dimcheck: d_s=2 L=2 -> NL=8 plaq=4 tp=8 ns=4 N=256
+  span  = ['0b0', '0b1111', '0b1010011', '0b1011100', '0b10100011', '0b10101100', '0b11110000', '0b11111111']
+  span2 = ['0b0', '0b1111', '0b1010011', '0b1011100', '0b10100011', '0b10101100', '0b11110000', '0b11111111']
+  overlap span & span2 = ['0b0', '0b1111', '0b1010011', '0b1011100', '0b10100011', '0b10101100', '0b11110000', '0b11111111']
+
+=== beta=0.50 : global top-6 = 1.00000000 1.00000000 0.60362408 0.60362408 0.60362408 0.60362408 ===
+   lambda_*/lambda_0 = 0.0073846826 at index 252
+   block span       size=8    top=0.7692652516    contains lambda_*? no
+   block span2      size=8    top=0.7692652516    contains lambda_*? no
+   block span+span2 size=8    top=0.7692652516    contains lambda_*? no
+
+=== beta=0.90 : global top-6 = 1.00000000 1.00000000 0.19569000 0.19569000 0.19569000 0.19569000 ===
+   lambda_*/lambda_0 = 0.0000175221 at index 253
+   block span       size=8    top=0.5566721226    contains lambda_*? no
+   block span2      size=8    top=0.5566721226    contains lambda_*? no
+   block span+span2 size=8    top=0.5566721226    contains lambda_*? no
+
+=== reading ===
+  whichever block contains lambda_* identifies the sector where q's channel lives.

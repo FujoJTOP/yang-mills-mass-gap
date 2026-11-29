@@ -1,0 +1,15 @@
+dimcheck (CLAUDE.md 7.7): pure Haar measure test on SU(2)^4 (no lattice)
+EST PEAK: ~0.4 GB
+
+  k=4: the (k-2)=2 azimuths are phi_2 - phi_4 and phi_3 - phi_4 (relative to n_4, after fixing n_1->z).
+  question: are they uniform AND independent?  (a product measure needs both)
+
+  phi_2-phi_4 : mean=3.135862 (uniform: 3.141593) std=1.813688 (uniform: 1.813799) ratio=0.99994
+  phi_3-phi_4 : mean=3.143131 std=1.814142 ratio=1.00019
+
+  correlation between the two relative azimuths:
+     Pearson r = 0.001495
+     cos of the difference vs cos of each: <cos(d2-d3)> = -0.000845 (independent => 0)
+     <cos d2 * cos d3> = -0.001303 ; <cos d2><cos d3> = -0.000000
+
+  => if r != 0 the two azimuths are NOT independent => the product measure fails for k=4.

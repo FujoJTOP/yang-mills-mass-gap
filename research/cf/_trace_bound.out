@@ -1,0 +1,18 @@
+dimcheck (CLAUDE.md 7.7): d_s=2 L=2 -> NL=8 plaq=4 tp=8 ; L=3 -> NL=18 plaq=9 tp=18
+
+=== TWO certified upper bounds on mu_1 :  ||K P_C|| = max_{S in C} hatF(S)   and   tr(T_C) ===
+    tr(T_C) = (sum_{X in span} hatm(X)^2) * (sum_{U in C} hatF(U))    [exact, factorised]
+    m_phys >= ln( R(Mf) / min( max_K , tr(T_C) ) )
+
+--- d_s=2 L=2 : NL=8 plaq=4 N=256 #cosets=4 ---
+    beta=0.50  max_K=2.286571e+03  tr_max=1.540886e+03  -> best=1.540886e+03   m>=0.52944877  (old 0.13475286)
+    beta=0.70  max_K=9.216801e+03  tr_max=5.877796e+03  -> best=5.877796e+03   m>=0.02854185  (old nan)
+    beta=0.90  max_K=3.738748e+04  tr_max=2.492307e+04  -> best=2.492307e+04   m>=nan  (old nan)
+
+--- d_s=2 L=3 : NL=18 plaq=9 N=262144 #cosets=4 ---
+    beta=0.50  max_K=1.150899e+08  tr_max=3.849954e+07  -> best=3.849954e+07   m>=0.08875286  (old nan)
+    beta=0.70  max_K=1.771550e+09  tr_max=5.732421e+08  -> best=5.732421e+08   m>=nan  (old nan)
+    beta=0.90  max_K=3.206222e+10  tr_max=1.162691e+10  -> best=1.162691e+10   m>=nan  (old nan)
+
+reference exact m_phys (CF175): L=2: 1.0202186359 / 0.3597146299 / 0.1306339292
+                               L=3: 1.6614656163 / 0.3215072982 / 0.0439696673

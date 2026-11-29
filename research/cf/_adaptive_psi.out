@@ -1,0 +1,15 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+EST PEAK: ~0.5 GB
+  psi nodes: [0.00727 0.05818 0.19635 0.46542 0.90903 1.5708  2.23257 2.67617 2.94524 3.08342 3.13432]
+  psi nodes symmetric about pi/2 : True
+  min psi = 7.272e-03 ; needed scale 1/sqrt(beta) at beta=8 is 0.354
+  #points = 176 ; sum w = 1.62113894 (should be 2/pi^2*... ~ 1)
+  normalised ; min weight/max weight = 1.41e-04
+  grid: ReTr[U0,U1] in [-0.914214, 1.999995] ; flat points (>1.999): 40
+  precompute 0s
+
+beta   lambda0        mu_eps         ratio          m_phys     time      
+1.00   1.94800673e+00 1.36571563e+00 7.01083629e-01 0.355128   6         s
+2.00   2.59201417e+01 2.48544993e+01 9.58887479e-01 0.041982   11        s
+4.00   2.53561642e+04 2.53490324e+04 9.99718733e-01 0.000281   17        s
+8.00   5.84923529e+10 5.84923496e+10 9.99999945e-01 0.000000   22        s

@@ -1,0 +1,12 @@
+dimcheck (CLAUDE.md 7.7): assert NL=3*LxLyLz, plaq=C(3,2)*LxLyLz, tp=NL
+
+shape    beta   NL   1-<q> measured     8x (lead)          8x/(1+NLx)         ratio(lead)
+(2,1,1)  1.50   6    4.89681411e-03     1.21839838e-07     1.21839827e-07     40190.582955
+(2,1,1)  2.00   6    6.69801788e-04     3.02010764e-10     3.02010763e-10     2217807.671843
+(2,2,1)  1.50   12   1.22859335e-05     1.21839838e-07     1.21839816e-07     100.836752
+(2,2,1)  2.00   12   2.25069513e-07     3.02010764e-10     3.02010763e-10     745.236728
+
+=== the two hypotheses at beta=2.0 ===
+  association count: coefficient 8 for EVERY shape  (2*n_in, n_in=4)
+  toron count:       |Hom(pi_1,Z2)| = 2 for (2,1,1) , 8 for (2,2,1)
+  => they differ by a factor 4 between (2,1,1) and (2,2,1): the ratio column decides it.

@@ -1,0 +1,24 @@
+dimcheck (CLAUDE.md 7.7): 2+1D data (CF211/CF215) and 3+1D data (CF213); a(beta) applies to 3+1D only
+
+  CORRECTION: beta = 4/g^2 for SU(2) Wilson action  =>  a ~ exp(-8 pi^2/(11 g^2)) = exp(-2 pi^2 beta/11)
+  => a(beta) is EXPONENTIAL in beta with the CONSTANT rate 2 pi^2/11 = 1.794474
+  (an earlier draft used 3.585*beta, i.e. treated a as exp(-c beta^2) -- that was WRONG.)
+
+=== Criterion:  C-2 (lattice form  m >= c a) needs  c_eff < 2 pi^2/11 = 1.794474 ===
+
+=== 2+1D (no asymptotic freedom, illustrative only) ===
+interval       c_eff        c_eff/rate     > 1 ?           
+1 -> 2         1.377248     0.7675         no              
+2 -> 4         1.211582     0.6752         no              
+4 -> 8         1.910640     1.0647         YES             
+
+=== 3+1D (CF213, one interval only) ===
+  1 -> 2 :  c_eff = 2.373566 ; c_eff/rate = 1.3227 ;  EXCEEDS the critical rate
+
+=== reading (HONEST) ===
+  the 3+1D data has c_eff = 2.374 > 1.794, i.e. m decays FASTER than a(beta).
+  if that persisted, m/a -> 0 and C-2 (m >= c a) would FAIL.
+  BUT: (i) L=1 is a single-site lattice, not the physical lattice;
+       (ii) CF213 quotes 10-30% errors on m, so c_eff carries about +-0.3;
+       (iii) the 2+1D sequence 1.377 -> 1.212 -> 1.911 is NOT monotone, so the trend is not established.
+  => this is a [C]-level WARNING, not a refutation.

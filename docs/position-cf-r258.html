@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>构造性场论线 C-2 · 位置图（第 258 轮）</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
+      max-width:1100px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.45rem;border-bottom:2px solid #333;padding-bottom:.4rem}
+ h2{font-size:1.12rem;margin-top:1.8rem;border-left:4px solid #444;padding-left:.6rem}
+ table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.88rem}
+ th,td{border:1px solid #bbb;padding:.32rem .5rem;text-align:left;vertical-align:top}
+ th{background:#f0f0f0}
+ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+ .t{color:#0a6b2d;font-weight:600}
+ .c{color:#8a6d00;font-weight:600}
+ .u{color:#a11;font-weight:600}
+ .ng{color:#777;font-weight:600;text-decoration:line-through}
+ .box{border:2px solid #333;padding:.7rem 1rem;margin:1rem 0;background:#fafafa}
+ .new{border:2px solid #0a6b2d;padding:.7rem 1rem;margin:1rem 0;background:#f4fff4}
+ .warn{border:2px solid #a11;padding:.7rem 1rem;margin:1rem 0;background:#fff6f6}
+</style>
+</head>
+<body>
+
+<h1>构造性场论线（C-2）· 位置图</h1>
+<p><b>goal <code>goal-ccf82ca9</code></b> · 第 258 轮 · 快照 <code>position-cf-r258.html</code> · 上一份 <code>position-cf-r253.html</code></p>
+<p style="color:#666;font-size:.9rem">本文件只记录 <b>连续 SU(2) / 构造性场论</b> 这条线（<code>CF189</code>–<code>CF258</code>）。
+全局位置图 <code>position-current.html</code> 属 <code>goal-42f7ca09</code> 的 <code>L=(1,1,1,1)</code> 线，本线<b>不改</b>它（goal §6 边界）。</p>
+
+<div class="new">
+<b>★★ 第 246–258 轮：`C-2` 的战场被精确切分</b><br><br>
+<b>(1) <code>[T]</code> `L`-一致性是**定理**（<code>CF246</code>）</b><br>
+局域性（`K=\prod_x\mathcal K_x`，`CF202`/资产 6）⇒ `T` 有限程 ⇒ 按空间动量分块、`\omega(\vec p)` 解析<br>
+⇒ <code>m^{(L)}=\omega(2\pi/L)=\omega_\infty+O(L^{-2})$</code><br>
+<b>⇒ `C-2\iff\omega_\infty>0$`；`L`-依赖性不是障碍。</b><br><br>
+<b>(2) <code>[T]</code> `C-2` 的两段（<code>CF247</code>）</b><br>
+`K` 的间隙 `g_K=-\ln(2I_2/I_1)$`：`\beta\to0$` 时 `\sim-\ln\beta\to\infty$`，在 `\beta_K\approx1.7$` **闭合**。<br>
+段 I（`\beta<\beta_0$`，强耦合）：disagreement-percolation，`L`-一致 ⇒ **标准结果覆盖**。<br>
+段 II（`\beta>\beta_0$`）：**全部剩余内容**。本线所有数值都在段 II。<br><br>
+<b>(3) <code>[T]</code> `m\to0$` 是**要求**不是失败（<code>CF251</code>）</b><br>
+`m_{\rm phys}=m_{\rm lattice}/a(\beta)$`；`a\to0$` 时 `m_{\rm lattice}\to0$` 是必需。<br>
+<b>只有 `3+1` 维的 `M(\beta)=m\,e^{(2\pi^2/11)\beta}$ 是判据</b>（`2+1` 维无渐近自由）。<br><br>
+<b>(4) <code>[C]</code> `L=1` 平凡化的机制（<code>CF250</code>）</b><br>
+`\Delta\langle S\rangle\sim e^{-1.3\beta}\to0$`（`2+1` 维），`\beta\Delta\langle S\rangle\to0$` ⇒ 两态合并 ⇒ `m\to0$`。
+</div>
+
+<div class="warn">
+<b>⚠️ 第 254–258 轮：三次诊断失败，一处降级</b><br><br>
+<b>`[NG]` 鞍点假设（<code>CF254</code>）</b>：混合区的 `S\approx0.19$`，**不是** `2.36$`。<br>
+<b>`[NG]` "`S`-项 + `K`-项"分解（<code>CF257</code>）</b>：`\langle p_1|M_f^2|p_0\rangle\sim10^{-16}$` ⇒ 分解无意义。<br>
+<b>`[NG]` `CF190` 谱预测不匹配网格（<code>CF258</code>）</b>：`m_{\rm pureK}$` 与 `3|\ln(c_2/c_1)|$` 连趋势都不同。<br>
+<b>`[T]` 网格可能过粗</b>：`3+1` 维 `324$` 点（每维 `2`–`3$`）；`m_{\rm pureK}$` 非单调 ⇒ 分辨率不足。<br>
+<b>⇒ `CF255` 的 `2.37$` 已降级为**方向性**（"`M$` 递减"），不是可靠定量。</b><br><br>
+<b>`[T]` 站得住的机制：`M_f$` 是压制的执行者（<code>CF258</code>）</b><br>
+`m_{\rm full}/m_{\rm pureK}$` = `0.539,\ 0.157,\ 0.0192,\ 4.26e-7$`（`\beta=1,2,4,8$`）⇒ 指数压制。
+</div>
+
+<h2>1. 目标链</h2>
+<table>
+<tr><th>环节</th><th>状态</th><th>说明</th></tr>
+<tr><td><b>C-1</b>：OS 反射正性</td><td class="t">[T]</td><td><code>CF189</code>：<code>K\succeq0</code> + <code>M_f</code> 正对角 ⇒ <code>T\succeq0</code></td></tr>
+<tr><td><b>C-2</b></td><td class="u">[U]</td><td><b>当前靶</b>。<code>C-2\iff\omega_\infty>0</code>（<code>CF246</code>）</td></tr>
+<tr><td>C-3</td><td class="u">[U]</td><td>依赖 C-2</td></tr>
+<tr><td>C-4</td><td class="u">[U]</td><td><code>C-4</code> 的 <code>m>0</code> 即 Clay</td></tr>
+</table>
+
+<h2>2. 可复用 <code>[T]</code> 资产</h2>
+<table>
+<tr><th>资产</th><th>判</th><th>出处</th></tr>
+<tr><td><code>K\succeq0</code>（正定函数）</td><td class="t">[T]</td><td><code>CF189</code>/<code>CF190</code></td></tr>
+<tr><td><code>K</code> 的 Peter–Weyl 谱（全正）</td><td class="t">[T]</td><td><code>CF190</code></td></tr>
+<tr><td><code>K</code> 的轨道对压缩 <code>76×76</code></td><td class="t">[T]</td><td><code>CF205</code></td></tr>
+<tr><td><code>T=M_f^2K</code> 恒等式</td><td class="t">[T]</td><td><code>CF235</code></td></tr>
+<tr><td>一般 <code>k</code> 乘积测度定理（含证明）</td><td class="t">[T]</td><td><code>CF229</code></td></tr>
+<tr><td>一般 <code>L</code> 归约 <code>k=V(d_s-1)+1</code></td><td class="t">[T]</td><td><code>CF225</code></td></tr>
+<tr><td><code>S_{d_s}</code> 恒等对称 + 简并度 <code>d_s</code></td><td class="t">[T]</td><td><code>CF240</code></td></tr>
+<tr><td><b><code>L</code>-一致性自动（<code>\omega_\infty>0</code> 时）</b></td><td class="t">[T]</td><td><code>CF246</code></td></tr>
+<tr><td><b>正确的本征基 <code>\tilde A=\sqrt{w}M_fK\sqrt{w}</code></b></td><td class="t">[T]</td><td><code>CF257</code></td></tr>
+<tr><td><code>a(\beta)\propto e^{-(2\pi^2/11)\beta}</code></td><td class="t">[T]</td><td><code>CF216</code></td></tr>
+<tr><td><b><code>M_f</code> 是压制的执行者</b></td><td class="t">[T]</td><td><code>CF258</code></td></tr>
+</table>
+
+<h2>3. 数值状态</h2>
+<table>
+<tr><th>量</th><th>值</th><th>判 / 出处</th></tr>
+<tr><td><code>2+1</code>、<code>L=1</code> 的 <code>m</code></td><td><code>0.589</code>（<code>\beta=1</code>），<code>N_w</code> 收敛 <code>0.3%</code></td><td class="c">[C] <code>CF245</code></td></tr>
+<tr><td><code>3+1</code>、<code>L=1</code> 的速率</td><td><code>2.37\pm0.02</code>（<code>\beta\in[1,8]</code>）</td><td class="ng">[C] 已降级为方向性（<code>CF258</code>）</td></tr>
+<tr><td><code>3+1</code> 的 <code>M(\beta)</code></td><td><code>1.994\to0.00362</code></td><td class="ng">同上</td></tr>
+<tr><td><code>m_{\rm full}/m_{\rm pureK}</code></td><td><code>0.539\to4.26e-7</code></td><td class="t">[C] <code>CF258</code></td></tr>
+</table>
+
+<h2>4. 死路台账（新增 6 条）</h2>
+<table>
+<tr><th>项</th><th>判</th></tr>
+<tr><td>中心扇区分解 <code>T=\oplus T_\varepsilon</code></td><td class="ng">[NG] <code>D</code> 非规范变换；<code>K[1,1]\neq K[-1,1]</code></td></tr>
+<tr><td>Schur 双侧界</td><td class="ng">[NG] 恒空</td></tr>
+<tr><td>HS 奇部界</td><td class="ng">[NG] 空；比值随 <code>\beta</code> 增长</td></tr>
+<tr><td><code>L\ge2</code> 的 Nyström</td><td class="ng">[NG] 三种子散射 <code>10×</code></td></tr>
+<tr><td>平坦集决定 <code>C-2</code></td><td class="ng">[NG] <code>\lambda_{\rm flat}/\lambda_0=0.5\%</code>–<code>3.2\%</code></td></tr>
+<tr><td><b>正测度鞍点 <code>S=2.36</code></b></td><td class="ng">[NG] <code>CF254</code>：混合区 <code>S\approx0.19</code></td></tr>
+<tr><td><b>"<code>S</code>-项 + <code>K</code>-项"分解</b></td><td class="ng">[NG] <code>CF257</code>：<code>\langle p_1|M_f^2|p_0\rangle\sim10^{-16}</code></td></tr>
+<tr><td><b><code>CF190</code> 谱式判别机制</b></td><td class="ng">[NG] <code>CF258</code>：与网格不符</td></tr>
+</table>
+
+<h2>5. 限定</h2>
+<ul>
+<li><b>连续 <code>SU(2)</code></b>；<b><code>L=1</code></b>（非物理格点）。</li>
+<li><code>3+1</code> 维网格仅 <code>324</code> 点 ⇒ <b>可能过粗</b>（<code>CF258</code>）。</li>
+<li><b>不涉及</b>：<code>L\ge2</code>、连续极限、<code>C-3</code>/<code>C-4</code>。</li>
+</ul>
+
+<h2>6. 下一手</h2>
+<ol>
+<li><b><code>3+1</code> 维细网格</b>（<code>5625</code> 点）⇒ 判定 <code>2.37</code> 是否可信（后台作业 <code>pwsh-99729e8a</code>）；</li>
+<li><b><code>\omega_\infty</code> 的正性</b>：段 I 标准、段 II 开放；</li>
+<li><b>机制</b>：<code>M_f</code> 是执行者（<code>[T]</code>），定量律 <code>[U]</code>。</li>
+</ol>
+
+<hr>
+<p style="font-size:.83rem;color:#666">第 258 轮 · 快照 <code>position-cf-r258.html</code> · 上一份 <code>position-cf-r253.html</code></p>
+
+</body>
+</html>

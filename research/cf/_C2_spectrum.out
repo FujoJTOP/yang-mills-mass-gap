@@ -1,0 +1,21 @@
+dimcheck (CLAUDE.md 7.7): assert NL=d_s*L^d_s, plaq=C(3,2)*L^d_s, tp=NL
+=== (2,2,2) NL=24 N=16777216 : too big for dense ===
+
+=== (2,2,1) NL=12 N=4096  beta=1.00 ===
+   top 16 lambda_i/lambda_0 :
+   1.0000000000 1.0000000000 0.4958890105 0.4958890105 0.1522778927 0.1522778927 0.1522778927 0.1522778927 0.1522778927 0.1522778927 0.1522778927 0.1522778927 0.1522778927 0.1522778927 0.1522778927 0.1522778927
+   1-r_i : 0.000e+00 1.443e-15 5.041e-01 5.041e-01 8.477e-01 8.477e-01 8.477e-01 8.477e-01 8.477e-01 8.477e-01 8.477e-01 8.477e-01 8.477e-01 8.477e-01 8.477e-01 8.477e-01
+   #eig within 1e-10 of lambda_0 = 2
+   first NON-degenerate: index 2, 1-r = 5.041110e-01, m=-ln(r)=0.701403
+
+=== (2,1,1) NL=6 N=64  beta=1.00 ===
+   top 16 lambda_i/lambda_0 :
+   1.0000000000 1.0000000000 0.2658022288 0.2658022288 0.2613479943 0.2613479943 0.2613479943 0.2613479943 0.0694668794 0.0694668794 0.0694668794 0.0694668794 0.0683027741 0.0683027741 0.0181550296 0.0181550296
+   1-r_i : 0.000e+00 7.772e-16 7.342e-01 7.342e-01 7.387e-01 7.387e-01 7.387e-01 7.387e-01 9.305e-01 9.305e-01 9.305e-01 9.305e-01 9.317e-01 9.317e-01 9.818e-01 9.818e-01
+   #eig within 1e-10 of lambda_0 = 2
+   first NON-degenerate: index 2, 1-r = 7.341978e-01, m=-ln(r)=1.325003
+
+=== reading ===
+  if the top eigenvalue is exactly degenerate with multiplicity q, then the FULL gap is 0
+  and the physical mass must be read at index q.
+  compare the 'first NON-degenerate' row across shapes: that is the only L-independent candidate.

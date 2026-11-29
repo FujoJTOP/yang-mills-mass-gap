@@ -1,0 +1,26 @@
+dimcheck (CLAUDE.md 7.7): d_s=2, L=2 -> NL=d_s*L^d_s=8 ; plaq=C(2,2)*L^2=4 ; tp=8
+
+beta=0.5 : mean|M|=1.2873e+00  lambda_max=1.287320e+01  n*mean(M)=1.287297e+01  ratio=1.0000
+   symmetric check (a few off-diagonals):
+      (0,1): 1.281680e+00 vs 1.281864e+00  rel 1.43e-04
+      (0,2): 1.304556e+00 vs 1.305799e+00  rel 9.52e-04
+      (3,6): 1.276201e+00 vs 1.278137e+00  rel 1.51e-03
+   lambda_min=-9.278610e-03  lambda_min/lambda_max=-7.208e-04  mean err=4.591e-03  #eig<-3err=0
+
+beta=1.0 : mean|M|=2.7180e+00  lambda_max=2.718805e+01  n*mean(M)=2.718012e+01  ratio=1.0003
+   symmetric check (a few off-diagonals):
+      (0,1): 2.703975e+00 vs 2.691123e+00  rel 4.75e-03
+      (0,2): 2.823959e+00 vs 2.865715e+00  rel 1.46e-02
+      (3,6): 2.764810e+00 vs 2.729311e+00  rel 1.28e-02
+   lambda_min=+7.006687e-02  lambda_min/lambda_max=2.577e-03  mean err=2.785e-02  #eig<-3err=0
+
+beta=2.0 : mean|M|=4.8634e+01  lambda_max=4.895679e+02  n*mean(M)=4.863446e+02  ratio=1.0066
+   symmetric check (a few off-diagonals):
+      (0,1): 4.825842e+01 vs 4.277289e+01  rel 1.14e-01
+      (0,2): 5.083991e+01 vs 5.125139e+01  rel 8.03e-03
+      (3,6): 6.284808e+01 vs 6.018832e+01  rel 4.23e-02
+   lambda_min=+3.840818e+01  lambda_min/lambda_max=7.845e-02  mean err=3.414e+00  #eig<-3err=0
+
+=== reading ===
+  ratio lambda_max/(n*mean) ~ 1 => near rank-1 (weak test); << 1 => real structure (strong test).
+  a negative eigenvalue below the noise level would falsify K>=0.

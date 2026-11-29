@@ -1,0 +1,15 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  SCALING TEST: does ||[A,P]||/||A|| decrease like 1/sqrt(N_w) ?  (=> MC noise)
+EST PEAK: ~1.2 GB
+  grid 108 ; swap permutation built
+
+N_w        ||[A,P]||/||A||    ||K_sym||/||K|| time          
+200        1.948906e-02       9.039067e-03   0             s
+800        9.729834e-03       4.399851e-03   2             s
+           ratio to previous N_w (sqrt(4)=2 expected for noise): 2.00
+3200       4.866293e-03       2.296280e-03   10            s
+           ratio to previous N_w (sqrt(4)=2 expected for noise): 2.00
+12800      4.272444e-03       2.049846e-03   40            s
+           ratio to previous N_w (sqrt(4)=2 expected for noise): 1.14
+
+  if the ratio is ~2 each time (N_w x4), the non-commutation is pure MC noise.

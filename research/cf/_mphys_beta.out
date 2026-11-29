@@ -1,0 +1,13 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  m_phys(beta) from the gauge-invariant sector (functions of c=Re tr(U0 U1)), D=12
+  compare with m_full(beta) ; is M_phys = m_phys exp(1.7945 beta) increasing ?
+EST PEAK: ~0.8 GB
+
+beta   m_full         m_phys_est     M_phys       M_full       rate_phys      rate_full   
+1.00   5.883046e-01   1.580924e+00   9.511325     3.539421     -              -           
+2.00   1.343260e-01   5.920977e-01   21.431536    4.862055     0.9821         2.0075      
+4.00   6.752661e-03   8.091156e-02   106.005985   8.846974     0.9952         2.8455      
+8.00   1.087572e-05   4.790834e-02   82233.865777 18.667991    0.1310         3.2038      
+
+  NOTE: m_phys is an RR ESTIMATE (lower bounds on the sector eigenvalues), not a rigorous bound.
+  total 14s

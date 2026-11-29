@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>构造性场论线 C-2 · 位置图（第 269 轮）</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
+      max-width:1150px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.45rem;border-bottom:2px solid #333;padding-bottom:.4rem}
+ h2{font-size:1.12rem;margin-top:1.8rem;border-left:4px solid #444;padding-left:.6rem}
+ table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.87rem}
+ th,td{border:1px solid #bbb;padding:.32rem .5rem;text-align:left;vertical-align:top}
+ th{background:#f0f0f0}
+ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+ .t{color:#0a6b2d;font-weight:600}
+ .c{color:#8a6d00;font-weight:600}
+ .u{color:#a11;font-weight:600}
+ .ng{color:#777;font-weight:600;text-decoration:line-through}
+ .new{border:2px solid #0a6b2d;padding:.7rem 1rem;margin:1rem 0;background:#f4fff4}
+ .warn{border:2px solid #a11;padding:.7rem 1rem;margin:1rem 0;background:#fff6f6}
+ .box{border:2px solid #333;padding:.7rem 1rem;margin:1rem 0;background:#fafafa}
+</style>
+</head>
+<body>
+
+<h1>构造性场论线（C-2）· 位置图</h1>
+<p><b>goal <code>goal-ccf82ca9</code></b> · 第 269 轮 · 快照 <code>position-cf-r269.html</code> · 上一份 <code>position-cf-r258.html</code></p>
+<p style="color:#666;font-size:.9rem">本文件只记录 <b>连续 SU(2) / 构造性场论</b> 这条线（<code>CF189</code>–<code>CF269</code>）。
+全局位置图 <code>position-current.html</code> 属 <code>goal-42f7ca09</code> 的 <code>L=(1,1,1,1)</code> 线，本线<b>不改</b>它（goal §6 边界）。</p>
+
+<div class="warn">
+<b>⚠️ 第 254–269 轮：五次更正（全部记入）</b><br><br>
+<b>① <code>[NG]</code> 正测度鞍点 <code>S=2.36</code></b>（<code>CF254</code>）：混合区实测 <code>S\approx0.19</code>。<br>
+<b>② <code>[NG]</code> "<code>S</code>-项 + <code>K</code>-项"分解</b>（<code>CF257</code>）：<code>\langle p_1|M_f^2|p_0\rangle\sim10^{-16}</code>。<br>
+<b>③ <code>[NG]</code> <code>CF190</code> 的 <code>K</code> 谱式</b>（<code>CF260</code>）：<b>原理错</b> —— <code>w</code>-积分耦合所有链、不逐链因子化；<br>
+&nbsp;&nbsp;&nbsp;&nbsp;真实谱比任何乘积低 <code>4</code>–<code>7×</code>；只有 <code>\lambda_0\le c_1^{N_L}</code> 保留。<br>
+<b>④ <code>[NG]</code> <code>CF262</code> 的"精确双重简并"</b>（<code>CF263</code>）：对称化<code>K_e=\frac12(K+PKP)</code> 的<b>人为</b>结果。<br>
+<b>⑤ <code>[NG]</code> Rayleigh–Ritz 路线整体关闭</b>（<code>CF269</code>）：Cauchy 交错<b>方向搞反</b> —— <code>\mu_1</code> 是 <code>\lambda_1</code> 的<b>下</b>界；<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>CF267</code> 的 <code>m\ge0.045312</code> <b>撤回</b>；RR 必须是<b>广义</b>问题 <code>Mc=\mu Nc</code>（<code>CF268</code>）。
+</div>
+
+<div class="new">
+<b>★★ 第 268–269 轮：本线的结构性瓶颈被准确定位</b><br><br>
+<b><code>[T]</code> <code>\lambda_1</code> 的上界 ⟺ 一个认证的基态 <code>\Omega_0</code></b><br>
+<code>\lambda_1=\max_{\dim\mathcal V=1}\min_{f\perp\mathcal V}R(f)</code> ⇒ 上界需 <code>\mathcal V=\mathrm{span}\{\Omega_0\}</code>。<br>
+<b>⇒ 这就是 <code>FORK5-R6</code> 的"有限体积墙"在 <code>C-2</code> 上的准确形态：不是谱算不出来，而是谱的定量控制需要<b>逐点</b>信息。</b>
+</div>
+
+<div class="box">
+<b>★ 第 269 轮：<code>3+1</code> 维的负信号<b>未确立</b></b><br><br>
+细网格（<code>5625</code> 点，<code>n_\theta=5,n_\psi=3,n_\phi=5</code>）对 <code>\beta=1</code> 给出：<br>
+<code>\lambda_0=1.025770</code>、<code>\lambda_1=0.6429486</code>、<b><code>m_{\rm full}=0.4671341</code></b>、<code>m_{\rm pureK}=0.770482</code><br>
+粗网格（<code>324</code> 点，<code>CF255</code>）给 <code>m_{\rm full}=0.337608</code> ⇒ <b>差 <code>38\%</code></b>。<br>
+<b>⇒ <code>CF255</code> 的 "速率 <code>2.37</code>、<code>M$</code> 递减" 是<b>网格伪影</b>；<code>C-2</code> 在 <code>3+1</code> 维、<code>L=1</code> 的失败<b>未成立</b>。</b>
+</div>
+
+<h2>1. 目标链</h2>
+<table>
+<tr><th>环节</th><th>状态</th><th>说明</th></tr>
+<tr><td><b>C-1</b>：OS 反射正性</td><td class="t">[T]</td><td><code>CF189</code>：<code>K\succeq0</code> + <code>M_f</code> 正对角 ⇒ <code>T\succeq0</code></td></tr>
+<tr><td><b>C-2</b></td><td class="u">[U]</td><td><b>当前靶</b>。<code>C-2\iff\omega_\infty>0</code>（<code>CF246</code>）；瓶颈 = 认证 <code>\Omega_0</code></td></tr>
+<tr><td>C-3</td><td class="u">[U]</td><td>依赖 C-2</td></tr>
+<tr><td>C-4</td><td class="u">[U]</td><td><code>C-4</code> 的 <code>m>0</code> 即 Clay</td></tr>
+</table>
+
+<h2>2. 可复用 <code>[T]</code> 资产（不受五次更正影响）</h2>
+<table>
+<tr><th>资产</th><th>判</th><th>出处</th></tr>
+<tr><td><code>K\succeq0</code>（正定函数论证，<b>不依赖谱</b>）</td><td class="t">[T]</td><td><code>CF189</code></td></tr>
+<tr><td><code>T=M_f^2K</code> 恒等式</td><td class="t">[T]</td><td><code>CF235</code></td></tr>
+<tr><td><b>一般 <code>k</code> 乘积测度定理</b>（含证明）</td><td class="t">[T]</td><td><code>CF229</code></td></tr>
+<tr><td><b>一般 <code>L</code> 归约 <code>k=V(d_s-1)+1</code></b></td><td class="t">[T]</td><td><code>CF225</code></td></tr>
+<tr><td><b><code>L</code>-一致性自动（<code>m^{(L)}\to m</code>）</b></td><td class="t">[T]</td><td><code>CF246</code></td></tr>
+<tr><td><b>正确的对称框架 <code>\tilde A=\sqrt{w}M_fK\sqrt{w}</code></b></td><td class="t">[T]</td><td><code>CF257</code>/<code>CF269</code></td></tr>
+<tr><td><b>Rayleigh：<code>\lambda_0\ge R(f)</code></b></td><td class="t">[T]</td><td><code>CF264</code></td></tr>
+<tr><td>平坦核闭式 <code>e^{2\beta A}\sinh(2\beta B)/(2\beta B)</code></td><td class="t">[T]</td><td><code>CF221</code></td></tr>
+<tr><td><code>a(\beta)\propto e^{-(2\pi^2/11)\beta}</code></td><td class="t">[T]</td><td><code>CF216</code></td></tr>
+<tr><td><b><code>\lambda_0\le c_1^{N_L}</code></b>（<code>CF190</code> 唯一存活的部分）</td><td class="t">[T]</td><td><code>CF260</code></td></tr>
+<tr><td><b><code>S_{d_s}</code> 恒等对称</b></td><td class="t">[T]</td><td><code>CF240</code></td></tr>
+<tr><td><b><code>\lambda_1</code> 上界 ⟺ 认证 <code>\Omega_0</code></b></td><td class="t">[T]</td><td><code>CF269</code></td></tr>
+</table>
+
+<h2>3. 数值状态</h2>
+<table>
+<tr><th>量</th><th>值</th><th>判</th></tr>
+<tr><td><code>2+1</code>、<code>L=1</code>：<code>\lambda_0,\lambda_1,\lambda_2</code>（<code>\beta=1</code>）</td><td><code>1.3540730517,\ 0.7478440403,\ 0.7475716635</code></td><td class="c">[C]（两法一致）</td></tr>
+<tr><td><code>2+1</code>、<code>L=1</code>：<code>m</code></td><td><b><code>0.59367795</code></b></td><td class="c">[C]（点估计）</td></tr>
+<tr><td><code>\lambda_1/\lambda_2</code> 简并度</td><td><code>0.04\%</code></td><td class="c">[C]</td></tr>
+<tr><td><code>3+1</code>、<code>L=1</code>：<code>m</code>（细网格 <code>\beta=1</code>）</td><td><b><code>0.4671341</code></b></td><td class="c">[C]（新，取代 <code>CF255</code> 的 <code>0.3376</code>）</td></tr>
+<tr><td><code>3+1</code>：<code>m_{\rm full}</code> 的网格敏感性</td><td><code>38\%</code></td><td class="c">[C]</td></tr>
+<tr><td><b><code>m</code> 的任何严格下界</b></td><td>—</td><td class="u"><b>[U] 无</b></td></tr>
+</table>
+
+<h2>4. 死路台账（本线新增 10 条）</h2>
+<table>
+<tr><th>项</th><th>判</th></tr>
+<tr><td>中心扇区分解 <code>T=\oplus T_\varepsilon</code></td><td class="ng">[NG] <code>D</code> 非规范变换</td></tr>
+<tr><td>Schur 双侧界</td><td class="ng">[NG] 恒空</td></tr>
+<tr><td>HS 奇部界</td><td class="ng">[NG] 空</td></tr>
+<tr><td><code>L\ge2</code> 的 Nyström</td><td class="ng">[NG] 三种子散射 <code>10×</code></td></tr>
+<tr><td>平坦集决定 <code>C-2</code></td><td class="ng">[NG] <code>0.5\%</code>–<code>3.2\%</code></td></tr>
+<tr><td>正测度鞍点 <code>S=2.36</code></td><td class="ng">[NG] <code>CF254</code></td></tr>
+<tr><td>"<code>S</code>-项 + <code>K</code>-项"分解</td><td class="ng">[NG] <code>CF257</code></td></tr>
+<tr><td><code>CF190</code> 谱式</td><td class="ng">[NG] <code>CF260</code>（原理错）</td></tr>
+<tr><td>对称化得精确简并</td><td class="ng">[NG] <code>CF263</code></td></tr>
+<tr><td><b>RR 给 <code>\lambda_1</code> 上界</b></td><td class="ng">[NG] <code>CF269</code>（交错方向反了）</td></tr>
+</table>
+
+<h2>5. 限定</h2>
+<ul>
+<li><b>连续 <code>SU(2)</code></b>；<b><code>L=1</code></b>（非物理格点）。</li>
+<li><b><code>3+1</code> 维数值仍受网格限制</b>（粗/细差 <code>38\%</code>）；<b>细网格作业进行中</b>（<code>\beta=2,4,8</code> 未完成）。</li>
+<li><b>不涉及</b>：<code>L\ge2</code>、连续极限、<code>C-3</code>/<code>C-4</code>。</li>
+<li><b><code>m</code> 只有点估计，无严格下界。</b></li>
+</ul>
+
+<h2>6. 下一手</h2>
+<ol>
+<li><b>认证 <code>\Omega_0</code></b>（<code>\lambda_1</code> 上界的唯一路径；<code>[T]</code> 已定位）：<code>T</code> 的基态是 <code>M_f^2K</code> 的顶本征函数 ⇒ 需<b>逐点</b>误差界；</li>
+<li><b>细网格作业完成</b>（<code>pwsh-99729e8a</code>，<code>\beta=2,4,8</code>）⇒ 判定 <code>3+1</code> 维的 <code>m</code> 是否有网格收敛值；</li>
+<li><b>关联函数层面的直接方法</b>（<code>FORK5-R6</code> 建议）：但 <code>[T]</code> 已证转移矩阵形式下衰减率就是谱隙 ⇒ 需换形式（团簇展开 / 反射正性 + Gauss 支配）。</li>
+</ol>
+
+<hr>
+<p style="font-size:.83rem;color:#666">第 269 轮 · 快照 <code>position-cf-r269.html</code> · 上一份 <code>position-cf-r258.html</code></p>
+
+</body>
+</html>

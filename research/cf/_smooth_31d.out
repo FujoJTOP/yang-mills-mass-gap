@@ -1,0 +1,11 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL_space=3 ; plaq=C(3,2)*1^3=3 ; tp=3  => TRUE 3+1D
+  SMOOTH measure (theta^3, psi^2, phi) ; fixed n_theta=n_phi=4, vary n_psi=3 vs 4
+  => tests whether the psi resolution drives the O(h) error (CF283)
+EST PEAK: ~0.6 GB
+
+grid                   N       m(1)           m(2)           rate          
+(4,3,4)                2304    0.33813301     0.02002623     2.82639655    
+(4,4,4)                4096    0.32589894     0.01925417     2.82885992    
+
+  reference (n,3,n) family, N_w=50 (CF280): n=3 rate 2.5098 ; n=4 rate 2.1078 ; n=5 rate 1.7327
+  total 211s

@@ -1,0 +1,15 @@
+dimcheck (CLAUDE.md 7.7): group=2T<SU(2) (|G|=24) ; d_s=2, L=1 -> NL_space=2 ; plaq=1 ; tp=2  => 2+1D (NOT 4D)
+EST PEAK: ~0.1 GB
+  #configs = 576 ; #distinct (a,b,c) triples = 43
+  distinct a values: [-2, -1, 0, 1, 2]
+  orbit sizes: min=1 max=24 ; distribution [1, 6, 8, 24]
+
+=== is T constant on each (a,b,c) class ?  (rank(T) should equal #classes if yes) ===
+beta   rank(T)        #(a,b,c)       equal?     max dev within class
+0.50   76             43             NO         1.12e+01      
+1.00   76             43             NO         2.12e+02      
+2.00   76             43             NO         1.69e+04      
+
+=== reading ===
+  if rank(T) == #distinct (a,b,c) then (tr U_0, tr U_1, tr U_0U_1) is a COMPLETE invariant on 2T^2,
+  and that does NOT hold in general for SU(2) (there the orbit space is 3-dimensional, a continuum).

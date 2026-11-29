@@ -1,0 +1,64 @@
+--- d1L2 : d_s=1 L=2  ns=2 NL=2 plaq=0 ---
+    dimcheck: NL=d_s*L^d_s=2 ; plaq=C(d_s,2)*L^d_s=0 ; tp=2
+    zero=2  pos=2  NEG=0   rank=2  dimker=2
+    zero |S| distribution: {1: 2}
+    pos  |S| distribution: {0: 1, 2: 1}
+
+--- d1L3 : d_s=1 L=3  ns=3 NL=3 plaq=0 ---
+    dimcheck: NL=d_s*L^d_s=3 ; plaq=C(d_s,2)*L^d_s=0 ; tp=3
+    zero=6  pos=2  NEG=0   rank=2  dimker=6
+    zero |S| distribution: {1: 3, 2: 3}
+    pos  |S| distribution: {0: 1, 3: 1}
+
+--- d1L4 : d_s=1 L=4  ns=4 NL=4 plaq=0 ---
+    dimcheck: NL=d_s*L^d_s=4 ; plaq=C(d_s,2)*L^d_s=0 ; tp=4
+    zero=14  pos=2  NEG=0   rank=2  dimker=14
+    zero |S| distribution: {1: 4, 2: 6, 3: 4}
+    pos  |S| distribution: {0: 1, 4: 1}
+
+--- d2L2 : d_s=2 L=2  ns=4 NL=8 plaq=4 ---
+    dimcheck: NL=d_s*L^d_s=8 ; plaq=C(d_s,2)*L^d_s=4 ; tp=8
+    zero=224  pos=32  NEG=0   rank=32  dimker=224
+    zero |S| distribution: {1: 8, 2: 24, 3: 56, 4: 48, 5: 56, 6: 24, 7: 8}
+    pos  |S| distribution: {0: 1, 2: 4, 4: 22, 6: 4, 8: 1}
+
+=== pattern of rank ===
+  d1L2   NL=2   rank=2        log2(rank)=1.0000  dimker=2
+  d1L3   NL=3   rank=2        log2(rank)=1.0000  dimker=6
+  d1L4   NL=4   rank=2        log2(rank)=1.0000  dimker=14
+  d2L2   NL=8   rank=32       log2(rank)=5.0000  dimker=224
+
+=== the 32 nonzero characters for d2L2 (|S| distribution already shown) ===
+  first 32 nonzero S as sorted index lists:
+    []
+    [0, 2]
+    [1, 3]
+    [0, 1, 2, 3]
+    [4, 5]
+    [0, 2, 4, 5]
+    [1, 3, 4, 5]
+    [0, 1, 2, 3, 4, 5]
+    [0, 1, 4, 6]
+    [1, 2, 4, 6]
+    [0, 3, 4, 6]
+    [2, 3, 4, 6]
+    [0, 1, 5, 6]
+    [1, 2, 5, 6]
+    [0, 3, 5, 6]
+    [2, 3, 5, 6]
+    [0, 1, 4, 7]
+    [1, 2, 4, 7]
+    [0, 3, 4, 7]
+    [2, 3, 4, 7]
+    [0, 1, 5, 7]
+    [1, 2, 5, 7]
+    [0, 3, 5, 7]
+    [2, 3, 5, 7]
+    [6, 7]
+    [0, 2, 6, 7]
+    [1, 3, 6, 7]
+    [0, 1, 2, 3, 6, 7]
+    [4, 5, 6, 7]
+    [0, 2, 4, 5, 6, 7]
+    [1, 3, 4, 5, 6, 7]
+    [0, 1, 2, 3, 4, 5, 6, 7]

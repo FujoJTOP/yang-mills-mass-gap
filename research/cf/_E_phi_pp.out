@@ -1,0 +1,20 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; single plaquette = 1 angle ; dimension-free
+  E[Phi''] = 2 <1/sin^2> = 2 beta I_0/I_1   (closed form)
+  CF384 used only the pointwise lower bound Phi''=2/sin^2 >= 2.
+  the TRUE expectation is much larger.
+
+beta     E[Phi'']_num   2 beta I0/I1   beta I0/I1     >=2?        
+0.0208   3.995123e+00   4.000216e+00   2.000108e+00   yes         
+0.1000   3.999886e+00   4.004998e+00   2.002499e+00   yes         
+0.5000   4.118151e+00   4.123718e+00   2.061859e+00   yes         
+1.0000   4.473435e+00   4.480387e+00   2.240194e+00   yes         
+1.5000   5.023279e+00   5.032432e+00   2.516216e+00   yes         
+2.0000   5.720464e+00   5.732510e+00   2.866255e+00   yes         
+2.5000   6.520464e+00   6.535976e+00   3.267988e+00   yes         
+3.0000   7.388087e+00   7.407542e+00   3.703771e+00   yes         
+4.0000   9.235877e+00   9.264378e+00   4.632189e+00   yes         
+8.0000   1.703206e+01   1.710799e+01   8.553995e+00   yes         
+
+  => E[Phi''] >= 2 but the actual value is 4.5-9.3 for beta in [1,8].
+  => CF384's 'E[H_S]+2 = -0.73' underestimates the Phi contribution by a factor 2.2-4.6.
+  => the corrected E[H] = E[H_S] + E[Phi''] is much larger (see numbers).

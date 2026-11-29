@@ -1,0 +1,18 @@
+dimcheck: d_s=2 L=2 -> NL=8 plaq=4 tp=8 ns=4 N=256
+  span (coset of 0) = ['0b0', '0b1111', '0b1010011', '0b1011100', '0b10100011', '0b10101100', '0b11110000', '0b11111111']
+
+=== beta=0.50 : full spectrum top = 1.00000000 1.00000000 0.60362408 0.60362408 0.60362408 ===
+   lambda_*/lambda_0 (full) = 0.0073846826  at index 252
+   8x8 block top = 1.00000000 0.78224864 0.78224864 0.78224864 0.78224864 0.71401230 0.71401230 0.71401230
+   does 0.0073846826 appear in the block? NO
+   is lambda_0 in the block? yes
+
+=== beta=0.90 : full spectrum top = 1.00000000 1.00000000 0.19569000 0.19569000 0.19569000 ===
+   lambda_*/lambda_0 (full) = 0.0000175221  at index 253
+   8x8 block top = 1.00000000 0.35136233 0.35136233 0.35136233 0.35136233 0.20491913 0.20491913 0.20491913
+   does 0.0000175221 appear in the block? NO
+   is lambda_0 in the block? yes
+
+=== reading ===
+  if lambda_* appears in the 8x8 block and lambda_0 does not, then q's channel is a single block
+  and lambda_* is the block's TOP eigenvalue (relative to the global lambda_0).

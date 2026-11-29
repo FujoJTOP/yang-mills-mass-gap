@@ -1,0 +1,18 @@
+dimcheck (CLAUDE.md 7.7): d_s=2 L=2 -> NL=8 plaq=4 ; L=3 -> NL=18 plaq=9
+
+=== CERTIFIED two-sided algorithm (corrected: mu_1 = MAX over sectors of sector-top) ===
+    lambda_0 >= R(v), v power-iterated  ->  lambda_0
+    mu_1     <= max_C min_k tr(T_C^k)^{1/k}  ->  mu_1
+
+--- d_s=2 L=2 : NL=8 plaq=4 MS=8 #cosets=4 ---
+    beta=0.50  lam0(LB)=2.630607546670e+03  mu1(UB)=9.483808175575e+02 (coset 2, k=9)  =>  m_phys >= 1.0202139770
+    beta=0.70  lam0(LB)=6.325161792349e+03  mu1(UB)=4.414175139069e+03 (coset 1, k=9)  =>  m_phys >= 0.3597146290
+    beta=0.90  lam0(LB)=2.452679329353e+04  mu1(UB)=2.152321660606e+04 (coset 2, k=9)  =>  m_phys >= 0.1306339292
+
+--- d_s=2 L=3 : NL=18 plaq=9 MS=256 #cosets=4 ---
+    beta=0.50  lam0(LB)=4.229036018827e+07  mu1(UB)=8.035812875211e+06 (coset 1, k=9)  =>  m_phys >= 1.6606510077
+    beta=0.70  lam0(LB)=2.387850435327e+08  mu1(UB)=1.731323916555e+08 (coset 1, k=9)  =>  m_phys >= 0.3215071763
+    beta=0.90  lam0(LB)=5.943588355524e+09  mu1(UB)=5.687912925677e+09 (coset 1, k=9)  =>  m_phys >= 0.0439696673
+
+reference exact m_phys (CF175): L=2: 1.0202186359 / 0.3597146299 / 0.1306339292
+                               L=3: 1.6614656163 / 0.3215072982 / 0.0439696673

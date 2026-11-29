@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>构造性场论线 C-2 · 位置图（第 253 轮）</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
+      max-width:1100px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.45rem;border-bottom:2px solid #333;padding-bottom:.4rem}
+ h2{font-size:1.12rem;margin-top:1.8rem;border-left:4px solid #444;padding-left:.6rem}
+ table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.88rem}
+ th,td{border:1px solid #bbb;padding:.32rem .5rem;text-align:left;vertical-align:top}
+ th{background:#f0f0f0}
+ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+ .t{color:#0a6b2d;font-weight:600}
+ .c{color:#8a6d00;font-weight:600}
+ .u{color:#a11;font-weight:600}
+ .ng{color:#777;font-weight:600;text-decoration:line-through}
+ .box{border:2px solid #333;padding:.7rem 1rem;margin:1rem 0;background:#fafafa}
+ .new{border:2px solid #0a6b2d;padding:.7rem 1rem;margin:1rem 0;background:#f4fff4}
+ .warn{border:2px solid #a11;padding:.7rem 1rem;margin:1rem 0;background:#fff6f6}
+</style>
+</head>
+<body>
+
+<h1>构造性场论线（C-2）· 位置图</h1>
+<p><b>goal <code>goal-ccf82ca9</code></b> · 第 253 轮 · 快照 <code>position-cf-r253.html</code> · 上一份 <code>position-cf-r245.html</code></p>
+<p style="color:#666;font-size:.9rem">本文件只记录 <b>连续 SU(2) / 构造性场论</b> 这条线（<code>CF189</code>–<code>CF241</code>）。
+全局位置图 <code>position-current.html</code> 属 <code>goal-42f7ca09</code> 的 <code>L=(1,1,1,1)</code> 线，本线<b>不改</b>它（goal §6 边界）。</p>
+
+<div class="warn">
+<b>⚠️ 第 253 轮：框架修复（重要）</b><br><br>
+<b>(1) <code>[NG]</code> 中心"扇区"分解不成立（<code>CF234</code>）</b><br>
+<code>D: U_l → −U_l</code> <b>不是</b>规范变换（中心元共轭是恒等）⇒ <code>K[DU,V] ≠ K[U,V]</code>。<br>
+解析锚点：<code>K[1,1] = e^{4β}</code> 而 <code>K[−1,1] = e^{−4β}</code>。<br>
+只有<b>同时</b>作用时 <code>K[DU,DV] = K[U,V]</code> ⇒ <code>[T,D] ≠ 0</code> ⇒ <code>T = ⊕_ε T_ε</code> 不成立。<br><br>
+<b>(2) <code>[T]</code> 正确修复：<code>m = −ln(λ₁/λ₀)</code>（不需要扇区，<code>CF235</code>）</b><br>
+完整谱重算：<code>m<sup>2+1</sup>(1)=0.604715</code>、<code>m<sup>2+1</sup>(2)=0.153185</code> —— 与旧扇区值一致到 <code>0.22%</code>/<code>0.95%</code>。<br>
+<b>⇒ 旧数值稳健；只有"理由"被换掉。</b>
+</div>
+
+<div class="new">
+<b>★★ 第 233–252 轮：三个结构性定理</b><br><br>
+<b>(1) <code>[T]</code> 一般 <code>k</code> 的乘积测度定理（<code>CF229</code>，含证明）</b><br>
+<code>∫ f ∏dU_i = ∫ f ∏[(2/π)sin²θ_i dθ_i] ∏[(sin ψ_i/2)dψ_i] ∏[dφ_i/2π]</code><br>
+<b><code>k</code> 个 θ、<code>k−1</code> 个 ψ、<b><code>k−2</code></b> 个方位角</b>（<code>CF228</code> 更正了 <code>CF212</code> 的 <code>C(k−1,2)</code>）<br>
+计数 <code>k+(k−1)+(k−2)=3k−3</code>；<code>k=4</code> 的边际与方位角独立验到 <code>0.1%</code>/<code>0.95σ</code>。<br><br>
+<b>(2) <code>[T]</code> 一般 <code>L</code> 的归约（<code>CF225</code>）</b><br>
+树规范固定后剩余规范<b>恰为整体共轭</b> ⇒ <code>k = V(d_s−1)+1</code>，<code>V=L<sup>d_s</sup></code>。<br>
+<code>d_s=2,L=2</code>：<code>k=5</code>、<code>12</code> 维；<code>d_s=3,L=2</code>：<code>k=17</code>、<code>48</code> 维。<br><br>
+<b>(3) <code>[T]</code> <code>S<sub>d_s</sub></code> 是<b>恒等</b>对称性（<code>CF240</code>）</b><br>
+<code>K</code>、<code>M_f</code> 都是链标签的<b>对称函数</b> ⇒ <code>[T,π]=0</code> 作为恒等式（数值 <code>0.00e+00</code>）。<br>
+⇒ 简并度公式 <code>dim(1 ⊕ standard) = 1+(d_s−1) = d_s</code>。<br>
+观测：<code>d_s=2</code> 给 <code>1,2,1,…</code>；<code>d_s=3</code> 给 <code>1,3,1,…</code>。
+</div>
+
+<h2>1. 目标链（构造性场论四里程碑）</h2>
+<table>
+<tr><th>环节</th><th>状态</th><th>说明</th></tr>
+<tr><td><b>C-1</b>：OS 反射正性</td><td class="t">[T]</td><td><code>CF189</code>：<code>K ⪰ 0</code> + <code>M_f</code> 正对角 ⇒ <code>T ⪰ 0</code></td></tr>
+<tr><td><b>C-2</b>：<code>m ≥ c·a(β)</code>，<code>L</code>-一致</td><td class="u">[U]</td><td><b>当前靶</b>。无扇区定义 <code>m=−ln(λ₁/λ₀)</code>；判据 <code>M(β)=m·e^{(2π²/11)β}</code> 有正下界</td></tr>
+<tr><td>C-3：连续极限</td><td class="u">[U]</td><td>需 C-2 的指数衰减给矩界</td></tr>
+<tr><td>C-4：OS 重构 ⇒ 谱条件</td><td class="u">[U]</td><td><code>C-4</code> 的 <code>m>0</code> 即 Clay</td></tr>
+</table>
+
+<h2>2. 可复用 <code>[T]</code> 资产</h2>
+<table>
+<tr><th>资产</th><th>判</th><th>出处</th></tr>
+<tr><td><code>K ⪰ 0</code>（正定函数论证）</td><td class="t">[T]</td><td><code>CF189</code>/<code>CF190</code></td></tr>
+<tr><td><code>K</code> 的 Peter–Weyl 谱（全正）</td><td class="t">[T]</td><td><code>CF190</code></td></tr>
+<tr><td><code>K</code> 的轨道对压缩 <code>76×76</code>（谱逐位同）</td><td class="t">[T]</td><td><code>CF205</code></td></tr>
+<tr><td><code>T = M_f² K</code> 恒等式</td><td class="t">[T]</td><td><code>CF235</code></td></tr>
+<tr><td>平坦核闭式 <code>e^{2βA}sinh(2βB)/(2βB)</code></td><td class="t">[T]</td><td><code>CF221</code></td></tr>
+<tr><td>一般 <code>k</code> 乘积测度（含证明）</td><td class="t">[T]</td><td><code>CF229</code></td></tr>
+<tr><td>一般 <code>L</code> 归约 <code>k=V(d_s−1)+1</code></td><td class="t">[T]</td><td><code>CF225</code></td></tr>
+<tr><td><code>S<sub>d_s</sub></code> 恒等对称 + 简并度 <code>d_s</code></td><td class="t">[T]</td><td><code>CF240</code></td></tr>
+<tr><td><code>a(β) ∝ e^{−(2π²/11)β}</code></td><td class="t">[T]</td><td><code>CF216</code></td></tr>
+</table>
+
+<h2>3. 关键数值（全部 <code>[C]</code>）</h2>
+<table>
+<tr><th>量</th><th>值</th><th>出处 / 精度</th></tr>
+<tr><td><code>2+1</code> 维、<code>L=1</code> 的 <code>m_true</code></td><td><code>0.604715</code>（β=1）、<code>0.153185</code>（β=2）</td><td><code>CF235</code>（与扇区值差 <code>0.22%</code>/<code>0.95%</code>）</td></tr>
+<tr><td><code>3+1</code> 维、<code>L=1</code> 的 <code>m_true</code></td><td><code>0.3315±0.0023</code>、<code>0.0303±0.0011</code></td><td><code>CF236</code>（双种子）</td></tr>
+<tr><td><code>k_eff = −Δln m/Δln β</code></td><td><code>1.987</code>（2+1）、<code>3.452</code>（3+1）</td><td><code>CF211</code>/<code>CF236</code></td></tr>
+<tr><td>第一激发簇的重数</td><td><code>2 = d_s</code>（2+1）、<code>3 = d_s</code>（3+1）</td><td><code>CF235</code>/<code>CF236</code></td></tr>
+<tr><td><code>M(β)=m·e^{(2π²/11)β}</code>（2+1）</td><td><code>3.646, 5.534, 17.756</code></td><td><code>CF218</code>（递增 <code>12σ</code>）</td></tr>
+</table>
+
+<h2>4. 四模型试金石</h2>
+<table>
+<tr><th>模型</th><th>结果</th><th>判</th></tr>
+<tr><td>自由场</td><td><code>m=0</code>（必须失效）</td><td class="t">✓ 通过</td></tr>
+<tr><td><code>2T ⊂ SU(2)</code>（24 元）</td><td><code>m = 4e^{−8β}</code> 认证 <code>9e−12</code></td><td class="t">[T]（非连续群）</td></tr>
+<tr><td>连续 <code>SU(2)</code>、<code>2+1</code>、<code>L=1</code></td><td><code>m→0</code></td><td class="c">[C]（<code>L=1</code> 平凡化）</td></tr>
+<tr><td>连续 <code>SU(2)</code>、<code>3+1</code>、<code>L=1</code></td><td><code>m>0</code>、双种子稳定</td><td class="c">[C]</td></tr>
+</table>
+
+<h2>5. 死路台账</h2>
+<table>
+<tr><th>项</th><th>判</th></tr>
+<tr><td>中心"扇区"分解 <code>T=⊕T_ε</code></td><td class="ng">[NG] <code>D</code> 非规范变换；<code>K[1,1]≠K[−1,1]</code></td></tr>
+<tr><td>Schur 双侧界</td><td class="ng">[NG] 恒空（<code>R ≤ ‖T‖ ≤ sup∫T</code>）</td></tr>
+<tr><td>HS 奇部界</td><td class="ng">[NG] 两 <code>β</code> 都空；比值随 <code>β</code> 增长 <code>1.21→2.84</code></td></tr>
+<tr><td><code>L≥2</code> 的 Nyström</td><td class="ng">[NG] <code>12</code> 维 <code>600</code> 点 ⇒ 三种子散射 <code>10×</code></td></tr>
+<tr><td>平坦集决定 <code>C-2</code></td><td class="ng">[NG] <code>λ_flat/λ_0 = 0.5%–3.2%</code></td></tr>
+<tr><td>Gauss–Laguerre <code>ψ</code>-求积</td><td class="ng">[NG] 需 <code>bA≥20</code>，本模型 <code>≤13.9</code></td></tr>
+<tr><td><code>δr</code> 压到 <code>1e−4</code></td><td class="ng">[NG] 需 <code>N~7000</code> ⇒ <code>1.9e8</code> 对</td></tr>
+<tr><td><code>L=1</code> 决定 <code>C-2</code></td><td class="ng">[NG] <code>m<sup>L=1</sup>→0</code></td></tr>
+</table>
+
+<h2>6. 限定</h2>
+<ul>
+<li><b>连续 <code>SU(2)</code></b>（不是有限子群）。</li>
+<li><b><code>L=1</code></b>（每方向 1 站点）—— <b>不是物理格点，不是连续极限</b>。</li>
+<li><code>d_s=2</code> 为主；<code>d_s=3</code> 只有 <code>L=1</code>、两个 <code>β</code>。</li>
+<li>数值可信窗口 <code>β ≲ 4</code>。</li>
+<li><b>不涉及</b>：<code>L≥2</code>（维数壁垒）、连续极限、<code>C-3</code>/<code>C-4</code>。</li>
+</ul>
+
+<h2>7. 下一手</h2>
+<ol>
+<li><b><code>S_3</code>-协变网格</b>（<code>6</code> 个独立不变量）⇒ 区分 <code>d_s=3</code> 的 <code>1⊕standard</code> vs <code>3·1</code>；</li>
+<li><b><code>L≥2</code> 的新方法</b>（张量网络 / 变分）—— Nyström 已封；</li>
+<li><b><code>M(β)</code> 的 <code>β→∞</code> 行为</b> ⇒ <code>C-2</code> 的直接判据。</li>
+</ol>
+
+<hr>
+<p style="font-size:.83rem;color:#666">第 253 轮 · 快照 <code>position-cf-r253.html</code> · 上一份 <code>position-cf-r245.html</code></p>
+
+</body>
+</html>

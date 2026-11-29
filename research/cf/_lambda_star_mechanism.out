@@ -1,0 +1,30 @@
+dimcheck: d_s=2 L=2 -> NL=8 plaq=4 tp=8 ns=4 N=256
+  plaquette dual vectors (as masks): ['0b1010011', '0b10100011', '0b1011100', '0b10101100']
+
+=== beta=0.50 : excited state index 252, lam/lam0=0.0073846826 ===
+  phi_0     |WHT| top-8 (popcount, |c|):
+     (4,0.2746)  (0,0.2746)  (4,0.2746)  (8,0.2746)  (4,0.2746)  (4,0.2746)  (4,0.2746)  (4,0.2746)
+     support frac in popcount<=1 : 7.542845e-02
+     support frac in SP-span     : 5.000000e-01
+  phi_*     |WHT| top-8 (popcount, |c|):
+     (4,0.2746)  (4,0.2746)  (4,0.2746)  (4,0.2746)  (4,0.2746)  (4,0.2746)  (4,0.2746)  (4,0.2746)
+     support frac in popcount<=1 : 4.957155e-02
+     support frac in SP-span     : 5.000000e-01
+  q*phi_0   |WHT| top-8 (popcount, |c|):
+     (4,0.2746)  (4,0.2746)  (4,0.2746)  (4,0.2746)  (4,0.2746)  (4,0.2746)  (4,0.2746)  (4,0.2746)
+     support frac in popcount<=1 : 4.957155e-02
+     support frac in SP-span     : 5.000000e-01
+
+=== beta=0.90 : excited state index 253, lam/lam0=0.0000175221 ===
+  phi_0     |WHT| top-8 (popcount, |c|):
+     (8,0.2567)  (4,0.2567)  (4,0.2567)  (4,0.2567)  (4,0.2567)  (4,0.2567)  (4,0.2567)  (0,0.2567)
+     support frac in popcount<=1 : 6.587269e-02
+     support frac in SP-span     : 5.000000e-01
+  phi_*     |WHT| top-8 (popcount, |c|):
+     (4,0.2567)  (4,0.2567)  (4,0.2567)  (4,0.2567)  (4,0.2567)  (4,0.2567)  (4,0.2567)  (4,0.2567)
+     support frac in popcount<=1 : 5.912731e-02
+     support frac in SP-span     : 5.000000e-01
+  q*phi_0   |WHT| top-8 (popcount, |c|):
+     (4,0.2567)  (4,0.2567)  (4,0.2567)  (4,0.2567)  (4,0.2567)  (4,0.2567)  (4,0.2567)  (4,0.2567)
+     support frac in popcount<=1 : 5.912731e-02
+     support frac in SP-span     : 5.000000e-01

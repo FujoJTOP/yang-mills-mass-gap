@@ -1,0 +1,15 @@
+dimcheck (CLAUDE.md 7.7): group=2T<SU(2) (|G|=24) ; d_s=2, L=1 -> NL_space=2 ; plaq=1 ; tp=2  => 2+1D (NOT 4D)
+EST PEAK: ~0.1 GB
+  S(U) takes values [np.float64(0.0), np.float64(1.0), np.float64(2.0)] (smaller = flatter)
+
+beta   lambda0        R(Mf)          R/lam0     R(Mf^a1)   R/lam0     monotone in S?
+0.25   1.23013654e+04 1.23013536e+04 0.999999   1.22876330e+04 0.998884   YES
+0.50   1.25826223e+04 1.25817759e+04 0.999933   1.25191552e+04 0.994956   YES
+1.00   1.95392803e+04 1.94516118e+04 0.995513   1.89282475e+04 0.968728   YES
+      S-groups (S, mean phi, size): [(np.float64(0.0), 0.059066226572717116, 168), (np.float64(1.0), 0.032395571172716554, 384), (np.float64(2.0), 0.01820101097306438, 24)]
+2.00   1.96249597e+05 1.76282892e+05 0.898259   1.51073427e+05 0.769802   YES
+4.00   2.49737030e+08 2.33541164e+08 0.935148   1.88335375e+08 0.754135   YES
+
+=== reading ===
+  R(Mf) is the cheap variational lower bound for lambda_0 (needed ingredient of any gap lower bound).
+  monotonicity of phi in S would allow pointwise control of lambda_0.

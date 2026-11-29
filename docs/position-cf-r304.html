@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>构造性场论线 C-2 · 位置图（第 304 轮）</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
+      max-width:1150px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.45rem;border-bottom:2px solid #333;padding-bottom:.4rem}
+ h2{font-size:1.12rem;margin-top:1.8rem;border-left:4px solid #444;padding-left:.6rem}
+ table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.87rem}
+ th,td{border:1px solid #bbb;padding:.32rem .5rem;text-align:left;vertical-align:top}
+ th{background:#f0f0f0}
+ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+ .t{color:#0a6b2d;font-weight:600}
+ .c{color:#8a6d00;font-weight:600}
+ .u{color:#a11;font-weight:600}
+ .ng{color:#777;font-weight:600;text-decoration:line-through}
+ .new{border:2px solid #0a6b2d;padding:.7rem 1rem;margin:1rem 0;background:#f4fff4}
+ .warn{border:2px solid #a11;padding:.7rem 1rem;margin:1rem 0;background:#fff6f6}
+ .box{border:2px solid #333;padding:.7rem 1rem;margin:1rem 0;background:#fafafa}
+</style>
+</head>
+<body>
+
+<h1>构造性场论线（C-2）· 位置图</h1>
+<p><b>goal <code>goal-ccf82ca9</code></b> · 第 304 轮 · 快照 <code>position-cf-r304.html</code> · 上一份 <code>position-cf-r297.html</code></p>
+<p style="color:#666;font-size:.9rem">本文件只记录 <b>连续 SU(2) / 构造性场论</b> 这条线（<code>CF189</code>–<code>CF304</code>）。
+全局位置图 <code>position-current.html</code> 属 <code>goal-42f7ca09</code> 的 <code>L=(1,1,1,1)</code> 线，本线<b>不改</b>它。</p>
+
+<div class="new">
+<b>★★ 第 298–304 轮：方法学突破 + 靶的精确化</b><br><br>
+<b>(1) <code>[T]</code> 确定性 <code>w</code>-求积取代 MC（<code>CF299</code>）</b><br>
+<code>K[U,V]=\int dw\,\Phi</code> 的 <code>w</code>-积分是 <code>1</code> 维（<code>L=1</code>）/<code>4</code> 维（<code>L=2</code>）⇒ 分层求积即可。<br>
+<b>消除了 <code>CF284</code> 的 <code>N_w</code> 系统差（<code>34\%</code>）。</b><br><br>
+<b>(2) <code>[T]</code> <code>C-2</code> 的判据在 <code>L=1</code>、<code>3+1</code> 维<b>决定性失败</b>（<code>CF300</code>）</b><br>
+纯求积（无 MC）：<code>M</code> = <code>1.8865,\ 0.96778,\ 0.21800,\ 0.025728</code>（<code>\beta=1,2,4,8</code>）⇒ <b>单调递减 <code>73\times</code>，<code>c\le0.026</code></b>。<br>
+<code>N_w=100</code> 高估 <code>M(8)</code> 达 <code>25\times</code>。<br><br>
+<b>(3) <code>[T]</code> 强耦合标度律 <code>m=-\ln\beta+0.65</code>（<code>CF302</code>）</b><br>
+<code>m+\ln\beta</code> = <code>0.586</code>–<code>0.647</code>（常数到 <code>\pm5\%</code>）⇒ <code>K\to</code>rank-1 的显式后果，<code>r_1=e^{-0.65}=0.522</code>。<br><br>
+<b>(4) <code>[T]</code> 判据的 <code>d_s</code>-依赖性（<code>CF304</code>）</b><br>
+<code>2+1</code> 维：<code>M</code> = <code>3.503,\ 3.539,\ 4.862,\ 8.847,\ 18.668</code>（<code>\beta=0.1,1,2,4,8</code>）⇒ <b>单调递增，判据<b>成立</b>，<code>c\ge3.503</code></b>。<br>
+根源：<b>渐近自由的有无</b>（<code>3+1</code> 有 ⇒ <code>M\propto</code>const；<code>2+1</code> 是超可重整 ⇒ <code>M</code> 递增）。
+</div>
+
+<div class="warn">
+<b>⚠️ 第 295–304 轮：两次重要的靶重定义</b><br><br>
+<b>① <code>[T]</code> <code>C-2\iff m_\infty\ge c_0a</code>（<code>CF303</code>）</b><br>
+<code>CF246</code> 的 <code>L^{-2}</code> 修正<b>不</b>救场；<code>\inf_Lm^{(L)}>0\iff m_\infty\ge c_0a</code>。<br>
+<b>⇒ <code>L=1</code> 的数值（无论 <code>CF293</code>/<code>CF300</code>/<code>CF302</code>）<b>不能</b>判定 <code>C-2</code>（<code>L=1</code> 的"隙"是全谱比，不是关联函数衰减率）。</b><br><br>
+<b>② <code>[T]</code> <code>L\ge2</code> 的障碍是<b>纯维数</b> <code>3k-3</code>（<code>CF298</code>）</b><br>
+<code>CF225</code> 的 <code>k=V(d_s-1)+1</code> 与 <code>CF229</code> 的 <code>3k-3</code> <b>已是不变量维数</b>（<code>SU(2)^k</code> 在共轭下的轨道维）⇒ <b>无降维旁路</b>。<br>
+<code>L=2</code>：<code>d_s=2</code> 是 <code>12</code> 维、<code>d_s=3</code> 是 <code>48</code> 维。
+</div>
+
+<div class="box">
+<b>★ <code>C-2</code> 的当前精确形式</b><br><br>
+<code>C-2\iff\inf_Lm^{(L)}>0\iff m_\infty\ge c_0\,a(\beta)\iff M(\beta\to\infty)>0\iff\Lambda_{\rm QCD}>0</code><br><br>
+<b><code>m^{(L)}>0</code> 是 <code>[T]</code>（<code>CF289</code>）；<code>L=1</code> 的数值与它<b>无关</b>（<code>CF303</code>）；<code>L\ge2</code> 数值不可达（<code>CF298</code>）。</b>
+</div>
+
+<h2>1. 目标链</h2>
+<table>
+<tr><th>环节</th><th>状态</th><th>说明</th></tr>
+<tr><td><b>C-1</b>：OS 反射正性</td><td class="t">[T]</td><td><code>CF189</code>：<code>K\succeq0</code> + <code>M_f</code> 正对角 ⇒ <code>T\succeq0</code></td></tr>
+<tr><td><b>C-2</b></td><td class="u">[U]</td><td><b>当前靶</b>。精确形式见上框</td></tr>
+<tr><td>C-3</td><td class="u">[U]</td><td>依赖 C-2</td></tr>
+<tr><td>C-4</td><td class="u">[U]</td><td><code>C-4</code> 的 <code>m>0</code> 即 Clay</td></tr>
+</table>
+
+<h2>2. 可复用 <code>[T]</code> 资产（19 条）</h2>
+<table>
+<tr><th>资产</th><th>出处</th></tr>
+<tr><td><code>K\succeq0</code>（Gram 结构）</td><td><code>CF189</code>/<code>CF287</code></td></tr>
+<tr><td><code>T=M_f^2K</code></td><td><code>CF235</code></td></tr>
+<tr><td>一般 <code>k</code> 乘积测度定理</td><td><code>CF229</code></td></tr>
+<tr><td><code>k=V(d_s-1)+1</code>、<code>3k-3</code> 坐标数</td><td><code>CF225</code>/<code>CF229</code></td></tr>
+<tr><td><b><code>m^{(L)}>0</code>（Krein–Rutman）</b></td><td><code>CF289</code></td></tr>
+<tr><td><b><code>C-2</code> = 规范不变 Poincaré</b></td><td><code>CF290</code></td></tr>
+<tr><td><b><code>\lambda_{\max}(K)\le e^{4\beta N_L}</code></b></td><td><code>CF287</code></td></tr>
+<tr><td><b>单链 Poincaré <code>c_1=\beta_t/4</code></b></td><td><code>CF291</code></td></tr>
+<tr><td><b><code>m_{\rm phys}=m_{\rm full}</code>（<code>2.4\%</code>）</b></td><td><code>CF296</code>/<code>CF297</code></td></tr>
+<tr><td>轨道维数 <code>3d_s-3</code></td><td><code>CF296</code></td></tr>
+<tr><td><b>确定性 <code>w</code>-求积（无 <code>N_w</code>）</b></td><td><code>CF299</code></td></tr>
+<tr><td><b><code>\lambda_0</code> 不可信、<code>m</code> 稳健（<code>2\%</code>）</b></td><td><code>CF301</code></td></tr>
+<tr><td><b>强耦合 <code>m=-\ln\beta+0.65</code>、<code>r_1=0.522</code></b></td><td><code>CF302</code></td></tr>
+<tr><td><b><code>C-2\iff m_\infty\ge c_0a</code></b></td><td><code>CF303</code></td></tr>
+<tr><td><b><code>2+1</code> 维判据成立、<code>c\ge3.503</code></b></td><td><code>CF304</code></td></tr>
+<tr><td><b><code>d_s</code>-依赖 = 渐近自由的有无</b></td><td><code>CF304</code></td></tr>
+<tr><td><code>d_s\ge2</code> 必需（<code>d_s=1</code> ⇒ <code>N_P=0</code>）</td><td><code>CF301</code></td></tr>
+<tr><td>压缩只给下界（<code>RR</code> 无效）</td><td><code>CF288</code></td></tr>
+<tr><td><code>L</code>-一致性自动（<code>m^{(L)}\to m</code>）</td><td><code>CF246</code></td></tr>
+</table>
+
+<h2>3. 数值状态</h2>
+<table>
+<tr><th>量</th><th>值</th><th>判</th></tr>
+<tr><td><code>2+1</code>、<code>L=1</code>：<code>m(1)</code></td><td><b><code>0.576\pm0.017</code></b>（三方法一致到 <code>3\%</code>）</td><td class="c">[C]</td></tr>
+<tr><td><b><code>2+1</code>：<code>M(\beta)</code></b></td><td><b><code>3.503,\ 3.539,\ 4.862,\ 8.847,\ 18.668</code></b></td><td class="t"><b>[T] 递增 ⇒ 判据成立</b></td></tr>
+<tr><td><code>3+1</code>、<code>L=1</code>：<code>M(\beta)</code></td><td><code>1.8865,\ 0.96778,\ 0.21800,\ 0.025728</code></td><td class="c">[C] 递减 <code>73\times</code></td></tr>
+<tr><td><code>3+1</code>、<code>L=1</code>：<code>c</code></td><td><code>\le0.026</code></td><td class="c">[C]（但 <code>L=1</code> 非物理）</td></tr>
+<tr><td><b>强耦合标度</b></td><td><b><code>m=-\ln\beta+0.65</code></b></td><td class="t"><b>[T]</b></td></tr>
+<tr><td><b><code>m_\infty</code> 的严格下界</b></td><td>—</td><td class="u"><b>[U] 无</b></td></tr>
+</table>
+
+<h2>4. 死路台账（本线累计 18 条）</h2>
+<table>
+<tr><th>项</th><th>判</th></tr>
+<tr><td>中心扇区分解 / Schur / HS 奇部界</td><td class="ng">[NG]</td></tr>
+<tr><td><code>L\ge2</code> 的 Nyström / 稠密网格</td><td class="ng">[NG]</td></tr>
+<tr><td>平坦集决定 / 正测度鞍点 / <code>S</code>-项+<code>K</code>-项</td><td class="ng">[NG]</td></tr>
+<tr><td><code>CF190</code> 的 <code>K</code> 谱式</td><td class="ng">[NG] <code>CF260</code></td></tr>
+<tr><td>RR/压缩给 <code>\lambda_1</code> 上界</td><td class="ng">[NG] <code>CF288</code></td></tr>
+<tr><td><code>CF260</code> 的 <code>\lambda_0\le c_1^{N_L}</code></td><td class="ng">[NG] <code>CF286</code></td></tr>
+<tr><td>"物理隙 <code>\gg</code> 全谱隙"</td><td class="ng">[NG] <code>CF295</code>–<code>CF297</code></td></tr>
+<tr><td><code>CF280</code> 的 <code>n</code>-趋势 / <code>CF283</code> 的"线性于 <code>n</code>"</td><td class="ng">[NG] <code>CF284</code>/<code>CF285</code></td></tr>
+<tr><td>"<code>M</code> 单调递增"（<code>3+1</code>）</td><td class="ng">[NG] <code>CF293</code></td></tr>
+<tr><td><b><code>MC</code>（<code>N_w</code>）在 <code>\beta$</code> 大处</b></td><td class="ng">[NG] <code>CF299</code>/<code>CF300</code>（高估 <code>25\times</code>）</td></tr>
+<tr><td><b>"规范不变降维"旁路 <code>L\ge2</code></b></td><td class="ng">[NG] <code>CF298</code></td></tr>
+<tr><td><b><code>d_s=1</code> 作验证案例</b></td><td class="ng">[NG] <code>CF301</code>（<code>N_P=0</code>）</td></tr>
+</table>
+
+<h2>5. 限定</h2>
+<ul>
+<li><b>连续 <code>SU(2)</code></b>；<b><code>L=1</code></b>（非物理格点；其数值与 <code>C-2</code> <b>无关</b>，<code>CF303</code>）。</li>
+<li><b><code>\lambda$</code> 的绝对值不可信</b>（<code>53\%</code> 方法差）；<b>只有比值（<code>m</code>）可信</b>（<code>2\%</code>）。</li>
+<li><b><code>d_s\ge2</code> 必需</b>（<code>d_s=1</code> ⇒ <code>N_P=0</code>）。</li>
+<li><b>不涉及</b>：<code>L\ge2$</code>、连续极限、<code>C-3</code>/<code>C-4</code>。</li>
+</ul>
+
+<h2>6. 下一手</h2>
+<ol>
+<li><b><code>m_\infty</code> 的解析下界</b>（<code>C-2</code> 的全部内容；弱耦合是 Clay 的核心）；</li>
+<li><b><code>L\ge2</code></b>：纯维数障碍 <code>3k-3</code> ⇒ <b>张量网络</b>是唯一路线（<code>CF298</code>）；</li>
+<li><b>弱耦合的 <code>L</code>-一致 Poincaré 不等式</b>（<code>CF291</code> 的缺口；强耦合由 disagreement percolation 覆盖）。</li>
+</ol>
+
+<hr>
+<p style="font-size:.83rem;color:#666">第 304 轮 · 快照 <code>position-cf-r304.html</code> · 上一份 <code>position-cf-r297.html</code></p>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  S_2 BLOCK DIAGONALIZATION: top eigenvalue of Atilde on the even (+) and odd (-) sectors
+  P: (a,b,c) -> (b,a,c)  [swap theta_0 <-> theta_1]
+EST PEAK: ~0.8 GB
+  P is an involution: True
+  P involution check (P[P[i]]==i): True
+
+   full: lambda_0=1.35407305e+00 lambda_1=7.47844040e-01 lambda_2=7.47571663e-01
+   Atilde's asymmetry under P: max|A - PAP|/max|A| = 5.128486e-03
+   dim even = 63 ; dim odd = 45
+   EVEN  block: top=1.35407250e+00  top/overall_lambda_0=9.999996e-01
+   ODD   block: top=7.47707385e-01  top/overall_lambda_0=5.521913e-01
+
+  total 11s

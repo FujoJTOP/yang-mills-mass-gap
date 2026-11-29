@@ -1,0 +1,19 @@
+dimcheck: d_s=2 L=2 -> NL=8 plaq=4 N=256
+
+=== W[0,0] (the block top, since block is nonneg and PF) ===
+W[0,0] = t**8 + 4*t**6*tau**4 + 4*t**4*tau**8 + 16*t**4*tau**4 + 2*t**4 + 4*t**2*tau**4 + 1
+
+=== factored char poly: the repeated quartic root ===
+x0 = tau^4 (t^2-1)^4 = tau**4*(t - 1)**4*(t + 1)**4
+
+check: substitute beta=0.5 and compare x0/lambda_top with the 4-fold eigenvalue
+beta=0.50 : lambda_top=1.0208466025e+00  x0=3.5607971040e-02  x0/lambda_top=0.0348808244
+          block spectrum rel lambda_top: 1.0000000000 0.0788762793 0.0251213998 0.0251213998 0.0251213998 0.0251213998 0.0080009444 0.0006310847
+          4-fold eigenvalue in spectrum   : 0.0356079710
+beta=0.90 : lambda_top=1.3999810972e+00  x0=1.2018894075e-01  x0/lambda_top=0.0858504025
+          block spectrum rel lambda_top: 1.0000000000 0.0507671827 0.0213703996 0.0213703996 0.0213703996 0.0213703996 0.0089958504 0.0004566940
+          4-fold eigenvalue in spectrum   : 0.1201889407
+
+=== try: is the 4-fold eigenvalue exactly x0, or x0 times something ? ===
+beta=0.50 : ev[4]=3.5607971040e-02 ; x0=3.5607971040e-02 ; ratio=1.0000000000
+beta=0.90 : ev[4]=1.2018894075e-01 ; x0=1.2018894075e-01 ; ratio=1.0000000000

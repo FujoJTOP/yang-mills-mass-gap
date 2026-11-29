@@ -1,0 +1,16 @@
+dimcheck (CLAUDE.md 7.7): NL=3*2^3=24 ; plaq=C(3,2)*8=24 ; tp=24 ; d*L^d=64 (NOT exponentiated)
+EST PEAK: ~1.4 GB (Fh+Mf+6 Lanczos+observables)
+eigsh done [49s]  lambda_0=6.7963634361e+12  lambda_1/lambda_0=1.001355597208
+
+2x2 matrix <phi_a|O|phi_b> for the degenerate pair:
+observable               M00              M11              M01              |M01|/|M00|     
+P_z (z-winding)          3.007011e-11     -1.725559e-11    -1.291374e-01    4.294542e+09    
+P_x (x-winding)          1.443259e-10     -3.028357e-11    -6.211201e-01    4.303595e+09    
+P_y (y-winding)          9.184269e-10     -8.943510e-10    -3.949267e+00    4.300035e+09    
+sum q_P                  2.399873e+01     2.399877e+01     -1.946159e-11    8.109424e-13    
+q_0                      9.999470e-01     9.999497e-01     -8.112209e-13    8.112639e-13    
+
+=== reading ===
+  if |M01| is significantly nonzero for a winding observable, the degenerate pair is mixed
+  by that winding sector => the top degeneracy IS the winding/toron degeneracy.
+  for (2,2,2) L_z=2 so P_z is a genuine two-link Polyakov loop.

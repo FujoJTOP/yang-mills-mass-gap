@@ -1,0 +1,12 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  CONTROL on the WELL-RESOLVED 2+1D grid (684 pts): does m_pureK match N_L |ln(c2/c1)| = 2|ln(c2/c1)| ?
+  If yes, the 3+1D mismatch (CF258) is a coarse-grid artifact.
+EST PEAK: ~1.2 GB
+  grid 684 points
+
+beta   lambda0          lambda1          m_pureK        pred 2|ln|     m_full(CF235) 
+1.00   2.636242e+00     1.177230e+00     0.806190       0.287152       0.604715      
+2.00   2.760796e+01     1.817420e+01     0.418101       0.549337       0.153185      
+4.00   1.429592e+04     1.137845e+04     0.228254       0.987561       nan           
+
+  total 58s

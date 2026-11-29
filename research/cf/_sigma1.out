@@ -1,0 +1,30 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  CF305 test: sigma_1=|<0|q_0|1>|^2 and the spectral weight distribution
+  is the weight concentrated (sigma_1 close to Var(q_0)) or spread out ?
+EST PEAK: ~1.2 GB
+  outer grid 684 points
+
+  lambda_0=2.03316432 lambda_1=1.14302585 m=0.575914
+  <q_0>=0.28358330  Var(q_0)=2.71774720e-01
+
+  spectral weights sigma_n = |<0|q_0|n>|^2   (n=1..12)
+     n= 1  sigma=6.419094e-37   m_n=0.575914   sigma/Var=0.0000
+     n= 2  sigma=3.442750e-37   m_n=0.743859   sigma/Var=0.0000
+     n= 3  sigma=1.092009e-36   m_n=1.073936   sigma/Var=0.0000
+     n= 4  sigma=3.414459e-37   m_n=1.383396   sigma/Var=0.0000
+     n= 5  sigma=2.808509e-08   m_n=1.692252   sigma/Var=0.0000
+     n= 6  sigma=3.424074e-07   m_n=1.842879   sigma/Var=0.0000
+     n= 7  sigma=2.128106e-38   m_n=2.037007   sigma/Var=0.0000
+     n= 8  sigma=5.388200e-37   m_n=2.114575   sigma/Var=0.0000
+     n= 9  sigma=9.312160e-39   m_n=2.448605   sigma/Var=0.0000
+     n=10  sigma=1.041189e-36   m_n=2.528070   sigma/Var=0.0000
+     n=11  sigma=5.667989e-35   m_n=3.039644   sigma/Var=0.0000
+     n=12  sigma=7.112448e-36   m_n=3.104113   sigma/Var=0.0000
+
+  sum_{n>=1} sigma_n = 3.70492521e-07  (= Var, should match)
+  sum over ALL n (full): computing ...
+  sum_{n=1..1200} sigma_n = 9.54217948e-06  (0.0000 of Var)
+
+  CF305 bound: m_1 >= sigma_1^{1/d_s} = 0.000000  (d_s=2)
+  actual m_1 = 0.575914  => bound is satisfied
+  total 20s

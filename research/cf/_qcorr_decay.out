@@ -1,0 +1,14 @@
+EST PEAK: 0.81 GB  (Fh+Mf+phi+u+2 temps)
+dimcheck: NL_space=24  len(plaq)=24 (expect C(3,2)*8=24)  len(tp)=24 (expect 24)  d*L^d=64 (NOT exponentiated)
+  lambda0=6796363435273.5693359375  [64s]
+  <q>=0.999947002174292  Var=1.0599284265e-04   (CF82 target 1.0599262333e-04)
+
+  t   <q0 qt>_c          r(t)=-ln(c(t)/c(0))/t
+  0   1.0599284265e-04    ---
+  1   6.7956433289e+12    -38.6994418242
+  2   4.6185660082e+25    -34.1234252911
+  3   3.1389453141e+38    -32.5980864595
+  4   2.1333413158e+51    -31.8354170436
+
+  (CF86 rate law: r = 2n + 4|delta| with n=4,|delta|=1 => r=12 at leading order)
+  elapsed 73s

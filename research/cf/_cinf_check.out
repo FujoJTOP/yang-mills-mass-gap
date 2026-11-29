@@ -1,0 +1,25 @@
+dimcheck (CLAUDE.md 7.7): this is a MOMENTUM-space computation, d=4 (BZ = [-pi/2,pi/2]^4)
+  no lattice links / plaquettes are exponentiated here -> the 4 lattice quantities are N/A
+  d = 4 (spacetime), BZ dimension = 4  <-- the dimension that matters
+
+f(x) = (1/4)(1/S - 1/T),  S = sum_mu sin^2 x_mu,  T = sum_mu x_mu^2
+claimed  C_inf = 1/4 - 1/pi^2 = 0.148678816358
+
+--- analytic candidates: k components at +-pi/2, 4-k at 0 ---
+  k=1 : S=1.000000 T=2.467401  f=0.148678816358   (1/(4k))(1-4/pi^2)=0.148678816358
+  k=2 : S=2.000000 T=4.934802  f=0.074339408179   (1/(4k))(1-4/pi^2)=0.074339408179
+  k=3 : S=3.000000 T=7.402203  f=0.049559605453   (1/(4k))(1-4/pi^2)=0.049559605453
+  k=4 : S=4.000000 T=9.869604  f=0.037169704089   (1/(4k))(1-4/pi^2)=0.037169704089
+
+  grid n=11 : max f = 0.148678816358  at x = [-1.570796  0.        0.        0.      ]
+  grid n=21 : max f = 0.148678816358  at x = [-1.570796  0.        0.        0.      ]
+  grid n=41 : max f = 0.148678816358  at x = [-1.570796  0.        0.        0.      ]
+
+  local refine from (pi/2,0,0,0): -f = -16669336175709818881611267047424.000000000000  at x = [ 3.14159265 -0.          0.          0.        ]
+  local refine from (pi/2,pi/2,0,0): -f = -8334668087854909440805633523712.000000000000  at x = [ 3.14159265  3.14159265 -0.         -0.        ]
+
+=== VERDICT ===
+  brute-force grid (n=41) max : 0.148678816358
+  claimed C_inf              : 0.148678816358
+  difference                 : 0.000e+00
+  => C_inf = 1/4 - 1/pi^2 CONFIRMED

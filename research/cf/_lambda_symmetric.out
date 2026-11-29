@@ -1,0 +1,25 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  CORRECT: Atilde = sqrt(w) M_f K sqrt(w) is REAL SYMMETRIC => eigh => lambda_0, lambda_1
+  Also: R(f) for f=1, f=S-<S> ; and the 2x2 GENERALIZED RR
+EST PEAK: ~0.8 GB
+
+   lambda_0 = 1.3540730517e+00
+   lambda_1 = 7.4784404029e-01
+   lambda_2 = 7.4757166335e-01
+   lambda_1/lambda_0 = 0.55229224
+   m = -ln(lambda_1/lambda_0) = 0.59367795
+   m_check  (anisotropy) = 0.44770776
+
+   top 6 / lambda_0: 1.00000000e+00 5.52292241e-01 5.52091087e-01 2.86814238e-01 1.72981820e-01 1.54735529e-01
+   R(1       ) = 1.2728466736e+00
+   R(S-<S>   ) = 1.7569626618e-01
+   R(Q-<Q>   ) = 1.7569626618e-01
+
+   NOTE: lambda_1 <= R(f) is FALSE in general. The correct min-max:
+   lambda_1 = max_{dim V=1} min_{f perp V} R(f)  =>  lambda_1 >= min_{f perp V} R(f)  (lower bound)
+   and the 2-dim RR interlacing: lambda_0 >= mu_1 >= lambda_1 >= mu_2 >= lambda_2
+   (using orthonormalized f1,f2)
+   2x2 generalized RR: mu_1 = 1.34836333e+00 ; mu_2 = 1.00179614e-01
+   interlace check: lambda_0 >= mu_1 ? True ; mu_1 >= lambda_1 ? True ; lambda_1 >= mu_2 ? True ; mu_2 >= lambda_2 ? False
+
+  total 11s

@@ -1,0 +1,15 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL=3, plaq=3, tp=3 => TRUE 3+1D
+  m(beta) and the K-expectation for beta up to 8 ; does m saturate once beta*Delta<S> vanishes ?
+EST PEAK: ~0.8 GB
+
+beta   lambda0        lambda1        m              beta*DeltaS    K-term        
+1.00   1.680142e+00   1.198739e+00   3.376082e-01   1.164824e-01   2.211258e-01  
+2.00   7.289616e+01   7.059381e+01   3.209347e-02   2.714602e-02   4.947451e-03  
+        d ln m / d beta = -2.3532
+4.00   1.507950e+06   1.507551e+06   2.644323e-04   5.271643e-04   -2.627319e-04 
+        d ln m / d beta = -2.3994
+8.00   6.067728e+15   6.067728e+15   2.156859e-08   6.972159e-08   -4.815300e-08 
+        d ln m / d beta = -2.3535
+
+  M = m e^{1.7945 beta}: M(1)=1.994, M(2)=1.097 (CF243) ; does M turn around if m saturates?
+  total 23s

@@ -1,0 +1,36 @@
+dimcheck (CLAUDE.md 7.7): d_s=2 L=2 -> NL=8 plaq=4 tp=8 ; L=3 -> NL=18 plaq=9 tp=18
+
+=== tr(T_C^2) = sum_{d in span} A(d)^2 B_C(d)   [derived] ===
+    A(d)=sum_v hatm(v)hatm(v xor d) ;  B_C(d)=sum_{U in C} hatF(U)hatF(U xor d)
+    bound: mu_1 <= sqrt(tr(T_C^2))
+
+--- d_s=2 L=2 : NL=8 plaq=4 N=256 dim span=3 MS=8 ---
+    beta=0.50  #cosets=4
+       coset 1 (rep 0b101       ) tr(T^2)=1.012868e+06  sqrt=1.006414e+03  m>=0.95541297
+       coset 2 (rep 0b110000    ) tr(T^2)=1.012868e+06  sqrt=1.006414e+03  m>=0.95541297
+       coset 3 (rep 0b110101    ) tr(T^2)=2.647222e+05  sqrt=5.145116e+02  m>=1.62634325
+    beta=0.70  #cosets=4
+       coset 1 (rep 0b101       ) tr(T^2)=1.997239e+07  sqrt=4.469049e+03  m>=0.30254814
+       coset 2 (rep 0b110000    ) tr(T^2)=1.997239e+07  sqrt=4.469049e+03  m>=0.30254814
+       coset 3 (rep 0b110101    ) tr(T^2)=1.158516e+07  sqrt=3.403697e+03  m>=0.57486140
+    beta=0.90  #cosets=4
+       coset 1 (rep 0b101       ) tr(T^2)=4.654639e+08  sqrt=2.157461e+04  m>=0.06407807
+       coset 2 (rep 0b110000    ) tr(T^2)=4.654639e+08  sqrt=2.157461e+04  m>=0.06407807
+       coset 3 (rep 0b110101    ) tr(T^2)=3.696310e+08  sqrt=1.922579e+04  m>=0.17934264
+
+--- d_s=2 L=3 : NL=18 plaq=9 N=262144 dim span=8 MS=256 ---
+    beta=0.50  #cosets=4
+       coset 1 (rep 0b1001001   ) tr(T^2)=1.149020e+14  sqrt=1.071924e+07  m>=1.36735922
+       coset 2 (rep 0b111000000000) tr(T^2)=1.149020e+14  sqrt=1.071924e+07  m>=1.36735922
+       coset 3 (rep 0b111001001001) tr(T^2)=2.672016e+13  sqrt=5.169154e+06  m>=2.09669003
+    beta=0.70  #cosets=4
+       coset 1 (rep 0b1001001   ) tr(T^2)=3.528518e+16  sqrt=1.878435e+08  m>=0.08339581
+       coset 2 (rep 0b111000000000) tr(T^2)=3.528518e+16  sqrt=1.878435e+08  m>=0.08339581
+       coset 3 (rep 0b111001001001) tr(T^2)=2.516028e+16  sqrt=1.586199e+08  m>=0.25249408
+    beta=0.90  #cosets=4
+       coset 1 (rep 0b1001001   ) tr(T^2)=3.337244e+19  sqrt=5.776888e+09  m>=-0.37328730
+       coset 2 (rep 0b111000000000) tr(T^2)=3.337244e+19  sqrt=5.776888e+09  m>=-0.37328730
+       coset 3 (rep 0b111001001001) tr(T^2)=3.099220e+19  sqrt=5.567064e+09  m>=-0.33628987
+
+reference exact m_phys (CF175): L=2: 1.0202186359 / 0.3597146299 / 0.1306339292
+                               L=3: 1.6614656163 / 0.3215072982 / 0.0439696673

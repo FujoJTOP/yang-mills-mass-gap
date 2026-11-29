@@ -1,0 +1,15 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  RESOLVE CF232 ?3: R(1)=<1,T1> must be <= lambda_0 (Rayleigh). CF232 got 1.599 vs lambda_0=1.4493.
+  compute R(1) two ways: (a) on the SAME grid as lambda_0,  (b) by direct MC with the exact product measure.
+EST PEAK: ~1.2 GB
+
+=== (a) on the 684-point grid (nt=6, J=10) ===
+   lambda_0 = 1.9033041141 ; lambda_1 = 0.9494863192
+   R(1) on the same grid  sum_i w_i (A 1)_i = 1.8366259706
+   ratio R/lambda_0 = 0.964967   (must be <= 1)
+
+=== (b) direct MC, exact product measure (N=30000, N_w=300) ===
+   R(1) = 1.5618687330 +- 1.13e-02
+   ratio R/lambda_0 = 0.820609   (must be <= 1)
+
+  total 32s

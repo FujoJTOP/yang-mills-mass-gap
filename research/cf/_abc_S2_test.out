@@ -1,0 +1,19 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  (a,b,c) grid (CF204): the link swap U_0<->U_1 is the EXACT index permutation (a,b)<->(b,a).
+EST PEAK: ~0.8 GB
+  grid 108 points (n=6, nc=3) ; sum w = 1.0000000000
+  consistency: grid c vs computed c : max|diff| = 4.44e-16
+  check: max|U0[perm]-U1| = 1.64e+00   (should be 0)
+         max|U1[perm]-U0| = 1.64e+00
+
+=== beta=1.00 ===   top 5: [1.303944 0.725386 0.718147 0.376402 0.226413]
+   ||[A,Pm]||/||A|| = 2.360e-02  (0 => S_2 is an exact symmetry)
+   cluster 0..0 : swap eigenvalues [0.99992] ; trace=0.999917
+   cluster 1..2 : swap eigenvalues [ 0.99994 -0.99994] ; trace=-0.000000
+
+=== beta=2.00 ===   top 5: [9.056517 7.874498 7.819207 6.568228 3.777341]
+   ||[A,Pm]||/||A|| = 4.664e-02  (0 => S_2 is an exact symmetry)
+   cluster 0..0 : swap eigenvalues [0.9996] ; trace=0.999599
+   cluster 1..2 : swap eigenvalues [-0.99971  0.99971] ; trace=0.000000
+
+  total 1s

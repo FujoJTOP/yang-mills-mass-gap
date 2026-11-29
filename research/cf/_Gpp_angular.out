@@ -1,0 +1,10 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL_space=3 ; plaq=C(3,2)*1^3=3 ; tp=3  => TRUE 3+1D
+  ANGULAR curvature G'' in the p1 direction (reduced size after TIMEOUT-KILL)
+  q01 = (cos a cos b + sin a sin b sin p1)/2  =>  S is LINEAR in sin p1
+EST PEAK: ~0.3 GB
+  grid NP=324
+
+beta   G''_p1 loop    G''_p1 exact-p1 sign       sec     
+2.5    -6.954249e-02  -1.443263e-01  NEG        6.1     
+
+  exact-p1 integrates p1 to 201 points with the other 5 coords on a 3x2x3 grid.

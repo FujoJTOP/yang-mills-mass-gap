@@ -1,0 +1,12 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL_space=3 ; plaq=C(3,2)*1^3=3 ; tp=3  => TRUE 3+1D
+  f_1^2 = sigma_2 (the first state with weight) at beta=1,2,4 ; ratio f_1^2/Var_mu0
+EST PEAK: ~1.0 GB
+
+beta   m                Var_mu0        sigma_1        sigma_2        s2/Var      
+4.0    3.8313796580e-13 1.466067e-03   1.8311e-31     4.2093e-05     2.8712e-02  
+   completeness: sum sig / Var = 1.000000
+   first n with sigma>1e-20: 2 ; sigma there = 4.2093e-05
+   top-5: 1.352e-03 5.096e-05 4.209e-05 1.917e-05 4.088e-07
+
+  CF345 refs: beta=1: Var=7.348e-2, s2=4.586e-2 (s2/Var=0.624); beta=2: Var=4.818e-3, s2=1.442e-11 (s2/Var=3e-9)
+  total 18s

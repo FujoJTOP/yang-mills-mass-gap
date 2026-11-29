@@ -1,0 +1,36 @@
+dimcheck (CLAUDE.md 7.7): d_s=3, L=2 -> NL=d_s*L^d_s=24 ; plaq=C(3,2)*L^3=24 ; tp=24
+  NL=24  tp=24  plaq=24
+
+scale (|S|=0 value) = 5.985396e+04
+
+=== curated candidates ===
+candidate                      |lambda|       nonzero?      
+empty                          5.985396e+04   YES           
+all 24 links                   3.375391e-01   YES           
+line d=0 fix=(0, 0)            2.186228e+04   YES           
+line d=0 fix=(0, 1)            2.186228e+04   YES           
+line d=0 fix=(1, 0)            2.186228e+04   YES           
+line d=0 fix=(1, 1)            2.186228e+04   YES           
+line d=1 fix=(0, 0)            2.186228e+04   YES           
+line d=1 fix=(0, 1)            2.186228e+04   YES           
+line d=1 fix=(1, 0)            2.186228e+04   YES           
+line d=1 fix=(1, 1)            2.186228e+04   YES           
+line d=2 fix=(0, 0)            2.186228e+04   YES           
+line d=2 fix=(0, 1)            2.186228e+04   YES           
+line d=2 fix=(1, 0)            2.186228e+04   YES           
+line d=2 fix=(1, 1)            2.186228e+04   YES           
+plaquette 0                    7.985427e+03   YES           
+plaquette 1                    7.985427e+03   YES           
+plaquette 2                    7.985427e+03   YES           
+plaquette 3                    7.985427e+03   YES           
+plaquette 4                    7.985427e+03   YES           
+plaquette 5                    7.985427e+03   YES           
+random 0                       0.000000e+00   no            
+random 1                       1.065377e+03   YES           
+random 2                       0.000000e+00   no            
+
+=== random sample: fraction nonzero ===
+  random subsets: 250 / 3000 nonzero (0.0833)
+
+=== random EVEN-|S| only ===
+  random even subsets: 531 / 3000 nonzero (0.1770)

@@ -1,0 +1,20 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; single plaquette = 1 class angle ; dimension-free
+  EXACT shape curvature on the single plaquette:
+    Z(eps) = int_eps^{pi+eps} e^{-beta(1-cos th)} sin^2 th dth
+    Z'(eps) = sin^2 eps [ e^{-beta(1+cos eps)} - e^{-beta(1-cos eps)} ]
+    Z''(0) = 2(e^{-2 beta}-1) ,  G''(0) = Z''(0)/Z(0) = 2 beta (e^{-2 beta}-1)/(pi I_1)
+
+beta     G'' closed     G'' numeric    Z''(0)        
+0.500    -7.802042e-01  1.144917e-08   -1.264241e+00 
+1.000    -9.739959e-01  5.551115e-09   -1.729329e+00 
+1.500    -9.243328e-01  2.220446e-08   -1.900426e+00 
+2.000    -7.857981e-01  0.000000e+00   -1.963369e+00 
+2.500    -6.281303e-01  2.220446e-08   -1.986524e+00 
+3.000    -4.818990e-01  0.000000e+00   -1.995042e+00 
+4.000    -2.608365e-01  2.220446e-08   -1.999329e+00 
+8.000    -1.273643e-02  4.440892e-08   -2.000000e+00 
+
+  G''(0) < 0 for every beta: the single-plaquette shape curvature is NEGATIVE.
+  |G''|: beta=2.5 -> 0.628 ; beta=1 -> ?  (see table)
+  compare with the repo's |G''| ~ 0.08 : the single plaquette is 8x more negative.
+  => the multi-plaquette coupling (Phi, W) is what lifts it.

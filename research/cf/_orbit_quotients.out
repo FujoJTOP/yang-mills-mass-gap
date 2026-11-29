@@ -1,0 +1,17 @@
+dimcheck: d_s=2 L=2 (3+1 dims): NL=8 plaq=4 tp=8 N=256 ; inside=[0, 5, 24, 29]
+
+=== coset 0 (rep 0b0) orbits by popcount ===
+  orbits: {0: [0], 4: [1, 2, 3, 4, 5, 6], 8: [7]}
+  NOT orbit-regular on (0,4): {t*(t**6*tau**4 + t**6 + 2*t**4*tau**8 + 11*t**4*tau**4 + t**4 + 2*t**2*tau**8 + 11*t**2*tau**4 + t**2 + tau**4 + 1), 2*t**2*(3*t**4*tau**4 + t**4 + 2*t**2*tau**8 + 6*t**2*tau**4 + 3*tau**4 + 1)}
+  NOT orbit-regular on (4,0): {t*(t**6*tau**4 + t**6 + 2*t**4*tau**8 + 11*t**4*tau**4 + t**4 + 2*t**2*tau**8 + 11*t**2*tau**4 + t**2 + tau**4 + 1), 2*t**2*(3*t**4*tau**4 + t**4 + 2*t**2*tau**8 + 6*t**2*tau**4 + 3*tau**4 + 1)}
+  NOT orbit-regular on (4,4): {4*t**2*(2*t**4*tau**4 + t**2*tau**8 + 2*t**2*tau**4 + t**2 + 2*tau**4), t**2*(t**4*tau**8 + 6*t**4*tau**4 + t**4 + 2*t**2*tau**8 + 12*t**2*tau**4 + 2*t**2 + tau**8 + 6*tau**4 + 1), t**8*tau**4 + 4*t**6*tau**4 + 4*t**4*tau**8 + 14*t**4*tau**4 + 4*t**4 + 4*t**2*tau**4 + tau**4, t**8*tau**4 + t**6*tau**8 + 2*t**6*tau**4 + t**6 + 2*t**4*tau**8 + 18*t**4*tau**4 + 2*t**4 + t**2*tau**8 + 2*t**2*tau**4 + t**2 + tau**4, 2*t*(t**6*tau**4 + t**4*tau**8 + 5*t**4*tau**4 + t**4 + t**2*tau**8 + 5*t**2*tau**4 + t**2 + tau**4)}
+  NOT orbit-regular on (4,8): {2*t**2*(t**4*tau**8 + 3*t**4*tau**4 + 6*t**2*tau**4 + 2*t**2 + tau**8 + 3*tau**4), t*(t**6*tau**8 + t**6*tau**4 + t**4*tau**8 + 11*t**4*tau**4 + 2*t**4 + t**2*tau**8 + 11*t**2*tau**4 + 2*t**2 + tau**8 + tau**4)}
+  NOT orbit-regular on (8,4): {2*t**2*(t**4*tau**8 + 3*t**4*tau**4 + 6*t**2*tau**4 + 2*t**2 + tau**8 + 3*tau**4), t*(t**6*tau**8 + t**6*tau**4 + t**4*tau**8 + 11*t**4*tau**4 + 2*t**4 + t**2*tau**8 + 11*t**2*tau**4 + 2*t**2 + tau**8 + tau**4)}
+  orbit-regular? False
+
+=== coset 5 (rep 0b101) orbits by popcount ===
+  orbits: {2: [0, 1], 4: [2, 3, 4, 5], 6: [6, 7]}
+  NOT orbit-regular on (2,2): {4*t**2*tau**2*(t**4*tau**2 + t**4 + 2*t**2*tau**4 + 2*t**2*tau**2 + tau**2 + 1), tau**2*(t**8 + 4*t**6*tau**2 + 8*t**4*tau**4 + 8*t**4*tau**2 + 6*t**4 + 4*t**2*tau**2 + 1)}
+  NOT orbit-regular on (4,4): {2*t**2*tau**2*(t**4*tau**4 + 2*t**4*tau**2 + t**4 + 2*t**2*tau**4 + 4*t**2*tau**2 + 2*t**2 + tau**4 + 2*tau**2 + 1), tau**2*(t**8*tau**2 + 2*t**6*tau**4 + 2*t**6 + 4*t**4*tau**4 + 14*t**4*tau**2 + 4*t**4 + 2*t**2*tau**4 + 2*t**2 + tau**2)}
+  NOT orbit-regular on (6,6): {tau**2*(t**8*tau**4 + 4*t**6*tau**2 + 6*t**4*tau**4 + 8*t**4*tau**2 + 8*t**4 + 4*t**2*tau**2 + tau**4), 4*t**2*tau**2*(t**4*tau**4 + t**4*tau**2 + 2*t**2*tau**2 + 2*t**2 + tau**4 + tau**2)}
+  orbit-regular? False

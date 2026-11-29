@@ -1,0 +1,13 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  At L=1,d_s=2 the gauge-invariant functions depend only on c=Re tr(U0 U1).
+  TEST: is the first excited eigenvector v1 a function of c only? (R^2 of a poly fit in c)
+EST PEAK: ~0.8 GB
+
+   lambda_0=1.32975075e+00 lambda_1=7.38367867e-01 lambda_2=7.37196640e-01
+   deg  2 : R^2(v1) = 0.000000
+   deg  4 : R^2(v1) = 0.000000
+   deg  6 : R^2(v1) = 0.000000
+   deg 10 : R^2(v1) = 0.000000
+
+   => if R^2 -> 1, v1 is a function of c only => the physical (gauge-invariant) gap EQUALS the full gap at L=1.
+  total 4s

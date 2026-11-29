@@ -1,0 +1,17 @@
+EST PEAK: 0.94 GB  (Fh+Mf+phi+q+u+2 temps)
+dimcheck: NL_space=24 len(plaq)=24 (expect 24) len(tp)=24 (expect 24) d*L^d=64 (NOT exponentiated)
+  lambda0=6.796363e+12  [69s]
+  <q>=0.999947002283687  Var=1.0599262387e-04  (CF82: 1.0599262333e-04)
+  |<phi,qt>|/|<phi,phi>|=1.692e-03   ||qperp||^2=1.0598982934e-04 (Var=1.0599262387e-04)
+
+  t   c(t)=<qperp, (T/lam0)^t qperp>      r(t)=-ln(c(t)/c(0))/t
+  0   1.0598982934e-04                  ---
+  1   4.0866403590e-08                  7.8607901215
+  2   2.8086638069e-09                  5.2691947811
+  3   2.7940939893e-09                  3.5145301730
+  4   2.7940881021e-09                  2.6358981565
+  5   2.7940880992e-09                  2.1087185254
+
+  CF86 rate law: r = 2n + 4|delta| ; n=4 (spatial plaq), |delta|=1 (flipped links)
+  => leading r = 12 at beta=1.0 ; measured r(t) above is the effective rate
+  elapsed 79s

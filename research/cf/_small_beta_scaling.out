@@ -1,0 +1,13 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  SMALL-BETA scaling: does m diverge as beta->0 (strong coupling) ?  Expect m ~ -ln(beta) if K -> rank-1
+EST PEAK: ~0.8 GB
+
+beta     lambda0        lambda1        ratio        m           
+0.010    9.96897164e-01 5.21846738e-03 5.234710e-03 5.252444    
+0.030    9.91344332e-01 1.56489474e-02 1.578558e-02 4.148658    
+0.100    9.78534399e-01 5.23709786e-02 5.351981e-02 2.927703    
+0.300    9.95416736e-01 1.66185810e-01 1.669510e-01 1.790055    
+1.000    1.84559208e+00 1.05803853e+00 5.732786e-01 0.556383    
+
+  if K -> rank-1 as beta->0, then ratio -> 0 and m -> +infinity
+  total 2s

@@ -1,0 +1,14 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL_space=3, plaq=3, tp=3 => TRUE 3+1D
+EST PEAK: ~0.4 GB
+
+  CLAIM: K and M_f are SYMMETRIC functions of the links => they are invariant under any
+  permutation of the link labels, so S_{d_s} commutes with T exactly (no numerics needed).
+  Verify on explicit configurations with random permutations.
+
+trial  S_mf(U) perm-inv K(U,V)           K(piU,piV) min max dev       
+0      2.22e-16         0.6989569841     0.6989569841   0.00e+00      
+1      4.44e-16         2.8693435848     2.8693435848   0.00e+00      
+2      0.00e+00         2.6934037551     2.6934037551   0.00e+00      
+
+  => S_mf is exactly permutation invariant (deviation 0) and K agrees to MC noise.
+  => T commutes with S_{d_s} EXACTLY, as an identity (K and M_f are symmetric functions).

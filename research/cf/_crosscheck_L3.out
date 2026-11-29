@@ -1,0 +1,10 @@
+dimcheck (CLAUDE.md 7.7): d_s=2 L=3 -> NL=18 plaq=C(2,2)*9=9 tp=18 N=262144
+EST PEAK: ~0.9 GB
+  running eigsh on full T (N=262144), k=4 ncv=24 ...
+  full-T top-4 = 1.000000000000 0.189860513420 0.189860513420 0.101850232236
+  => full-T  lam1/lam0 = 0.189860513420  (m = 1.6614656163)
+
+  block method said: lam1/lam0 = 0.1522707606 (m = 1.8820950230)
+  CF157 said       : lam1/lam0 = 0.18986051   (m = 1.6614656163)
+
+  => block method matches full T ? NO

@@ -1,0 +1,23 @@
+dimcheck: d_s=2 L=2 -> NL=8 plaq=4 tp=8 ns=4 N=256
+
+=== beta=0.50 : <q>=0.9783715813  Var=4.27890489e-02 ===
+   top-6 eigenvalues of W : 1.0000000000 1.0000000000 0.6036240817 0.6036240817 0.6036240817 0.6036240817
+   lambda_*/lambda_0 = 0.0073846826 at WHT index 253
+   which coset is WHT index 253 in ?
+      coset 2 (rep 0b10), size 8
+   phi_0's dominant WHT components (top-6 by |evecW[:,0]|):
+      [(0, 0.388403), (255, 0.388403), (15, 0.388403), (240, 0.388403), (163, 0.31487), (83, 0.31487)]
+   phi_0 occupies cosets: [0]
+   lambda_*'s coset(s): [2]
+   coset 0 block spectrum /lambda_0 : 1.0000000000 0.2365463372 0.2365463372 0.2365463372 0.0312187568 0.0312187568 0.0312187568 0.0073846826
+
+=== beta=0.90 : <q>=0.9985429348  Var=2.91200732e-03 ===
+   top-6 eigenvalues of W : 1.0000000000 1.0000000000 0.1956899968 0.1956899968 0.1956899968 0.1956899968
+   lambda_*/lambda_0 = 0.0000175221 at WHT index 252
+   which coset is WHT index 252 in ?
+      coset 3 (rep 0b11), size 8
+   phi_0's dominant WHT components (top-6 by |evecW[:,0]|):
+      [(197, 0.362967), (53, 0.362967), (202, 0.362967), (58, 0.362967), (102, 0.343882), (105, 0.343882)]
+   phi_0 occupies cosets: [29]
+   lambda_*'s coset(s): [3]
+   coset 29 block spectrum /lambda_0 : 1.0000000000 0.0542848528 0.0542848528 0.0542848528 0.0003227803 0.0003227803 0.0003227803 0.0000175221

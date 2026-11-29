@@ -1,0 +1,27 @@
+dimcheck (CLAUDE.md 7.7): d_s=2 L=2 -> NL=8 plaq=4 ; L=3 -> NL=18 plaq=9 ; d_s=3 L=2 -> NL=24 plaq=24
+
+=== certified LOWER bound  m >= ln( R(Mf) / ( ||K P_C|| * ||Mf P_C||^2 ) ) ===
+    R(Mf) = <Mf,T Mf>/||Mf||^2   (Rayleigh => <= lambda_0)
+    ||K P_C|| = max_{S in C} hatF(S)/N ;  ||Mf P_C|| <= 1
+
+model        beta   R(Mf)          maxK_C         bound(||Mf||=1)  maxMf_C          bound(exact max)
+d_s=2,L=2    0.50    (skipped - need F; see next block)
+
+NOTE: the certified bound needs hatF, which requires building F. Doing that now.
+
+--- d_s=2 L=2 : NL=8 plaq=4 N=256 ---
+    beta=0.50  R(Mf)=2.6164178288e+03  maxK_C=8.9319176305e+00  bound=5.6799303082
+    beta=0.70  R(Mf)=6.0479759781e+03  maxK_C=3.6003128211e+01  bound=5.1238731165
+    beta=0.90  R(Mf)=2.3002324842e+04  maxK_C=1.4604485559e+02  bound=5.0594367653
+    beta=1.10  R(Mf)=1.0703757333e+05  maxK_C=6.1587122955e+02  bound=5.1578973057
+
+--- d_s=2 L=3 : NL=18 plaq=9 N=262144 ---
+    beta=0.50  R(Mf)=4.2072703139e+07  maxK_C=4.3903329436e+02  bound=11.4703344553
+    beta=0.70  R(Mf)=2.0418062457e+08  maxK_C=6.7579283297e+03  bound=10.3160439126
+    beta=0.90  R(Mf)=3.9771993550e+09  maxK_C=1.2230764480e+05  bound=10.3895489006
+    beta=1.10  R(Mf)=1.5274281595e+11  maxK_C=2.6382205798e+06  bound=10.9664061774
+
+--- d_s=3 L=2 : NL=24 plaq=24 N=16777216 ---
+    beta=0.50  R(Mf)=4.1153224843e+07  maxK_C=9.7657538417e+02  bound=10.6487609043
+    beta=0.70  R(Mf)=4.5127060876e+09  maxK_C=2.1862283608e+04  bound=12.2376446085
+    beta=0.90  R(Mf)=6.0050215670e+11  maxK_C=7.3954425680e+05  bound=13.6072426637

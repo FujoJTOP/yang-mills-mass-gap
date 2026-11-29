@@ -1,0 +1,19 @@
+dimcheck: d_s=2 L=2 -> NL=8 plaq=4 tp(space)=8 N=256 ; 4-dim time links=8
+inside cosets: [0, 5, 24, 29]  reps ['0b0', '0b101', '0b110000', '0b110101']
+  coset 0  elems popcounts: [('0b0', 0), ('0b1111', 4), ('0b1010011', 4), ('0b1011100', 4), ('0b10100011', 4), ('0b10101100', 4), ('0b11110000', 4), ('0b11111111', 8)]
+  coset 5  elems popcounts: [('0b101', 2), ('0b1010', 2), ('0b1010110', 4), ('0b1011001', 4), ('0b10100110', 4), ('0b10101001', 4), ('0b11110101', 6), ('0b11111010', 6)]
+  coset 24 elems popcounts: [('0b110000', 2), ('0b111111', 6), ('0b1100011', 4), ('0b1101100', 4), ('0b10010011', 4), ('0b10011100', 4), ('0b11000000', 2), ('0b11001111', 6)]
+  coset 29 elems popcounts: [('0b110101', 4), ('0b111010', 4), ('0b1100110', 4), ('0b1101001', 4), ('0b10010110', 4), ('0b10011001', 4), ('0b11000101', 4), ('0b11001010', 4)]
+
+=== coset 5 (rep 0b101) ===
+  symmetric? yes
+  diagonal: [t**8*tau**2 + 4*t**6*tau**4 + 8*t**4*tau**6 + 8*t**4*tau**4 + 6*t**4*tau**2 + 4*t**2*tau**4 + tau**2, t**8*tau**2 + 4*t**6*tau**4 + 8*t**4*tau**6 + 8*t**4*tau**4 + 6*t**4*tau**2 + 4*t**2*tau**4 + tau**2, t**8*tau**4 + 2*t**6*tau**6 + 2*t**6*tau**2 + 4*t**4*tau**6 + 14*t**4*tau**4 + 4*t**4*tau**2 + 2*t**2*tau**6 + 2*t**2*tau**2 + tau**4, t**8*tau**4 + 2*t**6*tau**6 + 2*t**6*tau**2 + 4*t**4*tau**6 + 14*t**4*tau**4 + 4*t**4*tau**2 + 2*t**2*tau**6 + 2*t**2*tau**2 + tau**4, t**8*tau**4 + 2*t**6*tau**6 + 2*t**6*tau**2 + 4*t**4*tau**6 + 14*t**4*tau**4 + 4*t**4*tau**2 + 2*t**2*tau**6 + 2*t**2*tau**2 + tau**4, t**8*tau**4 + 2*t**6*tau**6 + 2*t**6*tau**2 + 4*t**4*tau**6 + 14*t**4*tau**4 + 4*t**4*tau**2 + 2*t**2*tau**6 + 2*t**2*tau**2 + tau**4, t**8*tau**6 + 4*t**6*tau**4 + 6*t**4*tau**6 + 8*t**4*tau**4 + 8*t**4*tau**2 + 4*t**2*tau**4 + tau**6, t**8*tau**6 + 4*t**6*tau**4 + 6*t**4*tau**6 + 8*t**4*tau**4 + 8*t**4*tau**2 + 4*t**2*tau**4 + tau**6]
+  computing charpoly...
+  charpoly factored: (-t**8*tau**2 + 4*t**6*tau**2 - 6*t**4*tau**2 + 4*t**2*tau**2 - tau**2 + x)*(-t**8*tau**4 + 4*t**6*tau**4 - 6*t**4*tau**4 + 4*t**2*tau**4 - tau**4 + x)**4*(-t**8*tau**6 + 4*t**6*tau**6 - 6*t**4*tau**6 + 4*t**2*tau**6 - tau**6 + x)*(t**16*tau**8 - 8*t**14*tau**8 + 28*t**12*tau**8 - 56*t**10*tau**8 + 70*t**8*tau**8 - t**8*tau**6*x - t**8*tau**2*x - 56*t**6*tau**8 - 12*t**6*tau**6*x - 32*t**6*tau**4*x - 12*t**6*tau**2*x + 28*t**4*tau**8 - 38*t**4*tau**6*x - 64*t**4*tau**4*x - 38*t**4*tau**2*x - 8*t**2*tau**8 - 12*t**2*tau**6*x - 32*t**2*tau**4*x - 12*t**2*tau**2*x + tau**8 - tau**6*x - tau**2*x + x**2)
+
+=== coset 29 (rep 0b110101) ===
+  symmetric? yes
+  diagonal: [t**8*tau**4 + 4*t**6*tau**4 + 22*t**4*tau**4 + 4*t**2*tau**4 + tau**4, t**8*tau**4 + 4*t**6*tau**4 + 22*t**4*tau**4 + 4*t**2*tau**4 + tau**4, t**8*tau**4 + 4*t**6*tau**4 + 22*t**4*tau**4 + 4*t**2*tau**4 + tau**4, t**8*tau**4 + 4*t**6*tau**4 + 22*t**4*tau**4 + 4*t**2*tau**4 + tau**4, t**8*tau**4 + 4*t**6*tau**4 + 22*t**4*tau**4 + 4*t**2*tau**4 + tau**4, t**8*tau**4 + 4*t**6*tau**4 + 22*t**4*tau**4 + 4*t**2*tau**4 + tau**4, t**8*tau**4 + 4*t**6*tau**4 + 22*t**4*tau**4 + 4*t**2*tau**4 + tau**4, t**8*tau**4 + 4*t**6*tau**4 + 22*t**4*tau**4 + 4*t**2*tau**4 + tau**4]
+  computing charpoly...
+  charpoly factored: (-t**8*tau**4 + 4*t**6*tau**4 - 6*t**4*tau**4 + 4*t**2*tau**4 - tau**4 + x)**6*(-t**8*tau**4 - 8*t**7*tau**4 - 28*t**6*tau**4 - 56*t**5*tau**4 - 70*t**4*tau**4 - 56*t**3*tau**4 - 28*t**2*tau**4 - 8*t*tau**4 - tau**4 + x)*(-t**8*tau**4 + 8*t**7*tau**4 - 28*t**6*tau**4 + 56*t**5*tau**4 - 70*t**4*tau**4 + 56*t**3*tau**4 - 28*t**2*tau**4 + 8*t*tau**4 - tau**4 + x)
+

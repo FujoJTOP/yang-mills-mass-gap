@@ -1,0 +1,118 @@
+EST PEAK: 1.7 GB   [DEFLATION: remove phi_0 each step]
+N=16777216 n_tp=24 n_plaq=24
+ 
+=== beta=0.30 === lam0=2.90586920e+07 <q>=0.3321856191 ||v||=9.432140e-01 lam1/lam0=0.13581745 [67s]
+  n=1   -ln|C|/n=-12.42327503   localslope=
+  n=2   -ln|C|/n=-12.55670813   localslope=-0.133433
+  n=3   -ln|C|/n=-12.68736709   localslope=-0.130659
+  n=4   -ln|C|/n=-12.80136350   localslope=-0.113996
+  n=5   -ln|C|/n=-12.89431182   localslope=-0.092948
+  n=6   -ln|C|/n=-12.96843207   localslope=-0.074120
+  n=7   -ln|C|/n=-13.02755528   localslope=-0.059123
+  n=8   -ln|C|/n=-13.07518667   localslope=-0.047631
+  n=9   -ln|C|/n=-13.11402566   localslope=-0.038839
+  n=10  -ln|C|/n=-13.14607289   localslope=-0.032047
+  n=11  -ln|C|/n=-13.17282322   localslope=-0.026750
+  n=12  -ln|C|/n=-13.19541906   localslope=-0.022596
+  n=13  -ln|C|/n=-13.21470589   localslope=-0.019287
+  n=14  -ln|C|/n=-13.23134413   localslope=-0.016638
+  n=15  -ln|C|/n=-13.24581564   localslope=-0.014472
+  n=16  -ln|C|/n=-13.25850376   localslope=-0.012688
+  n=17  -ln|C|/n=-13.26972149   localslope=-0.011218
+  n=18  -ln|C|/n=-13.27971219   localslope=-0.009991
+  n=19  -ln|C|/n=-13.28871806   localslope=-0.009006
+  n=20  -ln|C|/n=-13.29685984   localslope=-0.008142
+ 
+=== beta=0.50 === lam0=5.71461120e+07 <q>=0.9363653001 ||v||=3.510271e-01 lam1/lam0=0.86000657 [69s]
+  n=1   -ln|C|/n=-14.65233052   localslope=
+  n=2   -ln|C|/n=-15.02703355   localslope=-0.374703
+  n=3   -ln|C|/n=-15.25468141   localslope=-0.227648
+  n=4   -ln|C|/n=-15.38979272   localslope=-0.135111
+  n=5   -ln|C|/n=-15.47528113   localslope=-0.085488
+  n=6   -ln|C|/n=-15.53327087   localslope=-0.057990
+  n=7   -ln|C|/n=-15.57493397   localslope=-0.041663
+  n=8   -ln|C|/n=-15.60625539   localslope=-0.031321
+  n=9   -ln|C|/n=-15.63059876   localslope=-0.024343
+  n=10  -ln|C|/n=-15.65010408   localslope=-0.019505
+  n=11  -ln|C|/n=-15.66603411   localslope=-0.015930
+  n=12  -ln|C|/n=-15.67930842   localslope=-0.013274
+  n=13  -ln|C|/n=-15.69077682   localslope=-0.011468
+  n=14  -ln|C|/n=-15.70028896   localslope=-0.009512
+  n=15  -ln|C|/n=-15.71991040   localslope=-0.019621
+  n=16  -ln|C|/n=-15.75035357   localslope=-0.030443
+  n=17  -ln|C|/n=-15.75670403   localslope=-0.006350
+  n=18  -ln|C|/n=-15.83165888   localslope=-0.074955
+  n=19  -ln|C|/n=-15.99454578   localslope=-0.162887
+  n=20  -ln|C|/n=-16.02733784   localslope=-0.032792
+ 
+=== beta=0.70 === lam0=5.22960077e+09 <q>=0.9975852092 ||v||=6.945322e-02 lam1/lam0=0.98360711 [72s]
+  n=1   -ln|C|/n=-17.00942214   localslope=
+  n=2   -ln|C|/n=-17.11043726   localslope=-0.101015
+  n=3   -ln|C|/n=-17.18934660   localslope=-0.078909
+  n=4   -ln|C|/n=-17.25073191   localslope=-0.061385
+  n=5   -ln|C|/n=-17.29838418   localslope=-0.047652
+  n=6   -ln|C|/n=-17.33099156   localslope=-0.032607
+  n=7   -ln|C|/n=-17.56175953   localslope=-0.230768
+  n=8   -ln|C|/n=-18.02100090   localslope=-0.459241
+  n=9   -ln|C|/n=-18.28800700   localslope=-0.267006
+  n=10  -ln|C|/n=-18.83318965   localslope=-0.545183
+  n=11  -ln|C|/n=-19.10131789   localslope=-0.268128
+  n=12  -ln|C|/n=-19.44708958   localslope=-0.345772
+  n=13  -ln|C|/n=-19.64890600   localslope=-0.201816
+  n=14  -ln|C|/n=-19.83838768   localslope=-0.189482
+  n=15  -ln|C|/n=-20.12424606   localslope=-0.285858
+  n=16  -ln|C|/n=-20.32527794   localslope=-0.201032
+  n=17  -ln|C|/n=-20.41788082   localslope=-0.092603
+  n=18  -ln|C|/n=-20.53651111   localslope=-0.118630
+  n=19  -ln|C|/n=-20.63671131   localslope=-0.100200
+  n=20  -ln|C|/n=-20.73242842   localslope=-0.095717
+ 
+=== beta=1.00 === lam0=6.79635635e+12 <q>=0.9999470022 ||v||=1.029528e-02 lam1/lam0=0.99864668 [73s]
+  n=1   -ln|C|/n=-21.61582372   localslope=
+  n=2   -ln|C|/n=-21.64767707   localslope=-0.031853
+  n=3   -ln|C|/n=-21.67626599   localslope=-0.028589
+  n=4   -ln|C|/n=-21.70326373   localslope=-0.026998
+  n=5   -ln|C|/n=-22.28285388   localslope=-0.579590
+  n=6   -ln|C|/n=-23.48348953   localslope=-1.200636
+  n=7   -ln|C|/n=-24.36522854   localslope=-0.881739
+  n=8   -ln|C|/n=-24.99316981   localslope=-0.627941
+  n=9   -ln|C|/n=-25.49934477   localslope=-0.506175
+  n=10  -ln|C|/n=-25.91879331   localslope=-0.419449
+  n=11  -ln|C|/n=-26.24489339   localslope=-0.326100
+  n=12  -ln|C|/n=-26.52993618   localslope=-0.285043
+  n=13  -ln|C|/n=-26.75103632   localslope=-0.221100
+  n=14  -ln|C|/n=-26.95933870   localslope=-0.208302
+  n=15  -ln|C|/n=-27.13232904   localslope=-0.172990
+  n=16  -ln|C|/n=-27.28239411   localslope=-0.150065
+  n=17  -ln|C|/n=-27.41423816   localslope=-0.131844
+  n=18  -ln|C|/n=-27.54105101   localslope=-0.126813
+  n=19  -ln|C|/n=-27.64926568   localslope=-0.108215
+  n=20  -ln|C|/n=-27.74486236   localslope=-0.095597
+ 
+=== beta=1.50 === lam0=1.10371609e+18 <q>=0.9999998769 ||v||=4.960979e-04 lam1/lam0=0.99997562 [64s]
+  n=1   -ln|C|/n=-29.55501309   localslope=
+  n=2   -ln|C|/n=-29.55985197   localslope=-0.004839
+  n=3   -ln|C|/n=-29.57565974   localslope=-0.015808
+  n=4   -ln|C|/n=-31.70761102   localslope=-2.131951
+  n=5   -ln|C|/n=-33.67494160   localslope=-1.967331
+  n=6   -ln|C|/n=-34.98558994   localslope=-1.310648
+  n=7   -ln|C|/n=-35.92242253   localslope=-0.936833
+  n=8   -ln|C|/n=-36.62592637   localslope=-0.703504
+  n=9   -ln|C|/n=-37.17339708   localslope=-0.547471
+  n=10  -ln|C|/n=-37.60936699   localslope=-0.435970
+  n=11  -ln|C|/n=-37.96801774   localslope=-0.358651
+  n=12  -ln|C|/n=-38.26584417   localslope=-0.297826
+  n=13  -ln|C|/n=-38.51938470   localslope=-0.253541
+  n=14  -ln|C|/n=-38.73590399   localslope=-0.216519
+  n=15  -ln|C|/n=-38.92234698   localslope=-0.186443
+  n=16  -ln|C|/n=-39.08694614   localslope=-0.164599
+  n=17  -ln|C|/n=-39.23115290   localslope=-0.144207
+  n=18  -ln|C|/n=-39.35977838   localslope=-0.128625
+  n=19  -ln|C|/n=-39.47494620   localslope=-0.115168
+  n=20  -ln|C|/n=-39.57884931   localslope=-0.103903
+ 
+=== beta=2.00 === lam0=1.79628647e+23 <q>=0.9999999997 ||v||=2.459311e-05 lam1/lam0=0.99999952 [63s]
+  n=1   -ln|C|/n=-37.54649829   localslope=
+  norm inf at n=2 stop
+ 
+total 67s

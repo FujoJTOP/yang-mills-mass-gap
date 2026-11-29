@@ -1,0 +1,15 @@
+dimcheck (CLAUDE.md 7.7): d_s=2, L=2 : NL=d_s*L^d_s=8 ; plaq=C(2,2)*L^2=4 ; tp=8
+
+beta=2.0, structured family (flat + twist phi in [0,pi]), n=10
+nmc        mean err       lambda_max     lambda_min     noise bound n*max|d|
+60000      2.3886e+01     3.386454e+03   -7.509136e+01  1.0201e+03    
+           lambda_max/(n*max|M|)=0.2978   lambda_min/lambda_max=-2.2174e-02
+200000     1.3229e+01     3.404729e+03   -4.520581e+01  4.7347e+02    
+           lambda_max/(n*max|M|)=0.3203   lambda_min/lambda_max=-1.3277e-02
+600000     7.7716e+00     3.402802e+03   -1.357337e+01  2.6213e+02    
+           lambda_max/(n*max|M|)=0.3145   lambda_min/lambda_max=-3.9889e-03
+
+=== decisive reading ===
+  if |lambda_min| stays ~constant while the noise bound shrinks like nmc^{-1/2},
+  that is a GENUINE negative eigenvalue and K is NOT positive semidefinite.
+  if |lambda_min| shrinks together with the bound, it was noise.

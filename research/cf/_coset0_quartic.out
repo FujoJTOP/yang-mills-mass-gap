@@ -1,0 +1,8 @@
+dimcheck: d_s=2 L=2 (3+1 dims): NL=8 plaq=4 tp=8 N=256 ; inside=[0, 5, 24, 29]
+
+coset 0 charpoly factors:
+  mult 4  degree 0
+  mult 1  degree 0
+
+=== quartic Psi (coset 0) ===
+Psi = None

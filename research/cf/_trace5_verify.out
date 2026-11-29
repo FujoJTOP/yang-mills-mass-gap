@@ -1,0 +1,33 @@
+dimcheck (CLAUDE.md 7.7): d_s=2 L=2 -> NL=8 plaq=4 tp=8 ; MS=8
+
+=== k=5 : shifts {d4, d1, d1^d2, d2^d3, d3^d4} ; and k=6 generalization check ===
+
+--- d_s=2 L=2 : MS=8 #cosets=4 ---
+      beta=0.50 coset 1 mu1=9.483764e+02
+         tr5: dense=7.7003415572e+14 fac=7.7003415572e+14 reldiff=1.59e-14
+         tr6: dense=7.2846464993e+17 fac=7.2846464993e+17 reldiff=1.71e-13
+      beta=0.50 coset 2 mu1=9.483764e+02
+         tr5: dense=7.7003415572e+14 fac=7.7003415572e+14 reldiff=3.85e-14
+         tr6: dense=7.2846464993e+17 fac=7.2846464993e+17 reldiff=2.11e-13
+      beta=0.50 coset 3 mu1=4.883024e+02
+         tr5: dense=2.7769150282e+13 fac=2.7769150282e+13 reldiff=2.60e-14
+         tr6: dense=1.3556549850e+16 fac=1.3556549850e+16 reldiff=6.17e-14
+      beta=0.70 coset 1 mu1=4.414175e+03
+         tr5: dense=1.6759555869e+18 fac=1.6759555869e+18 reldiff=5.96e-15
+         tr6: dense=7.3977422783e+21 fac=7.3977422783e+21 reldiff=2.27e-14
+      beta=0.70 coset 2 mu1=4.414175e+03
+         tr5: dense=1.6759555869e+18 fac=1.6759555869e+18 reldiff=4.58e-15
+         tr6: dense=7.3977422783e+21 fac=7.3977422783e+21 reldiff=4.24e-14
+      beta=0.70 coset 3 mu1=3.366532e+03
+         tr5: dense=4.3243037267e+17 fac=4.3243037267e+17 reldiff=3.36e-14
+         tr6: dense=1.4557840593e+21 fac=1.4557840593e+21 reldiff=1.94e-13
+      beta=1.10 coset 1 mu1=1.062423e+05
+         tr5: dense=1.3535903485e+25 fac=1.3535903485e+25 reldiff=2.98e-14
+         tr6: dense=1.4380854668e+30 fac=1.4380854668e+30 reldiff=2.13e-14
+      beta=1.10 coset 2 mu1=1.062423e+05
+         tr5: dense=1.3535903485e+25 fac=1.3535903485e+25 reldiff=2.74e-14
+         tr6: dense=1.4380854668e+30 fac=1.4380854668e+30 reldiff=3.54e-14
+      beta=1.10 coset 3 mu1=1.010303e+05
+         tr5: dense=1.0525856986e+25 fac=1.0525856986e+25 reldiff=3.47e-14
+         tr6: dense=1.0634301207e+30 fac=1.0634301207e+30 reldiff=1.03e-13
+

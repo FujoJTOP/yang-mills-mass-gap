@@ -1,0 +1,10 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL_space=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+EST PEAK: ~0.4 GB
+  #Nystrom points = 144 ; sum of weights = 1.04169142 (should be 1)
+  ReTr[U0,U1] on grid: [-1.544560, 1.836613]
+
+beta   lambda0        mu_eps         ratio          m_phys     time        
+0.25   9.25109455e-01 1.27035648e-01 1.37319587e-01 1.985444   14          s
+0.50   9.41172772e-01 2.64872908e-01 2.81428571e-01 1.267877   28          s
+1.00   1.41227001e+00 7.76832246e-01 5.50059296e-01 0.597729   42          s
+2.00   9.74014103e+00 8.41633354e+00 8.64087442e-01 0.146081   56          s

@@ -1,0 +1,28 @@
+dimcheck (CLAUDE.md 7.7): pure combinatorics / scalar algebra, no lattice exponentiation
+RESOLVE the CF109 sec2 discrepancy with the EXACT symmetric-sum relation
+
+correct relation: each of the 24 rows contributes the same [Var + sum over its 23 partners]
+   => sum_{A,B} Cov = 24 * Var * [1 + sum_partners(Cov/Var)]
+   => Var(O)/Var(q) = (1/24) * [1 + sum_partners]     <-- 1/24, NOT 1/576
+
+  measured Var(O)/Var(q) = 0.1668533438
+  partners: k=1 -> 8 (0.24140319), k=2 -> 2 (0.49954426), k=0 -> 13 (range [1.493070e-04, 3.435915e-02])
+  sum over k=1,k=2 partners = 2.9303140180
+
+  required sum_{k=0} = 0.0741662342
+  => mean over 13 = 0.0057050949
+  if all 13 at min : 0.0019409914
+  if all 13 at max : 0.4466689214
+  required inside [min_all,max_all] ? YES
+
+=== what CF109 sec3 wrongly used ===
+  CF109 wrote Var(O)/Var(q) = (1/576)[96 + 17.38 + 480*c0]
+  prefactor 1/576 with 576 counted as link/partner incidences -- inconsistent.
+  correct: prefactor 1/24 with 23 partners per row.
+  redoing that way gives c0 = 0.0057 (POSITIVE), not -0.036.
+  => the negative sign in CF109 was an artifact of the wrong prefactor.
+
+=== verdict ===
+  Var(O) is FULLY accounted for by the CF90 values: k=1,k=2 exact + small POSITIVE k=0 mean.
+  mean = 0.005705 lies inside the measured spread [1.49e-04, 3.44e-02].
+  => CF55/CF90 CONFIRMED. CF109 sec2-sec3 retracted.

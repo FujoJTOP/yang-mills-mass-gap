@@ -1,0 +1,28 @@
+dimcheck (CLAUDE.md 7.7): 2+1D data (CF211/CF215) ; error analysis only
+
+=== KEY POINT: m = -ln(mu/lambda0) and the ratio 1 - mu/lambda0 is the small quantity.
+    a grid error delta in the ratio gives a RELATIVE error in m of  delta/m.
+    the grid error on the ratio is ~1e-3 (from CF210: m(2) came out 11% low at 176-375 points,
+    i.e. ratio error ~1e-3 for m~0.14).  So m is only measurable while m >> 1e-3.
+
+beta     m_phys           ratio err/m      measurable?     
+1.0      6.060840e-01     0.002            YES             
+2.0      1.528980e-01     0.007            YES             
+4.0      1.355300e-02     0.074            NO              
+8.0      6.500000e-06     153.846          NO              
+
+  => beta=8 (m=6.5e-6) has a 150x relative error  => NOT measurable.
+  => the 4->8 value c_eff=1.911 in CF215/CF216 is VOID.
+
+=== reliable c_eff (beta <= 4) ===
+  rate of a(beta) = 2 pi^2/11 = 1.794474
+  1 -> 2 :  c_eff = 1.3772 +- 0.0082   vs 1.7945  => BELOW (C-2 OK)
+  2 -> 4 :  c_eff = 1.2116 +- 0.0402   vs 1.7945  => BELOW (C-2 OK)
+
+=== 3+1D (CF213) ===
+  1 -> 2 :  c_eff = 2.3736 +- 0.0360  (grid) ; CF213 also quotes 10-30% which is +-0.3
+           vs 1.7945  =>  above by 32.3%
+
+=== verdict ===
+  reliable 2+1D: c_eff = 1.377, 1.212  -- BOTH below 1.7945  => C-2 holds on reliable data.
+  3+1D: c_eff = 2.374, about 1.9 sigma above the threshold with L=1 -- a WARNING, unchanged.

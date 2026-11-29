@@ -1,0 +1,12 @@
+dimcheck (CLAUDE.md 7.7): group=2T<SU(2) (|G|=24) ; d_s=2, L=1 -> NL_space=2 ; plaq=1 ; tp=2  => 2+1D (NOT 4D)
+EST PEAK: ~0.1 GB
+=== K[U,V]^2 <= |G| * K_{2beta}[U,V]   (Cauchy-Schwarz over the w-sum) ===
+beta   max K^2            |G| max K2b        holds?       tr(T^2)              bound         
+0.25   4.256096e+03       4.256096e+03       NO           1.566918e+08         1.707619e+08  
+0.50   3.144853e+04       3.144853e+04       YES          1.840948e+08         2.465393e+08  
+1.00   1.717032e+06       1.717032e+06       NO           7.316686e+08         1.553378e+09  
+2.00   5.118400e+09       5.118400e+09       YES          3.036246e+11         1.061644e+12  
+
+=== reading ===
+  Phi(D)^2 = Phi_{2 beta}(D)  (pointwise square = doubled beta), so the entrywise-square kernel
+  is controlled by the doubled-beta kernel. This makes tr(T^2) EXPLICIT at k=2.

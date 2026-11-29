@@ -1,0 +1,22 @@
+dimcheck (CLAUDE.md 7.7): free scalar in d=1,2,3 (spacetime dims of the TOY, not 4D YM)
+  purpose: pin down the field normalization in the b^2 law for lambda_n = m^2_lattice
+  blocking: x_I = b^{-d/2} * sum_{j in block I} phi_j  (canonical, same engineering dim)
+
+exact free-field statement:
+  <|sum_n phi_n|^2>          = V * C_hat(0) = V/m^2
+  <|sum_I x_I|^2>            = b^{-d} * V * C_hat(0)
+  coarse identity            = V' * C_hat'(0) = (V/b^d)/m'^2
+  => m'^2 = m^2 / b^{-d} * b^{-d} = ... let us just check numerically.
+
+   d=1 b=2 : <|sum_I x_I|^2> = 96 ; V'/m'^2 with m'=b*m = 24 ; ratio = 4.000000000000
+   d=1 b=3 : <|sum_I x_I|^2> = 64 ; V'/m'^2 with m'=b*m = 7.111111111 ; ratio = 9.000000000000
+   d=2 b=2 : <|sum_I x_I|^2> = 2304 ; V'/m'^2 with m'=b*m = 576 ; ratio = 4.000000000000
+   d=2 b=3 : <|sum_I x_I|^2> = 1024 ; V'/m'^2 with m'=b*m = 113.7777778 ; ratio = 9.000000000000
+   d=3 b=2 : <|sum_I x_I|^2> = 55296 ; V'/m'^2 with m'=b*m = 13824 ; ratio = 4.000000000000
+   d=3 b=3 : <|sum_I x_I|^2> = 16384 ; V'/m'^2 with m'=b*m = 1820.444444 ; ratio = 9.000000000000
+
+=== reading ===
+  ratio = 1 exactly  <=>  m' = b*m  <=>  C_hat'(0) = C_hat(0)/b^2  <=>  lambda' = b^2 lambda
+  => the b^2 law is the CANONICAL normalization statement, and it is EXACT for free fields.
+  => a blocking scheme that fails ratio=1 is using a non-canonical field normalization,
+     not discovering new physics.

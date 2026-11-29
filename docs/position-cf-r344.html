@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>构造性场论线 C-2 · 位置图（第 344 轮）</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
+      max-width:1150px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.45rem;border-bottom:2px solid #333;padding-bottom:.4rem}
+ h2{font-size:1.12rem;margin-top:1.8rem;border-left:4px solid #444;padding-left:.6rem}
+ table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.87rem}
+ th,td{border:1px solid #bbb;padding:.32rem .5rem;text-align:left;vertical-align:top}
+ th{background:#f0f0f0}
+ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+ .t{color:#0a6b2d;font-weight:600}
+ .c{color:#8a6d00;font-weight:600}
+ .u{color:#a11;font-weight:600}
+ .ng{color:#777;font-weight:600;text-decoration:line-through}
+ .new{border:2px solid #a11;padding:.7rem 1rem;margin:1rem 0;background:#fff6f6}
+ .good{border:2px solid #0a6b2d;padding:.7rem 1rem;margin:1rem 0;background:#f4fff4}
+ .box{border:2px solid #333;padding:.7rem 1rem;margin:1rem 0;background:#fafafa}
+</style>
+</head>
+<body>
+
+<h1>构造性场论线（C-2）· 位置图</h1>
+<p><b>goal <code>goal-ccf82ca9</code></b> · 第 344 轮 · 快照 <code>position-cf-r344.html</code> · 上一份 <code>position-cf-r336.html</code></p>
+<p style="color:#666;font-size:.9rem">本文件只记录本线（<code>CF189</code>–<code>CF344</code>）。全局位置图属 <code>goal-42f7ca09</code>，本线不改。</p>
+
+<div class="new">
+<b>⚠️⚠️ 第 337–344 轮：数值基础被**根本性**推翻</b><br><br>
+<b><code>[T]</code> <code>rc(a,b,c)</code> 是**错的**（<code>CF341</code>）</b><br>
+<code>rc</code> 声称给出 <code>\mathrm{Re\,tr}(U_0U_1)</code>，但按定义这个值**就是** <code>c</code>。<br>
+实测 <code>\max|rc(a,b,c)-c|=2.5185</code>（物理范围 <code>[-2,2]</code>）⇒ <b>所有用 <code>rc</code> 构造 <code>S</code> 的脚本都错了</b>。<br><br>
+<b>后果（<code>[NG]</code>）</b>：<code>CF277</code>–<code>CF337</code> 的**全部** <code>m</code>/<code>M</code>/<code>c</code> 数值**作废**。<br>
+<b>为何 <code>2+1</code> 维稳健</b>：<code>rc</code> 的误差是 <code>S</code> 的**近似常数偏移** ⇒ 在比值 <code>\lambda_1/\lambda_0</code> 中抵消；<code>3+1</code> 维有 <code>3</code> 个 plaquette，偏移**不恒定** ⇒ 剧变。<br><br>
+<b><code>[C]</code> 再基线（正确的 <code>S=\sum_P(1-c_P/2)</code>）</b>：<br>
+<code>2+1</code>：<code>m(1)=0.5874</code>、<code>m(2)=0.1421</code>、<code>m(4)=0.0030</code>、<code>m(8)=3.3e-8</code>、<code>m(16)<1e-10</code>。<br>
+<code>3+1</code>：<code>m(1)=0.0552</code>、<code>m(2)=2.03e-6</code>、<code>m(4)=3.83e-13</code>。
+</div>
+
+<div class="new">
+<b><code>[T]</code> <code>L=1</code> 决定性地**不能**表现 <code>C-2</code>（<code>CF344</code>）</b><br><br>
+两个维度的 <code>m^{(1)}\to0</code>；<code>2+1</code> 维的速率**加速**（<code>1.42\to1.93\to2.86</code>）。<br>
+<b>⇒ 数值路线闭合</b>（<code>L\ge2</code> 有维数障碍 <code>CF298</code>）。<br>
+<b>⇒ <code>C-2</code> 只能由解析推进。</b>
+</div>
+
+<div class="good">
+<b>★ 库内的完整归约（<code>CF338</code>，<code>YANG-MILLS-CONDITIONAL-REDUCTION.md:18</code>）</b><br><br>
+<code>\textbf{隙}\iff\big(f_1^2\ge r_0\big)\wedge\big(\chi\le1/\lambda\big)</code><br><br>
+<b><code>H1</code>（<code>\chi\le1/\lambda</code>）必要但不充分</b>（"blind to a thin atom"）。<br>
+<b>本线的对接</b>：<code>CF305</code>（<code>\chi_L\le1</code>）**正是** <code>H1</code>；<code>CF306</code> 的 <code>\sigma_1</code> **正是** <code>f_1^2</code>。<br>
+<b>⇒ 唯一剩余 = 残数底 <code>f_1^2\ge r_0</code>。</b>
+</div>
+
+<div class="box">
+<b>★ 本线最终的 <code>[T]</code> 资产</b><br><br>
+<table>
+<tr><th>资产</th><th>出处</th></tr>
+<tr><td><code>K\succeq0</code> / <code>T=M_f^2K</code> / <code>m^{(L)}>0</code>（Krein–Rutman）</td><td><code>CF189</code>/<code>CF235</code>/<code>CF289</code></td></tr>
+<tr><td><b><code>C-2$</code> ⟺ 规范不变 Poincaré ⟺ <code>m_\infty=c\Lambda_{\rm lat}</code>, <code>c\ne0</code></b></td><td><b><code>CF290</code>/<code>CF326</code></b></td></tr>
+<tr><td><b><code>a(\beta)\propto e^{-3\pi^2\beta/11}=e^{-2.6917\beta}$</code>（纯解析）</b></td><td><b><code>CF314</code></b></td></tr>
+<tr><td><b><code>m_\infty\le m^{(L)}</code>（上界方向）</b></td><td><b><code>CF319</code></b></td></tr>
+<tr><td><b>库内归约：<code>H1</code> 必要不充分；缺 <code>f_1^2\ge r_0</code></b></td><td><b><code>CF338</code></b></td></tr>
+<tr><td>强耦合 <code>C-2</code>（<code>\beta<1/48$</code>）</td><td><code>CF311</code></td></tr>
+<tr><td>全库下界：<code>CF198</code>（<code>m\ge1.2828$</code>）、<code>CF247</code>（<code>m\ge-\ln(C\beta)$</code>）</td><td><code>CF321</code></td></tr>
+<tr><td>库内 <code>18</code> 族/约 <code>92</code> 条死路总表</td><td><code>CF330</code></td></tr>
+</table>
+</div>
+
+<h2>1. 目标链</h2>
+<table>
+<tr><th>环节</th><th>状态</th><th>说明</th></tr>
+<tr><td><b>C-1</b>：OS 反射正性</td><td class="t">[T]</td><td><code>CF189</code></td></tr>
+<tr><td><b>C-2</b></td><td class="u">[U]</td><td><code>\beta<1/48$</code> 已 <code>[T]</code>；<code>\beta>1/48$</code> = 残数底 = Clay</td></tr>
+<tr><td>C-3 / C-4</td><td class="u">[U]</td><td>依赖 C-2</td></tr>
+</table>
+
+<h2>2. 数值状态（**全部作废**，仅保留再基线）</h2>
+<table>
+<tr><th>量</th><th>值</th><th>判</th></tr>
+<tr><td><b><code>2+1</code>：<code>m(\beta)$</code></b></td><td><b><code>0.5874, 0.1421, 0.0030, 3.3e-8, <1e-10</code></b>（<code>\beta=1,2,4,8,16</code>）</td><td class="c"><b>[C] 再基线</b></td></tr>
+<tr><td><b><code>3+1</code>：<code>m(\beta)$</code></b></td><td><b><code>0.0552, 2.03e-6, 3.83e-13</code></b>（<code>\beta=1,2,4</code>）</td><td class="c"><b>[C] 再基线</b></td></tr>
+<tr><td><code>CF277</code>–<code>CF337</code> 的全部数值</td><td>—</td><td class="ng"><b>[NG] 作废</b></td></tr>
+<tr><td><b><code>L=1</code> 的 <code>m^{(1)}\to0</code></b></td><td>两个维度</td><td class="t"><b>[T]</b></td></tr>
+</table>
+
+<h2>3. 死路台账（本线累计 30 条）</h2>
+<table>
+<tr><th>项</th><th>判</th></tr>
+<tr><td>中心扇区 / Schur / HS 奇部 / Nyström <code>L\ge2</code> / 平坦集 / 鞍点</td><td class="ng">[NG]</td></tr>
+<tr><td><code>CF190</code> 谱式 / <code>CF260</code> 的界 / RR-压缩 / 物理隙<code>\gg</code>全谱隙</td><td class="ng">[NG]</td></tr>
+<tr><td><code>N_w</code> 混淆 / <code>MC</code> 在 <code>\beta</code> 大处 / 中点求积在 <code>\beta\ge2</code></td><td class="ng">[NG]</td></tr>
+<tr><td><code>\chi_L\le1$</code>→<code>m</code> 下界 / <code>\sigma_1</code> 网格 / <code>CF316</code> 平台 / <code>CF320</code> Glauber / <code>CF322</code> pureK</td><td class="ng">[NG]</td></tr>
+<tr><td><b><code>CF216</code> 的 <code>2\pi^2/11</code> 指数（错 <code>3/2</code> 倍）</b></td><td class="ng"><b>[NG]</b></td></tr>
+<tr><td><b>弦张量 <code>\sigma\Rightarrow m</code>（<code>#18 TRANSMUTE</code>）</b></td><td class="ng"><b>[NG]</b></td></tr>
+<tr><td><b><code>(SGL)</code>（两种读法）</b></td><td class="ng"><b>[NG]</b></td></tr>
+<tr><td><b><code>rc(a,b,c)</code> 的重构式</b></td><td class="ng"><b>[NG]（`\max|rc-c|=2.52`）</b></td></tr>
+<tr><td><b><code>CF334</code>–<code>CF337</code> 的 <code>M_{\rm corr}</code> 平台/极小</b></td><td class="ng"><b>[NG]（`rc` 伪影）</b></td></tr>
+<tr><td><b><code>CF304</code> 的"<code>2+1</code> 维 <code>M</code> 递增"</b></td><td class="ng"><b>[NG]（`rc` 伪影）</b></td></tr>
+</table>
+
+<h2>4. 限定</h2>
+<ul>
+<li><b>连续 <code>SU(2)</code></b>；<b><code>L=1</code></b>（非物理；其 <code>m</code> 是 <code>m_\infty</code> 的上界，而它 <code>\to0</code>）。</li>
+<li><b>全部数值用正确的 <code>S=\sum_P(1-c_P/2)</code></b>（<code>CF341</code> 之后）。</li>
+<li><b>不涉及</b>：<code>L\ge2</code>、连续极限、<code>C-3</code>/<code>C-4</code>。</li>
+<li><b>数值路线已闭合</b>（<code>CF344</code>）；<b>只剩解析</b>。</li>
+</ul>
+
+<h2>5. 下一手（唯一）</h2>
+<ol>
+<li><b>残数底 <code>f_1^2\ge r_0</code></b>（<code>CF338</code>）—— 库内的最终靶，<b>解析</b>；</li>
+<li><b><code>f_1^2</code> 的数值计算需要修正 <code>w^2</code> vs <code>w</code> 的混用</b>（<code>CF339</code>，仍 <code>[U]</code>）。</li>
+</ol>
+
+<hr>
+<p style="font-size:.83rem;color:#666">第 344 轮 · 快照 <code>position-cf-r344.html</code> · 上一份 <code>position-cf-r336.html</code></p>
+
+</body>
+</html>

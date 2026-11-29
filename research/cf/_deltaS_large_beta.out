@@ -1,0 +1,14 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  beta -> infinity behaviour of Delta<S> = <S>_0 - <S>_1
+  if Delta<S> -> 0 then m is K-driven and saturates; if Delta<S> -> c>0 then m ~ beta*c
+EST PEAK: ~0.8 GB
+  grid 108 points
+
+beta     log10 lambda0    <S>_0          <S>_1          Delta<S>       beta*Delta<S> 
+1.00     0.141715         0.55274546     0.39648405     0.15626141     0.15626141    
+2.00     0.987591         0.33820986     0.29242830     0.04578156     0.09156311    
+4.00     3.580265         0.17212022     0.16812552     0.00399470     0.01597879    
+8.00     9.701740         0.12199190     0.12198271     0.00000918     0.00007347    
+16.00    22.755911        0.10402384     0.10402384     0.00000000     0.00000000    
+
+  total 2s

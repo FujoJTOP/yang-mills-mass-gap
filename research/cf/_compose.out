@@ -1,0 +1,29 @@
+dimcheck (CLAUDE.md 7.7): scalar bookkeeping, no lattice -> 4D quantities N/A
+QUESTION: does a per-step bound  lambda_{n+1} >= delta*lambda_n  compose to (I3f) ?
+
+(I3f) needs  lambda_N / b^{2N} -> lambda_inf > 0 ,  i.e.  lambda_N ~ b^{2N} lambda_0.
+If each step only guarantees lambda_{n+1} >= delta*lambda_n, then lambda_N >= delta^N lambda_0.
+With N = ln(1/a)/ln(b) steps and b=2:
+   delta=0.999 : lambda_N ~ a^{0.0014}   (needed: a^{-2}, i.e. p = -2)
+   delta=0.950 : lambda_N ~ a^{0.0740}   (needed: a^{-2}, i.e. p = -2)
+   delta=0.900 : lambda_N ~ a^{0.1520}   (needed: a^{-2}, i.e. p = -2)
+   delta=0.854 : lambda_N ~ a^{0.2277}   (needed: a^{-2}, i.e. p = -2)
+   delta=0.800 : lambda_N ~ a^{0.3219}   (needed: a^{-2}, i.e. p = -2)
+   delta=0.500 : lambda_N ~ a^{1.0000}   (needed: a^{-2}, i.e. p = -2)
+
+=== the toy's actual margin (CF102 data at the vacuum) ===
+   gamma    G''(x_*)       Var/G''        Var/E[d2]  delta_eff 
+   0.00     2.000000       0.000000       0.000000   1.000000  
+   0.50     2.287831       0.060830       0.057342   0.942658  
+   2.00     6.078140       0.170770       0.145861   0.854139  
+   5.00     15.801786      0.136236       0.119901   0.880099  
+   20.00    63.470064      0.126906       0.112614   0.887386  
+   50.00    158.636034     0.125685       0.111652   0.888348  
+
+=== VERDICT ===
+   delta_eff = G''/E[d2F] is 0.854 (gamma=2) down to 0.888 (gamma=50).
+   Composing delta_eff over N steps gives lambda_N ~ a^p with p ~ 0.16-0.23.
+   (I3f) needs p = -2 (lambda_N ~ a^{-2}).
+   => 'ratio < 1' is NOT sufficient: it composes to a POSITIVE POWER of a, not a^{-2}.
+   => the needed per-step condition is GROWTH:  lambda_{n+1} >= b^2 lambda_n (1-o(1)),
+      i.e. the recursion must be evaluated at ZERO MOMENTUM and must grow by b^2.

@@ -1,0 +1,22 @@
+small (256-term) direct computation of F[delta]; no big arrays
+NL=24 n2=8  (configs of u0: 2^8 = 256)
+
+=== single-link flip:  ln(F[delta]/F[0]) / beta   (should be -4 if CF85 hypothesis holds) ===
+  beta   link     F[delta]/F[0]  ln ratio       ln ratio / (-beta)
+  1.00   any      1.35428651e-01 -1.99931034e+00 1.9993    
+         spread over links: 2.78e-17 (max/min = 1.000000)
+  1.25   any      8.20925281e-02 -2.49990828e+00 1.9999    
+         spread over links: 2.78e-17 (max/min = 1.000000)
+  1.50   any      4.97876825e-02 -2.99998767e+00 2.0000    
+         spread over links: 1.39e-17 (max/min = 1.000000)
+  1.75   any      3.01974337e-02 -3.49999833e+00 2.0000    
+         spread over links: 6.94e-18 (max/min = 1.000000)
+  2.00   any      1.83156430e-02 -3.99999977e+00 2.0000    
+         spread over links: 6.94e-18 (max/min = 1.000000)
+  3.00   any      2.47875218e-03 -6.00000000e+00 2.0000    
+         spread over links: 4.34e-19 (max/min = 1.000000)
+
+=== other delta types ===
+  beta=1.00 : 1 link: ratio=1.354287e-01  -ln/beta=1.9993   2 links: ratio=1.835912e-02  -ln/beta=3.9976   4 links of plaq0: ratio=3.614307e-04  -ln/beta=7.9254
+  beta=1.50 : 1 link: ratio=4.978768e-02  -ln/beta=2.0000   2 links: ratio=2.478859e-03  -ln/beta=4.0000   4 links of plaq0: ratio=6.205587e-06  -ln/beta=7.9934
+  beta=2.00 : 1 link: ratio=1.831564e-02  -ln/beta=2.0000   2 links: ratio=3.354629e-04  -ln/beta=4.0000   4 links of plaq0: ratio=1.126863e-07  -ln/beta=7.9993

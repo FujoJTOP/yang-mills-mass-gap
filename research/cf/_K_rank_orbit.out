@@ -1,0 +1,13 @@
+dimcheck (CLAUDE.md 7.7): group=2T<SU(2) (|G|=24) ; d_s=2, L=1 -> NL_space=2 ; plaq=1 ; tp=2  => 2+1D (NOT 4D)
+EST PEAK: ~0.1 GB
+  number of conjugacy classes of 2T : 7
+  class sizes : [24, 24, 24, 24, 24, 24, 24]
+  # (class-pair) sectors : 49
+
+beta   rank(K)      expected     max |K[U,V]-K[hU,hV]| rank(T)      classes^2
+0.50   76           49           2.84e-14         76           49
+1.00   76           49           1.14e-13         76           49
+
+=== reading ===
+  if rank(K) == #classes^2 then K depends only on the conjugacy classes of (U_0,U_1),
+  i.e. on the gauge-invariant content of the configuration: the effective dimension collapses.

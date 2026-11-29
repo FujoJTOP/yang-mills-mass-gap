@@ -1,0 +1,45 @@
+dimcheck: d_s=2 L=2 (space 2 -> 3+1 dims): NL=8 plaq=4 tp=8 N=256 ; inside=[0, 5, 24, 29]
+
+extracting coefficients by differentiation (robust)...
+c4 = 0
+c3 = 0
+c2 = 0
+
+x0 = tau^4 (t^2-1)^4
+=== claim: Psi = (x^2+a x+x0^2)(x^2+b x+x0^2),  a+b=c3, ab=c2-2x0^2 ===
+a+b = c3 = 0
+ab   = c2 - 2 x0^2 = -2*tau**8*(t - 1)**8*(t + 1)**8
+disc = (a-b)^2 = 8*tau**8*(t - 1)**8*(t + 1)**8
+
+=== exact roots of the two quadratics ===
+a = (c3+sqrt(disc))/2 ; b = (c3-sqrt(disc))/2
+roots: (-a +/- sqrt(a^2-4 x0^2))/2 and (-b +/- sqrt(b^2-4 x0^2))/2
+
+=== numeric verification: top0, top5, m_phys ===
+beta   top0 (matrix)        top0 (closed)        top5 (closed)      m_phys closed     
+0.20   1.0421945977         nan                  0.0442578149       nan               
+        measured: top5/top0 = 0.0424659800 -> m_phys = 3.1590519942
+0.30   1.1031322208         nan                  0.1147773260       nan               
+        measured: top5/top0 = 0.1040467533 -> m_phys = 2.2629149300
+0.50   1.4174357843         nan                  0.5110084348       nan               
+        measured: top5/top0 = 0.3605161098 -> m_phys = 1.0202186359
+0.70   2.5498943958         nan                  1.7795087000       nan               
+        measured: top5/top0 = 0.6978754504 -> m_phys = 0.3597146299
+0.90   5.6240848582         nan                  4.9353535607       nan               
+        measured: top5/top0 = 0.8775389570 -> m_phys = 0.1306339292
+1.20   16.1073557613        nan                  15.5588600166      nan               
+        measured: top5/top0 = 0.9659474992 -> m_phys = 0.0346457949
+1.50   34.9974229392        nan                  34.6469309978      nan               
+        measured: top5/top0 = 0.9899852071 -> m_phys = 0.0100652782
+2.00   80.3104031451        nan                  80.2024936837      nan               
+        measured: top5/top0 = 0.9986563452 -> m_phys = 0.0013445583
+
+=== FINAL: closed form vs measured m_phys ===
+  beta=0.20  closed=nan  measured=3.1590519942  diff=nan
+  beta=0.30  closed=nan  measured=2.2629149300  diff=nan
+  beta=0.50  closed=nan  measured=1.0202186359  diff=nan
+  beta=0.70  closed=nan  measured=0.3597146299  diff=nan
+  beta=0.90  closed=nan  measured=0.1306339292  diff=nan
+  beta=1.20  closed=nan  measured=0.0346457949  diff=nan
+  beta=1.50  closed=nan  measured=0.0100652782  diff=nan
+  beta=2.00  closed=nan  measured=0.0013445583  diff=nan

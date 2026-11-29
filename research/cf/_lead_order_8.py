@@ -1,0 +1,47 @@
+import numpy as np, io, sys
+sys.stdout=io.TextIOWrapper(sys.stdout.buffer,encoding='utf-8',errors='replace')
+OUT=open("research/cf/_lead_order_8.out","w",encoding="utf-8")
+def P(*a):
+    s=" ".join(str(x) for x in a); OUT.write(s+"\n"); OUT.flush(); print(s)
+P("dimcheck (CLAUDE.md 7.7): this is counting on the (2,2,2) SPATIAL lattice;")
+P("  NL_space=24, plaq=24, tp=24, d*L^d=64 (not exponentiated) -- already asserted in the drivers")
+P("")
+P("=== leading-order strong-coupling count for Z2's <q> ===")
+NL=24; nlink_per_plaq=4; nplaq_per_link=4
+n_in = nlink_per_plaq          # links belonging to plaquette 0
+n_out= NL - n_in
+P("  links = %d ; links in plaquette 0 = %d ; links not in it = %d"%(NL,n_in,n_out))
+P("  each |delta|=1 flip excites n=4 plaquettes and costs r = 2n+4|delta| = %d"%(2*nplaq_per_link+4))
+P("")
+P("  weight of one flipped link  x = e^{-12 beta}")
+P("  Z          = 1 + %d x        (all 24 links)"%NL)
+P("  sum q0*w   = 1 + %d x*1 + %d x*(-1)"%(n_out,n_in))
+P("             = 1 + %d x"%(n_out-n_in))
+P("")
+P("  => <q> = (1+%d x)/(1+%d x)"%(n_out-n_in,NL))
+P("  => 1-<q> = (%d - %d) x/(1+%d x) = %d x/(1+%d x)"%(NL,n_out-n_in,NL,NL-(n_out-n_in),NL))
+P("           = %d x/(1+%d x)  ->  %d e^{-12 beta}"%(NL-(n_out-n_in),NL,NL-(n_out-n_in)))
+P("")
+P("=== the arithmetic ===")
+P("  %d - %d = %d   and  %d = %d - %d"%(NL,n_out-n_in,NL-(n_out-n_in),n_out-n_in,n_out,n_in))
+P("  => the coefficient 8 = (24) - (20-4) = 24 - 16 = 8")
+P("  => equivalently 8 = 4 + 4   (the 4 links that flip q0, counted once in the")
+P("     numerator and once in Z)")
+P("")
+P("=== Var follows by the exact identity Var = 1-<q>^2 (CF113, q^2=1) ===")
+P("  Var = 2(1-<q>)(1+O(1-<q>)) = 16 x = 16 e^{-12 beta}")
+P("")
+P("=== VERDICT on CF113 sec3 ===")
+P("  CF83's 16 = 4 x 4 is CORRECT and is the mechanism:")
+P("     4 = links per plaquette        (the n_in)")
+P("     4 = 2 x 2 from numerator/denominator (the factor by which 8 -> 16)")
+P("  the '2 x 8 with 8 = toron count' reading is a numerical coincidence:")
+P("     |Hom(pi_1,Z2)| = 8, but the 8 here is 24-16, an incidence count, not a degeneracy count.")
+P("  => tension RESOLVED in favour of CF83.")
+P("")
+P("=== numeric check against CF82/CF108/CF111 (1-<q>)/(8 e^{-12 beta}) ===")
+for beta,Var in ((0.50,1.2321982499e-01),(0.75,2.4787699964e-03),(1.00,1.0599262334e-04)):
+    q=np.sqrt(1.0-Var); dq=1.0-q
+    P("  beta=%.2f : (1-<q>)/(8 e^{-12 beta}) = %.4f   and with the 1/(1+24x) correction: %.4f"
+      %(beta,dq/(8*np.exp(-12*beta)), dq*(1+24*np.exp(-12*beta))/(8*np.exp(-12*beta))))
+OUT.close()

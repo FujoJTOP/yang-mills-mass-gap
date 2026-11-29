@@ -1,0 +1,19 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL_space=3 ; plaq=C(3,2)*1^3=3 ; tp=3  => TRUE 3+1D
+  NESTED family (n_theta=n, n_psi=3, n_phi=n) for n=3,4 ; combined with n=5 (CF277, N_w=100)
+  N = n^3 * 9 * n = 9 n^4 ; n=3 -> 729 ; n=4 -> 2304 ; n=5 -> 5625
+EST PEAK: ~0.9 GB
+  n=3 (N=729): m(1)=0.31418755  m(2)=0.02553966  rate=2.509758  [14s]
+  n=4 (N=2304): m(1)=0.40844291  m(2)=0.04962545  rate=2.107848  [139s]
+
+  n=5 (CF277, N_w=100): m(1)=0.4671341  m(2)=0.08259572  rate=1.7326
+
+  NESTED RATE TABLE:
+     n=3 (N=  729): rate = 2.509758
+     n=4 (N= 2304): rate = 2.107848
+     n=5 (N= 5625): rate = 1.732659
+
+  linear fit in 1/N: rate(inf) = 1.726033
+  linear fit in 1/n^2: rate(inf) = 1.368976
+
+  threshold 2 pi^2/11 = 1.7944735275
+  total 139s

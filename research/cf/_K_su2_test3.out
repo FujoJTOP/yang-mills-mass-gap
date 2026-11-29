@@ -1,0 +1,19 @@
+dimcheck (CLAUDE.md 7.7): 2T<SU(2), d_s=1, L=2 -> NL_space=2 ; plaq=0 ; tp=2  [1+1 toy for the K>=0 mechanism]
+EST PEAK: ~0.05 GB
+  |2T|=24
+  closed: True ; inverses: True
+  Re tr values: [np.int64(-2), np.int64(-1), np.int64(0), np.int64(1), np.int64(2)]
+
+=== K on d_s=1,L=2 : P_0=U_0 u_1 V_1^{-1} u_0^{-1} ; P_1=U_1 u_0 V_0^{-1} u_1^{-1} ===
+
+  beta=0.50 : M=576  min eig=-1.735740e-10  max eig=4.239003e+05  #neg=0  max|K-K^T|=0.00e+00
+              top-3 / max : 1.0000000000 0.0577487665 0.0016030513
+  beta=1.00 : M=576  min eig=-3.345030e-10  max eig=8.411244e+05  #neg=0  max|K-K^T|=0.00e+00
+              top-3 / max : 1.0000000000 0.1899628790 0.0208992701
+  beta=2.00 : M=576  min eig=-3.807130e-09  max eig=8.406975e+06  #neg=0  max|K-K^T|=0.00e+00
+              top-3 / max : 1.0000000000 0.4787848745 0.1896819896
+  beta=4.00 : M=576  min eig=-3.493076e-06  max eig=6.752461e+09  #neg=0  max|K-K^T|=0.00e+00
+              top-3 / max : 1.0000000000 0.8731001552 0.7569884186
+
+=== reading ===
+  K>=0 is the crux of C-1 ; a negative eigenvalue would be a counterexample to register.

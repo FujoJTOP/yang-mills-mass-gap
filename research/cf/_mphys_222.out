@@ -1,0 +1,2 @@
+dimcheck (CLAUDE.md 7.7): NL=3*2^3=24 ; plaq=C(3,2)*8=24 ; tp=24 ; d*L^d=64 (NOT exponentiated)
+EST PEAK: ~1.5 GB (Fh+Mf+8 Lanczos+work)

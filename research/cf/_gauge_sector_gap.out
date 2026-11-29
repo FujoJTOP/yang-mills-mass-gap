@@ -1,0 +1,19 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  GAUGE-INVARIANT SECTOR at L=1,d_s=2: functions of c=Re tr(U0 U1) only
+  Rayleigh-Ritz in the span{1,c,...,c^D} => estimates of the PHYSICAL gap
+EST PEAK: ~0.8 GB
+
+   FULL spectrum: lambda_0=1.32975075e+00 lambda_1=7.38367867e-01 lambda_2=7.37196640e-01  (m_full=0.588305)
+   |<v1, exp(-0.5 c)>| / ||exp(-0.5 c)|| = 3.511712e-16
+   |<v1, exp(-1.0 c)>| / ||exp(-1.0 c)|| = 3.007896e-16
+   |<v1, exp(-2.0 c)>| / ||exp(-2.0 c)|| = 2.186592e-16
+
+   GAUGE-INVARIANT SECTOR: RR in span{1,c,...,c^D}
+D     mu_1           mu_2           mu_2/mu_1    m_phys_est  
+2     1.250962e+00   2.475964e-01   0.197925     1.619868    
+4     1.251333e+00   2.509914e-01   0.200579     1.606546    
+6     1.259921e+00   2.576096e-01   0.204465     1.587359    
+8     1.271834e+00   2.576496e-01   0.202581     1.596615    
+12    1.271867e+00   2.617310e-01   0.205785     1.580924    
+
+  total 4s

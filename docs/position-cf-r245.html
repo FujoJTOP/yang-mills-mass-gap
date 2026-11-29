@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>构造性场论线 C-2 · 位置图（第 245 轮）</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
+      max-width:1100px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.45rem;border-bottom:2px solid #333;padding-bottom:.4rem}
+ h2{font-size:1.12rem;margin-top:1.8rem;border-left:4px solid #444;padding-left:.6rem}
+ table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.88rem}
+ th,td{border:1px solid #bbb;padding:.32rem .5rem;text-align:left;vertical-align:top}
+ th{background:#f0f0f0}
+ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+ .t{color:#0a6b2d;font-weight:600}
+ .c{color:#8a6d00;font-weight:600}
+ .u{color:#a11;font-weight:600}
+ .ng{color:#777;font-weight:600;text-decoration:line-through}
+ .box{border:2px solid #333;padding:.7rem 1rem;margin:1rem 0;background:#fafafa}
+ .new{border:2px solid #0a6b2d;padding:.7rem 1rem;margin:1rem 0;background:#f4fff4}
+ .warn{border:2px solid #a11;padding:.7rem 1rem;margin:1rem 0;background:#fff6f6}
+</style>
+</head>
+<body>
+
+<h1>构造性场论线（C-2）· 位置图</h1>
+<p><b>goal <code>goal-ccf82ca9</code></b> · 第 245 轮 · 快照 <code>position-cf-r245.html</code></p>
+<p style="color:#666;font-size:.9rem">本文件只记录 <b>连续 SU(2) / 构造性场论</b> 这条线（<code>CF189</code>–<code>CF223</code>）。
+全局位置图 <code>position-current.html</code> 属 <code>goal-42f7ca09</code> 的 <code>L=(1,1,1,1)</code> 线，本线<b>不改</b>它（goal §6 边界）。</p>
+
+<div class="new">
+<b>★★ 第 233–244 轮：C-2 的判据被压缩为一个数</b><br><br>
+<b>(1) <code>[T]</code> <code>SU(2)^k</code> 集体坐标的乘积测度定理（第 233 轮）</b><br>
+<code>∫ f ∏dU_i = ∫ f ∏[(2/π)sin²θ_i dθ_i] ∏[(sin ψ_{1i}/2)dψ_{1i}] ∏[dφ/(2π)]</code>，<br>
+总数 <code>k+(k−1)+C(k−1,2)=3k−3</code>。<b><code>k=2,3</code> 数值验证到 <code>0.1%</code>。</b>⇒ <code>3+1</code> 维 <code>L=1</code> 模型化为乘积测度下的 <b>6 维</b>积分。<br><br>
+<b>(2) <code>[T]</code> 平坦集核的闭式（第 242 轮）</b><br>
+<code>K_flat[θ,θ'] = e^{2βA} · sinh(2βB)/(2βB)</code>，<code>A=Σcosθ_i cosθ'_i</code>、<code>B=Σsinθ_i sinθ'_i</code>。<br>
+<b>【NG】平坦集不主导</b>：<code>λ_flat/λ_0 = 0.50%…3.18%</code>（<code>β=1…8</code>）⇒ 推翻"平坦集决定 C-2"。<br><br>
+<b>(3) <code>[T]</code> C-2 的最终形式（第 237、239 轮）</b><br>
+<code>a(β) ∝ exp(−(2π²/11)β)</code>（<code>β=4/g²</code>）⇒ <b><code>C-2 ⟺ M(β) := m·e^{(2π²/11)β}</code> 有正下界</b>。<br>
+<b>【NG】草稿曾用 <code>e^{−cβ²}</code>（率 <code>3.585β</code>）—— 已修</b>。<br><br>
+<b>(4) <code>[C]</code> 可靠数据（第 239 轮）</b><br>
+<code>M = 3.646±0.006, 5.534±0.036, 17.756±1.310</code>（<code>β=1,2,4</code>）⇒ <b>递增 4.87×</b>。<br>
+<b>【NG】<code>β=8</code> 作废</b>：<code>m=6.5×10⁻⁶</code> 的比值误差 <code>150×</code>。
+</div>
+
+<div class="warn">
+<b>⚠️ 第 244 轮的决定性结构判断</b><br>
+<code>m^{L=1}(β) → 0</code>（<code>0.606 → 0.153 → 0.0136 → 6.5×10⁻⁶</code>）。<br>
+<b>机制 <code>[T]</code></b>：<code>L=1</code> 空间只有单站点 ⇒ 无非可缩圈 ⇒ 无拓扑扇区；<code>β→∞</code> 时 <code>M_f →</code> 投影到平坦构型 ⇒ 谱简并 ⇒ <code>μ_ε/λ_0 → 1</code>。<br>
+<b>⇒ <code>L=1</code> 不能判定 <code>C-2</code>（<code>C-2</code> 是关于 <code>L→∞</code> 的）。<code>CF218</code> 的 <code>M</code>-判据在 <code>L=1</code> 上失败不是"C-2 为假"，而是"<code>L=1</code> 不适用"。</b>
+</div>
+
+<h2>1. 目标链（构造性场论四里程碑）</h2>
+<table>
+<tr><th>环节</th><th>状态</th><th>说明</th></tr>
+<tr><td><b>C-1</b>：OS 反射正性 <code>⟨ΘF·F⟩ ≥ 0</code></td><td class="t">[T]</td><td><code>CF189</code>：<code>K ⪰ 0</code>（正定函数）+ <code>M_f</code> 正对角；<code>T⪰0</code></td></tr>
+<tr><td><b>C-2</b>：一致界 <code>m ≥ c·a(β)</code>，<code>L</code>-一致</td><td class="u">[U]</td><td><b>当前靶</b>。已化归为 <code>M(β)=m·e^{(2π²/11)β}</code> 有正下界</td></tr>
+<tr><td>C-3：连续极限（Prokhorov 紧性）</td><td class="u">[U]</td><td>需 C-2 的指数衰减给矩界</td></tr>
+<tr><td>C-4：OS 重构 ⇒ 谱条件</td><td class="u">[U]</td><td><code>C-4</code> 的 <code>m>0</code> 即 Clay</td></tr>
+</table>
+
+<h2>2. 已完成的可复用 <code>[T]</code> 资产（本线）</h2>
+<table>
+<tr><th>资产</th><th>状态</th><th>出处</th></tr>
+<tr><td><code>K</code> 半正定（正定函数论证）</td><td class="t">[T]</td><td><code>CF189</code></td></tr>
+<tr><td><code>K</code> 的 Peter–Weyl 谱 <code>{∏(2n_l/β)I_{n_l}(2β)}</code>，全正</td><td class="t">[T]</td><td><code>CF190</code></td></tr>
+<tr><td>中心对称 <code>[T, D_ε]=0</code> ⇒ 扇区分解（<code>2^{d_s}</code> 个）</td><td class="t">[T]</td><td><code>CF193</code></td></tr>
+<tr><td>扇区迹全 <code>k</code> 公式 <code>tr(T_ε^k)=½[tr(T^k)−tr(T^kD_{−1})]</code></td><td class="t">[T]</td><td><code>CF200</code></td></tr>
+<tr><td><code>D_{−1}</code> 在轨道坐标上是 <code>(θ_i,ψ)→(π−θ_i,π−ψ)</code></td><td class="t">[T]</td><td><code>CF206</code></td></tr>
+<tr><td><code>K</code> 的轨道对压缩 <code>K=K̄[o_U,o_V]</code>、加权约化 <code>K̄ diag(w)</code></td><td class="t">[T]</td><td><code>CF205</code>（<code>76×76</code>，谱逐位同）</td></tr>
+<tr><td>乘积测度定理（<code>SU(2)^k</code> 集体坐标）</td><td class="t">[T]</td><td><code>CF212</code>（<code>k=3</code> 验到 <code>0.1%</code>）</td></tr>
+<tr><td>平坦核闭式 <code>e^{2βA}sinh(2βB)/(2βB)</code></td><td class="t">[T]</td><td><code>CF221</code></td></tr>
+<tr><td><code>S = A(θ)ψ²+O(ψ⁴)</code>（平坦集高斯性）</td><td class="t">[T]</td><td><code>CF214</code>（验到 <code>0.01%</code>）</td></tr>
+</table>
+
+<h2>3. 关键数值（本线，全部 <code>[C]</code>）</h2>
+<table>
+<tr><th>量</th><th>值</th><th>出处 / 精度</th></tr>
+<tr><td>连续 <code>SU(2)</code>、<code>2+1</code> 维、<code>L=1</code> 的 <code>m(β)</code></td>
+<td><code>0.6034, 0.1547, 0.01355, 6.5×10⁻⁶</code>（<code>β=1,2,4,8</code>）</td>
+<td><code>CF210</code>（双参数化一致 <code>0.4%/0.9%</code>）/ <code>CF215</code></td></tr>
+<tr><td><code>3+1</code> 维、<code>L=1</code> 的 <code>m(β)</code></td>
+<td><code>0.3261</code>（<code>β=1</code>）、<code>0.0304</code>（<code>β=2</code>）</td>
+<td><code>CF213</code>（<code>10–30%</code> 未定）</td></tr>
+<tr><td><code>M(β)=m·e^{(2π²/11)β}</code></td>
+<td><code>3.646, 5.534, 17.756</code>（<code>β=1,2,4</code>）</td>
+<td><code>CF218</code>（递增 <code>12σ</code>）</td></tr>
+<tr><td><code>k_eff=−Δln m/Δln β</code></td>
+<td><code>1.987</code>（<code>1→2</code>）、<code>3.353</code>（<code>2→4</code>）</td>
+<td><code>CF211</code>/<code>CF215</code>（<code>β=8</code> 的 <code>11.0</code> 作废）</td></tr>
+<tr><td>平坦核的奇/偶比</td>
+<td><code>μ_flat/λ_flat ~ 10⁻¹⁶</code></td>
+<td><code>CF221</code>/<code>CF222</code>（领头退化）</td></tr>
+</table>
+
+<h2>4. 四模型试金石表（本线工具）</h2>
+<table>
+<tr><th>模型</th><th>指数聚类</th><th>判</th></tr>
+<tr><td>自由场</td><td><code>m=0</code>（必须失效）</td><td class="t">✓ 通过</td></tr>
+<tr><td><code>2T ⊂ SU(2)</code>（24 元）</td><td><code>m = 4e^{−8β}</code> 认证到 <code>9e−12</code></td><td class="t">[T]（但非连续群）</td></tr>
+<tr><td>连续 <code>SU(2)</code>、<code>2+1</code> 维、<code>L=1</code></td><td><code>m→0</code></td><td class="c">[C]（<code>L=1</code> 平凡化）</td></tr>
+<tr><td>连续 <code>SU(2)</code>、<code>3+1</code> 维、<code>L=1</code></td><td><code>m>0</code> 但两 <code>β</code> 点</td><td class="c">[C]</td></tr>
+</table>
+
+<h2>5. 死路台账（本线，每条一个数）</h2>
+<table>
+<tr><th>项</th><th>数 / 判</th></tr>
+<tr><td>平坦集决定 <code>C-2</code></td><td class="ng">[NG] <code>λ_flat/λ_0 = 0.5%–3.2%</code>（<code>β≤8</code>）</td></tr>
+<tr><td><code>a(β) ∝ e^{−cβ²}</code></td><td class="ng">[NG] 应为 <code>e^{−(2π²/11)β}</code></td></tr>
+<tr><td><code>β=8</code> 的 <code>m, k_eff, c_eff</code></td><td class="ng">[NG] 比值误差 <code>150×</code></td></tr>
+<tr><td>Gauss–Laguerre <code>ψ</code>-求积</td><td class="ng">[NG] 公式只在 <code>bA≳20</code> 成立；本模型 <code>βA≤13.9</code></td></tr>
+<tr><td>把 <code>δr</code> 从 <code>10⁻³</code> 压到 <code>10⁻⁴</code></td><td class="ng">[NG] 需 <code>N~7000</code>（3 维）⇒ <code>1.9×10⁸</code> 对 ⇒ 不可行</td></tr>
+<tr><td><code>L=1</code> 决定 <code>C-2</code></td><td class="ng">[NG] <code>m^{L=1}→0</code>（<code>2+1</code> 维）</td></tr>
+<tr><td>Laguerre 首轮（乘 <code>A</code> 而非除）</td><td class="ng">[NG] 权重错，<code>Σw=0.26</code></td></tr>
+<tr><td>平坦核首轮（卷积指标混淆）</td><td class="ng">[NG] 秩一，<code>μ_flat=0</code> 是产物</td></tr>
+</table>
+
+<h2>6. 限定</h2>
+<ul>
+<li><b>连续 <code>SU(2)</code></b>（不是 <code>2T</code> 有限子群）。</li>
+<li><b><code>L=1</code></b>（每方向 1 站点）—— <b>不是物理格点，不是连续极限</b>。</li>
+<li><code>d_s=2</code>（<code>2+1</code> 维）为主；<code>d_s=3</code>（<code>3+1</code> 维）只有两个 <code>β</code> 点。</li>
+<li>观测量：<code>μ_ε/λ_0</code>（扇区顶本征值之比）。</li>
+<li><code>β ≤ 8</code>；数值可信窗口 <code>β ≲ 4</code>（<code>m</code> 的相对精度 <code>δr/m</code>）。</li>
+<li><b>不涉及</b>：<code>L≥2$</code>、连续极限、<code>C-3</code>/<code>C-4</code>。</li>
+</ul>
+
+<h2>7. 下一手（按依赖顺序）</h2>
+<ol>
+<li><b><code>L=2</code>、<code>d_s=2</code>（<code>21</code> 维轨道空间）</b>：用 <code>CF212</code> 的乘积测度做重要性采样 ⇒ <b>第一次测 <code>m^{(L)}</code> 的 <code>L</code>-依赖</b>。<code>m^{(2)}/m^{(1)}</code> 的 <code>β</code>-一致性是 <code>C-2</code> 的直接判据。</li>
+<li><b><code>p(β)</code> 的显式</b>（<code>CF222</code> §6）：<code>m</code> 是修正层量，<code>p</code> 决定 <code>m</code> 与 <code>a(β)</code> 的相对衰减。若 <code>p(β)→p_∞</code> 有限 ⇒ <code>C-2</code> 成立方向；若 <code>p(β)~cβ</code> ⇒ 反向。</li>
+<li><b><code>3+1</code> 维、<code>L=2</code>（<code>69</code> 维）</b>：需张量网络或重要性采样，非网格。</li>
+</ol>
+
+<hr>
+<p style="font-size:.83rem;color:#666">第 245 轮 · 快照 <code>position-cf-r245.html</code> · 本线不改 <code>position-current.html</code></p>
+
+</body>
+</html>

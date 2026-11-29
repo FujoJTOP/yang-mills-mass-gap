@@ -1,0 +1,36 @@
+dimcheck (CLAUDE.md 7.7): pure SU(2) group integrals; no lattice exponentiation
+
+QUESTION (CF120 sec7 item 4): does 4D have an analogue of Nair's non-constant
+volume element on the gauge-orbit space Sigma ?
+
+Smallest case: ONE plaquette, Sigma = {q_P} = [-1,1].
+  U_P = U_1 U_2 U_3 U_4 with each U_i Haar  =>  U_P is Haar (product of Haar is Haar)
+  => the induced density on q = 1/2 tr U_P is the SU(2) Haar density in the w variable.
+
+  SU(2) Haar: U=(w,v) uniform on S^3 => w uniform-angle => density of w on [-1,1]:
+     rho(w) = (2/pi) sqrt(1-w^2)
+
+=== MC: product of 4 Haar elements, histogram of w ===
+  w-bin      MC density       (2/pi)sqrt(1-w^2)
+  [-1.0,-0.8) 0.260548         0.277496        
+  [-0.8,-0.6) 0.451627         0.454637        
+  [-0.6,-0.4) 0.549292         0.551329        
+  [-0.4,-0.2) 0.604723         0.607297        
+  [-0.2,+0.0) 0.631310         0.633429        
+  [+0.0,+0.2) 0.631232         0.633429        
+  [+0.2,+0.4) 0.606843         0.607297        
+  [+0.4,+0.6) 0.550558         0.551329        
+  [+0.6,+0.8) 0.452065         0.454637        
+  [+0.8,+1.0) 0.261803         0.277496        
+
+=== so the measure on Sigma VANISHES at w = +-1 (the flat directions) ===
+  and Z_single plaquette = int rho(w) exp(beta w) dw = 2 I1(beta)/beta
+  beta=1.0 : int rho e^{beta w} dw = 1.130318189719   2 I1(beta)/beta = 1.130318207985
+  beta=3.0 : int rho e^{beta w} dw = 2.635580025762   2 I1(beta)/beta = 2.635580144935
+
+=== interpretation ===
+  the 4D analogue of Nair's non-constant volume element EXISTS: it is the
+  sqrt(1-q^2)-type factor of the non-abelian Haar measure on each gauge-invariant
+  coordinate. it is ALREADY inside the project's K (it is what makes K(0,0) ->
+  2 I1(beta)/beta rather than e^{beta}).
+  it was never identified as 'the mechanism' in this project.

@@ -1,0 +1,16 @@
+dimcheck (CLAUDE.md 7.7): group=2T<SU(2) (|G|=24) ; d_s=2, L=1 -> NL_space=2 ; plaq=1 ; tp=2  => 2+1D (NOT 4D)
+EST PEAK: ~0.3 GB
+  #orbits of (U_0,U_1) under 1-site gauge = 76
+  orbit sizes: [1, 4, 6, 12]
+
+=== is K[U,V] a function of the ORBIT PAIR (o_U,o_V) ? ===
+  #orbit pairs = 5776 ; max |K[U,V] - Kbar[o_U,o_V]| = 1.705e-13
+  rank(Kbar) = 76   (rank(K) should equal it)
+  rank(K)    = 76
+
+=== the compressed problem ===
+  Kbar is a 76x76 matrix ; the physical operator on L^2 with counting measure has kernel
+  K[U,V] = Kbar[o_U,o_V], so the eigenproblem reduces to the weighted 76x76 problem
+  (Kbar diag(w)) v = lam v .
+  top eigenvalues of Kbar*diag(w): 3.5046850963e+04 1.5275075772e+04 1.5275075772e+04
+  top eigenvalues of K (576x576) : 3.5046850963e+04 1.5275075772e+04 1.5275075772e+04

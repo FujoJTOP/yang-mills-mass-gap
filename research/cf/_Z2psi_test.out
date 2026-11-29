@@ -1,0 +1,16 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  TEST the third Z_2: psi -> pi - psi on the (theta0,theta1,psi) grid. Is K invariant?
+EST PEAK: ~1.2 GB
+  psi->pi-psi is an involution:  True
+
+=== beta=1.00 : psi->pi-psi : max|K-JKJ|/max|K| = 1.613537e-02
+   PSI-EVEN max = 2.636086e+00 ; PSI-ODD max = 1.949759e-02 ; ratio odd/even = 0.007396
+   psi-even top5 (rel): 1.000000e+00 4.465559e-01 4.442123e-01 1.995610e-01 1.834808e-01
+   psi-odd  top5 (rel): 1.000000e+00 4.727294e-01 2.618410e-01 1.538708e-01 1.206077e-01
+
+=== beta=2.00 : psi->pi-psi : max|K-JKJ|/max|K| = 2.572446e-02
+   PSI-EVEN max = 2.760154e+01 ; PSI-ODD max = 3.833401e-01 ; ratio odd/even = 0.013888
+   psi-even top5 (rel): 1.000000e+00 6.583960e-01 6.522453e-01 4.354343e-01 4.197935e-01
+   psi-odd  top5 (rel): 1.000000e+00 8.305913e-01 4.158933e-01 3.624924e-01 3.428239e-01
+
+  total 32s

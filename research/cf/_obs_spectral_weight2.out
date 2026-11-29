@@ -1,0 +1,17 @@
+dimcheck (CLAUDE.md 7.7): (2,2,1) -> NL=12 ; plaq=12 ; tp=12
+q=2  first nondeg index=2  gap=0.701403
+
+adj pairs=40  far pairs=26
+
+observable                   w_0          w_q          w_q/tot      argmax_i>=q lam/lam0  
+q0                           9.9867e-01   4.0521e-32   2.026e-32    736        3.572e-06 
+sum q_P                      1.4363e+02   4.0485e-29   1.408e-31    380        2.332e-04 
+sum_adj q q                  1.2910e+03   4.7067e-28   1.819e-31    380        2.332e-04 
+sum_far q q                  6.7322e+02   8.5079e-30   6.304e-33    380        2.332e-04 
+sum q^2 (const)               (constant)
+(sum q)^2                    1.5315e+04   2.0109e-27   6.552e-32    380        2.332e-04 
+rect 2x1 (prod of 2 adj)     9.9550e-01   1.6349e-31   8.174e-32    381        2.332e-04 
+
+=== reading ===
+  w_q/tot large => the observable's correlator decays at the mass gap rate.
+  argmax_i>=q tells which eigenvalue actually dominates its non-vacuum weight.

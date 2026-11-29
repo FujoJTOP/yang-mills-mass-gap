@@ -1,0 +1,20 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+EST PEAK: ~0.5 GB
+
+=== CLOSED FORM for the flat-set kernel (gamma-integral is elementary) ===
+    (1/2) int_0^pi sin(g) exp(c cos g) dg = sinh(c)/c   =>  K = exp(2 beta A) sinh(2 beta B)/(2 beta B)
+    A = sum_i cos t_i cos t'_i ,  B = sum_i sin t_i sin t'_i
+
+  theta grid n=40 per link ; sum w = 1.000000000000 ; symmetric about pi/2: True
+  A range [-1.9969, 1.9969] ; B range [0.0031, 1.9969]
+
+beta   lambda_flat      mu_flat          ratio            m_flat      
+1.0    7.04714214e-03   1.91833095e-19   2.72214029e-17   38.142528   
+2.0    1.48003130e-01   8.31895740e-18   5.62079828e-17   37.417473   
+4.0    1.63127617e+02   1.93166533e-14   1.18414366e-16   36.672342   
+8.0    5.24563879e+08   1.27401273e-07   2.42870847e-16   35.954002   
+16.0   1.48191815e+22   7.28934695e+06   4.91885936e-16   35.248285   
+32.0   3.28642346e+49   3.20286979e+34   9.74576109e-16   34.564529   
+
+  reference: full model m(1)=0.603407, m(2)=0.154657 (CF210)
+  under D_{-1}: theta -> pi - theta => cos -> -cos, sin -> sin => A -> A, B -> B  =>  K is D-even.

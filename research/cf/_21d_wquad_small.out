@@ -1,0 +1,11 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  d_s=1 STRUCTURAL CHECK: N_P = C(d_s,2) L^{d_s} ; d_s=1 => N_P=0 => trivial => d_s>=2 required
+  reduced: 684-pt grid x (6,6,8)=288 quad points (the 768-point run timed out)
+EST PEAK: ~1.2 GB
+  outer grid 684 points
+  quad points 288
+
+  lambda_0=2.03316432 lambda_1=1.14302585 lambda_2=0.96631435
+  m = 0.575914
+  (CF245 MC N_w=200: m=0.589 ; CF299 108-pt quad: m=0.5564-0.5694)
+  total 20s

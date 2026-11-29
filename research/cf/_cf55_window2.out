@@ -1,0 +1,17 @@
+EST PEAK: 1.07 GB  (ncv=4: Fh+Mf+4 Lanczos+2 temps = 8 vectors)
+  F,Mf built [35s]; starting eigsh(ncv=4)
+  eigsh done [57s]
+ 
+=== beta=1.750 ===  Var=1.2176439856e-08  <q>=0.999999993911825  |Var-(1-<q>^2)|=9.04e-14
+  k=2 n= 2  Cov/Var in [4.99996116e-01, 5.00002872e-01]  spread=1.35e-05  k/4=0.5000  dev=-0.0001%
+  k=1 n= 8  Cov/Var in [2.49544894e-01, 2.49548459e-01]  spread=1.43e-05  k/4=0.2500  dev=-0.1813%
+  k=0 n=13  Cov/Var in [6.92952545e-07, 1.81568155e-03]  spread=2.62e+03  k/4=0.0000  dev=+0.0000%
+  elapsed 68s
+  F,Mf built [35s]; starting eigsh(ncv=4)
+  eigsh done [49s]
+ 
+=== beta=2.000 ===  Var=6.0432903126e-10  <q>=0.999999999697606  |Var-(1-<q>^2)|=4.59e-13
+  k=2 n= 2  Cov/Var in [4.99787078e-01, 5.00207410e-01]  spread=8.41e-04  k/4=0.5000  dev=-0.0006%
+  k=1 n= 8  Cov/Var in [2.49781016e-01, 2.50014146e-01]  spread=9.33e-04  k/4=0.2500  dev=-0.0423%
+  k=0 n=13  Cov/Var in [-2.02082850e-06, 4.27129659e-04]  spread=2.12e+02  k/4=0.0000  dev=+0.0000%
+  elapsed 60s

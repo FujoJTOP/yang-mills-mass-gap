@@ -1,0 +1,12 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+EST PEAK: ~0.8 GB
+  CORRECT weights: int e^{-beta A psi^2}(sin psi/2) g dpsi = sum_j (w_j/(4 beta A))(sin psi_j/psi_j) g(psi_j)
+  with psi_j = sqrt(t_j/(beta A)).  (previous run multiplied by A instead of dividing -- VOID.)
+  A(theta) range : [0.008974, 1.740967]
+
+  beta=1.0 : #points=136 ; sum w=0.2610461774 (should be 1)
+     lambda0=2.2791022097e+00 mu=1.4282586537e+00 ratio=6.2667599885e-01 m_phys=0.46732562   [2s]
+  beta=2.0 : #points=188 ; sum w=0.1671209979 (should be 1)
+     lambda0=3.2831503691e+01 mu=2.9508568144e+01 ratio=8.9878820116e-01 m_phys=0.10670787   [5s]
+
+  reference (CF210, nt=6, J=10 uniform psi): m(1)=0.603407 , m(2)=0.154657

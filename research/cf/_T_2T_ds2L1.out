@@ -1,0 +1,11 @@
+dimcheck (CLAUDE.md 7.7): group=2T<SU(2) (|G|=24) ; d_s=2, L=1 -> NL_space=d_s L^d_s=2 ; plaq=C(2,2)L^2=1 ; tp=NL=2
+  => spacetime 2+1 ; NOT 4D. This is the smallest nonabelian model with M_f != 1.
+EST PEAK: ~0.1 GB
+  |2T|=24 ; Re tr values [np.int64(-2), np.int64(-1), np.int64(0), np.int64(1), np.int64(2)] ; closed=True
+  M = |G|^{NL} = 576
+
+=== T = M_f K M_f on the full configuration space ===
+    M_f = exp(-beta/2 (1 - ReTr[U_0,U_1]/2))   [1 spatial plaquette]
+    K[U,V] = sum_w exp(beta(ReTr(wU_0w^{-1}V_0^{-1}) + ReTr(wU_1w^{-1}V_1^{-1})))
+
+beta   lambda0        lambda1        mu1/lambda0    m(full)    #neg(T)

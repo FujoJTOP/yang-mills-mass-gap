@@ -1,0 +1,15 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL_space=3 ; plaq=C(3,2)*1^3=3 ; tp=3  => TRUE 3+1D
+  RESIDUE f_1^2 = sigma_1 = |<0|q_0|1>|^2 at d_s=3 with GL quadrature
+  (CF309 measure: sigma_n = c_n^2 , c_n = sum_i w_i V_{0i}V_{ni}(q_i-qbar))
+EST PEAK: ~1.0 GB
+
+beta   sigma_1        Var_mu0        ratio          completeness
+2.0    9.730722e-36   6.581238e-03   1.478555e-33   0.0000      
+   m=0.000002 ; sum all n = 5.119758e-09 ; Var=6.581238e-03
+   [34s]
+3.0    4.212144e-36   2.293310e-03   1.836709e-33   0.0000      
+   m=0.000000 ; sum all n = 9.544469e-10 ; Var=2.293310e-03
+   [67s]
+
+  CF306 used d_s=2 and got sigma_1/Var ~ 1e-32 (gauge mode). d_s=3 should differ (CF295).
+  total 67s

@@ -1,0 +1,18 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+EST PEAK: ~0.3 GB
+
+=== FLAT-SET problem: psi=0, M_f=1, K reduces to an S^2 integral ===
+    K[t,t'] = (1/2) int_0^pi sin(g) dg exp( 2 beta sum_i [cos t_i cos t'_i + sin t_i sin t'_i cos g] )
+    theta-measure = (2/pi) sin^2 t dt   (one factor per link)
+  #theta=24  #gamma=400  sum w_theta = 1.0000000000 (should be 1)  sum w_gamma = 1.0000000000 (should be 1)
+
+  NOTE: building the full flat kernel is O(N^2 * ng) with N = nt^2 = 576 ; doing it vectorised.
+
+beta   lambda_flat    mu_flat        ratio          m_flat    
+1.0    1.59064132e+00 0.00000000e+00 0.00000000e+00 inf       
+2.0    4.87977311e+00 0.00000000e+00 0.00000000e+00 inf       
+5.0    5.34211058e+02 0.00000000e+00 0.00000000e+00 inf       
+10.0   4.24571281e+06 0.00000000e+00 0.00000000e+00 inf       
+20.0   7.35442271e+14 0.00000000e+00 0.00000000e+00 inf       
+
+  reference: full model m(1)=0.603407, m(2)=0.154657 (CF210)

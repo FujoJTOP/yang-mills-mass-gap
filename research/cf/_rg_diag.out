@@ -1,0 +1,42 @@
+dimcheck (CLAUDE.md 7.7): 1D transfer matrix, d=1 -> 4D quantities N/A
+diagnose: why is m(T^2)/m(T) = 2.0323 instead of exactly 2 ?
+
+--- n=101 phimax=8.0  (symmetric? max|T-T.T| = 4.7e-02) ---
+   top 5 eigenvalues of T   : 1.74356598e+00 7.57464291e-01 3.29302776e-01 1.45086371e-01 6.71185481e-02
+   most negative eigenvalue : -4.68437465e-02   (# negative = 46)
+   top 5 eigenvalues of T^2 : 2.90023102e+00 5.47854489e-01 1.15370871e-01 3.92923421e-02 2.09318018e-02
+   check ev2[i] == ev[i]^2  : max|ev2-ev**2|/|ev[0]|^2 = 4.598e-02
+   m from T   = 0.8337113156
+   m from T^2 = 1.6665359557
+   ratio      = 1.9989364717
+
+--- n=201 phimax=8.0  (symmetric? max|T-T.T| = 2.3e-02) ---
+   top 5 eigenvalues of T   : 1.74376488e+00 7.57368787e-01 3.29098763e-01 1.44824617e-01 6.68009321e-02
+   most negative eigenvalue : -4.63033423e-02   (# negative = 96)
+   top 5 eigenvalues of T^2 : 2.90036389e+00 5.47564774e-01 1.14964576e-01 3.87744279e-02 2.03499935e-02
+   check ev2[i] == ev[i]^2  : max|ev2-ev**2|/|ev[0]|^2 = 4.616e-02
+   m from T   = 0.8339514769
+   m from T^2 = 1.6671107239
+   ratio      = 1.9990500288
+
+--- n=401 phimax=8.0  (symmetric? max|T-T.T| = 1.2e-02) ---
+   top 5 eigenvalues of T   : 1.74381461e+00 7.57345055e-01 3.29048128e-01 1.44759923e-01 6.67229405e-02
+   most negative eigenvalue : -4.61706649e-02   (# negative = 196)
+   top 5 eigenvalues of T^2 : 2.90039714e+00 5.47492658e-01 1.14864071e-01 3.86479161e-02 2.02103148e-02
+   check ev2[i] == ev[i]^2  : max|ev2-ev**2|/|ev[0]|^2 = 4.620e-02
+   m from T   = 0.8340113275
+   m from T^2 = 1.6672539010
+   ratio      = 1.9990782450
+
+--- n=201 phimax=12.0  (symmetric? max|T-T.T| = 3.5e-02) ---
+   top 5 eigenvalues of T   : 1.74368201e+00 7.57408467e-01 3.29183479e-01 1.44933097e-01 6.69321593e-02
+   most negative eigenvalue : -4.65266008e-02   (# negative = 87)
+   top 5 eigenvalues of T^2 : 2.90030850e+00 5.47685245e-01 1.15133027e-01 3.89878772e-02 2.05877897e-02
+   check ev2[i] == ev[i]^2  : max|ev2-ev**2|/|ev[0]|^2 = 4.609e-02
+   m from T   = 0.8338515579
+   m from T^2 = 1.6668716394
+   ratio      = 1.9990028486
+
+=== verdict ===
+  if max|ev2-ev^2| is at machine precision AND all ev>0, then m(T^2)=2m(T) exactly.
+  a ratio != 2 then means some ev<0 made |ev|^2 the new second-largest.

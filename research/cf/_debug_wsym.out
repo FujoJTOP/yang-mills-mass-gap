@@ -1,0 +1,9 @@
+dimcheck: d_s=2 L=2 -> NL=8 plaq=4 tp=8 N=256
+sanity: max|wht(a) - chi^T a| = 2.132e-14
+sanity: max|chi^T chi - N I| = 0.000e+00
+sanity: max|Mf - chi@mh| = 5.551e-17
+sanity: max|F  - chi@Fh| = 3.091e+04
+
+S=0   Sp=0   : brute=1.8945809090e+03  vectorized=1.8945809090e+03  formula=1.8945809090e+03  ratios: 1.000000 / 1.000000
+S=0   Sp=15  : brute=2.5773457106e+02  vectorized=2.5773457106e+02  formula=2.5773457106e+02  ratios: 1.000000 / 1.000000
+S=83  Sp=92  : brute=1.5956843917e+02  vectorized=1.5956843917e+02  formula=1.5956843917e+02  ratios: 1.000000 / 1.000000

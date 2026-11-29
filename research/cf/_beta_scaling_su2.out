@@ -1,0 +1,28 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+EST PEAK: ~0.5 GB
+  (a,b,c) grid: 180 points ; sum w = 1.0000000000
+  precompute 0s
+
+beta   lambda0        mu_eps         m_phys       2T m        
+0.10   9.39035433e-01 5.01758399e-02 2.929320     nan         
+0.25   8.91855638e-01 1.22287334e-01 1.986931     2.027953    
+0.50   9.14360291e-01 2.56168924e-01 1.272388     1.304176    
+1.00   1.40050544e+00 7.63951640e-01 0.606084     0.601381    
+2.00   9.96297010e+00 8.55039281e+00 0.152898     0.112914    
+
+=== scaling fits ===
+  exponential fit  ln m = A - c*beta : A=1.089587  c=1.512831   max|resid|=0.136
+  power-law fit    ln m = A - k ln beta: A=-0.773899  k=0.946909   max|resid|=0.448
+
+  point-by-point local exponent d ln m / d beta :
+     beta 0.10 -> 0.25 :  c_eff = 2.5879
+     beta 0.25 -> 0.50 :  c_eff = 1.7828
+     beta 0.50 -> 1.00 :  c_eff = 1.4833
+     beta 1.00 -> 2.00 :  c_eff = 1.3772
+  point-by-point local power k_eff = -d ln m / d ln beta :
+     beta 0.10 -> 0.25 :  k_eff = 0.4236
+     beta 0.25 -> 0.50 :  k_eff = 0.6430
+     beta 0.50 -> 1.00 :  k_eff = 1.0699
+     beta 1.00 -> 2.00 :  k_eff = 1.9869
+
+  total 36s

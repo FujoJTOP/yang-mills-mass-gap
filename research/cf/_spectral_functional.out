@@ -1,0 +1,30 @@
+dimcheck (CLAUDE.md 7.7): abstract spectrum/operator test, no lattice -> 4 lattice quantities N/A
+purpose: test whether the two natural spectral functionals give a NON-vacuous lower bound on m
+
+=== T1:  det(1-zT) = prod(1-z lambda_i);  zeros at 1/lambda_i;  m = ln(z1/z0) ===
+   test inequality:  lambda1/lambda0  <=  1 - prod_{i>=1}(1-lambda_i/lambda0)  ?
+   single gap (1,0.5,0,0,...)     lambda1/lambda0=0.500000  prod=0.5000000000  1-prod=0.500000  lhs<=rhs? YES  slack=0.000e+00
+   two modes (1,.5,.5,0,...)      lambda1/lambda0=0.500000  prod=0.2500000000  1-prod=0.750000  lhs<=rhs? YES  slack=2.500e-01
+   eight torons (1,.9x8)          lambda1/lambda0=0.900000  prod=0.0000000100  1-prod=1.000000  lhs<=rhs? YES  slack=1.000e-01
+   flat-ish (1,.999,0,...)        lambda1/lambda0=0.999000  prod=0.0010000000  1-prod=0.999000  lhs<=rhs? YES  slack=0.000e+00
+   many (1,.9,.85,.8,.7,.5)       lambda1/lambda0=0.900000  prod=0.0004500000  1-prod=0.999550  lhs<=rhs? YES  slack=9.955e-02
+
+   => the inequality holds, but the SLACK is what matters:
+      'eight torons' : 1-prod = 1-(1-.9)^8 = 0.99999999  vs  lambda1/lambda0 = 0.9
+      => 1-prod >= lambda1/lambda0 ALWAYS (it is the statement that the product is <= 1-lambda1).
+      => the bound is TAUTOLOGICAL: it never says anything weaker than the truth.
+
+=== T2:  does any FINITE set of Tr(T^n) determine m ? ===
+   Tr T^n / (Tr T)^n = 1 + O(N (lambda1/lambda0)^n)   -> the gap is in the n->inf tail
+   => matches FORK4-R14 L3: finite k gives only upper bounds.
+
+=== T3: is there a spectral functional whose value at n=O(1) encodes m ? ===
+   numerical experiment: pick random spectra, compute a battery of low-order functionals,
+   and check whether any of them is monotone in m at fixed normalization.
+   m      Tr/1         Tr2/Tr^2     det(1-.5T)   Zeta(-1)    
+   0.05   1.000000     0.167880     0.593185     1.788122    
+   0.20   1.000000     0.185584     0.591611     1.735505    
+   0.50   1.000000     0.270584     0.583762     1.495243    
+   1.00   1.000000     0.464414     0.564027     1.023261    
+   => all functionals vary smoothly with m, but none is the gap itself;
+      inverting them requires knowing the whole spectrum (i.e. n->inf).

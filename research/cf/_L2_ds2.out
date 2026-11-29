@@ -1,0 +1,21 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=2, L=2 -> NL_space=d_s*L^d_s=8 ; plaq=C(2,2)*L^2=4 ; tp=8  => 2+1D (NOT 4D)
+  k = L^d_s*(d_s-1)+1 = 5 ; orbit dim = 3k-3 = 12   (CF225)
+EST PEAK: ~1.0 GB
+  sanity: free=identity => ReTr P = [2.0, 2.0, 2.0, 2.0]
+  base configs NB=200 (x4 centre images = 800 points) ; N_w=120
+
+=== beta = 1.00 ===
+   sector eps=(1, 0) : lambda = 1.12584806e-26 ; lambda/lambda_00 = 1.37512303e-26 ; m = 59.54866921
+   sector eps=(0, 1) : lambda = 6.64593882e-27 ; lambda/lambda_00 = 8.11742180e-27 ; m = 60.07578492
+   sector eps=(1, 1) : lambda = 4.21931603e-02 ; lambda/lambda_00 = 5.15351839e-02 ; m = 2.96549052
+   lambda_00 = 8.18725328e-01
+   ==> m_phys = 2.96549052   [47s]
+
+=== beta = 2.00 ===
+   sector eps=(1, 0) : lambda = 2.61575361e-24 ; lambda/lambda_00 = 1.78169745e-26 ; m = 59.28964589
+   sector eps=(0, 1) : lambda = 3.14505106e-24 ; lambda/lambda_00 = 2.14222372e-26 ; m = 59.10536801
+   sector eps=(1, 1) : lambda = 9.67935163e+01 ; lambda/lambda_00 = 6.59300479e-01 ; m = 0.41657589
+   lambda_00 = 1.46812446e+02
+   ==> m_phys = 0.41657589   [98s]
+
+  reference L=1 (k=2) : m(1)=0.603407 , m(2)=0.154657  (CF210)

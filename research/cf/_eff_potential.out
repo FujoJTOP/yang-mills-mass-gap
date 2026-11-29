@@ -1,0 +1,31 @@
+dimcheck (CLAUDE.md 7.7): 1D group integral, no lattice -> 4D quantities N/A
+
+single-gauge-invariant-coordinate effective potential:
+   V_eff(q) = beta(1-q) - ln rho(q) ,  rho(q) = (2/pi) sqrt(1-q^2)
+   V_eff'(q) = -beta + q/(1-q^2) = 0  =>  q* = (-1/beta + sqrt(1/beta^2+4))/2
+
+  beta     q* (formula)   V_eff(q*)      V_eff(1) (=-inf)
+  0.50     0.4142135624   0.83858913     -inf (rho->0)   
+  1.00     0.6180339887   1.07415463     -inf (rho->0)   
+  2.00     0.7807764064   1.36033671     -inf (rho->0)   
+  4.00     0.8827822185   1.67593939     -inf (rho->0)   
+  8.00     0.9394512214   2.00692340     -inf (rho->0)   
+
+=== direct numerical moments: <q>, Var(q) under rho(q) e^{beta q} ===
+  beta     Z                <q>              Var(q)           1-<q>            q*-<q>        
+  0.50     1.0315772214e+00 0.1237179282     2.4238630446e-01 8.7628207177e-01 2.905e-01     
+  1.00     1.1303182078e+00 0.2401937238     2.2172580332e-01 7.5980627622e-01 3.778e-01     
+  2.00     1.5906368541e+00 0.4331274266     1.6270949208e-01 5.6687257344e-01 3.476e-01     
+  4.00     4.8797325732e+00 0.6580472671     7.3438343368e-02 3.4195273289e-01 2.247e-01     
+  8.00     9.9968283998e+01 0.8192494100     2.1611874727e-02 1.8075059000e-01 1.202e-01     
+
+=== the analytic check: Z should equal 2 I1(beta)/beta ===
+  beta=0.5 : Z = 1.031577221414e+00 ; 2 I1/beta = 1.031577221564e+00 ; rel 1.45e-10
+  beta=1.0 : Z = 1.130318207781e+00 ; 2 I1/beta = 1.130318207985e+00 ; rel 1.81e-10
+  beta=2.0 : Z = 1.590636854139e+00 ; 2 I1/beta = 1.590636854637e+00 ; rel 3.13e-10
+
+=== structural reading ===
+  rho(1)=0 forces V_eff(1)=+infinity, so the flat configuration has ZERO measure weight.
+  the minimum sits at q* = 1 - 1/(2 beta^2), i.e. the typical configuration is NOT flat.
+  but the shift 1-q* ~ 1/(2 beta^2) is a POWER, and <q> tracks q* closely (last column).
+  => the measure produces a deterministic displacement, not a fluctuating gapped mode.

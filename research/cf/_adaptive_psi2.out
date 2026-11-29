@@ -1,0 +1,12 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+EST PEAK: ~0.5 GB
+  CORRECT WEIGHTS: w_theta = int sin^2 , w_psi = int sin .  (previous run used int sin for theta -> void)
+  psi nodes (min 7.272e-03, max 3.1343, symmetric True)
+  #points = 176 ; sum w = 1.0000000000  (should be 1.0)
+  grid: ReTr[U0,U1] in [-0.914214, 1.999995]
+
+beta   lambda0        mu_eps         ratio          m_phys     time      
+1.00   1.51940643e+00 8.90488683e-01 5.86076683e-01 0.534305   6         s
+2.00   1.37750129e+01 1.24223830e+01 9.01805548e-01 0.103356   11        s
+4.00   9.89497141e+03 9.87905516e+03 9.98391481e-01 0.001610   17        s
+8.00   2.25093350e+10 2.25093288e+10 9.99999727e-01 0.000000   22        s

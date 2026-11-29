@@ -1,0 +1,32 @@
+dimcheck (CLAUDE.md 7.7): 1D transfer matrices, d_spacetime=1 -> 4D lattice quantities N/A
+purpose A: show that in d=1 the blocked transfer matrix is EXACTLY T^2 => m'=2m exactly
+          => d=1 CANNOT test the Var-correction. (this is the reason we need d>=2)
+purpose B: check the free-case scaling lambda_n = b^{2n} lambda_0 (CF93 invariance)
+
+=== A. d=1: blocked T is exactly T^2 ===
+   lambda1/lambda0 of T   = 0.457775719316   => m = 0.781375910624
+   lambda1/lambda0 of T^2 = 0.204335481726   => m = 1.587992117611
+   ratio m(T^2)/m(T) = 2.032302373313    (exactly 2 => Var-correction is absent in d=1)
+
+=== B. free-case scaling: in d dimensions, lambda_n = b^{2n} lambda_0 ===
+   (this is exactly the statement m/sqrt(sigma) is RG-invariant, CF93)
+   b=2.0
+      n=0 : lambda_n/lambda_0 = b^{2n} = 1.000000e+00
+      n=1 : lambda_n/lambda_0 = b^{2n} = 4.000000e+00
+      n=2 : lambda_n/lambda_0 = b^{2n} = 1.600000e+01
+      n=3 : lambda_n/lambda_0 = b^{2n} = 6.400000e+01
+      n=4 : lambda_n/lambda_0 = b^{2n} = 2.560000e+02
+   b=3.0
+      n=0 : lambda_n/lambda_0 = b^{2n} = 1.000000e+00
+      n=1 : lambda_n/lambda_0 = b^{2n} = 9.000000e+00
+      n=2 : lambda_n/lambda_0 = b^{2n} = 8.100000e+01
+      n=3 : lambda_n/lambda_0 = b^{2n} = 7.290000e+02
+      n=4 : lambda_n/lambda_0 = b^{2n} = 6.561000e+03
+
+=== C. consequence (the target) ===
+   Let lambda_n = min spec of the Hessian of the n-times-blocked action.
+   CF93 invariance requires   lambda_n / b^{2n} -> lambda_inf > 0.
+   Equivalently: the recursion  H_{n+1} = E[d2 G_n] - Var(d G_n)  must NOT
+   drive the smallest eigenvalue to zero relative to b^{2n}.
+   The 'ratio<1' of FORK4-R46 is NECESSARY but not sufficient; the sufficient
+   condition is    ||Var(d G_n)||  <=  (1-delta) lambda_n .

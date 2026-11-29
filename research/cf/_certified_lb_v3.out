@@ -1,0 +1,19 @@
+dimcheck (CLAUDE.md 7.7): d_s=2 L=2 -> NL=8 plaq=4 tp=8 ; L=3 -> NL=18 plaq=9 tp=18
+
+=== CERTIFIED lower bound v3  (||K|| = max_B hatF(B)  -- Parseval: sum_B hatg^2 = N ||g||^2) ===
+    mu_1 = ||Mf K Mf P_C|| <= ||K P_C|| = max_{S in C} hatF(S)      [since ||Mf||<=1]
+    lambda_0 >= R(Mf) = <Mf,T Mf>/||Mf||^2
+    =>  m_phys >= ln( R(Mf) / max_{S in C} hatF(S) )
+
+--- d_s=2 L=2 : NL=8 plaq=4 N=256  #cosets=4 ---
+    beta=0.50  R(Mf)=2.61641783e+03  max_K,C=2.28657091e+03  maxhatF=1.07073128e+04  =>  m >= 0.13475286
+    beta=0.70  R(Mf)=6.04797598e+03  max_K,C=9.21680082e+03  maxhatF=2.52335062e+04  =>  m >= -0.42130433
+    beta=0.90  R(Mf)=2.30023248e+04  max_K,C=3.73874830e+04  maxhatF=7.28683456e+04  =>  m >= -0.48574068
+
+--- d_s=2 L=3 : NL=18 plaq=9 N=262144  #cosets=4 ---
+    beta=0.50  R(Mf)=4.20727031e+07  max_K,C=1.15089944e+08  maxhatF=1.16622165e+09  =>  m >= -1.00631479
+    beta=0.70  R(Mf)=2.04180625e+08  max_K,C=1.77155036e+09  maxhatF=8.02508424e+09  =>  m >= -2.16060534
+    beta=0.90  R(Mf)=3.97719936e+09  max_K,C=3.20622152e+10  maxhatF=8.72393750e+10  =>  m >= -2.08710035
+
+reference exact m_phys (CF175): L=2: 1.0202186359 / 0.3597146299 / 0.1306339292
+                               L=3: 1.6614656163 / 0.3215072982 / 0.0439696673

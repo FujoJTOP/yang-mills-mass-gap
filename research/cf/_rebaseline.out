@@ -1,0 +1,16 @@
+dimcheck (CLAUDE.md 7.7): RE-BASELINE with the CORRECT S = sum_P (1 - c_P/2), c_P = Re tr(U_i U_j) DIRECT
+  (CF341: rc(a,b,c) was wrong by ~2, so all previous numbers are invalid)
+  2+1D (d_s=2, L=1): NL=2, plaq=1, tp=2 ; 3+1D (d_s=3, L=1): NL=3, plaq=3, tp=3
+EST PEAK: ~1.0 GB
+
+=== 2+1D (108-pt grid, GL 768) ===
+beta   lambda0            m               
+1.0    1.09563313e+00     0.5874421899    
+2.0    7.00016469e+00     0.1421110735    
+
+=== 3+1D (324-pt grid, GL 1400) ===
+beta   lambda0            m               
+2.0    2.61695285e+01     0.0000019970    
+  M_corr = 0.000325
+
+  total 36s

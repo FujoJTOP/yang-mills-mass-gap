@@ -1,0 +1,15 @@
+dimcheck (CLAUDE.md 7.7): group=2T<SU(2) (|G|=24) ; d_s=2, L=1 -> NL_space=2 ; plaq=C(2,2)L^2=1 ; tp=2  => 2+1D (NOT 4D)
+EST PEAK: ~0.1 GB
+  |2T|=24 closed=True ; Re tr in [np.int64(-2), np.int64(-1), np.int64(0), np.int64(1), np.int64(2)]
+  M=|G|^{NL}=576
+
+beta   lambda0        lambda1        lambda1/lambda0 m(full)    #neg(T)
+0.25   1.23013654e+04 1.61891687e+03 1.31604649e-01 2.027953   0
+0.50   1.25826223e+04 3.41487525e+03 2.71396150e-01 1.304176   0
+1.00   1.95392803e+04 1.07085840e+04 5.48054168e-01 0.601381   0
+2.00   1.96249597e+05 1.75295610e+05 8.93227871e-01 0.112914   0
+4.00   2.49737030e+08 2.46726005e+08 9.87943217e-01 0.012130   0
+
+=== reading ===
+  T>=0 is C-1 (CF189) ; this checks it with M_f != 1 on a NONABELIAN group.
+  m(full) = full spectral gap of T (contains gauge modes ; NOT the physical mass -- cf FORK4-R196).

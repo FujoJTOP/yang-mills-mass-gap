@@ -1,0 +1,16 @@
+dimcheck (CLAUDE.md 7.7): d_s=1, L=2 -> NL_space=d_s*L^d_s=2 ; plaq=C(1,2)*L=0 (NO spatial plaquette) ; tp=2
+  for d_s=1 only the TIME plaquettes enter K: U_P(x) = a_x u_{x+1} b_x^-1 u_x^-1, x=0,1
+
+  NL=2  plaq=0  tp=2
+
+structured family: a_x = b_x = twist(phi_j), phi_j in [0,pi]
+beta=0.5 : mean|M|=1.064387e+00  max|M|=1.131719e+00  spread/mean=0.1238
+   lambda_max/(n max|M|)=0.9405   lambda_max/(n mean M)=1.0000
+   lambda_min=-2.988000e-03  lambda_min/lambda_max=-2.8072e-04   mean err=6.559e-04  noise bound=1.024e-02
+   M[0,0]=1.130519e+00  M[0,n-1]=1.000000e+00  ratio=0.8845
+
+beta=1.0 : mean|M|=1.280371e+00  max|M|=1.592369e+00  spread/mean=0.4627
+   lambda_max/(n max|M|)=0.8041   lambda_max/(n mean M)=1.0000
+   lambda_min=-4.735346e-03  lambda_min/lambda_max=-3.6984e-04   mean err=1.621e-03  noise bound=2.806e-02
+   M[0,0]=1.592369e+00  M[0,n-1]=1.000000e+00  ratio=0.6280
+

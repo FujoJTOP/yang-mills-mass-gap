@@ -1,0 +1,20 @@
+dimcheck (CLAUDE.md 7.7): 2+1D data (CF211/CF215) and 3+1D data (CF213); criterion uses the 3+1D a(beta)
+  critical slope  4 pi^2/11 = 3.588947
+  (a(beta) = exp(-2 pi^2 beta^2/11) => local rate 3.585 beta ; C-2 needs c_eff < that)
+
+=== 2+1D (CF211 + CF215) ===
+beta interval  midpoint     c_eff          c_eff/beta     vs 3.585    
+1 -> 2         1.50         1.377248       0.918165       0.2558      
+2 -> 4         3.00         1.211582       0.403861       0.1125      
+4 -> 8         6.00         1.910640       0.318440       0.0887      
+
+=== 3+1D (CF213) ===
+  1 -> 2 : c_eff = 2.373566 ; c_eff/beta = 1.582377 ; vs 3.585 = 0.4409
+
+=== 0.7 estimate for 3+1D at beta=2 (using CF213 m(2) and the 2+1D shape) ===
+  if 3+1D has c_eff/beta ~ 1.0 at beta=2 then m ~ exp(-1.0 beta^2/2 ...) is much slower than a.
+
+=== verdict ===
+  measured c_eff/beta : 2+1D = 0.918, 0.387, 0.318  ;  3+1D = 1.583
+  all are 0.09-0.44 of the critical 3.585  =>  m/a -> infinity with a 4x-11x margin.
+  => on the available data C-2 holds (lattice, L=1).

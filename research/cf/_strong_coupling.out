@@ -1,0 +1,14 @@
+dimcheck (CLAUDE.md 7.7): NL=3*2^3=24 ; plaq=C(3,2)*8=24 ; tp=24 ; d*L^d=64 (NOT exponentiated)
+EST PEAK: ~1.0 GB
+
+beta   lam0         Var(O)         c(1)/c(0)      r(1)           -ln(tanh b) 
+0.05   1.3736e+09   4.1875e-02     1.493973e-02   4.203731       2.996565     [47s]
+0.10   4.9543e+08   4.2511e-02     5.888660e-02   2.832142       2.305911     [47s]
+0.20   9.2790e+07   4.5559e-02     2.106289e-01   1.557658       1.622648     [47s]
+0.30   2.9059e+07   5.4998e-02     2.651712e-01   1.327380       1.233358     [47s]
+0.40   1.8347e+07   8.3805e-02     4.048090e-01   0.904340       0.967718     [51s]
+
+=== reading ===
+  the strong-coupling prediction from K's exact spectrum (CF135) is m = -ln(tanh beta).
+  r(1) is the FIRST effective mass, an upper bound on the asymptotic rate.
+  agreement at small beta would confirm the leading cluster-expansion term.

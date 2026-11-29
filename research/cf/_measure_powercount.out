@@ -1,0 +1,47 @@
+dimcheck (CLAUDE.md 7.7): power counting + 1D integrals; the 4D statement is structural
+
+CLAIM: a per-plaquette measure factor cannot produce a spatial decay rate.
+
+1. the measure factor is LOCAL:  W = prod_P g(q_P)  with g(q) = sqrt(1-q^2)-type.
+   => ln W = sum_P ln g(q_P),  an EXTENSIVE quantity:  O(N_P) = O(L^3).
+
+2. hence it contributes to the FREE ENERGY density, i.e. to f = -ln Z / N_P,
+   and to the AMPLITUDE of any correlator. it does not enter the decay RATE:
+   for a correlator <q_0 q_R>, only the plaquettes within a fixed neighbourhood
+   of the two insertions differ between numerator and denominator, so
+   W_num/W_den = O(1)  independently of R.
+
+3. a rate needs a factor e^{-m R}, i.e. an R-EXTENSIVE contribution. a local
+   per-plaquette weight has R-extensive support only in the tube between the
+   insertions -- and that support has VOLUME ~ R (a 1-plaquette-wide tube in 4D),
+   giving e^{-(const) R}. so a local weight CAN give a rate, but only the
+   'area-law' rate of the tube, which is set by -ln g at the typical q, NOT by
+   sqrt(1-q^2) vanishing.
+
+4. let us compute that tube rate for the SU(2) measure factor and compare it
+   with the single-coordinate result 1-<q> ~ O(1)/beta from CF122.
+
+   the tube rate would be  m_tube = -ln(g(q_typ))/1  per plaquette in the tube.
+   with g(q) = (2/pi) sqrt(1-q^2) NORMALISED so that max g = 1:
+     g_max = 2/pi at q=0  =>  g_norm(q) = sqrt(1-q^2).
+   at the typical q (which tends to 1 as beta grows), g_norm -> 0  =>  m_tube -> infinity.
+   that is WRONG physically: it would say the mass diverges like -ln(1-q_typ) ~ ln beta.
+
+   so the naive 'tube' reading is also wrong. the resolution: the measure factor is
+   NOT an independent weight -- it is the Jacobian of the change of variables from
+   the link variables to the gauge-invariant ones. it cannot be inserted as an extra
+   Boltzmann factor in a correlator; it is already accounted for by using the
+   gauge-invariant measure.
+
+=== so the structural statement is the clean one ===
+  the measure factor is a JACOBIAN, not a Boltzmann weight.
+  changing variables does not change physical correlators.
+  => it CANNOT be a mechanism for a mass gap.  [T]
+
+=== numeric sanity: SU(2) vs Z2 single-plaquette free energy ===
+  beta     Z_SU2 = 2I1/beta     Z_Z2 = 2cosh(beta)   ln ratio        
+  1.0      1.1303182080e+00     3.0861612696e+00     -1.00442882     
+  2.0      1.5906368546e+00     7.5243913822e+00     -1.55401545     
+  4.0      4.8797325769e+00     5.4616465672e+01     -2.41524499     
+  8.0      9.9968284196e+01     2.9809583225e+03     -3.39514713     
+  => the difference is -1.5 ln beta + const: a POWER prefactor, never an exponential.

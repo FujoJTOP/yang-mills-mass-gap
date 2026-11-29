@@ -1,0 +1,27 @@
+dimcheck: d_s=2 L=2 -> NL=8 plaq=4 tp=8 ns=4 N=256
+  plaquette vectors: ['0b1010011', '0b10100011', '0b1011100', '0b10101100']
+  dim span = 3 ; |span| = 8
+  span = ['0b0', '0b1111', '0b1010011', '0b1011100', '0b10100011', '0b10101100', '0b11110000', '0b11111111']
+
+=== beta=0.50 : M_f WHT has 8 nonzero coefficients out of 256 ===
+   support of mh: ['0b0', '0b1111', '0b1010011', '0b1011100', '0b10100011', '0b10101100', '0b11110000', '0b11111111']
+   all in span? True
+   #cosets = 32 , each of size 8
+   phi_0 occupies cosets: [[0, 15, 83], [53, 58, 102]]
+   union size = 16
+   top-6 from the subspace: 1.0000000000 0.6082862542 0.6082862542 0.6082862542 0.6082862542 0.6082862542
+   top-6 from the full matrix: 1.0000000000 1.0000000000 0.6036240817 0.6036240817 0.6036240817 0.6036240817
+   max |diff| of ratios = 3.917e-01
+
+=== beta=0.90 : M_f WHT has 8 nonzero coefficients out of 256 ===
+   support of mh: ['0b0', '0b1111', '0b1010011', '0b1011100', '0b10100011', '0b10101100', '0b11110000', '0b11111111']
+   all in span? True
+   #cosets = 32 , each of size 8
+   phi_0 occupies cosets: [[0, 15, 83], [53, 58, 102]]
+   union size = 16
+   top-6 from the subspace: 1.0000000000 0.1957362121 0.1957362121 0.1957362121 0.1957362121 0.1957362121
+   top-6 from the full matrix: 1.0000000000 1.0000000000 0.1956899968 0.1956899968 0.1956899968 0.1956899968
+   max |diff| of ratios = 8.043e-01
+
+=== reading ===
+  if the subspace block reproduces the full top spectrum, the block structure is exact.

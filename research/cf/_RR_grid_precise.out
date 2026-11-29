@@ -1,0 +1,18 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  DETERMINISTIC quadrature on the 108-pt (a,b,c) grid with N_w=5000: R(1), lambda_0, lambda_1, and the 2x2 RR matrix
+  f1=1, f2=S-<S> (quadrature inner products, no MC noise in the outer integral)
+EST PEAK: ~0.8 GB
+
+=== beta=1, grid 108 pts, N_w=5000 ===
+   <S> (Haar, quadrature) = 0.76852051
+   R(1) = <1,T1>            = 1.27284667e+00
+   lambda_0 (top eig)       = 1.35407305e+00
+   lambda_1                = 7.47844040e-01
+   lambda_1/lambda_0        = 0.55229224
+   m_grid = -ln(lambda_1/lambda_0) = 0.593678
+
+   2x2 RR matrix M = [[1.272847e+00, -1.382845e-01],[-1.382845e-01, 3.793954e-02]]
+   mu_1 = 1.288142e+00 ; mu_2 = 2.264394e-02 ; mu_1/R(1) = 1.012017
+   RIGOROUS m >= -ln(mu_1/R(1)) = -0.011945
+
+  total 11s

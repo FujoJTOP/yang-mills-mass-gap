@@ -1,0 +1,7 @@
+dimcheck (CLAUDE.md 7.7): d_s=2 L=2 -> NL=8 plaq=4 ; L=3 -> NL=18 plaq=9
+
+=== exact tr(T_C^k) sequence (dense block) vs eigsh mu_1 ; verifies the k=2 factorisation ===
+
+--- d_s=2 L=2 : NL=8 plaq=4 N=256 MS=8 #cosets=4 ---
+    beta=0.50  R(Mf)=2.616418e+03
+      coset 1 (rep 0b101) mu1=0.00000000e+00

@@ -1,0 +1,16 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+EST PEAK: ~0.7 GB
+  psi nodes: [3.0680e-03 2.4544e-02 8.2835e-02 1.9635e-01 3.8350e-01 6.6268e-01 1.0523e+00 1.5708e+00 2.0893e+00 2.4789e+00 2.7581e+00 2.9452e+00 3.0588e+00 3.1170e+00 3.1385e+00]
+  nodes below 0.5 : 5  (need ~1/sqrt(4)=0.5 for beta=4)
+  #points=375 ; sum w=1.0000000000
+  ReTr[U0,U1] range [-2.000000, 2.000000] ; flat pts 90
+
+beta   lambda0        mu_eps         ratio          m_phys    
+2.00   1.17416653e+01 1.02236019e+01 8.70711402e-01 0.138445     [13s]
+4.00   6.59739436e+03 6.50858113e+03 9.86538135e-01 0.013553     [25s]
+8.00   1.65020463e+10 1.65019379e+10 9.99993430e-01 0.000007     [38s]
+
+=== local exponent d ln m / d ln beta ===
+   beta 2.0 -> 4.0 :  k_eff = 3.3526
+   beta 4.0 -> 8.0 :  k_eff = 11.0105
+   (d_s = 2 ; CF211 gave k_eff = 1.987 for beta 1->2)

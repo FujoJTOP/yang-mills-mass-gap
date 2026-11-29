@@ -1,0 +1,33 @@
+dimcheck (CLAUDE.md 7.7): SU(2) integrals on a d_s=1,L=2 toy; PSD is structural
+
+CORRECTED TEST of K >= 0:
+  use ONE set of configs A_1..A_n and build M_ij = K(A_i, A_j).
+  by time reflection K[U,V]=K[V,U] => M must be symmetric.
+  every principal submatrix of a PSD operator is PSD => eig(M) must be >= 0 up to noise.
+  each entry gets its OWN independent MC sample so the noise is uncorrelated.
+
+beta=0.5  n=14  nmc=120000  mean|entry|=1.0673e+00  mean(err)=1.1287e-03
+   symmetric by construction; check K[A_i,A_j] vs K[A_j,A_i] on a few off-diagonals:
+      (0,1): 1.062786e+00 vs 1.063435e+00  rel 6.10e-04
+      (0,2): 1.065496e+00 vs 1.064732e+00  rel 7.17e-04
+      (3,5): 1.068840e+00 vs 1.067567e+00  rel 1.19e-03
+   eig: min=-6.748806e-03  max=+1.494312e+01   min/max=-4.516e-04   #eig < -3*err = 2
+
+beta=1.0  n=14  nmc=120000  mean|entry|=1.2929e+00  mean(err)=2.8206e-03
+   symmetric by construction; check K[A_i,A_j] vs K[A_j,A_i] on a few off-diagonals:
+      (0,1): 1.274071e+00 vs 1.272558e+00  rel 1.19e-03
+      (0,2): 1.274625e+00 vs 1.279891e+00  rel 4.11e-03
+      (3,5): 1.296447e+00 vs 1.297908e+00  rel 1.13e-03
+   eig: min=-1.784225e-02  max=+1.810741e+01   min/max=-9.854e-04   #eig < -3*err = 4
+
+beta=2.0  n=14  nmc=120000  mean|entry|=2.6278e+00  mean(err)=1.2587e-02
+   symmetric by construction; check K[A_i,A_j] vs K[A_j,A_i] on a few off-diagonals:
+      (0,1): 2.454613e+00 vs 2.466809e+00  rel 4.94e-03
+      (0,2): 2.568016e+00 vs 2.560408e+00  rel 2.96e-03
+      (3,5): 2.615402e+00 vs 2.628206e+00  rel 4.87e-03
+   eig: min=-7.411976e-02  max=+3.694605e+01   min/max=-2.006e-03   #eig < -3*err = 3
+
+=== reading ===
+  M is now symmetric BY CONSTRUCTION, so the symmetry check must be done separately
+  (the K[A_i,A_j] vs K[A_j,A_i] block above).
+  if no eigenvalue is below -3*mean_err, that is consistent with K >= 0.

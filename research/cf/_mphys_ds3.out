@@ -1,0 +1,16 @@
+dimcheck (CLAUDE.md 7.7): d_s=3, L=2 -> NL=24 ; plaq=C(3,2)*8=24 ; tp=24
+EST PEAK: ~1.2 GB (Q released during eigsh, k=3 ncv=5)
+  NL=24 plaq=24 tp=24 ns=8 N=16777216
+  starting eigsh(k=3, ncv=5)
+eigsh done [19s]
+
+  top-3 eigenvalues of T (d_s=3, L=2, beta=0.7):
+     i=0  lambda=5.2296064372e+09      lam/lam0=1.000000000000
+     i=1  lambda=5.1438767621e+09      lam/lam0=0.983606859112
+     i=2  lambda=5.0615134919e+09      lam/lam0=0.967857438732
+
+  m_phys = -ln(lam_2/lam_0) = 0.03267048
+
+  REFERENCE:
+    d_s=2,L=2 : lam_2/lam_0 = 0.6978754504  => m_phys = 0.35971463
+    d_s=2,L=3 : lam_2/lam_0 = 0.7250553384  => m_phys = 0.32150730

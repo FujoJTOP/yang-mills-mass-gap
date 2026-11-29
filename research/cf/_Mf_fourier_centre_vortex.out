@@ -1,0 +1,48 @@
+dimcheck (CLAUDE.md 7.7): (A) pure SU(2) rep theory ; (B) d_s=1, L=8 lattice -> NL=8, plaq=0, tp=8 => 1+1D
+
+=== (A) M_f as a class function of one plaquette : M_f = e^{-beta/2} exp((beta/2) cos theta) ===
+    cf. CF190: e^{s cos theta} = sum_{n>=1} c_n chi_n , c_n=(2n/s) I_n(s)   [n = 2j+1 = ALL positive ints]
+    => M_f = sum_{n>=1} d_n chi_n ,  d_n = e^{-beta/2} (4n/beta) I_n(beta/2)
+
+  beta=0.25 : max rel dev quadrature vs formula, n=1..24 : 9.113e-06
+       n=1  quadr=8.842216518657e-01  formula=8.842216518657e-01
+       n=2  quadr=5.522790926973e-02  formula=5.522790926973e-02
+       n=3  quadr=1.725310649775e-03  formula=1.725310649775e-03
+       n=4  quadr=3.593695384776e-05  formula=3.593695384774e-05
+  beta=0.50 : max rel dev quadrature vs formula, n=1..24 : 8.090e-04
+       n=1  quadr=7.849010295789e-01  formula=7.849010295789e-01
+       n=2  quadr=9.785812097237e-02  formula=9.785812097237e-02
+       n=3  quadr=6.108185399856e-03  formula=6.108185399856e-03
+       n=4  quadr=2.543091493575e-04  formula=2.543091493574e-04
+  beta=1.00 : max rel dev quadrature vs formula, n=1..24 : 1.161e-04
+       n=1  quadr=6.256832127395e-01  formula=6.256832127395e-01
+       n=2  quadr=1.548164616773e-01  formula=1.548164616773e-01
+       n=3  quadr=1.925209809079e-02  formula=1.925209809079e-02
+       n=4  quadr=1.599353902044e-03  formula=1.599353902044e-03
+  beta=2.00 : max rel dev quadrature vs formula, n=1..24 : 2.408e-05
+       n=1  quadr=4.158208306994e-01  formula=4.158208306994e-01
+       n=2  quadr=1.997551075769e-01  formula=1.997551075769e-01
+       n=3  quadr=4.893184663689e-02  formula=4.893184663689e-02
+       n=4  quadr=8.055442058702e-03  formula=8.055442058702e-03
+  => all d_n > 0  =>  M_f is a POSITIVE-DEFINITE class function on SU(2).
+
+=== (B) does the SU(2) centre flux cost any plaquette action ? ===
+    d_s=1, L=8, no spatial plaquettes at all.
+    U(x) = exp(i * 2 pi x / L * sigma_3/2)  (a pure gauge rotation, smooth)
+    x : angle(x) = 2 pi x / L
+        x=0  theta=0.000000
+        x=1  theta=0.785398
+        x=2  theta=1.570796
+        x=3  theta=2.356194
+        x=4  theta=3.141593
+        x=5  theta=3.926991
+        x=6  theta=4.712389
+        x=7  theta=5.497787
+    product along the cycle = exp(i * 2 pi * 1 * sigma_3/2) = -1  =>  centre flux -1  (unit 't Hooft flux)
+    every plaquette of this configuration is the identity (it is a pure gauge rotation with a twist)
+    => sum_P (1 - ReTr/2) = 0  =>  M_f = 1  EXACTLY, while the centre flux is nontrivial.
+
+=== consequence ===
+  For Z2 (CF176) the nonzero H_1-flux FORCES an odd number of wrong plaquettes => M_f <= e^{-beta}.
+  For SU(2) the centre flux is carried by a SMOOTH (zero-action) configuration => NO M_f suppression.
+  => the Z2 flux-frustration mechanism does NOT transfer to SU(2) ; C-2 must come from the K side.

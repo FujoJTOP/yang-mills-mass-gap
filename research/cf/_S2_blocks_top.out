@@ -1,0 +1,19 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  TOP 3 of each S_2 block: does the EVEN block also have a state near lambda_1 ?
+  (that would confirm CF240's 1 + standard degeneracy)
+EST PEAK: ~0.8 GB
+
+  === K (as measured, 5.1e-3 asymmetry) ===
+   full top4/lambda_0: 1.00000000e+00 5.52292241e-01 5.52091087e-01 2.86814238e-01
+   EVEN  (dim  63) top4/lambda_0: 9.99999596e-01 5.52191320e-01 2.86814192e-01 1.54747556e-01
+   ODD   (dim  45) top4/lambda_0: 5.52191320e-01 1.72964992e-01 8.52634982e-02 6.06940462e-02
+
+  === K symmetrized (exact S_2) ===
+   full top4/lambda_0: 1.00000000e+00 5.52191543e-01 5.52191543e-01 2.86814308e-01
+   EVEN  (dim  63) top4/lambda_0: 1.00000000e+00 5.52191543e-01 2.86814308e-01 1.54747618e-01
+   ODD   (dim  45) top4/lambda_0: 5.52191543e-01 1.72965061e-01 8.52635326e-02 6.06940707e-02
+
+  KEY CHECK (CF240): if EVEN's 2nd ~ ODD's 1st (both ~0.552 lambda_0), then 1+standard holds.
+  EVEN 2nd / lambda_0 = 0.747707 ; ODD 1st / lambda_0 = 0.747707
+
+  total 11s

@@ -1,0 +1,27 @@
+dimcheck (CLAUDE.md 7.7): free scalar d=1 (toy)
+CORRECT block-spin formula:  C'(p') = (1/b) sum_n |sum_{r=0}^{b-1} e^{i(2pi n - p') r/b}|^2 C((2pi n - p')/b)
+
+m=0.400  m^2=0.160000   1/m^2=6.25000000
+
+b    C'(0)          C(0)           C'(0)/C(0)  
+2    12.5000000000  6.2500000000   2.0000000000
+3    18.7500000000  6.2500000000   3.0000000000
+4    25.0000000000  6.2500000000   4.0000000000
+5    31.2500000000  6.2500000000   5.0000000000
+
+=> C'(0) = b * C(0)  EXACTLY  =>  C'(0) is NOT 1/m'^2 (the blocked theory is not a
+   simple massive propagator). Hence  G''(0)=1/C'(0) DECAYS like 1/b per step.
+
+=== mass from the POLE:  nearest singularity of C'(p') ===
+   C'(p') is built from C((2pi n - p')/b); C(q) has poles where m^2+2-2cos q = 0,
+   i.e. cos q = 1 + m^2/2 > 1  =>  q = i*mu with 2cosh(mu) = 2+m^2 .
+   So the singularity in p' sits at  2pi n - p' = b*(i mu)  =>  Im p' = b*mu.
+   For small m:  mu = m (to O(m^3)).   =>  the blocked correlator decays as e^{-b m |dI|}.
+
+   m=0.4000 : mu=0.3973802207   (m - mu = 2.620e-03)
+   => m' = b*mu, i.e. m' = b*m to the accuracy of mu vs m.
+
+=== VERDICT ===
+   lambda' = m'^2 = b^2 m^2 : CONFIRMED (from the pole)
+   G''(0) = 1/C'(0) = (1/b) * (1/C(0)) : DECAYS by b per step
+   => 'Hessian at zero momentum' is NOT the mass; using it as lambda_n is wrong.

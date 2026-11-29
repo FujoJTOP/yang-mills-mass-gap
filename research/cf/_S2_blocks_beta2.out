@@ -1,0 +1,13 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  beta-independence of CF240: S_2 block structure at beta=1, 2, 4 (symmetrized K)
+EST PEAK: ~0.8 GB
+
+beta   lambda0          EVEN2nd/L0    ODD1st/L0     ratio         m            
+1.00   1.35407250e+00   0.55219154    0.55219154    1.63982803e-16 0.59386030   
+2.00   9.38471606e+00   0.86842063    0.86842063    0.00000000e+00 0.14107909   
+4.00   3.59893897e+03   0.99195342    0.99195342    3.79067849e-16 0.00807913   
+
+  => if the last column (the gap between EVEN2nd and ODD1st) is ~0 at all beta,
+     then CF240's 1+sign degeneracy is EXACT and beta-independent.
+
+  total 38s

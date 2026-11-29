@@ -1,0 +1,4 @@
+dimcheck (CLAUDE.md 7.7): d_s=3 L=2 -> NL_space=24 plaq=C(3,2)*8=24 tp=24 (spacetime 4D) OK
+EST PEAK: ~0.9 GB
+dim span=14 MS=16384 |ker d|=131072 #sectors=8
+[0s]

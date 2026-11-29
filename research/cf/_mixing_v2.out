@@ -1,0 +1,14 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL=3, plaq=3, tp=3 => TRUE 3+1D
+  CORRECT construction: Atilde = sqrt(w) M_f K sqrt(w) (symmetric) => eigh => orthonormal p_k
+EST PEAK: ~0.8 GB
+
+beta   lambda0        lambda1        <p1|M2|p0>     <p1|K|p0>      <p0|M2|p0>    
+1.00   1.680492e+00   1.199005e+00   4.915408e-17   2.531329e-13   5.919411e-01  
+2.00   7.291995e+01   7.061656e+01   2.413400e-16   4.328322e-11   6.269633e-01  
+        rates: ln<m1|M2|0> -> 1.5912 ; ln<m1|K|0> -> 5.1416
+4.00   1.508909e+06   1.508510e+06   1.713687e-16   1.122538e-06   4.750327e-01  
+        rates: ln<m1|M2|0> -> -0.1712 ; ln<m1|K|0> -> 5.0817
+8.00   6.068908e+15   6.068908e+15   6.609930e-16   3.488132e+04   3.568146e-01  
+        rates: ln<m1|M2|0> -> 0.3375 ; ln<m1|K|0> -> 6.0399
+
+  total 23s

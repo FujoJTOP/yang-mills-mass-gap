@@ -1,0 +1,7 @@
+dimcheck (CLAUDE.md 7.7): assert NL=3*LxLyLz, plaq=C(3,2)*LxLyLz, tp=NL for each shape
+
+shape      NL   plaq  tp    1-<q> measured   8x/(1+NL x)      ratio       
+(2,1,1)    6    6     6     7.97008998e-02   9.86547935e-04   80.787661   
+           lambda1/lambda0 = 1.0000000000  => m = 0.000000
+(2,2,1)    12   12    12    4.57596063e-03   9.85818517e-04   4.641788    
+           lambda1/lambda0 = 1.0000000000  => m = 0.000000

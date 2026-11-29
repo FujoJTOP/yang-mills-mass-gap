@@ -1,0 +1,11 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL_space=3 ; plaq=C(3,2)*L^3=3 ; tp=3  => TRUE 3+1D
+EST PEAK: ~1.0 GB
+  #points = 324 ; sum w = 1.0000000000 (should be 1)
+  S in [0.1250, 4.0000] ; #flat (S<1e-3): 0
+  precompute 0s
+
+beta   lambda0          mu_eps           ratio          m_phys    
+1.00   1.60750590e+00   1.16014658e+00   7.21705954e-01 0.326137  
+2.00   6.88230874e+01   6.67637279e+01   9.70077491e-01 0.030379  
+
+  total 18s

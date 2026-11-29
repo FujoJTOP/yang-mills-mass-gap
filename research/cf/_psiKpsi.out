@@ -1,0 +1,23 @@
+EST PEAK: 1.5 GB   <psi,K psi>/||psi||^2 vs D  [tests CF72]
+N=16777216  n_plaq=24  N_s=8
+ 
+=== beta=0.50 === [36s]
+  ||psi||^2   = 5.0620798900e+08
+  <psi,K psi> = 5.1677681698e+12
+  ratio       = 1.0208784298e+04
+  Kcal(3,0)=1.308889e+00 ; D=Kcal^8=8.6143280289e+00
+  ratio/D     = 1.1850935168e+03   (~1 => diagonal exact => CF72 route dead)
+ 
+=== beta=1.00 === [36s]
+  ||psi||^2   = 2.7549295463e+13
+  <psi,K psi> = 7.8587814232e+15
+  ratio       = 2.8526251910e+02
+  Kcal(3,0)=2.635580e+00 ; D=Kcal^8=2.3281438843e+03
+  ratio/D     = 1.2252787339e-01   (~1 => diagonal exact => CF72 route dead)
+ 
+=== beta=2.00 === [36s]
+  ||psi||^2   = 7.1851715953e+23
+  <psi,K psi> = 1.8397742695e+26
+  ratio       = 2.5605154241e+02
+  Kcal(3,0)=2.044731e+01 ; D=Kcal^8=3.0555530946e+10
+  ratio/D     = 8.3798754099e-09   (~1 => diagonal exact => CF72 route dead)

@@ -1,0 +1,22 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  CORRECTION: the RR matrix must be the GENERALIZED problem M c = mu N c, N_ij=<f_i,f_j>
+  CF265-CF267 used M alone => wrong; f0 in the span implied R(f0) <= mu_1 which was violated
+EST PEAK: ~0.8 GB
+
+   lambda_0 = 1.35407305e+00 ; lambda_1 = 7.47844040e-01
+   T-Gram M = [[1.272847e+00, -1.382845e-01],[-1.382845e-01, 3.793954e-02]]
+   L2-Gram N = [[1.000000e+00, 2.364329e-16],[2.364329e-16, 2.159382e-01]]  (N_22 = Var(S))
+   GENERALIZED eigenvalues: mu_1 = 1.34836333e+00 ; mu_2 = 1.00179614e-01
+   check interlace: mu_1 <= lambda_0 ?  True ; mu_1 >= lambda_1 ?  True
+
+   best f0 in span: R(f0) = 1.00179614e-01  (must equal mu_1 = 1.34836333e+00)
+   => R(f0) = mu_1 by construction => the bound -ln(mu_1/R(f0)) = 0 : VACUOUS
+
+   f0 = 1 (outside? no, in span) R = 1.27284667e+00
+   => ANY f0 in the span gives R(f0) <= mu_1 => vacuous
+
+   CONCLUSION: a positive m bound needs a LOWER bound on lambda_0 from a DIFFERENT source
+   (e.g. a rigorous numerical lower bound lambda_0 >= l0_lb), then m >= -ln(mu_1/l0_lb).
+   With the grid value l0 = 1.35407305e+00 and mu_1 = 1.34836333e+00 : m >= 0.004226
+
+  total 11s

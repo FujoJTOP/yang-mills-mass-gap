@@ -1,0 +1,8 @@
+dimcheck (CLAUDE.md 7.7): NL=d_s*L^d_s=3*8=24 ; plaq=C(3,2)*L^3=24 ; tp=24 ; d*L^d=4*16=64 (NOT exponentiated)
+EST PEAK: ~1.0 GB (Fh+Mf+phi+O+temps)
+  len(plaq)=24  len(tp)=24  NL=24
+
+beta   lambda0            Var(O)         c(0)           c(1)/c(0)      r(1)        
+0.40   1.834701e+07       8.3805e-02     4.1703e-02     4.048090e-01   0.9043      
+0.60   5.029618e+08       3.5635e-03     3.4679e-03     5.013931e-02   2.9929      
+0.80   5.652140e+10       2.1749e-04     2.1708e-04     4.319053e-03   5.4447      

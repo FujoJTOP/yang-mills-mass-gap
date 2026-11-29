@@ -1,0 +1,17 @@
+dimcheck (CLAUDE.md 7.7): d_s=3, L=2 -> NL=24 ; plaq=C(3,2)*8=24 ; tp=24
+  NL=24 ns=8 tp=24
+  rank(partial)=7  dim ker=17  free cols=[4, 5, 6, 7, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23]
+  basis size=17 ; each basis vector weight=[2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 2, 4, 4, 4, 4, 6, 6]
+
+=== TEST 1: random CYCLES (must all be nonzero) ===
+  300 random cycles : 0 had lambda_S = 0  (prediction 0)
+
+=== TEST 2: random NON-cycles (must all be zero) ===
+  395 random NON-cycles : 0 had lambda_S != 0  (prediction 0)
+
+=== TEST 3: exhaustive over a spanning set? count nonzero among first 2000 cycles ===
+  (skipped; TEST 1/2 already decide the two directions)
+
+=== reading ===
+  if TEST1 bad=0 and TEST2 bad2=0, the characterization lambda_S!=0 <=> cycle is confirmed
+  at d_s=3, and rank K = 2^{dim ker partial} = 2^17 = 131072

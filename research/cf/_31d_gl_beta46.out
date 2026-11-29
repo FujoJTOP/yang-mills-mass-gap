@@ -1,0 +1,12 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL_space=3 ; plaq=C(3,2)*1^3=3 ; tp=3  => TRUE 3+1D
+  GL at beta=4 (10,10,14) and beta=6 (8,8,12) => the shape of M_corr at large beta
+EST PEAK: ~0.9 GB
+
+beta   GL             npts     lambda0            m                M_corr        
+4.0    (10,10,14)     1400     1.37147476e+06     0.0001738585     4.596288      
+   [33s]
+6.0    (8,8,12)       768      5.32721689e+10     0.0000013696     6.646229      
+   [51s]
+
+  GL refs: beta=2: 5.068 ; beta=3: 4.509 ; (midpoint beta=4: 4.678)
+  total 51s

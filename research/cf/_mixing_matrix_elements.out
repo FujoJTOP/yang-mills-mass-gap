@@ -1,0 +1,14 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL=3, plaq=3, tp=3 => TRUE 3+1D
+  MECHANISM TEST: the mixing matrix elements <v1|M_f^2|v0> and <v1|K|v0> ; their beta-rates
+EST PEAK: ~0.8 GB
+
+beta   |Mmm|            |Kmm|            ln|Mmm|          ln|Kmm|         
+1.00   4.302114e-16     6.679102e-13     -35.382255       -28.034623      
+2.00   2.303713e-15     4.329195e-10     -33.704254       -21.560469      
+        rates: M_f^2 -> 1.6780 ; K -> 6.4742
+4.00   3.372302e-14     3.733635e-04     -31.020596       -7.892958       
+        rates: M_f^2 -> 1.3418 ; K -> 6.8338
+8.00   1.698673e-10     1.352216e+10     -22.496004       23.327596       
+        rates: M_f^2 -> 2.1311 ; K -> 7.8051
+
+  total 23s

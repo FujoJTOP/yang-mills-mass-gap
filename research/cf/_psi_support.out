@@ -1,0 +1,11 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  DIAGNOSTIC: where does the ground-state vector live in psi ?
+  saddle prediction (CF214): psi_* ~ 1/sqrt(beta*A) ; A in [0.009,1.74] (CF219)
+EST PEAK: ~1.2 GB
+
+beta   lambda0        <psi>          sqrt(<psi^2>)  <A>            1/sqrt(beta<A>) 
+1.00   1.449308e+00   1.532590       1.726428       0.847424       1.0863          
+2.00   1.109090e+01   1.510458       1.721807       0.502297       0.9977          
+4.00   5.332929e+03   1.517566       1.701042       0.131001       1.3814          
+
+  total 67s

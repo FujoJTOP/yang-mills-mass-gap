@@ -1,0 +1,8 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=2, L=2 -> NL_space=8 ; plaq=C(2,2)*4=4 ; tp=8 => 2+1D (NOT 4D)
+EST PEAK: ~1.0 GB
+  SEED STABILITY TEST at beta=2 : is the near-degeneracy (ratios ~0.98) real or sampling noise?
+  seed 11 : lambda_00=3.669004e+03 ; ratios = 0.86923 0.93215 0.84658 ; m_min=0.070261  [22s]
+  seed 22 : lambda_00=1.379557e+03 ; ratios = 0.51978 0.56085 0.31767 ; m_min=0.578296  [43s]
+  seed 33 : lambda_00=2.499077e+03 ; ratios = 0.48350 0.21149 0.26233 ; m_min=0.726704  [64s]
+
+  => if the ratios vary strongly between seeds they are sampling noise (600 points in 12 dims).

@@ -1,0 +1,13 @@
+dimcheck: d_s=2 L=2 -> NL=8 plaq=4 tp=8 N=256
+
+STEP A: (1/N) sum_{U,V} T[U,V]  =  1.8945809090e+03
+STEP B: closed form at (0,0)    =  1.8945809090e+03
+STEP C: brute (1/N)sum Mf F Mf =  1.8945809090e+03
+
+STEP D: Wref[0,0] = (chi.T @ T @ chi)/N at [0,0] = 1.8945809090e+03
+
+=> A, C, D should all agree (chi_0 = 1).
+
+STEP E: is T symmetric? max|T-T.T| = 4.441e-16
+STEP F: T[0,0] = 1.2123293134e+02 ; Mf[0]^2 F[0] = 1.2123293134e+02
+STEP G: F[0] = 1.2123293134e+02 ; Fh[0]/N = 4.1825440463e+01  (should be equal : F[0]=(1/N)sum_S Fh[S])

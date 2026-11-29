@@ -1,0 +1,10 @@
+dimcheck (CLAUDE.md 7.7): finite-subgroup model 2T < SU(2), d_s=1, L=2 -> NL_space=d*L^d=2 ; plaq=C(1,2)*4=0 (no spatial plaquettes) ; tp=2
+EST PEAK: ~0.1 GB
+  |2T| = 24 ; all norms^2 = {4}
+  closed under multiplication: True
+  inverse in group: True
+  tr(U)/2 = q0 = (2q)_0/2 ; e^{beta Re tr U} = e^{beta * (2q)_0}
+
+=== K[U,V] on d_s=1, L=2 : plaquettes P_0 = U_0 u_1 V_1^{-1} u_0^{-1} , P_1 = U_1 u_0 V_0^{-1} u_1^{-1} ===
+    K is a (|G|^2) x (|G|^2) real symmetric matrix ; check eigenvalues >= 0
+

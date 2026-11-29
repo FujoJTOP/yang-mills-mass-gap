@@ -1,0 +1,19 @@
+dimcheck: d_s=2 L=2 -> NL=8 plaq=4 tp=8 ns=4 N=256
+
+=== beta=0.50 : lambda_* (absolute in this T) = 1.3112551644e+02 ; global lambda_0 = 1.7756418824e+04 ; ratio = 0.0073846826
+   #distinct block shapes = 1
+   distinct shapes (top-3 ratios, #blocks):
+      1.00000000 0.78224864 0.78224864   n=32   abs_top=1.3659395994e+04   cosets=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+   which coset contains lambda_* ?
+   phi_0's cosets:
+      [0, 29]  (reps ['0b0', '0b110101'])
+
+=== beta=0.90 : lambda_* (absolute in this T) = 6.0754503744e+00 ; global lambda_0 = 3.4673106727e+05 ; ratio = 0.0000175221
+   #distinct block shapes = 1
+   distinct shapes (top-3 ratios, #blocks):
+      1.00000000 0.35136233 0.35136233   n=32   abs_top=1.9301551919e+05   cosets=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+
+   which coset contains lambda_* ?
+   phi_0's cosets:
+      [0, 29]  (reps ['0b0', '0b110101'])

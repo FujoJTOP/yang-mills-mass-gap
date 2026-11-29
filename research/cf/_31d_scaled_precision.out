@@ -1,0 +1,13 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL_space=3 ; plaq=C(3,2)*1^3=3 ; tp=3  => TRUE 3+1D
+  PRECISION FIX: scale Atilde by ||Atilde|| before eigh => lambda_1/lambda_0 to 1e-16
+  then m = -ln(lambda_1/lambda_0) is accurate even for tiny m
+EST PEAK: ~0.9 GB
+
+beta   lambda0                  lambda1                  ratio-1        m             
+2.0    1.02402184878442341e+02  9.97005239874885092e+01  -2.638284e-02  0.0267371165  
+4.0    2.31238094520173501e+06  2.31199620446924912e+06  -1.663829e-04  0.0001663968  
+6.0    9.44902137056714783e+10  9.44900340291454926e+10  -1.901536e-06  0.0000019015  
+8.0    5.28659675528504600e+15  5.28659667604634000e+15  -1.498860e-08  0.0000000150  
+10.0   3.72204245935046918e+20  3.72204245893339873e+20  -1.120541e-10  0.0000000001  
+
+  total 90s

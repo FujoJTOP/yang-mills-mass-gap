@@ -1,0 +1,14 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL_space=3 ; plaq=C(3,2)*1^3=3 ; tp=3  => TRUE 3+1D
+  (SGL) TEST: is R = m^4 / <deficit> beta-independent ?  ((SGL): m^4 >= kappa <(1/4)tr F^2>)
+  lattice: <(1/4)tr F^2> <-> <deficit> = <(1/3) sum_P (1 - (1/2)Re tr U_P)>
+EST PEAK: ~0.6 GB
+
+beta   <deficit>        m                m^4            R=m^4/<def>   
+1.0    5.90788603e-01   3.10272000e-01   9.267665e-03   1.568694e-02  
+2.0    3.20812617e-01   2.57067400e-02   4.367049e-07   1.361246e-06  
+4.0    1.95844852e-01   1.66396800e-04   7.666195e-16   3.914423e-15  
+6.0    1.76823020e-01   1.90153600e-06   1.307429e-23   7.393999e-23  
+8.0    1.68001045e-01   1.49886000e-08   5.047128e-32   3.004224e-31  
+
+  (SGL) would hold if m^4/<def> is beta-INDEPENDENT (then kappa = that constant)
+  total 0s

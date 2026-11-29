@@ -1,0 +1,22 @@
+dimcheck (CLAUDE.md 7.7): d_s=2 L=2 -> NL=8 plaq=4 tp=8 ; L=3 -> NL=18 plaq=9 tp=18
+
+=== CERTIFIED lower bound, v2 (max_K read directly from hatF, no popcount shortcut) ===
+    m_phys >= ln( R(Mf) / max_{S in C} hatF(S)/N )
+
+--- d_s=2 L=2 : NL=8 plaq=4 N=256  #cosets=4  |ker d|=32 ---
+    coset reps: ['0b0', '0b101', '0b110000', '0b110101']
+    min popcount per coset: [0, 2, 2, 4]
+    beta=0.50  R(Mf)=2.61641783e+03  max_K,C=8.93191763e+00  max_K(all ker)=4.18254405e+01  =>  m >= 5.67993031
+    beta=0.70  R(Mf)=6.04797598e+03  max_K,C=3.60031282e+01  max_K(all ker)=9.85683836e+01  =>  m >= 5.12387312
+    beta=0.90  R(Mf)=2.30023248e+04  max_K,C=1.46044856e+02  max_K(all ker)=2.84641975e+02  =>  m >= 5.05943677
+
+--- d_s=2 L=3 : NL=18 plaq=9 N=262144  #cosets=4  |ker d|=1024 ---
+    coset reps: ['0b0', '0b1001001', '0b111000000000', '0b111001001001']
+    min popcount per coset: [0, 3, 3, 6]
+    beta=0.50  R(Mf)=4.20727031e+07  max_K,C=4.39033294e+02  max_K(all ker)=4.44878254e+03  =>  m >= 11.47033446
+    beta=0.70  R(Mf)=2.04180625e+08  max_K,C=6.75792833e+03  max_K(all ker)=3.06132669e+04  =>  m >= 10.31604391
+    beta=0.90  R(Mf)=3.97719936e+09  max_K,C=1.22307645e+05  max_K(all ker)=3.32791805e+05  =>  m >= 10.38954890
+
+reference exact m_phys (CF175):
+  d_s=2 L=2 : 1.0202186359 (b=.5)  0.3597146299 (b=.7)  0.1306339292 (b=.9)
+  d_s=2 L=3 : 1.6614656163 (b=.5)  0.3215072982 (b=.7)  0.0439696673 (b=.9)

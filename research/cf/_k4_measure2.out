@@ -1,0 +1,20 @@
+dimcheck (CLAUDE.md 7.7): pure Haar measure test on SU(2)^4 (no lattice)
+EST PEAK: ~0.4 GB
+
+  COUNTING: k thetas + (k-1) polar + (k-2) azimuths = 3k-3   (CF212 used C(k-1,2): wrong for k>=4)
+  theta marginals (Haar: mean 1.570796, std 0.56793):
+     theta_0 : mean=1.570640 std=0.567959
+     theta_1 : mean=1.571178 std=0.568617
+     theta_2 : mean=1.572084 std=0.567952
+     theta_3 : mean=1.569467 std=0.568202
+
+=== psi_i = angle(n_i, n_0) marginals ; (1/2)sin psi predicts std 0.68348 ===
+     psi_1 : mean=1.570307 std=0.683675   (prediction 1.570796 / 0.68348)  ratio=1.0003
+     psi_2 : mean=1.568871 std=0.683281   (prediction 1.570796 / 0.68348)  ratio=0.9997
+     psi_3 : mean=1.570989 std=0.683325   (prediction 1.570796 / 0.68348)  ratio=0.9998
+
+=== reference: k=3 case (CF212 verified) ===
+     psi_1 (k=3 grid, same code) : mean=1.570307 std=0.683675 ratio=1.0003
+
+  => if all ratios ~1.00 the (1/2)sin psi factor survives for k=4 (product form plausible).
+  => if not, CF225's claim that CF212 covers all L is NOT established.

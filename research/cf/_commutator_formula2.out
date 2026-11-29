@@ -1,0 +1,8 @@
+dimcheck (CLAUDE.md 7.7): pure SU(2) algebra (no lattice)
+EST PEAK: ~0.2 GB
+  max |formula - direct| = 1.998e-15 ; mean = 2.499e-16 ; range of direct [-2.000,2.000]
+
+  => CONFIRMED : Re tr[U_0,U_1] = 2( c^2/4 + 2 a0 b0 x + a0^2 B + b0^2 A - A B + x^2 )
+     with a0=a/2, b0=b/2, A=1-a^2/4, B=1-b^2/4, x = ab/4 - c/2.
+  => and it equals 2*( (ab-2c)^2/16 ... ) ; simplify:
+     check on 2T-style integer points is covered by the numerical test above.

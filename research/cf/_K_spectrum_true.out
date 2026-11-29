@@ -1,0 +1,35 @@
+dimcheck (CLAUDE.md 7.7): d_s=2, L=2 -> NL=d_s*L^d_s=8 ; plaq=C(2,2)*L^2=4 ; tp=8
+
+beta   lam_empty          lam_(|S|=1) mean   ratio          tanh(beta)     spread(|S|=1) 
+0.10   1.91543432e+03     0.00000000e+00     0.00000000     0.09966799     3.710e-18     
+0.50   1.96111274e+02     -3.60900811e-18    -0.00000000    0.46211716     1.087e-16     
+1.00   4.41685418e+01     -2.04230471e-18    -0.00000000    0.76159416     2.011e-17     
+2.00   1.85003222e+01     -2.81301611e-18    -0.00000000    0.96402758     2.475e-17     
+3.00   1.63200466e+01     -1.59441041e-19    -0.00000000    0.99505475     1.063e-18     
+
+=== also: all |S|=k levels ===
+beta=1.0 : lam_S/lam_empty by |S|:
+   |S|=0   n=1     mean=1.000000e+00    min=1.000000e+00    max=1.000000e+00    tanh^k=1.000000e+00  
+   |S|=1   n=8     mean=-2.042305e-18   min=-1.759524e-17   max=2.513606e-18    tanh^k=7.615942e-01  
+   |S|=2   n=28    mean=8.286081e-02    min=-6.284014e-19   max=5.800257e-01    tanh^k=5.800257e-01  
+   |S|=3   n=56    mean=-5.722942e-19   min=-2.262245e-17   max=1.005442e-17    tanh^k=4.417442e-01  
+   |S|=4   n=70    mean=1.057351e-01    min=-5.027212e-18   max=3.364298e-01    tanh^k=3.364298e-01  
+   |S|=5   n=56    mean=-7.630589e-19   min=-2.010885e-17   max=2.010885e-17    tanh^k=2.562229e-01  
+   |S|=6   n=28    mean=2.787684e-02    min=-5.027212e-18   max=1.951379e-01    tanh^k=1.951379e-01  
+   |S|=7   n=8     mean=-4.948661e-18   min=-1.005442e-17   max=6.284014e-19    tanh^k=1.486159e-01  
+   |S|=8   n=1     mean=1.131850e-01    min=1.131850e-01    max=1.131850e-01    tanh^k=1.131850e-01  
+
+beta=2.0 : lam_S/lam_empty by |S|:
+   |S|=0   n=1     mean=1.000000e+00    min=1.000000e+00    max=1.000000e+00    tanh^k=1.000000e+00  
+   |S|=1   n=8     mean=-2.813016e-18   min=-2.400440e-17   max=7.501376e-19    tanh^k=9.640276e-01  
+   |S|=2   n=28    mean=1.327642e-01    min=-7.501376e-19   max=9.293492e-01    tanh^k=9.293492e-01  
+   |S|=3   n=56    mean=-2.545110e-18   min=-4.800881e-17   max=7.501376e-19    tanh^k=8.959182e-01  
+   |S|=4   n=70    mean=2.714454e-01    min=-7.501376e-19   max=8.636899e-01    tanh^k=8.636899e-01  
+   |S|=5   n=56    mean=-5.599242e-18   min=-4.800881e-17   max=7.501376e-19    tanh^k=8.326209e-01  
+   |S|=6   n=28    mean=1.146671e-01    min=-7.501376e-19   max=8.026695e-01    tanh^k=8.026695e-01  
+   |S|=7   n=8     mean=-1.875344e-19   min=-7.501376e-19   max=0.000000e+00    tanh^k=7.737955e-01  
+   |S|=8   n=1     mean=7.459602e-01    min=7.459602e-01    max=7.459602e-01    tanh^k=7.459602e-01  
+
+=== reading ===
+  lam_S/lam_empty is the TRUE spectrum of K. if it equals tanh(beta)^{|S|} then CF135 holds.
+  a large spread at fixed |S| means the character basis is NOT the eigenbasis of K.

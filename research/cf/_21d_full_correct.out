@@ -1,0 +1,12 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=2, L=1 -> NL_space=2 ; plaq=C(2,2)*1^2=1 ; tp=2  => TRUE 2+1D
+  CORRECT S = 1 - c/2 (c DIRECT) ; 2+1D full beta scan ; a=1 so M=m directly
+EST PEAK: ~0.2 GB
+
+beta     lambda0            m (=M, a=1)     
+1.0      1.09563313e+00     0.5874421899    
+2.0      7.00016469e+00     0.1421110735    
+4.0      2.52445655e+03     0.0029909687    
+8.0      3.55938162e+09     0.0000000327    
+16.0     3.77112057e+22     0.0000000000    
+
+  total 7s

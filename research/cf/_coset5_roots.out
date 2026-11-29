@@ -1,0 +1,10 @@
+dimcheck: d_s=2 L=2 (3+1 dims): NL=8 plaq=4 tp=8 N=256
+
+=== coset 5 charpoly factor_list ===
+  mult 1 : -t**8*tau**2 + 4*t**6*tau**2 - 6*t**4*tau**2 + 4*t**2*tau**2 - tau**2 + x
+  mult 1 : -t**8*tau**6 + 4*t**6*tau**6 - 6*t**4*tau**6 + 4*t**2*tau**6 - tau**6 + x
+  mult 4 : -t**8*tau**4 + 4*t**6*tau**4 - 6*t**4*tau**4 + 4*t**2*tau**4 - tau**4 + x
+  mult 1 : t**16*tau**8 - 8*t**14*tau**8 + 28*t**12*tau**8 - 56*t**10*tau**8 + 70*t**8*tau**8 - t**8*tau**6*x - t**8*tau**2*x - 56*t**6*tau**8 - 12*t**6*tau**6*x - 32*t**6*tau**4*x - 12*t**6*tau**2*x + 28*t**4*tau**8 - 38*t**4*tau**6*x - 64*t**4*tau**4*x - 38*t**4*tau**2*x - 8*t**2*tau**8 - 12*t**2*tau**6*x - 32*t**2*tau**4*x - 12*t**2*tau**2*x + tau**8 - tau**6*x - tau**2*x + x**2
+
+=== the quadratic factor Psi_2 ===
+Psi_2 = None

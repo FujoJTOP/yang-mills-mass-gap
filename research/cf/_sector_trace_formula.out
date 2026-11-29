@@ -1,0 +1,16 @@
+dimcheck (CLAUDE.md 7.7): group=2T<SU(2) (|G|=24) ; d_s=2, L=1 -> NL_space=2 ; plaq=1 ; tp=2  => 2+1D (NOT 4D)
+EST PEAK: ~0.1 GB
+=== tr(T_eps) = (1/|H|) sum_h chi_eps(h) tr(T D_h) ; |H|=2, chi_eps(h)=(-1)^{...}
+    for eps != 1 :  tr(T_eps) = ( tr(T) - tr(T D_{-1}) ) / 2
+    tr(T D_{-1}) = sum_U T[U, -U]  (since T>0 and D is a permutation)
+
+beta   tr(T)            tr(T D_-)        tr(T D_-)/tr(T)  tr(T_eps) LB tr(T_eps)/lam0  
+0.25   1.64389731e+04   9.61757669e+03   5.85047291e-01   3.410698e+03 0.277262        
+0.50   2.44522600e+04   7.76243906e+03   3.17452827e-01   8.344910e+03 0.663209        
+1.00   9.28522837e+04   8.76989997e+03   9.44500191e-02   4.204119e+04 2.151624        
+2.00   3.42311052e+06   1.53541044e+05   4.48542467e-02   1.634785e+06 8.330130        
+4.00   9.08706521e+09   4.26719854e+08   4.69590395e-02   4.330173e+09 17.338929       
+
+=== reading ===
+  tr(T_eps) <= lam_0 is exactly what a positive certified bound needs (m >= ln(R(Mf)/tr(T_eps))).
+  the sign-flip of K[U,-U] makes tr(T D_-) small but NOT small enough at large beta.

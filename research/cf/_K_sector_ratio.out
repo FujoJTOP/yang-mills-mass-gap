@@ -1,0 +1,26 @@
+dimcheck (CLAUDE.md 7.7): group=2T<SU(2) (|G|=24) ; d_s=2, L=1 -> NL_space=2 ; plaq=1 ; tp=2  => 2+1D (NOT 4D)
+EST PEAK: ~0.1 GB
+  |2T|=24 ; -1 index 0
+
+=== K's spectrum in Peter-Weyl is { prod_l c_{n_l} } ; a mode's centre charge is
+    chi_eps(n) = prod_l (eps_l)^{n_l-1} = (-1)^{sum_l (n_l-1)} (constant eps=-1 cocycle, L=1 => nontrivial)
+    so sector eps=-1 requires an ODD number of even n_l => best is one link at n=2 => ratio c_2/c_1
+
+beta   ||K_+||        ||K_-||        ratio(K)       c2/c1 pred     rel dev   
+0.25   1.47108410e+04 1.82005289e+03 1.23721879e-01 2.47435857e-01 5.00e-01  
+0.50   1.76625113e+04 4.24447333e+03 2.40309730e-01 4.80387448e-01 5.00e-01  
+1.00   3.50468510e+04 1.52750758e+04 4.35847312e-01 8.66254853e-01 4.97e-01  
+2.00   3.50290606e+05 2.42381072e+05 6.91942826e-01 1.31609453e+00 4.74e-01  
+4.00   2.81352553e+08 2.62895343e+08 9.34398285e-01 1.63849882e+00 4.30e-01  
+
+=== reading ===
+  if ratio(K) == c_2/c_1 then the sector ratio is a SINGLE-FACTOR, L-independent quantity.
+  NOTE c_2/c_1 > 1 for beta >= ~1.4  => no beta-uniform suppression from K alone.
+
+beta   c2/c1          verdict
+0.25   0.247436       SUPPRESSED
+0.50   0.480387       SUPPRESSED
+1.00   0.866255       SUPPRESSED
+1.40   1.090197       NOT suppressed
+2.00   1.316095       NOT suppressed
+4.00   1.638499       NOT suppressed

@@ -1,0 +1,16 @@
+dimcheck (CLAUDE.md 7.7): free scalar in d=1 (toy), not 4D YM
+DECISIVE: does exact free-field blocking give m' = m or m' = b*m ?
+
+uniform (p=0) propagator check:
+   1/m^2 = 6.2500000000 ; mean of Chat over p = 1.2257258446
+
+blocked propagator  Chat'(p') = b^{-1} sum_{r,s=0}^{b-1} e^{i p' (r-s)/b} Chat(p'  )  ... 
+use the EXACT sum:  Chat'(p') = b^{-1} sum_{r,s} e^{i p' r} Chat_fine(p' + 2pi n/b) e^{-i p' s} 
+--- b=2 ---
+   p'=0.0000 : Chat'=12.98076923  => meff^2 = 1/Chat' - phat'^2 = 0.07703704  (m=0.4000, b*m=0.8000, m^2=0.160000, b^2 m^2=0.640000)
+   p'=0.1000 : Chat'=12.21661665  => meff^2 = 1/Chat' - phat'^2 = 0.07186405  (m=0.4000, b*m=0.8000, m^2=0.160000, b^2 m^2=0.640000)
+   p'=0.2000 : Chat'=10.38751186  => meff^2 = 1/Chat' - phat'^2 = 0.05640260  (m=0.4000, b*m=0.8000, m^2=0.160000, b^2 m^2=0.640000)
+--- b=3 ---
+   p'=0.0000 : Chat'=20.64873418  => meff^2 = 1/Chat' - phat'^2 = 0.04842912  (m=0.4000, b*m=1.2000, m^2=0.160000, b^2 m^2=1.440000)
+   p'=0.1000 : Chat'=19.42535030  => meff^2 = 1/Chat' - phat'^2 = 0.04148745  (m=0.4000, b*m=1.2000, m^2=0.160000, b^2 m^2=1.440000)
+   p'=0.2000 : Chat'=16.49666252  => meff^2 = 1/Chat' - phat'^2 = 0.02075148  (m=0.4000, b*m=1.2000, m^2=0.160000, b^2 m^2=1.440000)

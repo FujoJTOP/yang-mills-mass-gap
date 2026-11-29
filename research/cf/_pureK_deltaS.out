@@ -1,0 +1,14 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL=3, plaq=3, tp=3 => 3+1D ; and d_s=2, L=1
+  TEST: for T = K (NO M_f), the eigenvectors are Peter-Weyl => Delta<S> should be beta-INDEPENDENT
+  compare with T = M_f^2 K (which decays like e^{-2.4 beta} in 3+1D, CF252)
+EST PEAK: ~0.8 GB
+
+=== 3+1D, L=1 (324 points) ===
+beta     <S>_0          <S>_1          Delta<S>       ln Delta      
+1.00     0.61876797     0.50228558     1.164824e-01   -2.150015        |  pure-K: Delta=6.685435e-01
+2.00     0.25192598     0.23835297     1.357301e-02   -4.299672        |  pure-K: Delta=8.114358e-01
+4.00     0.19098880     0.19085701     1.317911e-04   -8.934293        |  pure-K: Delta=8.252716e-01
+8.00     0.13128491     0.13128490     8.715198e-09   -18.558197       |  pure-K: Delta=8.750138e-01
+
+  => pure-K Delta<S> should be beta-independent (Peter-Weyl). Compare with the full Delta<S>.
+  total 23s

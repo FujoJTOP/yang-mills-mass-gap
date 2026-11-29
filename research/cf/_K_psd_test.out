@@ -1,0 +1,27 @@
+dimcheck (CLAUDE.md 7.7): SU(2) group integrals on a d_s=1,L=2 toy spatial slice
+(the real object is d_s=3; PSD is a structural property independent of d_s)
+
+TEST of CF92's hypothesis K >= 0 (operator).
+  a PSD operator has every finite principal submatrix PSD.
+  => take n random spatial configs (a_0,a_1), build M_ij = K[conf_i, conf_j], check eigenvalues.
+
+beta=0.5  n=24
+   max|M-M.T| = 4.712e-02   (K should be symmetric by time reflection)
+   eig(sym part): min = -1.850588e-01  max = +2.550626e+01  #negative = 11
+   eig(raw)     : min real = -1.203146e-01  #neg real = 9
+
+beta=1.0  n=24
+   max|M-M.T| = 2.056e-01   (K should be symmetric by time reflection)
+   eig(sym part): min = -8.456894e-01  max = +3.052206e+01  #negative = 12
+   eig(raw)     : min real = -5.463002e-01  #neg real = 12
+
+beta=2.0  n=24
+   max|M-M.T| = 1.347e+00   (K should be symmetric by time reflection)
+   eig(sym part): min = -5.458874e+00  max = +5.990914e+01  #negative = 12
+   eig(raw)     : min real = -3.541388e+00  #neg real = 13
+
+=== reading ===
+  if the symmetrized principal submatrices have no negative eigenvalue (beyond MC noise),
+  that is consistent with K >= 0. a genuine negative eigenvalue would falsify CF92's hypothesis.
+  NOTE the matrix is built with independent MC noise per entry, so tiny negative eigenvalues
+  at the 1/sqrt(nmc) level are expected and are NOT a falsification.

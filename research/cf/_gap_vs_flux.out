@@ -1,0 +1,93 @@
+=== GAP vs FLUX ENERGY (corrected) ===
+dimcheck: each line prints NL_space, plaq, tp (CLAUDE.md 7.7)
+
+model        span   #sec          block0 top-4                   sector tops                   
+--- d_s=2 L=2 : NL=8 plaq=4 tp=8 N=256 ---
+   beta=0.50  span=3 #sectors=4
+        block0 top4/lam0 : 1.0000000000 0.0788762793 0.0251213998 0.0251213998
+        sector tops/lam0 : 1.0000000000 0.3605161098 0.3605161098 0.1856234325
+        m_GAP=1.0202186359 (from sector-1) ; m_FLUX=-ln mu1=1.0202186359
+   beta=0.70  span=3 #sectors=4
+        block0 top4/lam0 : 1.0000000000 0.0999220190 0.0323658201 0.0323658201
+        sector tops/lam0 : 1.0000000000 0.6978754504 0.6978754504 0.5322444797
+        m_GAP=0.3597146299 (from sector-1) ; m_FLUX=-ln mu1=0.3597146299
+   beta=0.90  span=3 #sectors=4
+        block0 top4/lam0 : 1.0000000000 0.0507671827 0.0213703996 0.0213703996
+        sector tops/lam0 : 1.0000000000 0.8775389570 0.8775389570 0.7821188944
+        m_GAP=0.1306339292 (from sector-1) ; m_FLUX=-ln mu1=0.1306339292
+   beta=1.10  span=3 #sectors=4
+        block0 top4/lam0 : 1.0000000000 0.0203252546 0.0110717185 0.0110717185
+        sector tops/lam0 : 1.0000000000 0.9483239375 0.9483239375 0.9018010910
+        m_GAP=0.0530591289 (from sector-1) ; m_FLUX=-ln mu1=0.0530591289
+
+--- d_s=2 L=3 : NL=18 plaq=9 tp=18 N=262144 ---
+   beta=0.50  span=8 #sectors=4
+        block0 top4/lam0 : 1.0000000000 0.0491988775 0.0491988775 0.0491988775
+        sector tops/lam0 : 1.0000000000 0.1522707606 0.1522707606 0.0490761639
+        m_GAP=1.8820950230 (from sector-1) ; m_FLUX=-ln mu1=1.8820950230
+   beta=0.70  span=8 #sectors=4
+        block0 top4/lam0 : 1.0000000000 0.2155494787 0.2155494787 0.2155494787
+        sector tops/lam0 : 1.0000000000 0.4560122493 0.4560122493 0.2735317146
+        m_GAP=0.7852356073 (from sector-1) ; m_FLUX=-ln mu1=0.7852356073
+   beta=0.90  span=8 #sectors=4
+        block0 top4/lam0 : 1.0000000000 0.4555566976 0.4555566976 0.2997826778
+        sector tops/lam0 : 1.0000000000 0.7119096854 0.7119096854 0.5470251390
+        m_GAP=0.3398042220 (from sector-1) ; m_FLUX=-ln mu1=0.3398042220
+   beta=1.10  span=8 #sectors=4
+        block0 top4/lam0 : 1.0000000000 0.6399478490 0.6399478490 0.6399478490
+        sector tops/lam0 : 1.0000000000 0.8404521164 0.8404521164 0.7235595812
+        m_GAP=0.1738152981 (from sector-1) ; m_FLUX=-ln mu1=0.1738152981
+
+--- d_s=3 L=2 : NL=24 plaq=24 tp=24 N=16777216 ---
+   beta=0.50  span=14 #sectors=8
+        block0 top4/lam0 : 1.0000000000 0.1305951394 0.0452601929 0.0452601929
+        sector tops/lam0 : 1.0000000000 0.8600063089 0.8600063089 0.8600063089 0.7649626535 0.7649626535 0.7649626535 0.6930849760
+        m_GAP=0.1508155539 (from sector-1) ; m_FLUX=-ln mu1=0.1508155539
+   beta=0.70  span=14 #sectors=8
+        block0 top4/lam0 : 1.0000000000 0.0086742220 0.0068995461 0.0068995461
+        sector tops/lam0 : 1.0000000000 0.9836068591 0.9836068591 0.9836068591 0.9678574387 0.9678574387 0.9678574387 0.9526890183
+        m_GAP=0.0165289952 (from sector-1) ; m_FLUX=-ln mu1=0.0165289952
+   beta=0.90  span=14 #sectors=8
+        block0 top4/lam0 : 1.0000000000 0.0011942913 0.0011381268 0.0011381268
+        sector tops/lam0 : 1.0000000000 0.9969538429 0.9969538429 0.9969538429 0.9939281329 0.9939281329 0.9939281329 0.9909224301
+        m_GAP=0.0030508060 (from sector-1) ; m_FLUX=-ln mu1=0.0030508060
+   beta=1.10  span=14 #sectors=8
+        block0 top4/lam0 : 1.0000000000 0.0002038066 0.0002015693 0.0002015693
+        sector tops/lam0 : 1.0000000000 0.9993946802 0.9993946802 0.9993946802 0.9987901282 0.9987901282 0.9987901282 0.9981863405
+        m_GAP=0.0006055031 (from sector-1) ; m_FLUX=-ln mu1=0.0006055031
+
+=== which dominates the gap ? ===
+  d_s=2 L=2 beta=0.50 : gap from sector-1    (b0_2=0.07887628 vs mu1=0.36051611) m_gap=1.0202186359
+  d_s=2 L=2 beta=0.70 : gap from sector-1    (b0_2=0.09992202 vs mu1=0.69787545) m_gap=0.3597146299
+  d_s=2 L=2 beta=0.90 : gap from sector-1    (b0_2=0.05076718 vs mu1=0.87753896) m_gap=0.1306339292
+  d_s=2 L=2 beta=1.10 : gap from sector-1    (b0_2=0.02032525 vs mu1=0.94832394) m_gap=0.0530591289
+  d_s=2 L=3 beta=0.50 : gap from sector-1    (b0_2=0.04919888 vs mu1=0.15227076) m_gap=1.8820950230
+  d_s=2 L=3 beta=0.70 : gap from sector-1    (b0_2=0.21554948 vs mu1=0.45601225) m_gap=0.7852356073
+  d_s=2 L=3 beta=0.90 : gap from sector-1    (b0_2=0.45555670 vs mu1=0.71190969) m_gap=0.3398042220
+  d_s=2 L=3 beta=1.10 : gap from sector-1    (b0_2=0.63994785 vs mu1=0.84045212) m_gap=0.1738152981
+  d_s=3 L=2 beta=0.50 : gap from sector-1    (b0_2=0.13059514 vs mu1=0.86000631) m_gap=0.1508155539
+  d_s=3 L=2 beta=0.70 : gap from sector-1    (b0_2=0.00867422 vs mu1=0.98360686) m_gap=0.0165289952
+  d_s=3 L=2 beta=0.90 : gap from sector-1    (b0_2=0.00119429 vs mu1=0.99695384) m_gap=0.0030508060
+  d_s=3 L=2 beta=1.10 : gap from sector-1    (b0_2=0.00020381 vs mu1=0.99939468) m_gap=0.0006055031
+
+=== exponent of m_GAP (local slope d ln m / d beta) ===
+  d_s=2 L=2 : beta 0.5->0.7 slope=-5.2123
+  d_s=2 L=2 : beta 0.7->0.9 slope=-5.0646
+  d_s=2 L=2 : beta 0.9->1.1 slope=-4.5050
+  d_s=2 L=3 : beta 0.5->0.7 slope=-4.3708
+  d_s=2 L=3 : beta 0.7->0.9 slope=-4.1881
+  d_s=2 L=3 : beta 0.9->1.1 slope=-3.3519
+  d_s=3 L=2 : beta 0.5->0.7 slope=-11.0547
+  d_s=3 L=2 : beta 0.7->0.9 slope=-8.4486
+  d_s=3 L=2 : beta 0.9->1.1 slope=-8.0855
+
+=== exponent of m_FLUX ===
+  d_s=2 L=2 : beta 0.5->0.7 slope=-5.2123
+  d_s=2 L=2 : beta 0.7->0.9 slope=-5.0646
+  d_s=2 L=2 : beta 0.9->1.1 slope=-4.5050
+  d_s=2 L=3 : beta 0.5->0.7 slope=-4.3708
+  d_s=2 L=3 : beta 0.7->0.9 slope=-4.1881
+  d_s=2 L=3 : beta 0.9->1.1 slope=-3.3519
+  d_s=3 L=2 : beta 0.5->0.7 slope=-11.0547
+  d_s=3 L=2 : beta 0.7->0.9 slope=-8.4486
+  d_s=3 L=2 : beta 0.9->1.1 slope=-8.0855

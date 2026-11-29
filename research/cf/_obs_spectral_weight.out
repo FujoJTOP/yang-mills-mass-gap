@@ -1,0 +1,14 @@
+dimcheck (CLAUDE.md 7.7): (2,2,1) -> NL=3*4=12 ; plaq=C(3,2)*4=12 ; tp=12
+  len(plaq)=12  len(tp)=12  NL=12
+
+top eigenvalues ratio: 1.00000000 1.00000000 0.49588901 0.49588901 0.15227789 0.15227789 0.15227789 0.15227789 0.15227789 0.15227789
+degenerate top set size q=2 ; first non-degenerate index = 2, gap = 0.701403
+
+adjacent plaquette pairs: 40
+disjoint plaquette pairs: 26
+
+observable                       w_0            w_q(first nondeg) w_q/w_total   
+q0 (single plaquette)            9.9867e-01     4.0521e-32     0.000000      
+        w in first 6 (>=q) : 4.052e-32 2.647e-31 5.248e-33 1.396e-33 1.619e-31 4.863e-33
+sum_P q_P (zero momentum)        1.4363e+02     4.0485e-29     0.000000      
+        w in first 6 (>=q) : 4.049e-29 2.966e-30 7.919e-31 9.861e-32 2.486e-29 2.205e-31

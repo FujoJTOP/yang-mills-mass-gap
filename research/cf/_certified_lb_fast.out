@@ -1,0 +1,20 @@
+dimcheck (CLAUDE.md 7.7): d_s=2 L=2 -> NL=8 plaq=4 tp=8 ; L=3 -> NL=18 plaq=9 tp=18
+
+=== CERTIFIED lower bound for m_phys ===
+    mu_1 = ||Mf K Mf P_C|| <= ||K P_C|| = max_{S in C} hatF(S)/N
+    lambda_0 >= R(Mf) = <Mf,T Mf>/||Mf||^2
+    =>  m_phys >= ln( R(Mf) / max_{S in C} hatF(S)/N )
+
+--- d_s=2 L=2 : NL=8 plaq=4 N=256  #cosets=4 ---
+    beta=0.50  R(Mf)=2.6164178288e+03  maxK_C=8.9319176305e+00 (|S|=2)  =>  m_phys >= 5.6799303082
+    beta=0.70  R(Mf)=6.0479759781e+03  maxK_C=3.6003128211e+01 (|S|=2)  =>  m_phys >= 5.1238731165
+    beta=0.90  R(Mf)=2.3002324842e+04  maxK_C=1.4604485559e+02 (|S|=2)  =>  m_phys >= 5.0594367653
+
+--- d_s=2 L=3 : NL=18 plaq=9 N=262144  #cosets=4 ---
+    beta=0.50  R(Mf)=4.2072703139e+07  maxK_C=4.3903329436e+02 (|S|=3)  =>  m_phys >= 11.4703344553
+    beta=0.70  R(Mf)=2.0418062457e+08  maxK_C=6.7579283297e+03 (|S|=3)  =>  m_phys >= 10.3160439126
+    beta=0.90  R(Mf)=3.9771993550e+09  maxK_C=1.2230764480e+05 (|S|=3)  =>  m_phys >= 10.3895489006
+
+=== reference exact m_phys (from CF175) ===
+  d_s=2 L=2 : 1.0202186359 (b=.5)  0.3597146299 (b=.7)  0.1306339292 (b=.9)
+  d_s=2 L=3 : 1.6614656163 (b=.5)  0.3215072982 (b=.7)  0.0439696673 (b=.9)

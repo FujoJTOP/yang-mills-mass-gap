@@ -1,0 +1,14 @@
+dimcheck (CLAUDE.md 7.7): d_s=2 L=2 -> NL=8 plaq=4 tp=8 ; L=3 -> NL=18 plaq=9 tp=18
+
+=== nu = ||Mf P_C|| ;  nu^2 = (1/|span^perp|) max_sigma sum_{label=sigma} Mf^2 ===
+
+--- d_s=2 L=2 : NL=8 plaq=4 N=256  dim span=3  |span^perp|=32  #bins=8 ---
+    beta=0.50  nu^2=1.0000000000e+00  nu=1.0000000000   (mean Mf^2=2.287909e-01, max Mf^2=1.000000e+00)
+    beta=0.70  nu^2=1.0000000000e+00  nu=1.0000000000   (mean Mf^2=1.710698e-01, max Mf^2=1.000000e+00)
+    beta=0.90  nu^2=1.0000000000e+00  nu=1.0000000000   (mean Mf^2=1.455861e-01, max Mf^2=1.000000e+00)
+
+--- d_s=2 L=3 : NL=18 plaq=9 N=262144  dim span=8  |span^perp|=1024  #bins=256 ---
+    beta=0.50  nu^2=1.0000000000e+00  nu=1.0000000000   (mean Mf^2=3.277764e-02, max Mf^2=1.000000e+00)
+    beta=0.70  nu^2=1.0000000000e+00  nu=1.0000000000   (mean Mf^2=1.435197e-02, max Mf^2=1.000000e+00)
+    beta=0.90  nu^2=1.0000000000e+00  nu=1.0000000000   (mean Mf^2=8.122822e-03, max Mf^2=1.000000e+00)
+

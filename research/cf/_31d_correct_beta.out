@@ -1,0 +1,14 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL_space=3 ; plaq=C(3,2)*1^3=3 ; tp=3  => TRUE 3+1D
+  CORRECT S = sum_P(1 - c_P/2), c_P DIRECT ; GL (8,8,12) ; beta=1,2,4
+EST PEAK: ~1.0 GB
+
+beta   lambda0            m                  M_corr        
+1.0    4.83867979e-01     5.5206829127e-02   8.146781e-01  
+   [18s]
+2.0    2.62212527e+01     2.0301587198e-06   3.300925e-04  
+   [36s]
+4.0    2.86563998e+05     3.8291592119e-13   1.012313e-08  
+   [53s]
+
+  old (rc, invalid): beta=1: 0.310272 ; beta=2: 0.025707 ; beta=4: 1.664e-4
+  total 53s

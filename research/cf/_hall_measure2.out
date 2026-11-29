@@ -1,0 +1,4 @@
+dimcheck (CLAUDE.md 7.7): pure SU(2) Haar / orbit-space measure (no lattice)
+EST PEAK: ~0.5 GB
+  |q|^2 dev: 6.66e-16 6.66e-16
+  a,b,c ranges: [-2.000,2.000] [-2.000,2.000] [-2.000,2.000]

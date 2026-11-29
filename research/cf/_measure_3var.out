@@ -1,0 +1,14 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL_space=d_s*L^d_s=3 ; plaq=C(3,2)*L^3=3 ; tp=3  => TRUE 3+1D
+EST PEAK: ~0.3 GB
+  sampled 800000 triples ; parameters (theta0,theta1,theta2,psi01,psi02,phi)
+
+  marginal means / std  (uniform on [0,a] would give mean a/2, std a/sqrt(12)):
+     theta0  mean=1.571043 (unif 1.570796)  std=0.567765 (unif 0.906900)  ratio std=0.6261
+     theta1  mean=1.570430 (unif 1.570796)  std=0.568014 (unif 0.906900)  ratio std=0.6263
+     theta2  mean=1.572012 (unif 1.570796)  std=0.568140 (unif 0.906900)  ratio std=0.6265
+     psi01   mean=1.570856 (unif 1.570796)  std=0.682883 (unif 0.906900)  ratio std=0.7530
+     psi02   mean=1.571454 (unif 1.570796)  std=0.683843 (unif 0.906900)  ratio std=0.7540
+     phi     mean=3.138703 (unif 3.141593)  std=1.813073 (unif 1.813799)  ratio std=0.9996
+
+  => if all 'ratio std' are ~1 the measure is FLAT in these 6 parameters.
+  compare with the 2-variable case (CF204) where the measure in (a,b,c) was exactly flat.

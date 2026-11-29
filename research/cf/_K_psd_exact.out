@@ -1,0 +1,19 @@
+dimcheck (CLAUDE.md 7.7): d_s=2, L=2 -> NL=8 ; plaq=4 ; tp=8
+
+EXACT Laurent polynomial in x=e^beta.  cosh(beta d)= (x^d+x^-d)/2 ; sinh = (x^d-x^-d)/2.
+lambda_S = 2^N e^{-beta N} sum_{u0} prod_l [cosh or sinh](beta d_l)
+         = sum_{u0} prod_l [ (x^d +- x^-d) ] * 2^{N - #factors}   ... handled symbolically below
+
+=== exact sign census over all 2^8 = 256 characters ===
+  zero : 224
+  pos  : 32
+  NEG  : 0
+
+=== zero set: distribution of |S| ===
+  {1: 8, 2: 24, 3: 56, 4: 48, 5: 56, 6: 24, 7: 8}
+=== NEG set: distribution of |S| ===
+  {}
+
+=== reading ===
+  zero characters are exactly the kernel of K.
+  any NEG character makes K NOT positive semidefinite.

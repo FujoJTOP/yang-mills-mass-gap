@@ -1,0 +1,21 @@
+dimcheck: d_s=2 L=2 -> NL=8 plaq=4 tp=8 ns=4 N=256
+  SP = ['0b1010011', '0b10100011', '0b1011100', '0b10101100']
+  span = ['0b0', '0b1111', '0b1010011', '0b1011100', '0b10100011', '0b10101100', '0b11110000', '0b11111111']
+
+STEP 1: q_P's WHT should be a single point at S_P
+   q_0 : nonzero WHT at ['0b1010011'] ; S_P=0b1010011  match=True
+   q_1 : nonzero WHT at ['0b10100011'] ; S_P=0b10100011  match=True
+   q_2 : nonzero WHT at ['0b1011100'] ; S_P=0b1011100  match=True
+   q_3 : nonzero WHT at ['0b10101100'] ; S_P=0b10101100  match=True
+
+STEP 2: is T block-diagonal on cosets of span?
+   mh support: ['0b0', '0b1111', '0b1010011', '0b1011100', '0b10100011', '0b10101100', '0b11110000', '0b11111111']
+
+   S=0   (coset size 8): T e_S support size=8 ; entirely inside coset? True
+   S=15  (coset size 8): T e_S support size=8 ; entirely inside coset? True
+   S=83  (coset size 8): T e_S support size=8 ; entirely inside coset? True
+   S=83  (coset size 8): T e_S support size=8 ; entirely inside coset? True
+
+STEP 3: phi_0's WHT support and its cosets
+   |phi0_hat| > 1e-6 at 16 points: ['0b0', '0b1111', '0b110101', '0b111010', '0b1010011', '0b1011100', '0b1100110', '0b1101001', '0b10010110', '0b10011001', '0b10100011', '0b10101100', '0b11000101', '0b11001010', '0b11110000', '0b11111111']
+   phi_0 occupies 2 cosets: [['0b0', '0b1111', '0b1010011'], ['0b110101', '0b111010', '0b1100110']]

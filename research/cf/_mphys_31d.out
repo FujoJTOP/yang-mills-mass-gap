@@ -1,0 +1,22 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL_space=3 ; plaq=C(3,2)*1^3=3 ; tp=3  => TRUE 3+1D
+  PHYSICAL GAP in 3+1D, L=1 : gauge invariants g_ij=Re tr(U_i U_j^dag), w=Re tr(U0 U1 U2)
+  RR in the span of monomials up to degree D
+EST PEAK: ~0.9 GB
+  invariants: g01,g02,g12 in [-1.88,2.00] ; w in [-1.91,1.91]
+
+  === D=2 : 15 basis functions ===
+  beta   lambda0_full   m_full         m_phys_est     M_phys       M_full      
+  1.00   1.683903e+00   3.328994e-01   7.808911e-01   4.698080     2.002825    
+  2.00   7.270771e+01   3.003154e-02   5.101583e-02   1.846566     1.087020    
+
+  === D=3 : 35 basis functions ===
+  beta   lambda0_full   m_full         m_phys_est     M_phys       M_full      
+  1.00   1.683903e+00   3.328994e-01   7.675302e-01   4.617697     2.002825    
+  2.00   7.270771e+01   3.003154e-02   1.448204e-01   5.241911     1.087020    
+
+  === D=4 : 70 basis functions ===
+  beta   lambda0_full   m_full         m_phys_est     M_phys       M_full      
+  1.00   1.683903e+00   3.328994e-01   7.954192e-01   4.785486     2.002825    
+  2.00   7.270771e+01   3.003154e-02   9.876354e-02   3.574840     1.087020    
+
+  total 69s

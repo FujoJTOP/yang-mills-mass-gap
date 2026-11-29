@@ -1,0 +1,28 @@
+dimcheck (CLAUDE.md 7.7): pure SU(2) integrals on a d_s=1 toy; the REAL object is d_s=3
+  (spatial slice of a 3+1 transfer matrix). toy here: d_s=1, L=2 for tractability.
+
+K is the 3D SU(2) Yang-Mills partition function on the spatial slice:
+  K[U,V] = int prod_x dU0(x) exp( beta_t sum_P 1/2 tr U_P )
+with U0 as the temporal links and U (time t), V (time t+1) the fixed spatial links.
+
+STRUCTURAL CLAIMS to check:
+  (1) K > 0  (integrand positive)
+  (2) K[U,V] = K[V,U]  (time reflection: U_P -> U_P^{-1}, 1/2 tr invariant)
+  (3) K is NOT a product over sites (CF118)
+
+=== (1) positivity and (2) symmetry K[U,V] = K[V,U] ===
+  beta   K[U,V]               K[V,U]               rel diff    
+  0.5    1.060621789557e+00   1.061137233783e+00   4.860e-04   
+  1.0    1.262366868564e+00   1.265757885644e+00   2.686e-03   
+  2.0    2.862581349180e+00   2.856254382424e+00   2.210e-03   
+
+=== (3) factorization fails even at maximal symmetry (recap of CF118) ===
+  beta   K(a=b=1) MC            2 I1(2 beta)/(2 beta)  rel         
+  0.5    1.130590407495e+00     1.130318207985e+00     2.408e-04   
+  1.0    1.591637821835e+00     1.590636854637e+00     6.289e-04   
+  2.0    4.870042917120e+00     4.879732576852e+00     1.990e-03   
+
+=== reading ===
+  (1) and (2) are structural and should hold exactly.
+  (3) is the CF118 result: K is a genuine 3D gauge-theory partition function, not a product.
+  => K's non-factorization is not a defect of the analysis: it IS 3D Yang-Mills.

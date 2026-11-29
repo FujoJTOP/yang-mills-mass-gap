@@ -1,0 +1,39 @@
+dimcheck (CLAUDE.md 7.7): 1D transfer matrix, d=1 -> 4D quantities N/A
+FIX: T = D_V * G is NOT symmetric (V(a) breaks a<->b).
+     correct similarity:  T ~ D_V^{1/2} G D_V^{1/2}   (D_V = diag(e^{-V}), G symmetric)
+
+--- n=201 phimax=8.0 m2=0.70 ---
+   max|T-T.T|          = 0.000e+00   (non-symmetric, as expected)
+   max|Ts-Ts.T|        = 0.000e+00   (symmetric)
+   top3 eig(T)   : 4.6098716634e-10 4.3861535881e-10 4.0374391629e-10
+   top3 eig(Ts)  : 4.6098716634e-10 4.3861535881e-10 4.0374391629e-10
+   max rel diff eig(T) vs eig(Ts) = 2.916e-15
+   m(T)  = 0.049747350702
+   m(T^2)= 0.099494701404
+   ratio = 2.000000000000   (exactly 2 iff the exact-blocking statement holds)
+
+--- n=401 phimax=8.0 m2=0.70 ---
+   max|T-T.T|          = 0.000e+00   (non-symmetric, as expected)
+   max|Ts-Ts.T|        = 0.000e+00   (symmetric)
+   top3 eig(T)   : 4.6095083753e-10 4.3847730131e-10 4.0345869560e-10
+   top3 eig(Ts)  : 4.6095083753e-10 4.3847730131e-10 4.0345869560e-10
+   max rel diff eig(T) vs eig(Ts) = 3.253e-15
+   m(T)  = 0.049983348140
+   m(T^2)= 0.099966696281
+   ratio = 2.000000000000   (exactly 2 iff the exact-blocking statement holds)
+
+--- n=401 phimax=10.0 m2=1.50 ---
+   max|T-T.T|          = 0.000e+00   (non-symmetric, as expected)
+   max|Ts-Ts.T|        = 0.000e+00   (symmetric)
+   top3 eig(T)   : 6.6411391387e-33 6.4263177926e-33 6.0837652046e-33
+   top3 eig(Ts)  : 6.6411391387e-33 6.4263177926e-33 6.0837652046e-33
+   max rel diff eig(T) vs eig(Ts) = 2.885e-15
+   m(T)  = 0.032881792147
+   m(T^2)= 0.065763584294
+   ratio = 2.000000000000   (exactly 2 iff the exact-blocking statement holds)
+
+=== conclusion ===
+  in d=1 the blocked transfer matrix is EXACTLY T^2, so lambda_i -> lambda_i^2 and
+  m -> 2m identically. The Var-term of G''=E[d2F]-Var(dF) cannot show up.
+  => d=1 is structurally unable to test whether the RG recursion keeps the Hessian
+     positive. Any such test needs d>=2.

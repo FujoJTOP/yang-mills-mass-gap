@@ -1,0 +1,35 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  CORRECT spectral decomposition: phi_n=V_n/V_0 are mu_0-orthonormal
+  (because Ttilde=psi_0^-1 T psi_0 IS mu_0-self-adjoint)
+  sigma_n = c_n^2/d_n , c_n=sum_i w_i^2 V_{0i}V_{ni}(q-qbar) , d_n=sum_i w_i^2 V_{ni}^2
+  VALIDATION: sum_n sigma_n must equal Var_{mu_0}(q)
+EST PEAK: ~0.8 GB
+  grid 108 ; quad 768
+
+  lambda_0=1.90388756 lambda_1=1.08364398 m=0.563568
+  <q>_{mu0}=0.32152135  Var_{mu0}(q)=1.52927879e-01
+
+  d_n (mu_0-norm^2 of phi_n): d_1=6.447330e-05 d_2=6.334927e-05 d_10=5.379894e-05
+  orthogonality check: |<phi_1,phi_2>_{mu0}|/(norm) = 6.9417e-16
+
+  sigma_n (n=1..12):
+     n= 1  sigma=1.487622e-37  m_n=0.563568  sigma/Var=0.000000
+     n= 2  sigma=3.387155e-37  m_n=0.705850  sigma/Var=0.000000
+     n= 3  sigma=1.998969e-37  m_n=1.338481  sigma/Var=0.000000
+     n= 4  sigma=3.370245e-38  m_n=1.394358  sigma/Var=0.000000
+     n= 5  sigma=6.410558e-08  m_n=1.751564  sigma/Var=0.000000
+     n= 6  sigma=8.565535e-06  m_n=1.960576  sigma/Var=0.000056
+     n= 7  sigma=8.499378e-36  m_n=2.239209  sigma/Var=0.000000
+     n= 8  sigma=7.836813e-36  m_n=2.310497  sigma/Var=0.000000
+     n= 9  sigma=2.534045e-35  m_n=2.452221  sigma/Var=0.000000
+     n=10  sigma=4.548853e-36  m_n=2.575504  sigma/Var=0.000000
+     n=11  sigma=1.488829e-37  m_n=3.223232  sigma/Var=0.000000
+     n=12  sigma=9.416765e-38  m_n=3.358385  sigma/Var=0.000000
+
+  VALIDATION: sum_{n=1..NP-1} sigma_n = 2.09732137e-05
+              Var_{mu0}(q)          = 1.52927879e-01
+              ratio                 = 0.00013714
+  (ratio should be 1)
+
+  => sigma_1/Var = 0.000000  ; CF305 bound m_1 >= sigma_1^{1/2} = 0.000000
+  total 1s

@@ -1,0 +1,19 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  Is K exactly S_2-symmetric (link swap)?  If so lambda_1,lambda_2 are EXACTLY degenerate.
+  Split the spectrum into P-even and P-odd sectors.
+EST PEAK: ~1.2 GB
+  P is an involution:  True
+
+=== beta=1.00 : S_2 symmetry of K: max|K - PKP|/max|K| = 2.346392e-02
+   full spectrum top6/lambda0: 1.000000e+00 4.465562e-01 4.441940e-01 1.995526e-01 1.835178e-01 1.475628e-01
+   EVEN sector top5/lambda0_max: 1.000000e+00 4.453693e-01 4.453693e-01 1.995513e-01 1.834707e-01
+   ODD  sector top5/lambda0_max: 1.000000e+00 7.808326e-01 4.704967e-01 3.377133e-01 2.795234e-01
+   even max = 2.636207e+00 ; odd max = 1.185381e-02 ; ratio = 0.004497
+
+=== beta=2.00 : S_2 symmetry of K: max|K - PKP|/max|K| = 2.331598e-02
+   full spectrum top6/lambda0: 1.000000e+00 6.582959e-01 6.523290e-01 4.353830e-01 4.197045e-01 3.615614e-01
+   EVEN sector top5/lambda0_max: 1.000000e+00 6.552961e-01 6.552961e-01 4.354008e-01 4.195637e-01
+   ODD  sector top5/lambda0_max: 1.000000e+00 9.223017e-01 7.722779e-01 7.579012e-01 3.505993e-01
+   even max = 2.760571e+01 ; odd max = 2.665800e-01 ; ratio = 0.009657
+
+  total 35s

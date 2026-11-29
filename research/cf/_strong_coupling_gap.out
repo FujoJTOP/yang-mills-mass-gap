@@ -1,0 +1,36 @@
+dimcheck (CLAUDE.md 7.7): analytic computation (Bessel functions), no lattice
+
+=== K's gap from CF190's Peter-Weyl spectrum: c_n = (2n/beta) I_n(2 beta) ===
+    g_K = -ln(c_2/c_1) = -ln( 2 I_2(2 beta) / I_1(2 beta) )
+
+beta       c_2/c_1          g_K              1/beta        
+0.010      9.99983334e-03   4.60518685       100.000       
+0.030      2.99955010e-02   3.50670787       33.333        
+0.100      9.98337489e-02   2.30424899       10.000        
+0.300      2.95598878e-01   1.21875189       3.333         
+1.000      8.66254853e-01   0.14357613       1.000         
+3.000      1.52545215e+00   -0.42229086      0.333         
+10.000     1.85197550e+00   -0.61625291      0.100         
+
+  small-beta asymptotics: I_n(x) ~ (x/2)^n/n!  =>  c_2/c_1 ~ 2*(x/2)^2/2 / (x/2) = x/2 = beta
+  => g_K ~ -ln(beta) -> infinity as beta -> 0   (strong coupling gap diverges)
+
+=== the crude perturbation T = M_f^2 K ===
+    M_f = exp(-(beta/2) sum_P (1 - Re tr/2)) in [exp(-beta N_P/2), 1]
+    so  lambda_1(T)/lambda_0(T) <= exp(beta N_P) * c_2/c_1
+    => m >= g_K - beta N_P
+    N_P = C(d_s,2) L^{d_s}  grows with L  =>  this bound is NOT L-uniform.
+
+d_s    L      N_P            beta*N_P (beta=1) L-uniform?      
+2      1      1              1                no              
+2      2      4              4                no              
+2      3      9              9                no              
+2      4      16             16               no              
+3      1      3              3                no              
+3      2      24             24               no              
+3      3      81             81               no              
+3      4      192            192              no              
+
+  => the crude bound fails L-uniformity. The standard strong-coupling argument
+  (disagreement percolation / Dobrushin) is L-uniform by construction and gives
+  m >= -ln(C beta) with C depending only on d_s and the local graph.

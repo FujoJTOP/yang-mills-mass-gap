@@ -1,0 +1,43 @@
+dimcheck: d_s=3, L=2 -> NL=24 ; plaq=24 ; tp=24
+  lambda_empty = 5.9853964481e+04
+
+=== single-plaquette boundaries (are they all equal? homologous to empty) ===
+  distinct values among 24 plaquettes: ['7.9854266745e+03']
+  ratio to lambda_empty: 0.133415
+
+=== kernel basis, and lambda on each basis cycle ===
+  basis weights: [2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 2, 4, 4, 4, 4, 6, 6]
+  lambda on basis vectors / lambda_empty :
+    b0  weight=2   lambda/lambda0 = 0.36526041
+    b1  weight=2   lambda/lambda0 = 0.36526041
+    b2  weight=2   lambda/lambda0 = 0.36526041
+    b3  weight=2   lambda/lambda0 = 0.36526041
+    b4  weight=2   lambda/lambda0 = 0.36526041
+    b5  weight=2   lambda/lambda0 = 0.36526041
+    b6  weight=4   lambda/lambda0 = 0.13341517
+    b7  weight=4   lambda/lambda0 = 0.13341517
+    b8  weight=4   lambda/lambda0 = 0.13341517
+    b9  weight=4   lambda/lambda0 = 0.13341517
+    b10 weight=2   lambda/lambda0 = 0.36526041
+    b11 weight=4   lambda/lambda0 = 0.13341517
+    b12 weight=4   lambda/lambda0 = 0.13341517
+    b13 weight=4   lambda/lambda0 = 0.13341517
+    b14 weight=4   lambda/lambda0 = 0.13341517
+    b15 weight=6   lambda/lambda0 = 0.04873128
+    b16 weight=6   lambda/lambda0 = 0.04873128
+
+=== random cycles: histogram of lambda/lambda0 ===
+  n=400  min=0.00011572  max=0.13341517  #distinct(6dp)=8
+  by weight:
+    |S|=4   n=1    mean=0.13341517  min=0.13341517  max=0.13341517
+    |S|=6   n=4    mean=0.04873128  min=0.04873128  max=0.04873128
+    |S|=8   n=37   mean=0.01779961  min=0.01779961  max=0.01779961
+    |S|=10  n=94   mean=0.00650149  min=0.00650149  max=0.00650149
+    |S|=12  n=127  mean=0.00237474  min=0.00237474  max=0.00237474
+    |S|=14  n=93   mean=0.00086740  min=0.00086740  max=0.00086740
+    |S|=16  n=39   mean=0.00031683  min=0.00031683  max=0.00031683
+    |S|=18  n=5    mean=0.00011572  min=0.00011572  max=0.00011572
+
+=== reading ===
+  if plaquette boundaries differ from empty, lambda_S is NOT purely homological.
+  the weight-dependence above shows what it DOES depend on.

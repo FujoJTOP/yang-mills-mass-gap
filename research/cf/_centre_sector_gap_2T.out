@@ -1,0 +1,16 @@
+dimcheck (CLAUDE.md 7.7): group=2T<SU(2) (|G|=24) ; d_s=2, L=1 -> NL_space=2 ; plaq=C(2,2)*1=1 ; tp=2  => 2+1D (NOT 4D)
+EST PEAK: ~0.1 GB
+  |2T|=24 ; -1 in 2q coords = (-2, 0, 0, 0) ; index 0
+  D is an involution: True ; number of fixed points: 0
+
+beta   lam_top(D=+1)  lam_top(D=-1)  ratio          m_sector    
+0.25   1.23013654e+04 1.61891687e+03 1.31604649e-01 2.027953       [comm max|T-PTP|=0.00e+00]
+0.50   1.25826223e+04 3.41487525e+03 2.71396150e-01 1.304176       [comm max|T-PTP|=0.00e+00]
+1.00   1.95392803e+04 1.07085840e+04 5.48054168e-01 0.601381       [comm max|T-PTP|=0.00e+00]
+2.00   1.96249597e+05 1.75295610e+05 8.93227871e-01 0.112914       [comm max|T-PTP|=0.00e+00]
+4.00   2.49737030e+08 2.46726005e+08 9.87943217e-01 0.012130       [comm max|T-PTP|=0.00e+00]
+
+=== reading ===
+  D: U_l -> -U_l is an exact symmetry (plaquette has 4 links => (-1)^4=1 ; K's temporal plaquette unchanged).
+  T commutes with D, so the D=+-1 subspaces are T-invariant: these are the centre sectors.
+  m_sector = -ln( lam_top(D=-1) / lam_top(D=+1) ) is the SU(2)-analogue of m_phys (CF173/CF175).

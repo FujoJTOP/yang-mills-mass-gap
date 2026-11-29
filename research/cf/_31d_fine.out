@@ -1,0 +1,39 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL=3, plaq=3, tp=3 => TRUE 3+1D
+  FINE GRID: n_theta=5, n_psi=3, n_phi=5 => 5^3 * 3^2 * 5 = 5625 points
+  TEST: is m_pureK monotone and close to N_L|l n(c2/c1)| ?  And what is the full m ?
+EST PEAK: ~1.5 GB (K is 5625^2*8 = 253 MB)
+  grid 5625 points (nth=5 nps=3 nph=5)
+  S range [0.0091, 5.8090]
+  precompute 1s
+
+beta   lambda0          lambda1          m_full         m_pureK        prediction    
+     beta=1.0 row 0/5625 [1s]
+     beta=1.0 row 1000/5625 [138s]
+     beta=1.0 row 2000/5625 [258s]
+     beta=1.0 row 3000/5625 [384s]
+     beta=1.0 row 4000/5625 [505s]
+     beta=1.0 row 5000/5625 [622s]
+1.00   1.025770e+00     6.429486e-01     4.671341e-01   0.770482       0.430728      
+     beta=2.0 row 0/5625 [711s]
+     beta=2.0 row 1000/5625 [829s]
+     beta=2.0 row 2000/5625 [947s]
+     beta=2.0 row 3000/5625 [1082s]
+     beta=2.0 row 4000/5625 [1203s]
+     beta=2.0 row 5000/5625 [1324s]
+2.00   2.495438e+01     2.297608e+01     8.259572e-02   0.331735       0.824006      
+     beta=4.0 row 0/5625 [1414s]
+     beta=4.0 row 1000/5625 [1530s]
+     beta=4.0 row 2000/5625 [1657s]
+     beta=4.0 row 3000/5625 [1779s]
+     beta=4.0 row 4000/5625 [1913s]
+     beta=4.0 row 5000/5625 [2031s]
+4.00   4.379233e+05     4.366261e+05     2.966360e-03   0.056765       1.481341      
+     beta=8.0 row 0/5625 [2136s]
+     beta=8.0 row 1000/5625 [2260s]
+     beta=8.0 row 2000/5625 [2383s]
+     beta=8.0 row 3000/5625 [2542s]
+     beta=8.0 row 4000/5625 [2659s]
+     beta=8.0 row 5000/5625 [2779s]
+8.00   1.886559e+15     1.886559e+15     3.728688e-07   0.000079       1.789297      
+
+  total 2865s

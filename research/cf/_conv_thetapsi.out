@@ -1,0 +1,16 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  UNIFORM (theta0,theta1,psi) grid, smooth measure => midpoint rule is O(h^2)
+  n^3 points, n=4,6,8 ; N_w=500 (same kernel noise) ; check m convergence
+EST PEAK: ~0.9 GB
+
+n     N      lambda0          lambda1          ratio          m             
+4     64     1.50360221e+00   8.00397762e-01   0.53232016     0.63051017    
+6     216    1.45905128e+00   7.59785961e-01   0.52073972     0.65250493    
+8     512    1.45179177e+00   7.57256073e-01   0.52160102     0.65085231    
+
+  Richardson (m = m_inf + c/n^2):
+     from n=4,6 : m_inf = 0.63490912  (c = 0.633449)
+     from n=6,8 : m_inf = 0.65297711  (c = -0.135988)
+     consistency: |diff| = 0.018068
+
+  total 26s

@@ -1,0 +1,13 @@
+dimcheck: d_s=2 L=2 -> NL=8 plaq=4 tp=8 ns=4 N=256
+
+=== beta=0.50 ===
+   max |eig(T) - eig(W)| = 7.640e-11   (should be 0 if W is a similarity transform)
+   max |W| outside blocks = 9.202e-13 ; max |W| on diagonal = 5.842e+03
+   union of block spectra vs eig(W): max diff = 2.910e-11
+   top-6 of eig(W): 1.0000000000 1.0000000000 0.6036240817 0.6036240817 0.6036240817 0.6036240817
+
+=== beta=0.90 ===
+   max |eig(T) - eig(W)| = 8.731e-10   (should be 0 if W is a similarity transform)
+   max |W| outside blocks = 2.049e-11 ; max |W| on diagonal = 5.980e+04
+   union of block spectra vs eig(W): max diff = 5.239e-10
+   top-6 of eig(W): 1.0000000000 1.0000000000 0.1956899968 0.1956899968 0.1956899968 0.1956899968

@@ -1,0 +1,4 @@
+dimcheck (CLAUDE.md 7.7): d_s=3, L=2 -> NL=24 ; plaq=24 ; tp=24
+EST PEAK: ~2.0 GB during eigsh (Q released, ncv=6)
+  NL=24 plaq=24 tp=24 ns=8 N=16777216
+  memory freed: Q released, starting eigsh

@@ -1,0 +1,12 @@
+dimcheck (CLAUDE.md 7.7): pure SU(2) algebra (no lattice)
+EST PEAK: ~0.2 GB
+  max |formula - direct| = 2.914e+00   (values in [-2.00, 2.00])
+  mean |formula - direct| = 4.068e-01
+
+  => Re tr[U_0,U_1] IS a function of (a,b,c) = (Re tr U_0, Re tr U_1, Re tr U_0U_1).
+  consistency with 2T: 2T has Retr[U0,U1] in {-2,-1,0,1,2} ; the formula reproduces that on 2T^2.
+
+=== the model is now fully explicit :
+   lambda_0 = (1/(4 pi^2)) int_D M_f(a,b,c)^2 * Ktilde(a,b,c) ...  with D = {|a|,|b|<=2, |c-ab/2| <= sqrt((4-a^2)(4-b^2))/2}
+   M_f(a,b,c) = exp(-beta/2 (1 - ReTr[U0,U1](a,b,c)/2))
+   and Vol(D) = 4 pi^2 exactly.

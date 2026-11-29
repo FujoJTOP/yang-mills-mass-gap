@@ -1,0 +1,23 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) algebra; d_s=2 -> NL=2, plaq=1 ; d_s=3 -> NL=3, plaq=3
+EST PEAK: ~0.1 GB
+
+=== test: S ~ A psi^2 near the flat set (psi=0)  [d_s=2, one plaquette] ===
+theta0   theta1   S(psi=0.02)/psi^2 S(psi=0.01)/psi^2 ratio (should be 4)
+0.500    0.700    0.10564690     0.10565746     0.9999        
+1.000    1.200    1.00260224     1.00270251     0.9999        
+1.500    0.400    1.97977108     1.97996907     0.9999        
+0.300    2.500    0.01525179     0.01525332     0.9999        
+2.000    2.600    1.36708632     1.36722304     0.9999        
+
+  => ratio ~4 means S is quadratic in psi near the flat set => M_f^2 ~ exp(-beta*A*psi^2).
+  the measure has sin(psi) ~ psi, so int exp(-beta A psi^2) psi dpsi ~ 1/(2 A beta): ONE power of 1/beta per psi.
+
+=== d_s=3: three plaquettes, two independent psi angles ===
+  flat set = {psi_01 = psi_02 = 0} ; codimension 3 in the 6-dim orbit space (psi01, psi02, and phi decouples).
+  S(psi,psi) for psi small, at several (theta0,theta1,theta2):
+     theta=(0.50,0.70,0.90): S/psi^2 = 0.47260095, 0.47279004, 0.47283732  (drift 5.00e-04)
+     theta=(1.00,1.20,0.80): S/psi^2 = 1.95790658, 1.95868995, 1.95888583  (drift 5.00e-04)
+     theta=(1.50,0.40,2.00): S/psi^2 = 1.94610663, 1.94688528, 1.94707998  (drift 5.00e-04)
+
+  => S is quadratic in each psi separately near the flat set => TWO powers of 1/beta for d_s=3.
+  general: d_s-1 powers of 1/beta => lambda_0 ~ beta^{-(d_s-1)} x (flat integral).

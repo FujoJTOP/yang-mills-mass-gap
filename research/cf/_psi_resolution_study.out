@@ -1,0 +1,13 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+EST PEAK: ~0.8 GB
+  RESOLUTION STUDY in the (theta_0,theta_1,psi) parametrisation, weights int sin^2 / int sin.
+
+beta   nt    J     pts   lambda0        mu_eps         m_phys     ReTr range
+1.00   4     6     176   1.56876198e+00 9.16837139e-01 0.537112   [-0.914,2.0000]
+1.00   6     10    684   1.46913525e+00 8.03536135e-01 0.603407   [-1.482,2.0000]
+        => resolution spread: 0.537112 vs 0.603407  (11.0%)
+2.00   4     6     176   1.43252465e+01 1.28412401e+01 0.109362   [-0.914,2.0000]
+2.00   6     10    684   1.11461740e+01 9.54902868e+00 0.154657   [-1.482,2.0000]
+        => resolution spread: 0.109362 vs 0.154657  (29.3%)
+
+  total 193s

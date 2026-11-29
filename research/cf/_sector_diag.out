@@ -1,0 +1,25 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=2, L=2 -> NL=8, plaq=4, tp=8 => 2+1D (NOT 4D)
+EST PEAK: ~0.4 GB
+
+=== diagnostic: K[U, D_delta V] for the 4 centre images (beta=1, N_w=4000) ===
+trial  delta        K[U,D_delta V]     M_f[D_delta V]    
+   (M_f[U] for reference: 8.5148249338e-02)
+0      (1.0, 1.0)   42.2620278137      1.4294210651e-01  
+0      (-1.0, 1.0)  37.6575472223      1.6339829525e-01  
+0      (1.0, -1.0)  59.8148769140      1.4294210651e-01  
+0      (-1.0, -1.0) 25.4048676618      1.6339829525e-01  
+        -> span over delta = 3.441001e+01   (relative 8.335e-01)
+1      (1.0, 1.0)   38.8180511918      1.6230934684e-01  
+1      (-1.0, 1.0)  37.5776909823      1.9456711711e-01  
+1      (1.0, -1.0)  43.6415803039      1.6230934684e-01  
+1      (-1.0, -1.0) 34.0046930902      1.9456711711e-01  
+        -> span over delta = 9.636887e+00   (relative 2.502e-01)
+2      (1.0, 1.0)   30.0706703663      1.6357117095e-01  
+2      (-1.0, 1.0)  39.2922109668      7.5840262622e-02  
+2      (1.0, -1.0)  26.2988080048      1.6357117095e-01  
+2      (-1.0, -1.0) 42.8898170272      7.5840262622e-02  
+        -> span over delta = 1.659101e+01   (relative 4.790e-01)
+
+  => if span >> MC error, K depends on delta and the sector blocks are non-degenerate.
+  => if span ~ 0, K is insensitive to the centre image (would be a [T] surprise).
+  total 0s

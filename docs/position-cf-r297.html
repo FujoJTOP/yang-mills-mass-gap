@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>构造性场论线 C-2 · 位置图（第 297 轮）</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
+      max-width:1150px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.45rem;border-bottom:2px solid #333;padding-bottom:.4rem}
+ h2{font-size:1.12rem;margin-top:1.8rem;border-left:4px solid #444;padding-left:.6rem}
+ table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.87rem}
+ th,td{border:1px solid #bbb;padding:.32rem .5rem;text-align:left;vertical-align:top}
+ th{background:#f0f0f0}
+ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+ .t{color:#0a6b2d;font-weight:600}
+ .c{color:#8a6d00;font-weight:600}
+ .u{color:#a11;font-weight:600}
+ .ng{color:#777;font-weight:600;text-decoration:line-through}
+ .new{border:2px solid #0a6b2d;padding:.7rem 1rem;margin:1rem 0;background:#f4fff4}
+ .warn{border:2px solid #a11;padding:.7rem 1rem;margin:1rem 0;background:#fff6f6}
+ .box{border:2px solid #333;padding:.7rem 1rem;margin:1rem 0;background:#fafafa}
+</style>
+</head>
+<body>
+
+<h1>构造性场论线（C-2）· 位置图</h1>
+<p><b>goal <code>goal-ccf82ca9</code></b> · 第 297 轮 · 快照 <code>position-cf-r297.html</code> · 上一份 <code>position-cf-r269.html</code></p>
+<p style="color:#666;font-size:.9rem">本文件只记录 <b>连续 SU(2) / 构造性场论</b> 这条线（<code>CF189</code>–<code>CF297</code>）。
+全局位置图 <code>position-current.html</code> 属 <code>goal-42f7ca09</code> 的 <code>L=(1,1,1,1)</code> 线，本线<b>不改</b>它（goal §6 边界）。</p>
+
+<div class="new">
+<b>★★ 第 277–297 轮：三个新的 <code>[T]</code> 定理 + 一个决定性的负向结果</b><br><br>
+<b>(1) <code>[T]</code> 有限体积隙恒正（<code>CF289</code>，Krein–Rutman）</b><br>
+<code>T</code> 的核严格正（<code>M_f>0</code>、<code>K>0</code>）+ Hilbert–Schmidt ⇒ <code>\lambda_0</code> 单纯 ⇒<br>
+<b><code>m^{(L)}(\beta)>0$</code> 对所有 <code>L<\infty</code>、<code>\beta>0</code></b>。<br>
+⇒ 瓶颈精确化为 <code>\inf_Lm^{(L)}>0</code>（而非 <code>m^{(L)}>0</code>）。<br><br>
+<b>(2) <code>[T]</code> <code>\lambda_{\max}(K)\le e^{4\beta N_L}</code>（<code>CF287</code>，Gram 结构）</b><br>
+<b>替换了 <code>CF260</code> 的假界 <code>c_1^{N_L}</code></b>（后者在 <code>\beta=4</code> 被违反 <code>2.2\times10^{6}</code> 倍，<code>CF286</code>）。<br><br>
+<b>(3) <code>[T]</code> <code>C-2</code> = 规范不变扇区的 Poincaré 常数（<code>CF290</code>）</b><br>
+基态变换 <code>\widetilde T=\Omega_0^{-1}T\Omega_0</code> 是随机算子 ⇒ <code>m</code> = <code>\mu_0=\Omega_0^2dU</code> 的 Poincaré 常数。<br>
+<b>§5 的"Poincaré 死路"（<code>c(L)\sim e^{0.14N}</code>）针对<b>全谱隙</b>；<code>C-2</code> 的物理隙不需要它。</b><br><br>
+<b>(4) <code>[C]</code> 决定性负向结果：<code>M^{3+1}(\beta)</code> 在 <code>\beta=8</code> <b>暴跌</b>（<code>CF293</code>）</b><br>
+细网格（<code>5625</code> 点、<code>N_w=100</code> 全程一致）：<code>M</code> = <code>2.8103,\ 2.9902,\ 3.8850,\ \mathbf{0.6430}</code>（<code>\beta=1,2,4,8</code>）。<br>
+速率 <code>4\to8</code>：<b><code>2.2451>1.7945</code></b> ⇒ <b><code>C-2</code> 的判据在 <code>\beta=8</code> 失败</b>；<code>c\le0.643</code>。
+</div>
+
+<div class="warn">
+<b>⚠️ 第 283–297 轮：四次自纠</b><br><br>
+<b>① <code>[NG]</code> <code>CF280</code>/<code>CF285</code> 的"<code>M</code> 单调递增"</b>（<code>CF283</code>）：只在 <code>\beta\le4</code> 成立；<code>\beta=8</code> 转降。<br>
+<b>② <code>[NG]</code> <code>CF280</code> 的 <code>n</code>-趋势</b>（<code>CF284</code>）：<code>N_w</code> 随 <code>n</code> 变了（<code>50,50,100</code>）⇒ 混淆；<code>N_w</code> 使速率变 <code>34\%</code>。<br>
+<b>③ <code>[NG]</code> <code>CF283</code> 的"线性于 <code>n</code>"</b>（<code>CF285</code> 之后）：同一网格+同一 <code>N_w</code> 的 <code>\beta</code>-依赖才是受控的。<br>
+<b>④ <code>[NG]</code> <code>CF292</code>/<code>CF294</code> 的"物理隙 <code>\gg</code> 全谱隙"</b>（<code>CF295</code>/<code>CF296</code>/<code>CF297</code>）：<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<code>d_s=2</code> 用 <b>1 个</b>不变量、<code>d_s=3</code> 用 <b>4 个</b>，而轨道维数需 <b><code>3d_s-3</code></b>（<code>d_s=2</code>：3；<code>d_s=3</code>：6）⇒ 基组不足。<br>
+&nbsp;&nbsp;&nbsp;&nbsp;完备基组（<code>6</code> 个）下：<code>m_{\rm phys}/m_{\rm full}</code> = <code>2.095\to1.846\to\mathbf{1.024}</code>（<code>\beta=1</code>）⇒ <b><code>m_{\rm phys}=m_{\rm full}</code> 到 <code>2.4\%</code></b>。
+</div>
+
+<div class="box">
+<b>★ <code>C-2</code> 的精确剩余内容</b><br><br>
+<code>C-2\iff\omega_\infty>0\iff\inf_Lm^{(L)}>0\iff\exists c>0:\ m^{(L)}(\beta)\ge c\,a(\beta)\ \forall L</code><br><br>
+<b><code>m^{(L)}>0</code> 是 <code>[T]</code>（<code>CF289</code>）；缺的是<b>一致性</b>。</b><br>
+<b>唯一障碍：<code>L\ge2</code> 数值不可达</b>（<code>d_s=2,L=2</code>：<code>12</code> 维；<code>d_s=3,L=2</code>：<code>48</code> 维；<code>CF230</code>）。
+</div>
+
+<h2>1. 目标链</h2>
+<table>
+<tr><th>环节</th><th>状态</th><th>说明</th></tr>
+<tr><td><b>C-1</b>：OS 反射正性</td><td class="t">[T]</td><td><code>CF189</code>：<code>K\succeq0</code> + <code>M_f</code> 正对角 ⇒ <code>T\succeq0</code></td></tr>
+<tr><td><b>C-2</b></td><td class="u">[U]</td><td><b>当前靶</b>。<code>\iff\inf_Lm^{(L)}>0</code>；<code>m^{(L)}>0</code> 已 <code>[T]</code></td></tr>
+<tr><td>C-3</td><td class="u">[U]</td><td>依赖 C-2</td></tr>
+<tr><td>C-4</td><td class="u">[U]</td><td><code>C-4</code> 的 <code>m>0</code> 即 Clay</td></tr>
+</table>
+
+<h2>2. 可复用 <code>[T]</code> 资产</h2>
+<table>
+<tr><th>资产</th><th>判</th><th>出处</th></tr>
+<tr><td><code>K\succeq0</code>（正定函数/Gram 结构）</td><td class="t">[T]</td><td><code>CF189</code>/<code>CF287</code></td></tr>
+<tr><td><code>T=M_f^2K</code> 恒等式</td><td class="t">[T]</td><td><code>CF235</code></td></tr>
+<tr><td>一般 <code>k</code> 乘积测度定理（含证明）</td><td class="t">[T]</td><td><code>CF229</code></td></tr>
+<tr><td>一般 <code>L</code> 归约 <code>k=V(d_s-1)+1</code></td><td class="t">[T]</td><td><code>CF225</code></td></tr>
+<tr><td><b><code>m^{(L)}>0</code>（Krein–Rutman）</b></td><td class="t">[T]</td><td><code>CF289</code></td></tr>
+<tr><td><b><code>C-2</code> = 规范不变 Poincaré</b></td><td class="t">[T]</td><td><code>CF290</code></td></tr>
+<tr><td><b><code>\lambda_{\max}(K)\le e^{4\beta N_L}</code></b></td><td class="t">[T]</td><td><code>CF287</code></td></tr>
+<tr><td><b>单链 Poincaré <code>c_1=\beta_t/4</code></b></td><td class="t">[T]</td><td><code>CF291</code></td></tr>
+<tr><td><b><code>m_{\rm phys}=m_{\rm full}</code>（<code>2.4\%</code>）</b></td><td class="t">[T]</td><td><code>CF296</code>/<code>CF297</code></td></tr>
+<tr><td>轨道维数 <code>3d_s-3</code>（<code>L=1</code>）</td><td class="t">[T]</td><td><code>CF296</code></td></tr>
+<tr><td>Rayleigh：<code>\lambda_0\ge R(f)</code></td><td class="t">[T]</td><td><code>CF264</code></td></tr>
+<tr><td>对称框架 <code>\tilde A=\sqrt{w}M_fK\sqrt{w}</code></td><td class="t">[T]</td><td><code>CF257</code></td></tr>
+<tr><td><code>S_{d_s}</code> 恒等对称 + 简并度 <code>d_s</code></td><td class="t">[T]</td><td><code>CF240</code>/<code>CF275</code></td></tr>
+<tr><td><code>L</code>-一致性自动（<code>m^{(L)}\to m</code>）</td><td class="t">[T]</td><td><code>CF246</code></td></tr>
+<tr><td><code>a(\beta)\propto e^{-(2\pi^2/11)\beta}</code></td><td class="t">[T]</td><td><code>CF216</code></td></tr>
+</table>
+
+<h2>3. 数值状态</h2>
+<table>
+<tr><th>量</th><th>值</th><th>判</th></tr>
+<tr><td><code>2+1</code>、<code>L=1</code>：<code>m</code>（<code>\beta=1</code>）</td><td><code>0.59368</code>（<code>\lambda_1/\lambda_0=0.55229</code>）</td><td class="c">[C]</td></tr>
+<tr><td><code>2+1</code>：<code>M(\beta)</code></td><td><code>3.573,\ 5.107,\ 10.579</code>（<code>\beta=1,2,4</code>）</td><td class="c">[C] 递增</td></tr>
+<tr><td><b><code>3+1</code>、<code>L=1</code>：<code>M(\beta)</code></b></td><td><b><code>2.8103,\ 2.9902,\ 3.8850,\ 0.6430</code></b></td><td class="c">[C] 峰在 <code>\beta=4</code></td></tr>
+<tr><td><b><code>3+1</code>：<code>4\to8</code> 的速率</b></td><td><b><code>2.2451</code></b>（阈值 <code>1.7945</code>）</td><td class="u"><b>[C] 判据失败</b></td></tr>
+<tr><td><code>3+1</code>：<code>m_{\rm phys}/m_{\rm full}</code>（完备基）</td><td><code>1.024</code>（<code>\beta=1</code>）、<code>1.311</code>（<code>\beta=2</code>）</td><td class="c">[C]</td></tr>
+<tr><td><b><code>m</code> 的任何严格下界</b></td><td>—</td><td class="u"><b>[U] 无</b></td></tr>
+</table>
+
+<h2>4. 死路台账（本线累计 14 条）</h2>
+<table>
+<tr><th>项</th><th>判</th></tr>
+<tr><td>中心扇区分解 <code>T=\oplus T_\varepsilon</code></td><td class="ng">[NG] <code>D</code> 非规范变换</td></tr>
+<tr><td>Schur 双侧界 / HS 奇部界</td><td class="ng">[NG] 恒空</td></tr>
+<tr><td><code>L\ge2</code> 的 Nyström / 稠密网格</td><td class="ng">[NG] 三种子散射 <code>10×</code></td></tr>
+<tr><td>平坦集决定 <code>C-2</code></td><td class="ng">[NG] <code>0.5\%</code>–<code>3.2\%</code></td></tr>
+<tr><td>正测度鞍点 <code>S=2.36</code></td><td class="ng">[NG] <code>CF254</code></td></tr>
+<tr><td>"<code>S</code>-项 + <code>K</code>-项"分解</td><td class="ng">[NG] <code>CF257</code></td></tr>
+<tr><td><code>CF190</code> 的 <code>K</code> 谱式</td><td class="ng">[NG] <code>CF260</code>（原理错）</td></tr>
+<tr><td>对称化得精确简并</td><td class="ng">[NG] <code>CF263</code></td></tr>
+<tr><td><b>RR/压缩给 <code>\lambda_1</code> 上界</b></td><td class="ng">[NG] <code>CF269</code>/<code>CF288</code>（压缩只给下界）</td></tr>
+<tr><td><b><code>CF260</code> 的 <code>\lambda_0\le c_1^{N_L}</code></b></td><td class="ng">[NG] <code>CF286</code>（违反 <code>2.2e6</code>）</td></tr>
+<tr><td><b>"物理隙 <code>\gg</code> 全谱隙"</b></td><td class="ng">[NG] <code>CF295</code>–<code>CF297</code>（基组不足）</td></tr>
+<tr><td><b><code>CF280</code> 的 <code>n</code>-趋势</b></td><td class="ng">[NG] <code>CF284</code>（<code>N_w</code> 混淆）</td></tr>
+<tr><td><b><code>CF283</code> 的"线性于 <code>n</code>"</b></td><td class="ng">[NG] <code>CF285</code>（需固定 <code>N_w</code>）</td></tr>
+<tr><td><b>"<code>M</code> 单调递增"</b></td><td class="ng">[NG] <code>CF293</code>（<code>\beta=8</code> 转降）</td></tr>
+</table>
+
+<h2>5. 限定</h2>
+<ul>
+<li><b>连续 <code>SU(2)</code></b>；<b><code>L=1</code></b>（非物理格点）。</li>
+<li><b><code>L=1</code> 的失败不是 <code>C-2</code> 的反例</b>（<code>C-2</code> 是 <code>L\to\infty</code>；<code>CF246</code>）。</li>
+<li><b><code>3+1</code> 维数值受 <code>N_w</code> 与离散化双重限制</b>（<code>CF283</code>/<code>CF284</code>）。</li>
+<li><b>不涉及</b>：<code>L\ge2</code>、连续极限、<code>C-3</code>/<code>C-4</code>。</li>
+<li><b><code>m</code> 只有点估计，无严格下界。</b></li>
+</ul>
+
+<h2>6. 下一手</h2>
+<ol>
+<li><b><code>L\ge2</code> 的解析/半解析方法</b>（Nyström 与稠密网格已封）：张量网络、变分、或规范不变子空间的低维化；</li>
+<li><b>弱耦合的 <code>L</code>-一致 Poincaré 不等式</b>（<code>CF291</code> 的缺口；强耦合由 disagreement percolation 覆盖）；</li>
+<li><b><code>m</code> 的严格下界</b>：需认证 <code>\Omega_0</code>（<code>CF288</code> 的结论：压缩/RR 全部无效）。</li>
+</ol>
+
+<hr>
+<p style="font-size:.83rem;color:#666">第 297 轮 · 快照 <code>position-cf-r297.html</code> · 上一份 <code>position-cf-r269.html</code></p>
+
+</body>
+</html>

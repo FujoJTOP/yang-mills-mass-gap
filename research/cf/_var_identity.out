@@ -1,0 +1,30 @@
+dimcheck (CLAUDE.md 7.7): scalar algebra on the Z2 plaquette (q in {+1,-1}); no lattice exponentiation
+
+EXACT identity for Z2:  q_P^2 = 1  =>  Var(q) = <q^2> - <q>^2 = 1 - <q>^2
+
+NOTE: the beta=0.50 row below uses the <q> actually measured there; we only have
+      <q>(0.5)=0.998759846011 from CF108? -> that is beta=0.75. Rebuilding from Var:
+      since Var = 1-<q>^2 exactly, <q> = sqrt(1-Var).
+
+  beta   Var (measured)     sqrt(1-Var)=<q>    1-<q>             
+  0.50   1.2321982499e-01   0.936365406778     6.3634593222e-02  
+  0.75   2.4787699964e-03   0.998759846011     1.2401539892e-03  
+  1.00   1.0599262334e-04   0.999947002284     5.2997716049e-05  
+
+=== CF82 says  Var * e^{12 beta} -> 16 ; test it ===
+  beta=0.50 : Var*e^{12beta} = 49.710425   (target 16)
+  beta=0.75 : Var*e^{12beta} = 20.085681   (target 16)
+  beta=1.00 : Var*e^{12beta} = 17.250807   (target 16)
+
+=== the identity turns that into  1-<q> = (Var/2)(1+O(Var))  ~ 8 e^{-12 beta} ===
+  beta   1-<q> (measured)   8 e^{-12 beta}     ratio     
+  0.50   6.3634593222e-02   1.9830017413e-02   3.2090    
+  0.75   1.2401539892e-03   9.8727843269e-04   1.2561    
+  1.00   5.2997716049e-05   4.9153698827e-05   1.0782    
+
+=== consequences ===
+  (1) Var = 1-<q>^2 is EXACT for Z2 (q^2=1). So CF82's '16' is not an independent number:
+      it is (the coefficient of 1-<q>) doubled. 16 = 2 * 8.
+  (2) CF82's limit Var*e^{12b}->16 is therefore EQUIVALENT to 1-<q> ~ 8 e^{-12b}.
+  (3) the ratio column shows the leading term is good to ~8% at beta=1 and ~25% at 0.75,
+      consistent with an O(e^{-12 beta}) correction series in beta.

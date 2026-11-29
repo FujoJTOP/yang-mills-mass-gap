@@ -1,0 +1,10 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+EST PEAK: ~1.0 GB
+  NU=40 fixed U's, each with NV=5000 V-samples ; N_w=100
+
+beta   min_U int T      max_U int T      (bound = ln)  
+1.00   8.441799e-01     2.301414e+00     needs mu_eps bound
+2.00   1.851027e+00     3.263396e+01     needs mu_eps bound
+
+  lambda_0 reference: CF210 beta=1 -> 1.4005 ; beta=2 -> 9.963
+  total 6s

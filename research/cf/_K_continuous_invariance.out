@@ -1,0 +1,8 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL_space=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+EST PEAK: ~0.5 GB
+
+=== test 1: gauge invariance  K[hU h^-1, hV h^-1] = K[U,V] ===
+sample K[U,V]             K[hUh^-1,hVh^-1]   rel diff    
+0      0.2682185869       0.2687708562       2.06e-03    
+1      2.5154150334       2.5182715752       1.14e-03    
+2      0.6287840281       0.6312836421       3.98e-03    

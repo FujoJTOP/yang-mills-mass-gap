@@ -1,0 +1,20 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+EST PEAK: ~0.6 GB
+
+=== test 1: gauge invariance (common random numbers) ===
+s      K[U,V]             K[hUh^-1,hVh^-1]   diff         MC sigma    
+0      3.1931827326       3.2014449861       8.26e-03     4.83e-03    
+1      1.3071819994       1.3055768954       1.61e-03     2.02e-03    
+2      3.7440879301       3.7451948868       1.11e-03     7.89e-03    
+3      1.2346886441       1.2298103235       4.88e-03     1.72e-03    
+
+=== test 2: symmetry K[U,V]=K[V,U] ===
+   s=0 : K[U,V]=1.4149939798  K[V,U]=1.4188649221  |diff|=3.87e-03  (sigma 1.8e-03)
+   s=1 : K[U,V]=2.4362366917  K[V,U]=2.4381626513  |diff|=1.93e-03  (sigma 3.7e-03)
+   s=2 : K[U,V]=2.3970037455  K[V,U]=2.4093388476  |diff|=1.23e-02  (sigma 5.2e-03)
+
+=== test 3: reference value  K[1,1] = Phi(1) = e^{4 beta} ===
+   K[1,1] = 54.5981500331 +- 3.53e-17 ;  e^{4 beta} = 54.5981500331 ; rel diff = 1.30e-16
+
+=== reading ===
+  gauge invariance and symmetry hold within MC error -> the orbit-pair reduction of CF205 is valid for continuous SU(2).

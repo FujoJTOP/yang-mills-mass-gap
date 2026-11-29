@@ -1,0 +1,12 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL=3, plaq=3, tp=3 => TRUE 3+1D
+  WHERE does the M_f-mixing live?  weight the S-distribution by |v_0 * v_1| (the overlap region)
+  prediction to test: positive-measure saddle at S ~ r = 2.36 (CF253) vs the measure-zero flat set (S=0)
+EST PEAK: ~0.8 GB
+  S range [0.1250, 4.0000]
+
+beta   S at |v0|^2      S at |v0 v1|     S at |v1|^2      min S on support
+2.00   0.216865         0.211953         0.212117         0.125000        
+4.00   0.190759         0.190716         0.190716         0.125000        
+8.00   0.131285         0.131285         0.131285         0.125000        
+
+  total 18s

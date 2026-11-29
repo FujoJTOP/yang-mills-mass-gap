@@ -1,0 +1,34 @@
+dimcheck (CLAUDE.md 7.7): MOMENTUM-space, d=4 (BZ=[-pi/2,pi/2]^4); no links/plaquettes
+EST PEAK: 0.14 GB
+
+DECISIVE TEST:  T <= H(S)  for EVERY configuration, with
+   H(S) = pi^2/4 + arcsin^2(sqrt(S-1))   on S in [1,2]
+   H(S) = S                              on S in [0,1]   (T=S is exact there: x=asin(sqrt S))
+   H(S) = pi^2/2 + arcsin^2(sqrt(S-2))   on S in [2,3]   (two full + one partial)
+
+   configurations scanned : 2825761
+   # with T > H(S)+1e-12  : 467607
+   max (T - H(S))         : +8.884e+00
+   at x=[1.570796 1.217367 1.570796 1.570796]  S=3.880203 T=8.884186
+   H(S) at that point     : 2.467401
+
+   => H(S) >= max T on [0,3] ?  NO
+
+=== equality points (greedy configurations) ===
+   k full components at pi/2 + one partial:  S=k+sin^2(t), T=k*pi^2/4+t^2
+     k=0 t=0.000 : S=0.000000 T=0.000000 H(S)=0.000000  T-H=+0.000e+00
+     k=0 t=0.300 : S=0.087332 T=0.090000 H(S)=0.087332  T-H=+2.668e-03
+     k=0 t=0.600 : S=0.318821 T=0.360000 H(S)=0.318821  T-H=+4.118e-02
+     k=0 t=1.571 : S=1.000000 T=2.467401 H(S)=1.000000  T-H=+1.467e+00
+     k=1 t=0.000 : S=1.000000 T=2.467401 H(S)=1.000000  T-H=+1.467e+00
+     k=1 t=0.300 : S=1.087332 T=2.557401 H(S)=2.557401  T-H=+0.000e+00
+     k=1 t=0.600 : S=1.318821 T=2.827401 H(S)=2.827401  T-H=-4.441e-16
+     k=1 t=1.571 : S=2.000000 T=4.934802 H(S)=4.934802  T-H=+0.000e+00
+     k=2 t=0.000 : S=2.000000 T=4.934802 H(S)=4.934802  T-H=+0.000e+00
+     k=2 t=0.300 : S=2.087332 T=5.024802 H(S)=5.024802  T-H=+0.000e+00
+     k=2 t=0.600 : S=2.318821 T=5.294802 H(S)=5.294802  T-H=+0.000e+00
+     k=2 t=1.571 : S=3.000000 T=7.402203 H(S)=7.402203  T-H=+0.000e+00
+     k=3 t=0.000 : S=3.000000 T=7.402203 H(S)=7.402203  T-H=+0.000e+00
+     k=3 t=0.300 : S=3.087332 T=7.492203 H(S)=3.000000  T-H=+4.405e+00
+     k=3 t=0.600 : S=3.318821 T=7.762203 H(S)=3.087332  T-H=+4.443e+00
+     k=3 t=1.571 : S=4.000000 T=9.869604 H(S)=3.318821  T-H=+5.870e+00

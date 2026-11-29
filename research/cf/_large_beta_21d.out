@@ -1,0 +1,14 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  LARGE-BETA consistency test of CF304: 2+1D has no a(beta) => M should keep INCREASING
+  (if M plateaus or decreases, CF304's d_s-dependence claim is wrong)
+EST PEAK: ~0.8 GB
+
+beta     lambda0          lambda1          m            M           
+4.0      6.01915969e+03   5.99637700e+03   3.792211e-03 4.968351    
+8.0      7.11966578e+09   7.11964349e+09   3.130739e-06 5.373862    
+12.0     1.58272020e+16   1.58272020e+16   2.715974e-09 6.107803    
+16.0     4.42768216e+22   4.42768216e+22   2.658651e-12 7.833224    
+20.0     1.37368536e+29   1.37368536e+29   2.664535e-15 10.285384   
+
+  CF304 prediction: M increases (2+1D has no a(beta))
+  total 7s

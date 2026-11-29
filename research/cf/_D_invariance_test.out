@@ -1,0 +1,19 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+EST PEAK: ~0.5 GB
+
+  DECISIVE TEST: is K[D U, V] = K[U, V] ?
+  D is the centre map U_l -> -U_l, which IS a gauge transformation (g_x = +-1).
+  If K is gauge invariant, then K[DU,V]=K[U,V], hence T[DU,V]=T[U,V]
+  and therefore T_eps = (1/2)(T - DT) = 0, i.e. mu_eps = 0 and the sector criterion is VACUOUS.
+
+trial  K[U,V]             K[DU,V]            diff           MC sigma      
+0      2.6704101844       0.7334880611       1.94e+00       1.65e-02      
+1      0.9648588126       7.7122625775       6.75e+00       7.14e-02      
+2      1.9929800209       2.9738329989       9.81e-01       2.66e-02      
+3      3.5054908027       3.0697281137       4.36e-01       4.30e-02      
+
+  ALSO test invariance in the second argument: K[U, D V]
+   K[U,V]=2.8979088096  K[U,DV]=1.1720306965  diff=1.73e+00
+   K[U,V]=3.5205051904  K[U,DV]=2.6405798228  diff=8.80e-01
+
+  => if diffs are at MC noise level, K is D-invariant in each argument and T_eps = 0.

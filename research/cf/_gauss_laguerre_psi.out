@@ -1,0 +1,15 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+EST PEAK: ~0.8 GB
+  GAUSS-LAGUERRE psi-quadrature in the scaled variable t = beta*A(theta)*psi^2
+  (exact for the Gaussian factor: int e^{-beta A psi^2}(psi/2) dpsi = 1/(4 beta A))
+  #points = 360 before beta scaling
+  precompute 0s
+
+  NOTE: the psi nodes above scale as 1/sqrt(A) with beta=1. For other beta the whole
+  quadrature should be recomputed with sqrt(t/(beta*A)); here we just verify at beta=1.
+
+beta   lambda0          mu_eps           ratio          m_phys    
+1.00   2.22901344e+00   6.05974844e-01   2.71857870e-01 1.302476  
+
+  reference (CF210, nt=6, J=10 uniform psi grid) : m_phys(1) = 0.603407
+  total 12s

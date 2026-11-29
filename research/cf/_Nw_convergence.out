@@ -1,0 +1,15 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  N_w CONVERGENCE of lambda_0, lambda_1, m on the 108-point (a,b,c) grid, beta=1
+  (the top eigenvalue of a noisy kernel is biased UPWARD; need to check convergence)
+EST PEAK: ~0.8 GB
+  grid 108 points
+
+N_w      lambda0        lambda1        ratio          m            time      
+400      1.37318559e+00 7.63639120e-01 5.56107727e-01 0.586793     1         s
+1600     1.35035814e+00 7.49325348e-01 5.54908602e-01 0.588952     4         s
+6400     1.35486297e+00 7.50388023e-01 5.53847909e-01 0.590865     16        s
+25600    1.32137985e+00 7.32858261e-01 5.54615889e-01 0.589479     67        s
+
+  reference CF235 (684-pt theta-psi grid, N_w=300): lambda_0=1.44930840, m=0.604715
+  reference CF242 (684-pt, N_w=200): m(1)=0.607216
+  => if m keeps drifting with N_w, the L=1 values carry a kernel-noise systematic.

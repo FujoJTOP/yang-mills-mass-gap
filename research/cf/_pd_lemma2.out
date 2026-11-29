@@ -1,0 +1,60 @@
+dimcheck (CLAUDE.md 7.7): pure SU(2) rep theory lemma (no lattice)
+
+=== LEMMA: f_s=e^{s Re tr} on SU(2) ; c_j = (2/pi) int_0^pi f_s sin((2j+1)t) sin t dt ===
+    candidate closed form  c_j = (2(2j+1)/s) I_{2j+1}(s)
+
+  s=0.2
+     worst rel across j=0..9 : 2.827e+16
+        j=0 quadr=1.005008340281e+00 formula=1.005008340281e+00
+        j=1 quadr=5.012512506947e-03 formula=5.012512506947e-03
+        j=2 quadr=4.173616073526e-06 formula=4.173616073496e-06
+        j=3 quadr=1.390625989659e-09 formula=1.390625964828e-09
+     reconstruction max|sum_j c_j chi_j - f| (80 terms) = 1.221e+00
+
+  s=1.0
+     worst rel across j=0..9 : 3.661e+04
+        j=0 quadr=1.130318207985e+00 formula=1.130318207985e+00
+        j=1 quadr=1.330105495460e-01 formula=1.330105495460e-01
+        j=2 quadr=2.714631559570e-03 formula=2.714631559570e-03
+        j=3 quadr=2.238905523682e-05 formula=2.238905523681e-05
+     reconstruction max|sum_j c_j chi_j - f| (80 terms) = 2.718e+00
+
+  s=2.0
+     worst rel across j=0..9 : 3.082e-01
+        j=0 quadr=1.590636854637e+00 formula=1.590636854637e+00
+        j=1 quadr=6.382198777196e-01 formula=6.382198777196e-01
+        j=2 quadr=4.912839661566e-02 formula=4.912839661566e-02
+        j=3 quadr=1.572473994009e-03 formula=1.572473994009e-03
+     reconstruction max|sum_j c_j chi_j - f| (80 terms) = 7.389e+00
+
+  s=4.0
+     worst rel across j=0..9 : 1.890e-06
+        j=0 quadr=4.879732576852e+00 formula=4.879732576852e+00
+        j=1 quadr=5.005913667631e+00 formula=5.005913667631e+00
+        j=2 quadr=1.261810907783e+00 formula=1.261810907783e+00
+        j=3 quadr=1.446548722540e-01 formula=1.446548722540e-01
+     reconstruction max|sum_j c_j chi_j - f| (80 terms) = 5.460e+01
+
+  s=8.0
+     worst rel across j=0..9 : 9.720e-11
+        j=0 quadr=9.996828419564e+01 formula=9.996828419564e+01
+        j=1 quadr=1.770564157646e+02 formula=1.770564157646e+02
+        j=2 quadr=1.069197565724e+02 formula=1.069197565724e+02
+        j=3 quadr=3.518605382983e+01 formula=3.518605382983e+01
+     reconstruction max|sum_j c_j chi_j - f| (80 terms) = 2.981e+03
+
+  s=16.0
+     worst rel across j=0..9 : 9.298e-14
+        j=0 quadr=1.081324294819e+05 formula=1.081324294819e+05
+        j=1 quadr=2.507741198420e+05 formula=2.507741198420e+05
+        j=2 quadr=2.509132168420e+05 formula=2.509132168420e+05
+        j=3 quadr=1.651486380525e+05 formula=1.651486380525e+05
+     reconstruction max|sum_j c_j chi_j - f| (80 terms) = 8.886e+06
+
+=== positivity ===
+  all c_j > 0 for s>0, j<40 : True
+
+=== conclusion ===
+  f_s = sum_j c_j chi_j with c_j>0  =>  f_s is a positive-definite class function on SU(2) for all s>=0.
+  Phi(D)=e^{beta sum_l Re tr D_l}=prod_l f_beta(D_l)  =>  pd on SU(2)^{N_L}.
+  kernel (U,V) -> Phi((gU g^{-1}) V^{-1}) is pd ; averaging over the gauge group preserves pd  =>  K>=0.

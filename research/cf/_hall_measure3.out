@@ -1,0 +1,14 @@
+dimcheck (CLAUDE.md 7.7): pure SU(2) Haar / orbit-space measure (no lattice)
+EST PEAK: ~0.2 GB
+  ranges: a in [-2.000,2.000]  b in [-2.000,2.000]  c in [-2.000,2.000]
+
+=== FLAT measure:  E_sample[f] = (1/(4 pi^2)) int_D f da db dc ===
+    D = {a,b in [-2,2], c in [ab/2 -+ sqrt((4-a^2)(4-b^2))/2]}
+  analytic vol(D) = (int_{-2}^{2} sqrt(4-a^2) da)^2 = (2 pi)^2 = 39.47841760
+  MC vol(D)       = 39.50116017
+     f=1          : E_sample=+1.00000000   E_flat(D)=+1.00000000   rel dev=0.00e+00
+     f=a^2        : E_sample=+1.00077727   E_flat(D)=+0.99921839   rel dev=1.56e-03
+     f=c^2        : E_sample=+1.00012052   E_flat(D)=+1.00031867   rel dev=1.98e-04
+     f=abc        : E_sample=+0.50027757   E_flat(D)=+0.49988304   rel dev=7.89e-04
+     f=cos(abc)   : E_sample=+0.70850039   E_flat(D)=+0.70879529   rel dev=4.16e-04
+     f=a^2 b^2    : E_sample=+1.00163164   E_flat(D)=+0.99892506   rel dev=2.71e-03

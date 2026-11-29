@@ -1,0 +1,12 @@
+dimcheck (CLAUDE.md 7.7): group=2T<SU(2)> |G|=24 ; d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+
+beta   tr(T^2) exact    G * int K2b      ratio      explicit UB        m(explicit)  m(k=1)       m(k=2)      
+0.25   1.566918e+08     1.707619e+08     1.09       9.240181e+03       0.286148     1.282792     1.681102    
+0.50   1.840948e+08     2.465393e+08     1.34       1.110269e+04       0.125062     0.410598     0.953196    
+1.00   7.316686e+08     1.553378e+09     2.12       2.786914e+04       none         none         0.190953    
+2.00   3.036246e+11     1.061644e+12     3.50       7.285753e+05       none         none         none        
+
+=== verdict ===
+  Phi(D)^2 = Phi_{2 beta}(D) is an exact identity, and K^2 <= |G| K_{2 beta} is exact (Cauchy-Schwarz).
+  but the |G| factor costs sqrt(|G|) = 4.90, cancelling the whole gain of k=2.
+  => the explicit k=2 bound is WORSE than the exact k=1 bound.

@@ -1,0 +1,72 @@
+dimcheck (CLAUDE.md 7.7): no lattice here -- pure SU(2) representation theory (lemma for C-1)
+
+=== LEMMA: f_s(h)=e^{s Re tr h} is positive-definite on SU(2), s>=0 ===
+    character expansion  f_s = sum_j c_j chi_j ,  chi_j(theta)=sin((2j+1)theta)/sin(theta)
+    orthogonality: int_0^pi sin^2(theta) chi_j chi_k dtheta = (pi/2) delta_jk
+    => c_j = (2/pi) int_0^pi e^{s cos theta} sin((2j+1)theta) sin(theta) dtheta
+    claim: c_j = (2(2j+1)/s) I_{2j+1}(s)  > 0
+
+  s=0.2
+     j=0   c_j(quadrature)=1.281744801064e+00  c_j(formula)=1.005008340281e+00  rel=2.75e-01  positive=True
+     j=1   c_j(quadrature)=4.363283126320e-01  c_j(formula)=5.012512506947e-03  rel=8.60e+01  positive=True
+     j=2   c_j(quadrature)=2.602483065365e-01  c_j(formula)=4.173616073496e-06  rel=6.24e+04  positive=True
+     j=3   c_j(quadrature)=1.857042916381e-01  c_j(formula)=1.390625964828e-09  rel=1.34e+08  positive=True
+     j=4   c_j(quadrature)=1.443839534958e-01  c_j(formula)=2.482640016547e-13  rel=5.82e+11  positive=True
+     j=5   c_j(quadrature)=1.181116091488e-01  c_j(formula)=2.758029249125e-17  rel=4.28e+15  positive=True
+     j=6   c_j(quadrature)=9.993077980401e-02  c_j(formula)=2.089167392884e-21  rel=4.78e+19  positive=True
+     j=7   c_j(quadrature)=8.660142428816e-02  c_j(formula)=1.147791692271e-25  rel=7.55e+23  positive=True
+     reconstruction max|sum_j c_j chi_j - e^{s cos}| = 1.221e+00  (40 terms)
+
+  s=1.0
+     j=0   c_j(quadrature)=1.496312632757e+00  c_j(formula)=1.130318207985e+00  rel=3.24e-01  positive=True
+     j=1   c_j(quadrature)=7.417486807150e-01  c_j(formula)=1.330105495460e-01  rel=4.58e+00  positive=True
+     j=2   c_j(quadrature)=4.085516275036e-01  c_j(formula)=2.714631559570e-03  rel=1.49e+02  positive=True
+     j=3   c_j(quadrature)=2.855678823412e-01  c_j(formula)=2.238905523681e-05  rel=1.28e+04  positive=True
+     j=4   c_j(quadrature)=2.204923417735e-01  c_j(formula)=9.933094552966e-08  rel=2.22e+06  positive=True
+     j=5   c_j(quadrature)=1.797832723781e-01  c_j(formula)=2.747752278683e-10  rel=6.54e+08  positive=True
+     j=6   c_j(quadrature)=1.518335321500e-01  c_j(formula)=5.188642363339e-13  rel=2.93e+11  positive=True
+     j=7   c_j(quadrature)=1.314341672237e-01  c_j(formula)=7.111389153842e-16  rel=1.85e+14  positive=True
+     reconstruction max|sum_j c_j chi_j - e^{s cos}| = 2.718e+00  (40 terms)
+
+  s=2.0
+     j=0   c_j(quadrature)=2.308931047228e+00  c_j(formula)=1.590636854637e+00  rel=4.52e-01  positive=True
+     j=1   c_j(quadrature)=1.964302578349e+00  c_j(formula)=6.382198777196e-01  rel=2.08e+00  positive=True
+     j=2   c_j(quadrature)=1.068109171532e+00  c_j(formula)=4.912839661566e-02  rel=2.07e+01  positive=True
+     j=3   c_j(quadrature)=7.171051902041e-01  c_j(formula)=1.572473994009e-03  rel=4.55e+02  positive=True
+     j=4   c_j(quadrature)=5.462925466686e-01  c_j(formula)=2.739767312439e-05  rel=1.99e+04  positive=True
+     j=5   c_j(quadrature)=4.428771495561e-01  c_j(formula)=2.994422569573e-07  rel=1.48e+06  positive=True
+     j=6   c_j(quadrature)=3.728740842462e-01  c_j(formula)=2.241871143268e-09  rel=1.66e+08  positive=True
+     j=7   c_j(quadrature)=3.221749451701e-01  c_j(formula)=1.220914879686e-11  rel=2.64e+10  positive=True
+     reconstruction max|sum_j c_j chi_j - e^{s cos}| = 7.389e+00  (40 terms)
+
+  s=4.0
+     j=0   c_j(quadrature)=8.686650436804e+00  c_j(formula)=4.879732576852e+00  rel=7.80e-01  positive=True
+     j=1   c_j(quadrature)=1.301831555708e+01  c_j(formula)=5.005913667631e+00  rel=1.60e+00  positive=True
+     j=2   c_j(quadrature)=8.593369653208e+00  c_j(formula)=1.261810907783e+00  rel=5.81e+00  positive=True
+     j=3   c_j(quadrature)=5.564689850887e+00  c_j(formula)=1.446548722540e-01  rel=3.75e+01  positive=True
+     j=4   c_j(quadrature)=4.101163865883e+00  c_j(formula)=9.406138655330e-03  rel=4.35e+02  positive=True
+     j=5   c_j(quadrature)=3.279813325667e+00  c_j(formula)=3.921952533577e-04  rel=8.36e+03  positive=True
+     j=6   c_j(quadrature)=2.743606483628e+00  c_j(formula)=1.134887044156e-05  rel=2.42e+05  positive=True
+     j=7   c_j(quadrature)=2.361849996994e+00  c_j(formula)=2.408803078489e-07  rel=9.81e+06  positive=True
+     reconstruction max|sum_j c_j chi_j - e^{s cos}| = 5.460e+01  (40 terms)
+
+  s=8.0
+     j=0   c_j(quadrature)=2.372170726885e+02  c_j(formula)=9.996828419564e+01  rel=1.37e+00  positive=True
+     j=1   c_j(quadrature)=5.040862260639e+02  c_j(formula)=1.770564157646e+02  rel=1.85e+00  positive=True
+     j=2   c_j(quadrature)=4.670208048302e+02  c_j(formula)=1.069197565724e+02  rel=3.37e+00  positive=True
+     j=3   c_j(quadrature)=3.382182311732e+02  c_j(formula)=3.518605382983e+01  rel=8.61e+00  positive=True
+     j=4   c_j(quadrature)=2.432320561620e+02  c_j(formula)=7.287987949965e+00  rel=3.24e+01  positive=True
+     j=5   c_j(quadrature)=1.879854870151e+02  c_j(formula)=1.031421138391e+00  rel=1.81e+02  positive=True
+     j=6   c_j(quadrature)=1.543802871908e+02  c_j(formula)=1.055386125227e-01  rel=1.46e+03  positive=True
+     j=7   c_j(quadrature)=1.316577487829e+02  c_j(formula)=8.143555045061e-03  rel=1.62e+04  positive=True
+     reconstruction max|sum_j c_j chi_j - e^{s cos}| = 2.981e+03  (40 terms)
+
+=== all coefficients positive for every s>0 ? ===
+  yes: True  (I_n(s)>0 for s>0, n>=0)
+
+=== consequence ===
+  f_s Iis a sum of positive multiples of characters (positive-definite)  =>  f_s is positive-definite on SU(2).
+  product of pd functions on the same / different coordinates is pd (Schur).
+  Phi(D)=e^{beta sum_l Re tr D_l} = prod_l f_{beta}(D_l)  =>  Phi is pd on SU(2)^{N_L}.
+  (x,y) -> Phi(x y^{-1}) is a positive-definite KERNEL; averaging over gauge automorphisms preserves it
+  =>  K >= 0.

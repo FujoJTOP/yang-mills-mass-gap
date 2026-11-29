@@ -1,0 +1,18 @@
+dimcheck (CLAUDE.md 7.7): abstract finite Markov chains, no lattice -> the 4 lattice quantities are N/A
+purpose: verify  gap/2 <= Phi <= sqrt(2 gap)  and the FORK4-R168 tautology
+
+chain                  n      gap            Phi            gap/2          sqrt(2gap)     ok?   
+path                   8      0.09903113     0.14285714     0.04951557     0.44504187     OK    
+cycle                  8      0.29289322     0.25000000     0.14644661     0.76536686     OK    
+cycle                  10     0.19098301     0.20000000     0.09549150     0.61803399     OK    
+two-lump               8      0.20000000     0.10000000     0.10000000     0.63245553     OK    
+two-lump               10     0.20000000     0.10000000     0.10000000     0.63245553     OK    
+
+=== FORK4-R168 tautology test:  certify c from Phi, check c <= gap ===
+   claim: Phi >= sqrt(2c)  =>  c <= Phi^2/2 <= gap  (so c never exceeds gap)
+   path       n=8  gap=0.09903113  Phi=0.14285714  c_certified=Phi^2/2=0.01020408  c<=gap? YES  ratio c/gap=0.103039
+   cycle      n=10  gap=0.19098301  Phi=0.20000000  c_certified=Phi^2/2=0.02000000  c<=gap? YES  ratio c/gap=0.104721
+   two-lump   n=10  gap=0.20000000  Phi=0.10000000  c_certified=Phi^2/2=0.00500000  c<=gap? YES  ratio c/gap=0.025000
+
+   => on every chain, the certified c equals Phi^2/2, which is <= gap BY CHEEGER ITSELF.
+   => the 'lower bound' never says anything the upper Cheeger bound did not already give.

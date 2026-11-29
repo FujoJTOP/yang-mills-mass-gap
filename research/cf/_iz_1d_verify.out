@@ -1,0 +1,12 @@
+dimcheck (CLAUDE.md 7.7): pure SU(2) group integrals, no lattice -> 4 lattice quantities N/A
+VERIFY FORK5-R22 sec2: the one-sided U0 integral reduces to the 1D formula (marked [U] there)
+
+=== NORMALIZATION CHECK: B_i = identity (w_i=1, v_i=0) => integral must equal exp(nB*beta) ===
+  beta     nB     1D formula         exp(nB beta)       ratio       
+  1.0      1      1.5838469701e+00   2.7182818285e+00   0.58266474  
+  3.0      1      4.8999887766e+00   2.0085536923e+01   0.24395608  
+  1.0      3      4.8999887766e+00   2.0085536923e+01   0.24395608  
+  3.0      3      4.5804467988e+02   8.1030839276e+03   0.05652720  
+
+=== RANDOM B_i : direct MC over U0 vs the 1D formula ===
+  beta   nB   direct MC            1D formula           reldiff      MC err    

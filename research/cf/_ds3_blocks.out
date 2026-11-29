@@ -1,0 +1,11 @@
+dimcheck (CLAUDE.md 7.7): d_s=3 L=2 -> NL_space=24 ; plaq=C(3,2)*8=24 ; tp=24 ; d*L^d=24 (4D spacetime) OK
+EST PEAK: ~1.1 GB (Q, Mf, idx over 2^24) ; block 2^14 each
+
+dim span, dim ker d ...
+  |span| = 16384  (dim 14)
+  dim ker d = 17 ; [ker d : span] = 2^3 = 8
+  dim(span+ker)=17 ; dim span=14
+  |ker d| = 131072  [2s]
+  #cosets inside ker d = 8 (each size 16384)
+  reps = ['0b0', '0b10001', '0b10100000000', '0b10100010001', '0b110000000000000000', '0b110000000000010001', '0b110000010100000000', '0b110000010100010001']
+  [2s]

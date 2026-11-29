@@ -1,0 +1,31 @@
+dimcheck: d_s=2 L=2 (3+1 dims): NL=8 plaq=4 tp=8 N=256 ; inside=[0, 5, 24, 29]
+
+=== THEOREM (closed form of the 4 nonzero blocks) ===
+  lambda_top^{coset0}   = t^8 + 4 t^6 tau^4 + 4 t^4 tau^8 + 16 t^4 tau^4 + 2 t^4 + 4 t^2 tau^4 + 1
+  coset29 spectrum      = tau^4 (t^2-1)^4  (x6) , tau^4 (t+1)^8 , tau^4 (t-1)^8
+  coset5 & 24 spectrum  = tau^2 (t^2-1)^4 , tau^4 (t^2-1)^4 (x4) , tau^6 (t^2-1)^4 , x_pm
+  where x_pm are the roots of  x^2 - S x + tau^8 (t^2-1)^8 = 0
+  S = (tau^6+tau^2)(u^4+1) + (12 tau^6+32 tau^4+12 tau^2)(u^3+u) + (38 tau^6+64 tau^4+38 tau^2) u^2 ,  u=t^2
+
+=== verification: closed form vs explicit diagonalisation of T ===
+beta   top0 (exact diag)      top0 (closed form)     top5 (closed form)     m_phys cf     
+0.30   2122.4162182401        1.0016785623           0.1145849880           2.1664384782  
+        measured top5/top0 = 0.1040467533   ->  m_phys = 2.2629149300
+0.50   2630.6075466703        1.0208466025           0.5005731846           0.6920014679  
+        measured top5/top0 = 0.3605161098   ->  m_phys = 1.0202186359
+0.70   6325.1617923489        1.1151655078           1.5957350614           -0.4673344836 
+        measured top5/top0 = 0.6978754504   ->  m_phys = 0.3597146299
+0.90   24526.7932935346       1.3999810972           3.5253001419           -1.2599655793 
+        measured top5/top0 = 0.8775389570   ->  m_phys = 0.1306339292
+1.20   244662.8161337455      2.4973721594           6.2300926829           -1.8293912096 
+        measured top5/top0 = 0.9659474992   ->  m_phys = 0.0346457949
+1.50   2630516.4210207993     4.6525440471           7.4468786640           -2.0077949733 
+        measured top5/top0 = 0.9899852071   ->  m_phys = 0.0100652782
+
+=== m_phys closed form vs measured (m_phys) ===
+  beta=0.30  closed=2.1664384782  measured=2.2629149300  diff=9.65e-02
+  beta=0.50  closed=0.6920014679  measured=1.0202186359  diff=3.28e-01
+  beta=0.70  closed=-0.4673344836  measured=0.3597146299  diff=8.27e-01
+  beta=0.90  closed=-1.2599655793  measured=0.1306339292  diff=1.39e+00
+  beta=1.20  closed=-1.8293912096  measured=0.0346457949  diff=1.86e+00
+  beta=1.50  closed=-2.0077949733  measured=0.0100652782  diff=2.02e+00

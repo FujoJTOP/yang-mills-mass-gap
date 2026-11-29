@@ -1,0 +1,19 @@
+dimcheck (CLAUDE.md 7.7): d_s=2 L=2 -> NL=8 plaq=4 ; L=3 -> NL=18 plaq=9
+
+=== CERTIFIED two-sided algorithm for m_phys ===
+    lambda_0 >= R(v) = <v,T_0 v>/<v,v>   (power-iterated v  ->  lambda_0, monotone up)
+    mu_1     <= tr(T_C^k)^{1/k}          (k -> inf  ->  mu_1, monotone down)
+    m_phys   >= ln( R(v) / tr(T_C^k)^{1/k} )
+
+--- d_s=2 L=2 : NL=8 plaq=4 MS=8 #cosets=4 ---
+    beta=0.50  lam0(LB)=2.6306075467e+03  mu1(UB)=4.8830240725e+02  =>  m_phys >= 1.6840352039
+    beta=0.70  lam0(LB)=6.3251617923e+03  mu1(UB)=3.3665324473e+03  =>  m_phys >= 0.6306523469
+    beta=0.90  lam0(LB)=2.4526793294e+04  mu1(UB)=1.9182868453e+04  =>  m_phys >= 0.2457485112
+
+--- d_s=2 L=3 : NL=18 plaq=9 MS=256 #cosets=4 ---
+    beta=0.50  lam0(LB)=4.2290360188e+07  mu1(UB)=3.7771238993e+06  =>  m_phys >= 2.4155963217
+    beta=0.70  lam0(LB)=2.3878504353e+08  mu1(UB)=1.4705217743e+08  =>  m_phys >= 0.4847762755
+    beta=0.90  lam0(LB)=5.9435883555e+09  mu1(UB)=5.4847235018e+09  =>  m_phys >= 0.0803463687
+
+reference exact m_phys (CF175): L=2: 1.0202186359 / 0.3597146299 / 0.1306339292
+                               L=3: 1.6614656163 / 0.3215072982 / 0.0439696673

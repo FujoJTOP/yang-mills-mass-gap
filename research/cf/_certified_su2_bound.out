@@ -1,0 +1,13 @@
+dimcheck (CLAUDE.md 7.7): group=2T<SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+
+beta   R(Mf) LB         tr(T_eps) UB     certified m      exact m      valid?      
+0.25   1.23013536e+04   3.41069800e+03   1.282792         2.027953     YES
+0.50   1.25817759e+04   8.34491000e+03   0.410598         1.304176     YES
+1.00   1.94516118e+04   4.20411900e+04   no bound         0.601381     -
+2.00   1.76282892e+05   1.63478500e+06   no bound         0.112914     -
+4.00   2.33541164e+08   4.33017300e+09   no bound         0.012130     -
+
+=== certified positive mass-gap lower bound for a NONABELIAN lattice gauge theory ===
+  beta=0.25 :  m >= 1.282850   (exact 2.027953)
+  beta=0.50 :  m >= 0.410560   (exact 1.304176)
+  both valid (<= exact).  beta>=1 : no bound (tr(T_eps) > R(Mf)).

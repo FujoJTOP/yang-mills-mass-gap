@@ -1,0 +1,20 @@
+dimcheck (CLAUDE.md 7.7): d_s=3, L=2 -> NL=24 ; plaq=C(3,2)*8=24 ; tp=24
+EST PEAK: ~2.6 GB ; Q built once, F/Mf rebuilt per beta
+  NL=24 plaq=24 tp=24 ns=8 N=16777216
+  Q built
+
+beta   lam0             lam1/lam0        lam2/lam0        m_phys           [s]         
+0.40   1.83470055e+07   0.420030403823   0.260270574085   1.34603352       62          
+0.70   5.22960644e+09   0.983606859112   0.967857438732   0.03267048       44          
+1.00   6.79636344e+12   0.998646237948   0.997296398221   0.00270726       43          
+1.30   9.08467741e+15   0.999878173369   0.999756377069   0.00024365       40          
+
+=== m_phys(beta) for d_s=3, L=2 ===
+  beta=0.40  m_phys=1.34603352  m_phys/beta=3.365084
+  beta=0.70  m_phys=0.03267048  m_phys/beta=0.046672
+  beta=1.00  m_phys=0.00270726  m_phys/beta=0.002707
+  beta=1.30  m_phys=0.00024365  m_phys/beta=0.000187
+
+=== reading ===
+  C-2 needs m_phys bounded below uniformly in beta.
+  if m_phys decreases with beta, that is the wrong direction (weak coupling shrinks the lattice gap).

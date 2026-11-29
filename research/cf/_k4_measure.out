@@ -1,0 +1,14 @@
+dimcheck (CLAUDE.md 7.7): pure Haar measure test on SU(2)^4 (no lattice)
+EST PEAK: ~0.3 GB
+
+  COUNTING: k thetas + (k-1) polar + (k-2) azimuths = 3k-3
+    k=2 : 2+1+0 = 3  = 3k-3 = 3  OK
+    k=3 : 3+2+1 = 6  = 3k-3 = 6  OK
+    k=4 : 4+3+2 = 9  = 3k-3 = 9  OK
+  CF212 wrote C(k-1,2) azimuths: k=4 gives 4+3+3 = 10 != 9  -> WRONG for k>=4.
+
+=== EXPERIMENT: is the measure still a PRODUCT for k=4 ? ===
+    test the marginal of each psi_i (polar angle of n_i from n_0)
+    if product, each should have density (1/2) sin psi -> std = sqrt(pi^2/4-2) = 0.68348
+
+i        mean           std            (1/2)sin prediction

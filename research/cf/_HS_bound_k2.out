@@ -1,0 +1,14 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  k=2 (CF229 product measure): (2/pi)sin^2 t0 dt0 (2/pi)sin^2 t1 dt1 (sin psi/2) dpsi
+EST PEAK: ~0.8 GB
+  N=20000 pairs ; N_w=200
+
+beta   Mf(U)Mf(V)       R(1)             ||T_eps||_HS       ratio        ln(ratio)  lambda0   
+1.00   -                1.59900953       1.70018329         0.940492     -0.061352  1.4005    
+        (MC error on R(1): 1.46e-02)
+2.00   -                12.23763365      28.33205677        0.431936     -0.839478  9.963     
+        (MC error on R(1): 2.76e-01)
+
+  lambda_0 reference from CF210 (beta=1: 1.4005 ; beta=2: 9.963)
+  bound is m >= ln(R(1)/||T_eps||_HS) ; positive only if the ratio > 1
+  total 8s

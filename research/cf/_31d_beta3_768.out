@@ -1,0 +1,8 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL_space=3 ; plaq=C(3,2)*1^3=3 ; tp=3  => TRUE 3+1D
+  beta=3 with (8,8,12)=768 quad points (CF324 used 288) => quadrature error at the minimum
+EST PEAK: ~0.9 GB
+  768 quad, beta=3: lambda0=1.35041437336020444e+04
+  m = 0.0020194119   (CF324 with 288 quad: 0.00184840)
+  difference vs 288: 9.25%
+  M_lead = 6.489401 ; M_corr = 4.084165
+  total 18s

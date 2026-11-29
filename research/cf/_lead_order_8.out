@@ -1,0 +1,37 @@
+dimcheck (CLAUDE.md 7.7): this is counting on the (2,2,2) SPATIAL lattice;
+  NL_space=24, plaq=24, tp=24, d*L^d=64 (not exponentiated) -- already asserted in the drivers
+
+=== leading-order strong-coupling count for Z2's <q> ===
+  links = 24 ; links in plaquette 0 = 4 ; links not in it = 20
+  each |delta|=1 flip excites n=4 plaquettes and costs r = 2n+4|delta| = 12
+
+  weight of one flipped link  x = e^{-12 beta}
+  Z          = 1 + 24 x        (all 24 links)
+  sum q0*w   = 1 + 20 x*1 + 4 x*(-1)
+             = 1 + 16 x
+
+  => <q> = (1+16 x)/(1+24 x)
+  => 1-<q> = (24 - 16) x/(1+24 x) = 8 x/(1+24 x)
+           = 8 x/(1+24 x)  ->  8 e^{-12 beta}
+
+=== the arithmetic ===
+  24 - 16 = 8   and  16 = 20 - 4
+  => the coefficient 8 = (24) - (20-4) = 24 - 16 = 8
+  => equivalently 8 = 4 + 4   (the 4 links that flip q0, counted once in the
+     numerator and once in Z)
+
+=== Var follows by the exact identity Var = 1-<q>^2 (CF113, q^2=1) ===
+  Var = 2(1-<q>)(1+O(1-<q>)) = 16 x = 16 e^{-12 beta}
+
+=== VERDICT on CF113 sec3 ===
+  CF83's 16 = 4 x 4 is CORRECT and is the mechanism:
+     4 = links per plaquette        (the n_in)
+     4 = 2 x 2 from numerator/denominator (the factor by which 8 -> 16)
+  the '2 x 8 with 8 = toron count' reading is a numerical coincidence:
+     |Hom(pi_1,Z2)| = 8, but the 8 here is 24-16, an incidence count, not a degeneracy count.
+  => tension RESOLVED in favour of CF83.
+
+=== numeric check against CF82/CF108/CF111 (1-<q>)/(8 e^{-12 beta}) ===
+  beta=0.50 : (1-<q>)/(8 e^{-12 beta}) = 3.2090   and with the 1/(1+24x) correction: 3.3999
+  beta=0.75 : (1-<q>)/(8 e^{-12 beta}) = 1.2561   and with the 1/(1+24x) correction: 1.2599
+  beta=1.00 : (1-<q>)/(8 e^{-12 beta}) = 1.0782   and with the 1/(1+24x) correction: 1.0784

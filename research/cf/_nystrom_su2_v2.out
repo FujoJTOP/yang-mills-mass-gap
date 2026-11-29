@@ -1,0 +1,13 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+EST PEAK: ~0.5 GB
+  #points=180 ; sum w before renorm=0.00000000 ; after=1
+  grid: ReTr[U0,U1] in [-1.7809, 1.8656] ; flat set (ReTr=2) fraction of points: 0
+  precomputed B0,B1 : 0s
+
+beta   lambda0        mu_eps         ratio          m_phys     2T m      
+0.25   8.99324252e-01 1.23217846e-01 1.37011590e-01 1.987690   2.027953  
+0.50   9.26501764e-01 2.59560231e-01 2.80150822e-01 1.272427   1.304176  
+1.00   1.42246664e+00 7.76068833e-01 5.45579636e-01 0.605906   0.601381  
+2.00   1.00741928e+01 8.64270660e+00 8.57905621e-01 0.153261   0.112914  
+
+  total 83s

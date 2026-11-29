@@ -1,0 +1,17 @@
+dimcheck: d_s=2 ; L=2 -> NL=8,N=256 ; L=3 -> NL=18,N=262144
+  L=2 : NL=8 N=256  (memory per vector 0.0 MB)
+  L=3 : NL=18 N=262144  (memory per vector 2.1 MB)
+
+=== L=2 ===
+  beta=0.70  top-8 ev ratios: 1.0000000000 0.6978754504 0.6978754504 0.5322444797 0.0999220190 0.0886102607 0.0886102607 0.0323658201
+     w_i for i=0..7 : 1.80e-04 8.65e-35 1.91e-35 2.61e-35 1.21e-04 6.31e-34 3.79e-35 1.93e-35
+     Var(Q)=9.431508e-02
+
+=== L=3 ===
+  beta=0.70  top-8 ev ratios: 1.0000000000 0.7250553384 0.7250553384 0.6158349571 0.2280837847 0.1460783684 0.1460783684 0.0858975037
+     w_i for i=0..7 : 5.93e-06 8.02e-34 1.19e-36 5.55e-35 4.26e-06 2.07e-37 2.90e-34 1.07e-35
+     Var(Q)=5.488867e-02
+
+=== reading ===
+  if L=3 also has a top degeneracy larger than L=2, the q-sector gap must be read past it.
+  the q-weight column shows how far down q couples.

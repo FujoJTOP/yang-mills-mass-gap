@@ -1,0 +1,22 @@
+dimcheck: d_s=2 L=2 -> NL=8 plaq=4 tp=8 N=256
+
+=== beta=0.50 : top degeneracy = 1 ; lambda_1/lambda_0 = 0.3605161098 ; m_phys = 1.02021864 ===
+   lambda_1 is in coset block 5 (rep 0b101)
+   that block's spectrum / lambda_0 : 0.3605161098 0.1176358376 0.0251213998 0.0251213998 0.0251213998 0.0251213998 0.0053647319 0.0017505035
+   lambda_1 is in coset block 24 (rep 0b110000)
+   that block's spectrum / lambda_0 : 0.3605161098 0.1176358376 0.0251213998 0.0251213998 0.0251213998 0.0251213998 0.0053647319 0.0017505035
+   phi_0 cosets: [0]
+
+=== beta=0.70 : top degeneracy = 1 ; lambda_1/lambda_0 = 0.6978754504 ; m_phys = 0.35971463 ===
+   lambda_1 is in coset block 5 (rep 0b101)
+   that block's spectrum / lambda_0 : 0.6978754504 0.0886102607 0.0323658201 0.0323658201 0.0323658201 0.0323658201 0.0118219527 0.0015010505
+   lambda_1 is in coset block 24 (rep 0b110000)
+   that block's spectrum / lambda_0 : 0.6978754504 0.0886102607 0.0323658201 0.0323658201 0.0323658201 0.0323658201 0.0118219527 0.0015010505
+   phi_0 cosets: [0]
+
+=== beta=0.90 : top degeneracy = 1 ; lambda_1/lambda_0 = 0.8775389570 ; m_phys = 0.13063393 ===
+   lambda_1 is in coset block 5 (rep 0b101)
+   that block's spectrum / lambda_0 : 0.8775389570 0.0416509895 0.0213703996 0.0213703996 0.0213703996 0.0213703996 0.0109647810 0.0005204259
+   lambda_1 is in coset block 24 (rep 0b110000)
+   that block's spectrum / lambda_0 : 0.8775389570 0.0416509895 0.0213703996 0.0213703996 0.0213703996 0.0213703996 0.0109647810 0.0005204259
+   phi_0 cosets: [0]

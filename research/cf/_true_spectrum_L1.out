@@ -1,0 +1,14 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2), d_s=2, L=1 -> NL=2, plaq=1, tp=2 => 2+1D (NOT 4D)
+  TRUE spectrum: m = -ln(lambda_1/lambda_0) with lambda_1 the SECOND eigenvalue of T (no sectors).
+  (CF234 showed the centre 'sectors' are not spectral blocks, so the old m was a projection top.)
+EST PEAK: ~1.2 GB
+  grid: 684 points (nt=6, J=10)
+  precompute 0s
+
+beta   lambda0        lambda1        ratio          m_true       m_sector(CF210)
+1.00   1.44930840e+00 7.91655606e-01 5.46229918e-01 0.604715     0.603407    
+        top 6 eigenvalues: [1.449308 0.791656 0.786989 0.404612 0.303793 0.271852]
+2.00   1.10908953e+01 9.51566926e+00 8.57971249e-01 0.153185     0.154657    
+        top 6 eigenvalues: [11.090895  9.515669  9.402427  7.684456  5.429673  4.951583]
+
+  total 52s

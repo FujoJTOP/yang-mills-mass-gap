@@ -1,0 +1,18 @@
+dimcheck (CLAUDE.md 7.7): MOMENTUM-space, d=4 (BZ=[-pi/2,pi/2]^4); no links/plaquettes
+EST PEAK: 0.14 GB
+
+CORRECTED greedy H(S):  k components at pi/2 + one partial arcsin(sqrt(S-k))
+   sanity: H(0)=0.000000 H(1)=2.467401 H(2)=4.934802 H(3)=7.402203 H(4)=9.869604
+   expected:      0.0       2.467401    4.934802    7.402203    9.869604
+
+   configurations scanned : 2825761
+   # with T > H(S)+1e-12  : 0
+   max (T - H(S))         : +1.776e-15
+   at x=[0.       0.       0.       1.531526]  S=0.998459 T=2.345573
+
+   => T <= H(S) for all scanned configs ?  YES
+
+=== if YES: max_S (1/4)(1/S - 1/H(S)) over S in (0,4] ===
+   numeric argmax : S=1.000001  f=0.148678659656
+   at S=1 : f=0.148678816358   ( 1/4 - 1/pi^2 = 0.148678816358 )
+   diff  = -1.567e-07

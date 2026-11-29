@@ -1,0 +1,15 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL_space=3 ; plaq=C(3,2)*1^3=3 ; tp=3  => TRUE 3+1D
+  direct theta at beta=2.5 (no interpolation) + EFFECTIVE neighbour count
+  if C_PQ decays fast, the worst-case 20 neighbours (d=4) are NOT all significant
+EST PEAK: ~0.8 GB
+
+beta   angle  C_P1P1         C_P1P2         C_P1P3         theta   
+2.5    0      2.583393e-01   3.986674e-02   0.000000e+00   0.1543  
+      |C01|=3.9867e-02 |C02|=0.0000e+00  ratio |C01|/|C02|=39866743987140752945049066818658876928481155948397892474535388329936604814894050984781261518937071500381142694948998412571223593784107317687106607292970837760193065778387941052685178529265555404920105052509997713807941164530846329456555327684156268869225565135726108668959978754387486939954762743808.0000  n_eff=1.000
+2.5    1      2.548759e-01   0.000000e+00   3.586398e-02   0.1407  
+      |C01|=0.0000e+00 |C02|=3.5864e-02  ratio |C01|/|C02|=0.0000  n_eff=1.000
+2.5    2      0.000000e+00   0.000000e+00   0.000000e+00   0.1407  
+      |C01|=0.0000e+00 |C02|=0.0000e+00  ratio |C01|/|C02|=0.0000  n_eff=0.000
+
+  theta<1 at beta=2.5 (direct) confirms the Gershgorin premise at the target point.
+  n_eff = (sum of |off-diag|)/(max |off-diag|)  counts only the SIGNIFICANT neighbours.

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>构造性场论线 C-2 · 位置图（第 362 轮）</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
+      max-width:1150px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.45rem;border-bottom:2px solid #333;padding-bottom:.4rem}
+ h2{font-size:1.12rem;margin-top:1.8rem;border-left:4px solid #444;padding-left:.6rem}
+ table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.87rem}
+ th,td{border:1px solid #bbb;padding:.32rem .5rem;text-align:left;vertical-align:top}
+ th{background:#f0f0f0}
+ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+ .t{color:#0a6b2d;font-weight:600}
+ .c{color:#8a6d00;font-weight:600}
+ .u{color:#a11;font-weight:600}
+ .ng{color:#777;font-weight:600;text-decoration:line-through}
+ .new{border:2px solid #0a6b2d;padding:.7rem 1rem;margin:1rem 0;background:#f4fff4}
+ .key{border:3px solid #0a6b2d;padding:.9rem 1.1rem;margin:1rem 0;background:#f0fff0}
+ .warn{border:2px solid #a11;padding:.7rem 1rem;margin:1rem 0;background:#fff6f6}
+ .box{border:2px solid #333;padding:.7rem 1rem;margin:1rem 0;background:#fafafa}
+</style>
+</head>
+<body>
+
+<h1>构造性场论线（C-2）· 位置图</h1>
+<p><b>goal <code>goal-ccf82ca9</code></b> · 第 362 轮 · 快照 <code>position-cf-r362.html</code> · 上一份 <code>position-cf-r344.html</code></p>
+<p style="color:#666;font-size:.9rem">本文件只记录本线（<code>CF189</code>–<code>CF362</code>）。全局位置图属 <code>goal-42f7ca09</code>，本线不改。</p>
+
+<div class="key">
+<b>★★★ 本轮的**核心定理链**（`CF357`）：五环中四环 `[T]`</b><br><br>
+<b>① `[T]` 谱挤压</b>（`CF338`）：<code>m_1^2=\inf\mathrm{supp}\,\nu\ \ge\ f_1^2/\chi</code><br>
+<b>② `[T]` `\chi_\infty\le1`</b>（`CF305`，求和规则 + Ginibre，全 `\beta$`、全 `L$`）<br>
+<b>③ `[T]` 合成</b>：<code>m_1^2\ \ge\ \frac{f_1^2}{\chi_\infty}\ \ge\ f_1^2</code><br>
+<b>④ `[T]` `f_1^2\ge r_0(\beta)>0`（`\beta<1/48$）</b>（`P3`，`L$`-一致）<br>
+<b>⑤ `[U]` `f_1^2\ge r_0$（`\beta>1/48$）= Clay</b><br><br>
+$$\boxed{\ C\text{-}2\iff f_1^2\ \ge\ c\,a^2\quad(\beta>1/48)\ }$$
+</div>
+
+<div class="new">
+<b>★ 第 345–362 轮：`f_1^2$` 的**结构**被完全刻画</b><br><br>
+<b>(1) `[T]` 矩方法**不能**给 atom 下界</b>（`CF353`）<br>
+任何正性测试函数只给**上**界：<code>f_1^2\le\int\phi\,d\nu/\phi(m_1^2)</code>。<br>
+<b>⇒ atom 需要**符号/组合**信息。</b><br><br>
+<b>(2) `[T]` 纯 `SU(2)$` **无符号问题**</b>（`CF354`）<br>
+<code>c_j(\beta)=\frac{2(2j+1)}{\beta}I_{2j+1}(\beta)>0</code> 对**所有** `\beta>0$`（`\beta=2.5$`、`20$` 都测了）。<br>
+<b>⇒ 库内"符号问题在 `\beta=2.5$"是 `SU(3)$ 的事实；纯 `SU(2)$ 的墙是**收敛半径**（解析性）。</b><br><br>
+<b>(3) `[T]` `S_3$ 选择定则：`\mathcal M_1=0$ **精确**</b>（`CF361`/`CF362`）<br>
+`L=1$`、`d_s=3$` 的 `3$` 条链置换 ⇒ `V_1$` 在非平凡表示 ⇒ <code>\mathcal M_1=\sum_iV_{1i}O_iV_{0i}=0</code>（数值 `-7.5e−16$`，机器精度）。<br>
+<b>`L=1$` 的 atom 在 `n=2$`（`m_2\approx0.242=4.4m_1$`）。</b><br><br>
+<b>(4) `[T]` 交叉验证 `0.04\%$**（`CF362`）<br>
+<code>|\mathcal M_2|^2=4.588e-2$`（直接矩阵元）vs `CF345` 的 `\sigma_2=4.586e-2$` ⇒ 两套独立公式一致。
+</div>
+
+<div class="warn">
+<b>⚠️ 第 345–362 轮的**撤回**</b><br><br>
+<b>① `[NG]` `CF355$ 的"`CF305$ 不给 `H1$"</b>（`CF356`）：`C=1/\lambda$` 是**自由参数**，`C=1$` 有效（`\chi_L/V\le1/V\le1$`）。<br>
+<b>② `[NG]` `CF356$ §7 的"两个独立缺口"</b>（`CF357`）：只有**一个**（atom）；读法 B（粗 Poincaré）**不必要**。<br>
+<b>③ `[NG]` `CF359$ §1 的"无选择定则"对 `L=1$ 格点</b>（`CF361`）：那里有额外的 `S_3$`。<br>
+<b>④ `[NG]` `CF347`/`CF348` 的"推高 `\beta_1$"</b>：库内已判**结构性墙**（`ATOM-strong-coupling-extend`：<i>"an analyticity wall, not a constant to optimize"</i>）。<br>
+<b>⑤ `[NG]` 面积律桥</b>（`CF349`）：靶是 `H1$`、**不是 atom**（<i>"can never prove the atom"</i>）。<br>
+<b>⑥ `[NG]` resurgence</b>（`CF350`，判 `2/5`）：强耦合级数**收敛** ⇒ Borel 变换整函数 ⇒ **零内容**。
+</div>
+
+<h2>1. 目标链（最终）</h2>
+<table>
+<tr><th>环节</th><th>状态</th><th>依据</th></tr>
+<tr><td><b>C-1</b>：OS 反射正性</td><td class="t">[T]</td><td><code>CF189</code></td></tr>
+<tr><td>谱挤压 <code>m_1^2\ge f_1^2/\chi$</code></td><td class="t">[T]</td><td><code>CF338</code></td></tr>
+<tr><td><code>\chi_\infty\le1$</code>（`H1$` 的**弱**读法）</td><td class="t">[T]</td><td><code>CF305</code></td></tr>
+<tr><td>粗 Poincaré（**强**读法）</td><td class="u">[U]</td><td>**不必要**（`CF357`）</td></tr>
+<tr><td><b><code>f_1^2\ge r_0$（`\beta<1/48$）</b></td><td class="t">[T]</td><td><b><code>P3</code></b></td></tr>
+<tr><td><b><code>f_1^2\ge c\,a^2$（`\beta>1/48$）</b></td><td class="u"><b>[U] = Clay</b></td><td>唯一剩余</td></tr>
+<tr><td>C-3 / C-4</td><td class="u">[U]</td><td>依赖 C-2</td></tr>
+</table>
+
+<h2>2. `[T]` 资产（30 条，新增 8 条）</h2>
+<table>
+<tr><th>资产</th><th>出处</th></tr>
+<tr><td><code>K\succeq0</code> / <code>T=M_f^2K</code> / <code>m^{(L)}>0</code> / <code>\lambda_{\max}(K)\le e^{4\beta N_L}</code></td><td><code>CF189</code>/<code>CF235</code>/<code>CF289</code>/<code>CF287</code></td></tr>
+<tr><td><b><code>C-2\iff m_\infty=c\Lambda_{\rm lat}$、`c\ne0$</b></td><td><b><code>CF326</code></b></td></tr>
+<tr><td><b><code>a\propto e^{-3\pi^2\beta/11}=e^{-2.6917\beta}$</code></b></td><td><b><code>CF314</code></b></td></tr>
+<tr><td><b><code>m_\infty\le m^{(L)}$</code>（有限体积是上界）</td><td><b><code>CF319</code></b></td></tr>
+<tr><td><b><code>\chi_L\le1$</code>（求和规则 + Ginibre）</b></td><td><b><code>CF305</code></b></td></tr>
+<tr><td><b>库内归约：<code>H1$ 必要不充分</b></td><td><b><code>CF338</code></b></td></tr>
+<tr><td><b><code>P3$：<code>f_1^2\ge r_0(\beta)>0$`（`L$`-一致，`\beta<1/48$）；`T^4_L$` 对 `f_1^2$` ill-posed；柱面是正确几何</b></td><td><b><code>CF347</code></b></td></tr>
+<tr><td><b><code>\beta_1$` 是结构性墙；面积律桥靶是 `H1$；resurgence 死；hope-space CLOSED</b></td><td><b><code>CF348</code>/<code>CF349</code>/<code>CF350</code></b></td></tr>
+<tr><td><b>缺失工具五条判据；one-cell 归约</b></td><td><b><code>CF351</code></b></td></tr>
+<tr><td><b>矩方法不能 floor atom（正性测试函数只给上界）</b></td><td><b><code>CF353</code></b></td></tr>
+<tr><td><b>纯 `SU(2)$`：`c_j(\beta)>0$` 对所有 `\beta$`（无符号问题）</b></td><td><b><code>CF354</code></b></td></tr>
+<tr><td><b>五环链：`m_1^2\ge f_1^2/\chi_\infty\ge f_1^2$</b></td><td><b><code>CF357</code></b></td></tr>
+<tr><td><b>目标 = 标度（非正性）：`f_1^2\ge c\,a^2$</b></td><td><b><code>CF358</code>/<code>CF359</code></b></td></tr>
+<tr><td><b><code>S_3$` 选择定则：`\mathcal M_1=0$` 精确；交叉验证 `0.04\%$</b></td><td><b><code>CF361</code>/<code>CF362</code></b></td></tr>
+</table>
+
+<h2>3. 数值状态（`L=1$` **彻底闭合**）</h2>
+<table>
+<tr><th>量</th><th>值</th><th>判</th></tr>
+<tr><td><code>2+1</code>：<code>m$</code></td><td><code>0.5874, 0.1421, 0.0030, 3.3e-8, <1e-10</code></td><td class="c">[C]</td></tr>
+<tr><td><code>3+1</code>：<code>m$</code></td><td><code>0.0552, 2.03e-6, 3.83e-13</code></td><td class="c">[C]</td></tr>
+<tr><td><b><code>L=1</code>：<code>m^{(1)}\to0</code></b></td><td>两个维度</td><td class="t"><b>[T]（不能表现 `C-2$）</b></td></tr>
+<tr><td><b>atom：`\mathcal M_1=0$</b></td><td>机器精度</td><td class="t"><b>[T]（`S_3$）</b></td></tr>
+<tr><td><b>atom 在 `n=2$</b></td><td><code>|\mathcal M_2|^2=4.588e-2$（`\beta=1$）</td><td class="t"><b>[T] + `[C]`</b></td></tr>
+<tr><td><b>`\beta\ge2$` 的 `\sigma_n$</b></td><td>求积噪声 `\sim10^{-10}$</td><td class="u"><b>不可分辨</b></td></tr>
+<tr><td>`CF277`–`CF337$ 全部数值</td><td>—</td><td class="ng"><b>[NG] 作废（`rc$ bug）</b></td></tr>
+</table>
+
+<h2>4. 死路台账（本线累计 34 条）</h2>
+<table>
+<tr><th>项</th><th>判</th></tr>
+<tr><td>中心扇区 / Schur / HS / Nyström / 平坦集 / 鞍点 / RR / `CF190` / `CF260`</td><td class="ng">[NG]</td></tr>
+<tr><td><code>N_w</code> 混淆 / `MC` / 中点求积 / `rc$` 重构式 / `CF278`–`CF337$ 数值</td><td class="ng">[NG]</td></tr>
+<tr><td><code>\sigma_1$</code> 网格（三次）/ `CF316$ 平台 / `CF320$ Glauber / `CF322$ pureK / `CF334$ 平台</td><td class="ng">[NG]</td></tr>
+<tr><td><b>弦张量桥（靶是 `H1$）</b></td><td class="ng"><b>[NG]</b></td></tr>
+<tr><td><b>`(SGL)$</b></td><td class="ng"><b>[NG]</b></td></tr>
+<tr><td><b>resurgence（`2/5$）</b></td><td class="ng"><b>[NG]</b></td></tr>
+<tr><td><b>`\beta_1$` 提升（结构性墙）</b></td><td class="ng"><b>[NG]</b></td></tr>
+<tr><td><b>FH（只给对角）/ 和规则（只给总）/ `\beta=0$` 起点（`K$ 秩 1）</b></td><td class="ng"><b>[NG]</b></td></tr>
+<tr><td><b>GKS（只给连接非负）</b></td><td class="ng"><b>[NG]</b></td></tr>
+<tr><td><b>矩方法 floor atom</b></td><td class="ng"><b>[NG]</b></td></tr>
+<tr><td><b>`L=1$` 数值给 `C-2$</b></td><td class="ng"><b>[NG]</b></td></tr>
+</table>
+
+<h2>5. 限定</h2>
+<ul>
+<li><b>连续 <code>SU(2)</code></b>；<b><code>L=1</code></b>（非物理；`m^{(1)}\to0$`；`S_3$` 选择定则不代表热力学极限）。</li>
+<li><b>必须用 `S=\sum_P(1-c_P/2)$</b>（`rc$ 错）、**必须用 GL 求积**。</li>
+<li><b>`\lambda$` 的绝对值不可信</b>；只有比值 `m$` 可信。</li>
+<li><b>数值路线已闭合</b>（`CF344`/`CF362`）；**只剩解析**。</li>
+<li><b>不涉及</b>：`L\ge2$`、连续极限、`C-3`/`C-4$`。</li>
+</ul>
+
+<h2>6. 下一手（唯一）</h2>
+<ol>
+<li><b>解析：`f_1^2\ge c\,a^2$`（`\beta>1/48$）</b> ⟺ `|\mathcal M|\ge c\,a$`；</li>
+<li><b>它必须**非矩**（`CF353$）⇒ `P3$ 的机制（逐构型正性 `c_j>0$）的**非微扰**扩展**；</li>
+<li><b>等价的量纲事实：`|\mathcal M|\sim a^{-2}\gg a$` ⇒ 剩余是**反抵消**（排除 `a^{-3}$` 级抵消）。</li>
+</ol>
+
+<hr>
+<p style="font-size:.83rem;color:#666">第 362 轮 · 快照 <code>position-cf-r362.html</code> · 上一份 <code>position-cf-r344.html</code></p>
+
+</body>
+</html>
