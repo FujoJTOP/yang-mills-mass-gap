@@ -3941,3 +3941,19 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 下一手（第 10 轮）：判 `\delta_p$`（单 plaquette 在翻转链上的期望差）的**符号与标度**。`[T]$ 单链翻转改变相接的 6 个 plaquette ⇒ `\delta\sigma=6\delta_p$`。⚠️ `\delta_p$` 的**数值**属主对话独占模型（`§6.1`），**只判符号与是否随 `\beta$` 衰减**。**`[T]$` 若 `\delta_p=O(1)$` ⇒ 张力成立、`(I3f)$` 需修正；若 `\delta_p=O(1/\beta^p)$` ⇒ `\beta_s^*$` 可能 `\to\infty$` ⇒ 张力解除。**
 
   **详见 `docs/FORK4-R122-CROSSOVER-SCALING-TENSION.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 123 轮）★★ **Weingarten ⇒ 固定表示态 `\delta_p=0$`** ⇒ **R121/R122 是启发式**；**降级 R122 §4 的张力**
+
+  **`[T]$` §1 Weingarten**：`\int dU\,D^j_{ab}(U)=\delta_{j,0}\delta_{ab}$`。数值核验（`4\times10^5$` Haar、四元数参数化）：`\|U^\dagger U-I\|_{\max}=6.66\times10^{-16}$`；`\max\|\langle U_{ab}\rangle\|=1.65\times10^{-3}$`（MC 噪声 `1.6\times10^{-3}$`）；`\|\langle{\rm tr}U\rangle\|=2.85\times10^{-3}$` ⇒ **全为零 ✓**
+
+  **`[T]$` §2 固定表示乘积态上 `\langle{\rm tr}(U_1U_2U_3U_4)\rangle=\sum_{\rm contractions}\prod\langle U_i\rangle=0$` ⇒
+
+  $$\boxed{\ \textbf{⇒ }\delta_p\ :=\ \langle{\rm Re\,tr}U_p\rangle_{\rm flip}-\langle{\rm Re\,tr}U_p\rangle_{\rm triv}\ =\ 0\quad(\textbf{表示基})\ }$$
+
+  **`[T]$` §3 ⚠️ **自我更正**：`K$` 的本征态**正是**固定表示乘积态，但 `T=M_fKM_f$` 的本征态**不是**它们（`[\Sigma,K]\ne0$`）⇒ 物理态是**叠加**。**⇒ 在表示基里 `\langle\Sigma\rangle_1=\langle\Sigma\rangle_2=0$`（都是零）、**符号无法判定**；R121 的「单链翻转 ⇒ `\Sigma$` 贡献更大」与 R122 的「`\delta\sigma=O(1)$`」**都是启发式的**。**
+
+  $$\boxed{\ \textbf{⇒ 降级 }FORK4-R122\ \S4:\ \textbf{该张力}\textbf{未被建立}\ (\textbf{不再作 }[C]\ \textbf{引用})\ }$$
+
+  **⇒ 下一手（第 11 轮）：**教训是「任何在固定表示基里的论证都恒等于零」⇒ 必须用**叠加态**的结构。`[T]$` 可用：`T$` 的 Perron 向量 `\Omega\gt0$`（R67）与 `\psi_2$` 的 **Nodal 面** `\mathcal N$`；`M_f=e^{\beta_s\Sigma}$` ⇒ `\Omega$` 大处 `\Sigma$` 大。**`[C]$` 猜测：`\langle\Sigma\rangle_1-\langle\Sigma\rangle_2\propto|\mathcal N|\gt0$`（符号由 nodal 面积决定）。**⇒ 第 11 轮先在可解小模型（`2\times2$`/`3\times3$`）上核此猜测。**
+
+  **详见 `docs/FORK4-R123-WEINGARTEN-DELTA-ZERO-DOWNGRADE-R122.md`。**
