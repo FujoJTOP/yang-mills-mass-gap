@@ -1,0 +1,30 @@
+import numpy as np
+print("EST PEAK: 0.05 GB")
+print("=== does chi_phys(F^2) > 0 survive the FREE-FIELD testkit? ===")
+print()
+print("  criterion proposed in round 151:  nontriviality <=> chi_phys(F^2) in (0,inf)")
+print("  constitution ?1.1: a new tool must be TRUE for YM and FALSE for the free field.")
+print()
+print("  FREE THEORY: O = tr F^2 = F^a_{mu nu} F^a_{mu nu}")
+print("  connected 2-point at leading order (Wick):")
+print("    <F^2(0) F^2(x)>_c = 2 <F^a_{mu nu}(0) F^b_{rho sigma}(x)> <F^a_{mu nu}(0) F^b_{rho sigma}(x)>")
+print("  => nonzero and POSITIVE for every x.")
+print()
+print("  => chi_free(F^2) = 2 int d^4x [G_F(x)]^2  >  0")
+print()
+print("  === explicit check: free massive scalar, chi = 2 int (G_2(x))^2 ===")
+print("  in momentum space: int d^4x [G(x)]^2 = int d^4k/(2pi)^4 [1/(k^2+m^2)]^2 * 1")
+print("  (Parseval: int d^4x f(x)^2 = int d^4k/(2pi)^4 |f(k)|^2 )")
+from scipy.integrate import quad
+def I(m):
+    f=lambda k: k**3/(k*k+m*m)**2
+    val,err=quad(f,0,200,limit=400)
+    return val/(8*np.pi**2)
+for m in (0.5,1.0,2.0):
+    print("   m=%.1f : int d^4k/(2pi)^4 1/(k^2+m^2)^2 = %.6e"%(m,I(m)))
+print()
+print("  => FINITE and POSITIVE for every m>0.")
+print()
+print("  VERDICT: chi_phys(F^2) > 0 HOLDS FOR THE FREE FIELD")
+print("  => it is NOT a nontriviality criterion.  It FAILS the testkit.")
+print("  => my round-151 proposal is VACUOUS.")
