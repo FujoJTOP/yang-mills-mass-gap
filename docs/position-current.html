@@ -24,6 +24,23 @@
 <h1>4D 纯 SU(2) Yang–Mills 质量隙 · 位置图</h1>
 <p><b>第 330 轮</b> · 快照 <code>position-r330.html</code> · 上一份 <code>position-r329.html</code></p>
 
+<div class="new" style="border-color:#8a1c1c">
+<b>★★ C-链（<code>goal-77d839a8</code>）第 32 轮：C-2 的<b>类型</b>变了（<code>CF430</code>）</b><br><br>
+<b>(1) 全 <code>β</code> 衰减 `[T]`（本链第一个）</b>：<code>K(t)=Σ_&#120002;Cov(q_(0,0),q_(t,y))</code> 满足
+<code>0 ≤ K(t) ≤ 1/(t+1)</code>，一切 <code>β</code>、一切 <code>L</code>。
+来源：<code>K(t)=Σ_n w_n λ_n^t</code>（<code>w_n≥0</code>，用 C-1 的 <code>T≥0</code>）＋<b>单取向块</b>求和规则
+<code>Σ_x Cov(q_0,q_x) ≤ ‖Γ^(12)‖ ≤ χ_L ≤ 1</code>。<br>
+<b>(2) 靶的类型改变（§6 触发条件 3）</b>：C-2 全 <code>β</code> <b>⟺</b> plaquette 谱测度在零能处<b>无原子</b>
+⟺ 预解式 <code>R(z)=Σ_n w_n/(z−E_n)</code> 在 <code>|z|&lt;m</code> 内解析（<code>m</code> 与 <code>L</code> 无关）。<br>
+<b>(3) 排除一整类输入</b>：任何矩型界 <code>∫E^(−p)dν&lt;∞</code>（含求和规则给的 <code>p=1</code>）<b>都不能</b>蕴含 C-2
+（显式反例 <code>ν_δ=δδ_0+(1−δ)ν_reg</code>；尖锐性例 <code>K(t)=6π^(−2)(1+t)^(−2)</code>）。
+⇒ <code>CF426</code> 的缺口 <code>A1</code>（负关联不等式）属于被排除的类别。<br>
+<b>(4) 加强 <code>CF406</code></b>：单点条件 Poincaré（即使常数 <code>=1</code>）<b>可证</b>不足（无质量 Gauss 反例）。
+⇒ <code>CF402</code> 的 <code>(1/3)e^(24β)</code> 路线原理上到不了 C-2。<br>
+<b>(5) 数值审计首次通过 `[C]`</b>：<code>Var(Σq)/N_P ≤ 1</code> 与 <code>χ_L ≤ 1</code> 在 <code>β∈[0.3,4]</code>、<code>2³×4</code> 环面上成立。<br><br>
+<b>⚠️ 仍未覆盖（= Clay）：</b>C-2 全 <code>β</code>（现为零能解析性，定量、<code>L</code>-一致）与 C-3b 连续极限（指数须 <code>&lt;2.6917</code>）。
+</div>
+
 <div class="new" style="border-color:#0a6b2d">
 <b>★★ 第 329–333 轮：指数聚类升级为**模型无关的 `[T]` 定理**（goal-42f7ca09 已收口）</b><br><br>
 <b>(1) 定理 A（模型无关谱分解，允许连续谱）`[T]`</b><br>
