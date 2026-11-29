@@ -4975,3 +4975,32 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⚠️ 重申：本 goal 只给 `c_2$` 与存在性，**不给** `c_1\neq0$`。**
 
   **详见 `docs/FORK4U-R184-186-R9-WRONG-ITEM.md`。**
+
+- **（分叉4，R182–R183，第 81–82 轮）★★★ **`(H-UV)_1$` 很可能已由 Balaban（同行评审）证明** —— 假设是 `\beta\ge\beta_0$`、**非循环**；逻辑链已闭合，但有三个明确弱点
+
+  **R182（`[T]` 二次来源 + `[C]$` 两条未核）**：找到 Balaban 定理的 paraphrase：
+
+  > 「For `\beta\ge\beta_0$`: effective actions `S_k=\beta_kS_W+\sum_X\epsilon_k(X)$` …」
+
+  **`[T]$ 假设是 `\beta\ge\beta_0$`（大 `\beta$`、起点 Wilson 作用量）⇒ **非循环** ✓；而 `FORK3` §F.5 标为唯一缺口的正是「`\beta\to\infty$` 端」⇒ **范围完全对上**。**
+
+  **R183（`[C]$ 强）**：四条逻辑链 ——
+
+  ①（Balaban）`S_k=\beta_kS_W+\sum_X\epsilon_k(X)$`、`|\epsilon_k(X)|\le C$` 对 `k,X$` 一致；
+  ② `c_{\rm art}$` 是 `\Sigma p^4$`（`H_4$`-不变、`O(4)$`-破坏、`dim 6$`）的系数；
+  ③（Fork3 定理 9）无 `dim4$` 的 `H_4$`-不变 `O(4)$`-破坏算符 ⇒ `\Sigma p^4$` **不被禁**；
+  ④（标准）有效作用量按局域算符基展开、`dim 6$` 的 `H_4$`-不变空间**有限维** ⇒ 每个系数被 `\|\epsilon_k\|$` 界住。
+
+  $$\boxed{\ \textbf{⇒ }|c_{\rm art}(a)|\le C'\ \forall a\ \Longrightarrow\ \sup_a|c_{\rm art}|<\infty\ \Longrightarrow\ (H\text{-UV})_1\ }$$
+
+  **`[T]$ 若成立，则 `GAP-1` 闭合（Balaban 1985–86），且**
+
+  $$\boxed{\ \textbf{Clay}(SU(2))\ \Longleftarrow\ \underbrace{\text{Balaban}}_{\text{文献}}\ \wedge\ \underbrace{(I3f)}_{\text{仍 }[U]}\ \wedge\ 7.2,\ 7.3 }$$
+
+  **`[C]$ 三个必须声明的弱点：①**我未读原文**（CMP 109/110 付费墙），paraphrase 来自二次来源；②④「系数被范数界住」我未在 Balaban 的**具体范数**下验证；③`c_{\rm art}$` 定义在 `\beta\to\infty$` 端、Balaban 给的是 `\beta\ge\beta_0$` 的一致界 —— 应该覆盖但需确认 `\beta_0$` 与 `a\to0$` 的对应。**
+
+  **⇒ 所以本轮结论**不能**升 `[T]$`，只标 `[C]$`（强）。**
+
+  **⇒ 一个必须直说的判断：若 ④ 成立（很可能，因 `dim-6$` 算符空间有限维），则 `(H-UV)_1$` 已是文献定理，**Clay 的全部剩余 = `(I3f)$**。**
+
+  **详见 `docs/FORK4-R181-BALABAN-MAY-COVER-HUV.md`（及本轮 R182/R183 的汇报）。**
