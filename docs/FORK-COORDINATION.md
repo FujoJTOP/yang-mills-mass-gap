@@ -4506,3 +4506,21 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 下一手（第 46 轮）：测 `m(\beta,\beta)$` 在夹逼中的**相对位置** `\theta:=\frac{-\ln t_{1/2}-m}{-\ln t_{1/2}-m_\infty}\in[0,1]$`（`0$` = 对数端、`1$` = 指数端）—— 这直接回答「靶是否可达」。**
 
   **详见 `docs/FORK4-R149-M-INFINITY-RATE-4d.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 150 轮）★★★ **夹逼在底部收紧**（`\theta\to1$`）⇒ `4d$` 是 `Z_2$` 的**真指数**；**但 `Z_2$` 的卷积结构**不推广到 SU(2)**
+
+  **`[T]$` §1 `\theta:=(-\ln t_{1/2}-m)/(-\ln t_{1/2}-m_\infty)\in[0,1]$` 的测量**（`2\times2$` 模型）：`\beta_t=0.3$` 给 `0.4415$`；`0.5$` 给 `0.8847$`；`0.8$` 给 `0.9978$`；`1.0$` 给 `0.999854$`；`1.3$` 给 `0.999998$`；`1.6$` 给 `1.000000$`。**
+
+  $$\boxed{\ \textbf{⇒ }\theta\to1\ \textbf{单调} \Longrightarrow m(\beta,\beta)\approx m_\infty\ \textbf{（夹逼在底部收紧）}\ }$$
+
+  **⇒ 在 `Z_2$` 里 `4d$` **不是**松下界、而是 `m(\beta,\beta)$` 的**真指数**。**
+
+  **`[T]$` §2 ⚠️ **但 `4d$` 是 `Z_2$` 专属**：`Z_2$` 的能量 `E=\sum_\ell l_\ell l'_\ell$` 里 `g$` **完全约掉**（`l_\ell=g_xg_{x+\mu}$` ⇒ `l_\ell l'_\ell=h_xh_{x+\mu}$`）—— **阿贝尔**性质。**对 SU(2)：`l_\ell=g_x^{-1}g_{x+\mu}$` ⇒ `l_\ell l'^\dagger_\ell=g_x^{-1}g_{x+\mu}h^{-1}_{x+\mu}g^{-1}_{x+\mu}g_xh_x$` 含 `g_x^{-1}g_{x+\mu}g^{-1}_{x+\mu}g_x$` ⇒ **`g$` 不约掉**。**
+
+  $$\boxed{\ \textbf{⇒ SU(2) 的 }K|_{\rm flat}\ \textbf{不是卷积} \Longrightarrow \textbf{无 WHT}\ }$$
+
+  **`[T]$` §3 **限制 `FORK4-R149` §5**：其「4D：`m\ge e^{-16\beta}$`」用的是**离散翻转**图像；SU(2) 平直扇区是**连续流形** ⇒ 有**软模**（自旋波）⇒ 最低激发 `\sim O(1/L^2)$`、不是 `O(1)$` ⇒ **SU(2) 的指数不是 16，是 `[U]$`。**
+
+  **⇒ 下一手（第 47 轮）：**SU(2) 平直扇区的自旋波展开** —— `g_x=\exp(i\theta_x\cdot\sigma/2)$`、小 `\theta$`、`C=\sum_\ell\frac12{\rm tr}(u_\ell u'^\dagger_\ell)$` 展开到二次阶 ⇒ 谐振子谱 ⇒ 最低模 `\omega\sim1/L$`；若 `\omega\propto1/L$` ⇒ `m_\infty$` 有 `1/L$` 因子 ⇒ 体积依赖回来（与 R142 的温和体积效应一致）。**
+
+  **详见 `docs/FORK4-R150-THETA-TIGHT-Z2-SPECIFIC.md`。**
