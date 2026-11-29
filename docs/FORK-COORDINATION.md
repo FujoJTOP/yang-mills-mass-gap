@@ -5127,3 +5127,19 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **`[T]` 概念教训**：**有限体积的弦能 `Lσ` 不能当作质量隙的上界** —— 它在热力学极限下发散。要得 `m(∞)` 的上界需要一个**广延**试探态，那是**面积律**方向，不是质量隙。
 
   **详见 `docs/FORK4M-R232-LIMIT-ORDER-ERROR.md`、`docs/FORK4M-R233-FINAL-CLASSIFICATION-CORRECTED.md`。**
+
+- **（分叉4-M，`goal-c6bc4919` 第 37–48 轮）** 交付收尾与三项加强
+
+  **`[T]` `m(L_x)=L_x\sigma$` 在三个 `\beta$` 上精确**（`R239`）：`\beta=0.5$`/`1.0$`/`2.0$`，`L_x=2..8$`，与 `-\ln\tanh\beta$` 的差 `\le1.6\times10^{-14}$`（机器精度）⇒ 2D 的 `m$` **确为广延弦能** ⇒ `m/\sqrt\sigma\to\infty$` ⇒ **2D `Z₂$` 不在 `(I3f)$` 类里**（精确）。
+
+  **`[T]` 交付 #1 加强**（`R240`）：20D `Z₂$` 的 `\hat\sigma$` 环面序列 `(2,2),(2,3),(3,3),(3,4)$` 在 `\beta=0.5$` 的差：`1.49\times10^{-1},3.49\times10^{-2},3.53\times10^{-3},3.49\times10^{-4}$` ⇒ `(3,4)$` 时 `\hat\sigma=0.7715876333$` vs `-\ln\tanh(0.5)=0.7719368329$`（**差 `0.045\%$`**）；修正**超指数收敛**。`(4,4)$` 不可行（`2^{32}$`）。
+
+  **`[T]` 4D `Z₂$` 加强**（`R242`）：用**同一 `2^3$` 层算子**算 `m$` 与 `\tau$`，`K=0.05$`–`0.40$` 九点 `m/\sqrt\tau=18.72,8.56,5.47,1.76,0.429,0.0875,0.0211,0.00639,0.00226$` ⇒ **单调降到 0**；`m/\sqrt\tau=1$` 的交叉点在 `K\approx0.18$`。
+
+  **`[T]` 退路 M-B**（`R241`）：`m/\sqrt\sigma$` **方案无关**（`=m_{\rm phys}/\sqrt{\sigma_{\rm phys}}$`），`m/\Lambda$` **方案依赖** ⇒ `(I3f)$` 的分母**必须**是 `\sqrt\sigma$`（这也解释了 R181 的 `c_1/\sqrt{c_2}$` 为何是那个组合）。必要条件 `\equiv(C2)$`。
+
+  **`[C]` `c_1$` 精化**（`R237`）：用「SU(2) 与 `N=3,4$` 差 `2.5\%$`」把 `\Lambda_{\overline{\rm MS}}/\sqrt\sigma|_{SU(2)}\in[0.4904,0.5156]$` ⇒ `c_1=m/\Lambda\in[7.33,7.71]$`。
+
+  **⚠️ 一处重大概念更正**（`R232`，已登记 `INDEX-CANONICAL` §3 的 R11）：`R229`/`R230`/`R231` 用固定 `L$` 的变分界 `m\le L_{\min}\sigma$` 推 `m/\sqrt\sigma\to0$`，但 `(I3f)$` 的次序是 `\lim_{a\to0}\lim_{L\to\infty}$`，而 `L\sigma\to\infty$` ⇒ 该论证**无信息**；2D 的结论保留（理由改为 `m/\sqrt\sigma\to\infty$`），3D 的解析证明**失效**（回到 `[C]$`）。
+
+  **五项交付的逐条答复见 `docs/FORK4M-DELIVERABLES-ANSWERED.md`；最终分类见 `docs/FORK4M-R233-FINAL-CLASSIFICATION-CORRECTED.md`。**
