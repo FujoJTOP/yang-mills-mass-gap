@@ -4635,3 +4635,48 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 下一手（第 52 轮）：`m_\infty(\beta)$` 的显式 `\beta$`-依赖（holonomy 模空间上的谱）。**
 
   **详见 `docs/FORK4-R155-SU2-M-INFINITY-L-INDEPENDENT.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 157–158 轮）★★★ **七种物种失败模式的统一刻画** —— 全部归到一个二值：瓶颈指数 `\kappa=\lim_{\beta\to\infty}(-\ln\Phi)/\beta\in\{0,\ 4d\}`
+
+  **第 157 轮（Hilbert 射影度量，第 6 种）**：
+
+  **`[T]$` **`M_f` 在交叉比中精确约掉**：
+
+  $$\frac{T(l,m)T(l',m')}{T(l,m')T(l',m)}=\frac{K(l,m)K(l',m')}{K(l,m')K(l',m)}$$
+
+  **数值（20000 个随机四元组）：最大相对偏差 `4.441\times10^{-16}$`。⇒ `\Delta(T)=\Delta(K)=8\beta_tN_{\rm links}$`。**
+
+  **`[T]$` Birkhoff 界 `\lambda_2/\lambda_1\le\tanh(\Delta/4)$` **成立但空洞**（`\beta_t=0.5$` 时 `\tanh(8)=0.99999977$` vs 实际 `0.46211716$`）。**
+
+  $$\boxed{\ \textbf{⇒ 任何只依赖交叉比的量都}\textbf{看不见 }\beta_s \Longrightarrow \textbf{失败原因：}\beta_s\textbf{-盲}\ }$$
+
+  **第 158 轮（Cheeger，第 7 种 + 统一）**：
+
+  **`[T]$` Cheeger 重述**：对正对称核，`\Phi^2/2\le1-\lambda_2/\lambda_1\le2\Phi$` ⇒
+
+  $$\boxed{\ (I3f)\ \Longleftrightarrow\ \Phi\ \ge\ c\,a\quad(\textbf{差一个平方})\ }$$
+
+  **`[C]$` 数值代理失败（未归一化，给 `10^6$`–`10^9$` 的荒谬值）。**
+
+  **`[T]$` ★ **统一刻画**：七种物种**全部**归结为一个量 —— **瓶颈指数**
+
+  $$\kappa:=\lim_{\beta\to\infty}\frac{-\ln\Phi(\beta)}{\beta}$$
+
+  | # | 物种 | 失败形式 |
+  |---|---|---|
+  | 1–4 | 正性/凸性/谱/Perron | 只给 `\lambda_1$` 侧 |
+  | 5 | RG/尺度 | 分解是**恒等式**（R128） |
+  | 6 | Hilbert 射影 | `M_f$` 约掉 ⇒ `\beta_s$`-盲（R157） |
+  | 7 | Cheeger | 归到瓶颈指数 |
+
+  **`[T]$` `(I3f)$` 需要 `\Phi$` 不是指数小；而两个候选是：**
+  - **候选 A（`Z_2$` 几何）：`\kappa=4d$` ⇒ 4D 中 `16$`；**
+  - **候选 B（SU(2) 软模）：`\kappa=0$` 但 `\Phi\propto L^{-2}$`（R151，**已降级 `[C]$**）。**
+
+  $$\boxed{\ \textbf{⇒ 两种候选都不满足 }(I3f);\quad \textbf{但修法不同：}\kappa=0\ \textbf{需把多项式变指数；}\kappa=16\ \textbf{需把指数降到 2.69}\ }$$
+
+  **`[T]$` 矩阵元比 `T_{\max}/T_{\min}$` 的指数是 `4V(1+d)$`（**广延**）—— 但 `\Phi$` 是**测度加权**的、可能小得多。**
+
+  **⇒ 下一手（第 55 轮）：**严格定义并计算 `\Phi$` 的指数**（不用代理）—— 唯一剩下的可判定量。**
+
+  **详见 `docs/FORK4-R157-HILBERT-METRIC-BETA-S-BLIND.md`、`docs/FORK4-R158-SEVEN-SPECIES-UNIFIED.md`。**
