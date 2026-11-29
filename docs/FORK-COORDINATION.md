@@ -3867,3 +3867,35 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 这是本会话第一次有一个**能决定 `(I3f)$ 真假**的具体计算。**
 
   **详见 `docs/FORK4-R119-IDENTITY-VERIFIED-NATURAL-ORDER.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 120 轮）★★★ **对角占优玩具里 `\langle\Sigma\rangle_1-\langle\Sigma\rangle_2\gt0$ 且无翻转** ⇒ 与 `(I3f)$` **有真实张力**；但玩具与规范理论有三处结构差异，不构成否证
+
+  **`[T]$` §1 玩具（`M(x)=e^{\beta_s\sigma(x)}$`、`K(x,y)=e^{-\beta_td(x,y)}$`、`T=MKM$`、`N=6$`、`\beta_s=1.5$`）**：
+
+  | `\beta_t$` | `m$` | `\langle\Sigma\rangle_1$` | `\langle\Sigma\rangle_2$` | **差** |
+  |---|---|---|---|---|
+  | 0.01 | 5.077330 | 1.80588444 | 1.52248910 | **+2.83e−1** |
+  | 1.00 | 1.122564 | 1.96072817 | 1.69115242 | +2.70e−1 |
+  | 20.0 | 0.900000 | 2.00000000 | 1.70000000 | +3.00e−1 |
+
+  $$\boxed{\ \textbf{⇒ 差}\gt0\ \textbf{对一切}\ \beta_t\gt0\ (\textbf{400 点扫描：}\textbf{无符号变化});\quad \beta_t\to\infty:\ m\to2\beta_s(\sigma_{\max}-\sigma_{\rm 2nd})\ }$$
+
+  **`[T]$` §2 张力**：`dm/d\beta_s=2(\langle\Sigma\rangle_1-\langle\Sigma\rangle_2)\gt0$` ⇒ `m(\beta,\beta)\gt-\ln t_{1/2}(\beta)\sim\frac{3}{2\beta}$`，而 `(I3f)$ 要求 `e^{-c\beta}$` ⇒ **张力，标 `[C]$`。**
+
+  **`[T]$` §3 ★ **玩具不能否证 `(I3f)$` 的三处结构差异**：
+
+  | # | 玩具 | 规范理论 |
+  |---|---|---|
+  | (a) 维数 | `N=6$` 固定 | `N_p=6L^4\to\infty$` |
+  | (b) 第二态 | `\Sigma$` 的第二本征值（**局域**） | **低动量模式（去局域）** |
+  | (c) 差值大小 | `O(1)$`（0.28–0.30） | **`O(1/N_p)$`（R117 §4）** |
+
+  **`[T]$` 由 (c)：积分 `=O(\beta/N_p)$` ⇒ **两个极限次序给相反结论** ⇒ **这是 R40 的「两序不可交换」在梯度恒等式上的表现**。**
+
+  **`[T]$` §5 ⇒ 下一手（第 8 轮）**决定性靶**：让 §2 张力化解需要**
+
+  $$2\int_0^\beta(\langle\Sigma\rangle_1-\langle\Sigma\rangle_2)d\beta_s'=-\frac{3}{2\beta}+O(e^{-c_{\rm req}\beta})$$
+
+  **⇒ 被积函数**必须为负**（与玩具相反）。`[T]$` 候选机制：`K$` 是**乘积核** `\prod_\ell e^{\beta_tc_\ell}$`（非距离核），其非对角元对应"**翻转若干条链**" ⇒ 第二态可能是**单链翻转**态、其 `\Sigma$` 期望**更低** ⇒ `\langle\Sigma\rangle_2\gt\langle\Sigma\rangle_1$` ⇒ 与 `(I3f)$` 相容。**
+
+  **详见 `docs/FORK4-R120-SIGN-NO-FLIP-TENSION.md`。**
