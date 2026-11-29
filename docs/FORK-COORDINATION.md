@@ -4812,3 +4812,27 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   $$\boxed{\ \textbf{任何形如 }f({\rm gap})\ge\Phi\ \textbf{且}\ f({\rm gap})\le{\rm gap}\ \textbf{的界都不能给非平凡下界};\quad \textbf{非平凡下界必须谱无关}\ }$$
 
   **详见 `docs/FORK4-R166-NODAL-CUT-IS-BOTTLENECK.md`、`docs/FORK4-R167-CHEEGER-SELF-DEFEATING.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 169–171 轮）★★★ **可逆测度的正确形式是行和（谱无关）**；`{\rm gap}(P)\to{\rm gap}(T)$`（6 位）；**障碍唯一剩下 R168 的不可能性定理** —— **分叉4 的范围结论**
+
+  **R169（`[T]` 数值 + `[C]$` 解释）**：Boltzmann 测度 `e^{2\beta_s\Sigma}$` 复现 `\pi=V_1^2$` 的传导率（`\beta_s=1,2,4$` 时 `1.5242e-2$` vs `1.5267e-2$`；`1.0128e-2$` vs `1.0128e-2$`；`9.9335e-3$` vs `9.9335e-3$`）。**
+
+  **R170（`[T]` ★ 修正）**：**`\pi=V_1^2$` 不满足详细平衡**（范数 `1.0099e-2$`，不为 0）。**对称核的正确可逆测度是行和** `\pi\propto d=T\mathbf 1$`：
+
+  $$\frac{T(l,m)}{d(l)}=\frac{T(m,l)}{d(m)}\ \checkmark$$
+
+  **而 `d(l)=e^{\beta_s\Sigma(l)}\sum_me^{\beta_s\Sigma(m)}K(l,m)$` 只用 `\Sigma$` 与 `K$` ⇒ **谱无关**。**
+
+  $$\boxed{\ \textbf{⇒ 正确的 Cheeger 传导率}\textbf{完全谱无关};\quad \textbf{循环性}\textbf{真正}\textbf{解除}\ }$$
+
+  **影响：R162–R168 的 `\Phi$` 需重算；R169 的 Boltzmann 代理不再需要；**R168 的不可能性定理不受影响**（二次夹逼与测度无关）。**
+
+  **R171（`[T]`）**：`{\rm gap}(P)$` vs `{\rm gap}(T)$` 的比值 `7.752,\ 7.976,\ 2.041,\ 1.018,\ 1.000006$`（`\beta_s=0.3,0.5,1,2,4$`）⇒ **`{\rm gap}(P)\to{\rm gap}(T)$` 当 `\beta_s\to\infty$`（6 位）**。机制：`\beta_s=\infty$` 时 `d$` 在平坦扇区上常数 ⇒ `P=T/\lambda_1$` ⇒ 同谱。**
+
+  **⇒ 所以障碍**唯一地**剩下 R168：**任何经 Cheeger 的 `c$` 都自动满足 `c\le{\rm gap}$（恒真、零信息）**。**
+
+  $$\boxed{\ \textbf{分叉4 的范围结论}:\quad \textbf{内不存在给出 }m\ge c\,a\ \textbf{的可算下界的路线};\quad \textbf{剩下的路 = 分叉3 的 }(H\text{-UV})\ }$$
+
+  **九条路线的关闭原因：`1$`–`4$` 正性/凸性/谱/Perron（只给 `\lambda_1$` 侧，R103）；`5$` RG/尺度（恒等式，R128）；`6$` Hilbert 射影（`M_f$` 约掉，R157）；`7$` 瓶颈 `\kappa$`（`\Phi$` 为 `O(1)$`，R162）；`8$` Cheeger（构造空白，R168）；`9$` 复 `\beta$` 解析（循环，R164）。**
+
+  **详见 `docs/FORK4-R169`、`FORK4-R170`、`FORK4-R171-GAPP-TO-GAPT-RANGE-CONCLUSION.md`。**
