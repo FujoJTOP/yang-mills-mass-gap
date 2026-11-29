@@ -1,0 +1,38 @@
+import io
+f="docs/FORK3-R99-CORRECT-HUV2.md"
+s=io.open(f,encoding="utf-8").read()
+add=("""
+---
+
+## \u00a79\u3000\u8ffd\u52a0\u66f4\u6b63\uff08\u5206\u53c9\u0032 \u7b2c 167 \u8f6e\uff09\uff1a\u51c0\u589e\u76ca\u662f **2** \u4e2a\u5e42\u6b21\u3001\u4e0d\u662f 4
+
+**\u6211 R98 \u5199\u300c\u6bd4 Symanzik \u5f31 4 \u4e2a \u0060a\u0060 \u7684\u5e42\u6b21\u300d\u2014\u2014 \u57fa\u51c6\u9519\u4e86\u3002**
+
+**\u94fe\u4e0a\u771f\u6b63\u7528\u7684\u662f \u0060(\\text{H-UV})_1\u0060\uff08\u0060\\sup_a|c_{\\rm art}|<\\infty\u0060\uff09\uff0c\u5b83\u7ed9 \u0060\\Delta=O(1)\u0060\uff1a**
+
+| \u5047\u8bbe | \u0060a^2\\Delta\u0060 | \u0060\\to0\u0060 |
+|---|---|---|
+**\u0060(\\text{H-UV})_1\u0060 \u7ed9 \u0060\\Delta=O(1)\u0060** | \u0060O(a^2)\u0060 | \u2713 |
+**R98 \u7ed9 \u0060\\Delta=o(a^{-2})\u0060** | \u0060o(1)\u0060 | \u2713 |
+
+$$\\boxed{\\ \\textbf{\u51c0\u589e\u76ca} = 2\\ \u4e2a\u5e42\u6b21\\ (a^{0}\\to a^{-2})\\ }$$
+
+**\u21d2 \u300c4\u300d\u662f\u76f8\u5bf9 Symanzik \u7684 \u0060O(a^{2})\u0060\uff0c\u800c \u0060(\\text{H-UV})_1\u0060 \u4ece\u672a\u9700\u8981 \u0060O(a^{2})\u0060\u3002**
+
+**\u4e25\u683c\u6027\u65b9\u5411\uff1a\u0060(\\text{H-UV})_1\\Rightarrow$ R98\uff0c\u53cd\u4e4b\u4e0d\u7136\uff08R98 \u5141\u8bb8 \u0060\\Delta=a^{-1}\u0060\uff09\u3002**
+
+**\u21d2 R98 \u7684\u300c\u5f31 4 \u4e2a\u5e42\u6b21\u300d**\u64a4\u56de**\uff0c\u6539\u300c\u5f31 2 \u4e2a\u5e42\u6b21\u300d\u3002**
+
+---
+
+## \u00a710\u3000\u4e00\u53e5\u5b9a\u6027\u7684\u8bdd
+
+$$\\boxed{\\ \\textbf{\u8fd9\u6761\u94fe\u672c\u8f6e\u6ca1\u6709\u65b0\u5b9a\u7406\uff1b\u4ea7\u51fa\u7684\u662f\u4e00\u7ec4\u6b63\u786e\u7684\u9776} }$$
+
+**\u26a0\ufe0f \u4f46\u8fd9\u53ea\u5bf9 \u0060c_{\\rm dyn}$`/(G)$`/`\\Delta$` \u90a3\u6761\u94fe\u6210\u7acb\u3002**
+
+**\u5206\u53c9 3 \u7684**\u524d\u4e00\u7cfb\u5217**\u6709\u771f\u5b9a\u7406\uff1a\u0060C_\\infty=\\frac14-\\frac{1}{\\pi^{2}}\u0060\u3001\u0060A_\\infty=\\frac18\u0060\u3001Theorem A\u3001Theorem 9\u3001\u0060\\kappa=\\frac{\\ln2}{8\\pi^{2}}\u0060 \u2014\u2014 \u5747 `[T]$`\u3002**
+""")
+s=s.rstrip()+"\n"+add
+io.open(f,"w",encoding="utf-8").write(s)
+print("appended")
