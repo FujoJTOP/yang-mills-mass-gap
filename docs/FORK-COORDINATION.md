@@ -4162,3 +4162,27 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 下一手（第 26 轮）：把**乘积展开为和**。若 `K_b=I+\epsilon_b$`，则 `\prod_bK_b=I+\sum_b\epsilon_b+\cdots$` ⇒ `T$` 是**键的幂级数**。**靶：在 `\beta_t\ll1$` 的**首阶**上验证 `cI-T$` 的局域 SoS 是否存在** —— 若存在 ⇒ 有归纳起点；若不存在 ⇒ 障碍在首阶就显现。**
 
   **详见 `docs/FORK4-R131-CONGRUENCE-NOT-SPECTRUM.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 132 轮）★★ **`\beta_t=0$` 的局域 SoS 存在（显式 telescoping）** —— 但常数是**平凡的 `\lambda_1$`**；**SoS 路线被重构**
+
+  **`[T]$` §1 `\beta_t=0$` 的精确结构**：`T=M_f^2=\prod_pX_p$`、`X_p=e^{2\beta_s\chi_p}$`、`\chi_p\in[-2,2]$`；`X_p$` 在**场基对角** ⇒ **两两交换**（非交换性只从 `O(\beta_t)$` 进入）；归一化 `x_p=e^{2\beta_s(\chi_p-2)}\le I$`。**
+
+  **`[T]$` §2 **显式 telescoping**（对交换收缩算子，**精确**）：
+
+  $$\boxed{\ I-\prod_px_p=\sum_p(1-x_p)\prod_{p'\gt p}x_{p'}\ }$$
+
+  **数值核验（`x=(0.9,0.7,0.8,0.95)$`）：`1-\prod x=0.5212000000$`、`\sum_p(1-x_p)\prod_{\gt p}x=0.5212000000$` —— **逐位相同**。每一项支集局部、且 `1-x_p\ge0$`、`x_{p'}\ge0$` ⇒ **PSD**。**
+
+  $$\boxed{\ \textbf{⇒ }\lambda_1I-T\ \textbf{的局域 SoS}\textbf{存在}\ (\beta_t=0)\ }$$
+
+  **`[T]$` §3 ⚠️ **但常数平凡**：§2 给的是 `\lambda_1I-T\ge0$` —— **对任何正算子都平凡成立**；而 `(I3f)$ 需要 `(1-ca)\lambda_1I-T\ge0$`（严格）。⇒ §2 不是 `(I3f)$ 的证明，而是**平凡恒等式的局部化**。**
+
+  **`[T]$` §4 ★ **路线重构**：
+
+  $$\boxed{\ \textbf{SoS 路线的问题}\textbf{不是}\textbf{「是否存在局域 SoS」（}\exists\textbf{，恒真）};\quad \textbf{而是}\textbf{「是否存在}\textbf{严格常数}\textbf{的局域 SoS」}\ }$$
+
+  **而"严格常数" = 谱隙本身 ⇒ **SoS 常数与谱隙是同一件事**（与 R85 的 `1-\lambda_2=\min{\rm spec}((I-T)|_{\Omega^\perp})$` 一致）。⇒ **SoS 路线不提供独立于谱隙的信息**。**
+
+  **⇒ 下一手（第 27 轮）：找**谱隙的独立信息**。本会话唯一独立于谱隙的 `[T]$ 工具是：精确梯度恒等式（R117，含激发态）、精确边界公式（R116）、融合规则（R125）。**靶：用梯度恒等式 + 边界公式做精确积分，看能否在某区间证 `m\ge ca$`。**⚠️ 若只能给**上界** ⇒ 与 R107 的「无中间强度」一致。**
+
+  **详见 `docs/FORK4-R132-BETA-T-ZERO-SOS-EXISTS-TRIVIAL.md`。**
