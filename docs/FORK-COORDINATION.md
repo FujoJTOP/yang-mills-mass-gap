@@ -4204,3 +4204,29 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **⇒ 下一手（第 28 轮）：本会话的候选工具已被系统检验（梯度恒等式、局域 SoS、尺度分解、矩路线都**非独立**）；**唯一未被判死的是精确边界公式（R116）+ 融合规则（R125）**。靶：**在 `\beta_s=0$` 切片上算出 `\langle\Sigma\rangle_1,\langle\Sigma\rangle_2$` 的精确值（用 `I_\nu$` 表示）**，从而得 `\partial_{\beta_s}m|_{\beta_s=0}$` 的精确公式；若该导数非零且已知 ⇒ 它是 `m$` 在 `\beta_s$` 方向**唯一已知的精确信息**、可作受控延拓的起点。**
 
   **详见 `docs/FORK4-R133-GRADIENT-NO-LOWER-BOUND.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 134 轮）★★★ **`\partial_{\beta_s}m|_{\beta_s=0}=0$` 精确** —— **撤回 R121 §4 的「更正」**、**恢复 R117 §5**；得 `m(\beta,\beta)=-\ln t_{1/2}(\beta)+O(\beta^2)$`
+
+  **`[T]$` §1 `\beta_s=0$` 处 `\langle\Sigma\rangle_k=0$`**：`T=K$`、本征向量 = 表示基乘积态；Weingarten（R123）给 `\langle{\rm tr}(U_1U_2U_3U_4)\rangle=\sum_{\rm contractions}\prod\langle U_i\rangle=0$` ⇒ **对一切表示基态（含 `k=1,2$`）`\langle\Sigma\rangle_k=0$。**
+
+  **`[T]$` §2 所以导数精确为零**：`d\lambda_k/d\beta_s=2\lambda_k\langle\Sigma\rangle_k$` ⇒
+
+  $$\boxed{\ \frac{d\lambda_k}{d\beta_s}\Big|_0=0\ \forall k\ \Longrightarrow\ \frac{\partial m}{\partial\beta_s}\Big|_{\beta_s=0}=0\ }$$
+
+  **数值（R125 的精确可解离对角模型，`v=1$`、`t=0.3$`）：`\beta_s=0$` 给 `dm/d\beta_s=7.4\times10^{-6}$`；`0.05$` 给 `0.7315$`；`1.0$` 给 `3.957$`；`2.0$` 给 `3.999$`（大 `\beta_s$` 极限 `4=2v(\sigma_1-\sigma_2)$ ✓）。**
+
+  **`[T]$` §3 ⚠️ **撤回 `FORK4-R121` §4**：它的论证「`dT/d\beta_s|_0=\Sigma K+K\Sigma\ne0$ ⇒ `\partial_{\beta_s}m|_0\ne0$`」—— **推断无效**：
+
+  $$\boxed{\ \textbf{算子导数非零}\ \not\Rightarrow\ \textbf{本征值导数非零}\ }$$
+
+  **反例即 §2。⇒ **恢复 `R117` §5** 的原结论。**
+
+  **`[T]$` §4 推论（小 `\beta$` 精确展开）**：
+
+  $$\boxed{\ m(\beta,\beta)\ =\ -\ln t_{1/2}(\beta)\ +\ O(\beta^{2})\qquad(\beta\to0)\ }$$
+
+  **数值佐证：`\beta=0.05$` 给 `m=1.222402$` vs `-\ln t_{1/2}=1.203973$` ⇒ 差 `0.0184$`（`\beta^2=0.0025$`，系数约 `7.4$`）。⇒ **强耦合端（`\beta\lt1/48$`）边界公式就是主项 `m\approx-\ln(\beta/4)$**。**
+
+  **⇒ 下一手（第 29 轮）：把**弱耦合端**边界 `m\to-\ln t_{1/2}(\beta_t)$` 从 `[C]$ 升为 `[T]$`（R116 §3）。方法：`\beta_s\to\infty$` 时 `M_f$` 在 `\Sigma$` 最大处**指数集中** ⇒ 用 **Laplace 型集中估计**把 `T$` 的谱夹在 `P_{\rm vac}KP_{\rm vac}$` 附近；**不涉及 12 类排除的方法**。**
+
+  **详见 `docs/FORK4-R134-EXACT-DERIVATIVE-AT-ZERO-RETRACT-R121.md`。**
