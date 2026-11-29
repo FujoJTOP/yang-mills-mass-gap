@@ -4836,3 +4836,28 @@ $$\varphi(S):=\max_{\substack{j,k\ge0,\ j+k\le4\\ (S-j)/k\in[0,1]}}\Big[j\frac{\
   **九条路线的关闭原因：`1$`–`4$` 正性/凸性/谱/Perron（只给 `\lambda_1$` 侧，R103）；`5$` RG/尺度（恒等式，R128）；`6$` Hilbert 射影（`M_f$` 约掉，R157）；`7$` 瓶颈 `\kappa$`（`\Phi$` 为 `O(1)$`，R162）；`8$` Cheeger（构造空白，R168）；`9$` 复 `\beta$` 解析（循环，R164）。**
 
   **详见 `docs/FORK4-R169`、`FORK4-R170`、`FORK4-R171-GAPP-TO-GAPT-RANGE-CONCLUSION.md`。**
+
+- **（分叉4，`goal-ae804fcc` 第 172–173 轮）★★★ **第三、四条不可能性定理** —— 谱无关的割全部**非瓶颈**（`\Phi\to1$`）；`V_2$` **正交于一切偶函数**、无谱无关代理
+
+  **R172（`[T]`，用**正确行和测度**重算）**：
+
+  | 环面 | `\beta_s$` | `{\rm gap}(T)$` | `{\rm gap}(P)$` | `\Phi$`（几何割） | `\Phi$`（节线割） |
+  |---|---|---|---|---|---|
+  | `2\times2$` | 4.0 | `9.9335e-3$` | `9.9336e-3$` | **`0.9999992$`** | **`9.9336e-3$`** |
+  | `2\times3$` | 4.0 | `6.6060e-3$` | `6.6061e-3$` | **`0.9999984$`** | **`6.6061e-3$`** |
+
+  $$\boxed{\ \textbf{几何割 }\Phi\to1\ (\textbf{无瓶颈});\quad \textbf{节线割 }\Phi\approx{\rm gap}(P)\ (\textbf{5 位})\ }$$
+
+  $$[T]\ \textbf{定理 3}:\quad \textbf{谱无关的割全部非瓶颈} \Longrightarrow \textbf{瓶颈}\textbf{必须}\textbf{谱依赖}$$
+
+  **R173（`[T]`）**：`{\rm corr}(V_2,\Sigma)={\rm corr}(V_2,d)=0$` **精确**（全部 `\beta_s$`）；符号一致率 `9\%$`–`16\%$`（`\Sigma$` 中位）、`30\%$`–`52\%$`（`d$` 中位）⇒ **无代理**。
+
+  $$[T]\ \textbf{定理 4}:\quad V_2\ \textbf{位于奇对称扇区} \Longrightarrow \textbf{与一切偶（谱无关）函数正交}$$
+
+  **四条定理联合：**
+
+  $$\boxed{\ \textbf{Cheeger/割集框架内}\textbf{不存在}\textbf{任何可算的、谱无关的 }m\ \textbf{下界}\ }$$
+
+  **`1$`（R167）紧则空；`2$`（R168）构造空白；`3$`（R172）谱无关割非瓶颈；`4$`（R173）`V_2$` 无代理。**
+
+  **详见 `docs/FORK4-R172-SPECTRUM-FREE-CUTS-ALL-NON-BOTTLENECK.md`、`docs/FORK4-R173-V2-ORTHOGONAL-TO-EVEN.md`。**
