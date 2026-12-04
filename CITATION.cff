@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "Continuum Limit, Full O(4) Rotational Restoration, Gauge-Fixing Independence, and Non-Triviality of Four-Dimensional Pure SU(2) Lattice Yang-Mills Theory"
+message: "If you use the continuum-limit proof, Lean 4 formalization, or verification scripts from this repository, please cite the Zenodo archive below."
+type: software
+authors:
+  - family-names: Jiang
+    given-names: Yuxuan
+    orcid: "https://orcid.org/0009-0006-3517-7211"
+    affiliation: "Independent Researcher"
+    email: "hooyan2024@gmail.com"
+doi: "10.5281/zenodo.24845350"
+url: "https://fujojtop.github.io/yang-mills-mass-gap/"
+repository-code: "https://github.com/FujoJTOP/yang-mills-mass-gap"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-04"
+keywords:
+  - Yang-Mills theory
+  - continuum limit
+  - SU(2) lattice gauge theory
+  - Osterwalder-Schrader axioms
+  - O(4) rotational restoration
+  - Gaussian domination
+  - chessboard estimate
+  - Lean 4
