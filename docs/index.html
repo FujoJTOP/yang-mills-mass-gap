@@ -239,6 +239,49 @@
   .lcard .lthm { color: var(--green); font-weight: 600; word-break: break-word; }
   .lcard .ldesc { font-family: var(--sans); font-size: 12px; color: var(--muted); }
 
+  /* Next Frontier Conjecture Styling */
+  .conj-banner {
+    padding: 18px 20px; border-radius: 14px; margin-bottom: 18px;
+    border: 1px solid rgba(182, 140, 255, 0.36);
+    background: linear-gradient(135deg, rgba(182, 140, 255, 0.12), rgba(88, 180, 255, 0.08));
+    font-size: 13.5px; color: var(--ink);
+  }
+  .conj-banner strong { color: #e2ccff; }
+  .conj-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px;
+  }
+  .conj-box {
+    padding: 20px; border-radius: 16px;
+    border: 1px solid rgba(182, 140, 255, 0.25);
+    border-top: 3px solid var(--violet);
+    background: rgba(8, 13, 28, 0.84);
+    display: flex; flex-direction: column; gap: 10px;
+    transition: all 0.25s ease;
+  }
+  .conj-box:hover { border-color: rgba(182, 140, 255, 0.6); transform: translateY(-2px); }
+  .conj-num {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--violet); display: flex; justify-content: space-between; align-items: center;
+  }
+  .conj-box h3 { font-family: var(--serif); font-size: 18.5px; color: #fff; }
+  .conj-box p { font-size: 13.5px; color: var(--muted); }
+  .conj-eq {
+    font-family: var(--serif); font-size: 15.5px; color: #eef5ff;
+    padding: 11px 14px; border-radius: 10px;
+    background: rgba(5, 9, 20, 0.85); border: 1px solid rgba(126, 174, 255, 0.2);
+    overflow-x: auto; line-height: 1.6;
+  }
+  .conj-eq i { font-style: italic; }
+  .acid-row {
+    margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px;
+  }
+  .acid-card {
+    padding: 13px 15px; border-radius: 12px;
+    border: 1px solid rgba(126, 174, 255, 0.16); background: rgba(10, 17, 34, 0.76);
+    font-size: 12.5px; color: var(--muted);
+  }
+  .acid-card strong { display: block; color: var(--gold); font-family: var(--mono); font-size: 11.5px; margin-bottom: 4px; }
+
   /* Epilogue */
   footer.epilogue {
     margin-top: 44px; padding: 40px 26px; text-align: center; border-radius: 22px;
@@ -273,6 +316,7 @@
       <a class="pill" href="#beta-map">β 轴覆盖进度</a>
       <a class="pill" href="#six-rings">六环证明状态</a>
       <a class="pill" href="#lean-ledger">22 条 Lean 4 账本</a>
+      <a class="pill" href="#next-frontier">Next Frontier 猜想</a>
       <a class="pill pill-gold" href="continuum-cinema.html">▶ 全公式动画图谱</a>
       <a class="pill" href="https://github.com/FujoJTOP/yang-mills-mass-gap" target="_blank" rel="noopener">GitHub Repo</a>
     </div>
@@ -432,6 +476,68 @@
       <button class="fbtn" data-mod="ContinuumGapTransfer.lean" type="button">ContinuumGapTransfer (4)</button>
     </div>
     <div class="lean-grid" id="leanGrid"></div>
+  </section>
+
+  <!-- NEXT FRONTIER: OPEN CONJECTURE ON CONTINUUM LIMIT RIGIDITY -->
+  <section class="card" id="next-frontier">
+    <div class="sec-kicker">NEXT FRONTIER · OPEN CONJECTURE [U] · 超越子列存在性的下一代公开挑战</div>
+    <h2 class="sec-title">连续极限的全序列唯一性、作用量普适性与梯度流刚性猜想</h2>
+    <p class="sec-desc">
+      我们的 C-3b 论文已证明子列极限集 <code>&Lscr;(S<sub>W</sub>) &ne; &emptyset;</code> 且其中每个连续极限均满足 <code>OS0 + OS2 + E(4) + (NT)</code>；然而 <strong>Prokhorov 紧性在逻辑上仅保证子列收敛</strong>。即便未来 C-2 完证并拿下 Clay 质量缺口，下列三条刚性猜想仍将是构造四维杨–米尔斯从「存在性时代」迈向「唯一性与普适性时代」的下一座高峰：
+    </p>
+
+    <div class="conj-banner">
+      <strong>公开猜想设定（状态：<code>[U]</code> 未决）：</strong>
+      设 <code>&Sscr;<sub>adm</sub></code> 为四维超立方格点 &Tscr;<sub>L</sub><sup>4</sup> 上所有满足反射正性 <code>(C-1)</code>、超立方对称性 <i>H</i><sub>4</sub>、宇称/电荷共轭不变性、经典连续匹配 &frac14;tr(<i>F</i><sup>2</sup>)+<i>O</i>(<i>a</i><sup>2</sup>) 及紫外接口 <code>(RG1)–(RG7)</code> 的可容许纯 SU(2) 局域格点作用量族；记 <code>&Lscr;(A)</code> 为热力学优先极限 <code>lim<sub>a&darr;0</sub> &compfn; lim<sub>L&rarr;&infin;</sub></code> 下的全部子列连续极限集合。
+    </div>
+
+    <div class="conj-grid">
+      <div class="conj-box">
+        <div class="conj-num"><span>CONJECTURE PART I</span><span class="tag tag-u">OPEN [U]</span></div>
+        <h3>全序列唯一性 (Full-Sequence Uniqueness)</h3>
+        <p>对 Wilson 作用量 <i>S</i><sub>W</sub>，子列极限集退化为单点——无需抽取子列，完整极限直接存在，且严格独立于紫外落点窗 [&beta;<sub>0</sub>, &beta;<sub>0</sub>+&Delta;] 与涂抹核参数 (<i>b</i>, &alpha;)。</p>
+        <div class="conj-eq">
+          |&Lscr;(<i>S</i><sub>W</sub>)| = 1 &nbsp;&rArr;&nbsp; &exist; lim<sub><i>a</i>&darr;0</sub> lim<sub><i>L</i>&rarr;&infin;</sub> <i>S</i><sub><i>n</i></sub><sup>GI, <i>a</i></sup>
+        </div>
+      </div>
+
+      <div class="conj-box">
+        <div class="conj-num"><span>CONJECTURE PART II</span><span class="tag tag-u">OPEN [U]</span></div>
+        <h3>格点作用量普适性 (Action Universality)</h3>
+        <p>对任意两个远离体相变线的可容许作用量 <i>A</i><sub>1</sub>, <i>A</i><sub>2</sub> &isin; &Sscr;<sub>adm</sub>（Wilson、热核/Villain、Symanzik 改进作用量等），存在唯一正标度比 &rho;<sub>12</sub> = &Lambda;<sub>1</sub>/&Lambda;<sub>2</sub> 使连续极限精确伸缩等价，一切无量纲谱比（如 <i>m</i><sub>2<sup>++</sup></sub>/<i>m</i><sub>0<sup>++</sup></sub>）为纯 SU(2) 数学常数。</p>
+        <div class="conj-eq">
+          <i>S</i><sub><i>n</i></sub><sup><i>A</i><sub>1</sub></sup>(<i>x</i><sub>1</sub>,&hellip;,<i>x</i><sub><i>n</i></sub>) = &rho;<sub>12</sub><sup><i>n</i>&Delta;</sup> <i>S</i><sub><i>n</i></sub><sup><i>A</i><sub>2</sub></sup>(&rho;<sub>12</sub><i>x</i><sub>1</sub>,&hellip;,&rho;<sub>12</sub><i>x</i><sub><i>n</i></sub>)
+        </div>
+      </div>
+
+      <div class="conj-box">
+        <div class="conj-num"><span>CONJECTURE PART III</span><span class="tag tag-u">OPEN [U]</span></div>
+        <h3>短距 L&uuml;scher 梯度流刚性 (Gradient-Flow Rigidity)</h3>
+        <p>连续梯度流能量密度 &Escr;(<i>t</i>) = &frac14;&langle;tr(<i>F</i><sub><i>t</i></sub><sup>2</sup>)&rangle;<sub>cont</sub> 在 <i>t</i> &darr; 0 服从精确单参数渐近自由对数律，且该短距渐近律在所有非平凡 OS 连续 SU(2) 规范场论中唯一锁定整个红外 Schwinger 函数族。</p>
+        <div class="conj-eq">
+          <i>t</i><sup>2</sup>&Escr;(<i>t</i>) = 9 / [128&pi;<sup>2</sup><i>b</i><sub>0</sub> ln(1/(&Lambda;<sub>MS</sub><sup>2</sup><i>t</i>))] + <i>O</i>(ln ln(1/<i>t</i>) / ln<sup>2</sup>(1/<i>t</i>))
+        </div>
+      </div>
+    </div>
+
+    <div class="acid-row">
+      <div class="acid-card">
+        <strong>试金石 1 · 2D 纯 SU(2) YM</strong>
+        全序列唯一性与热核普适性精确解析成立，但无局域传播自由度（平庸对照）。
+      </div>
+      <div class="acid-card">
+        <strong>试金石 2 · 4D 自由 Maxwell 场</strong>
+        作用量普适性成立，但梯度流退化为常数 <i>t</i><sup>2</sup>&Escr;(<i>t</i>) &equiv; const（无 1/ln(1/<i>t</i>) 跑动）。
+      </div>
+      <div class="acid-card">
+        <strong>试金石 3 · Bhanot–Creutz 相变线</strong>
+        混杂基本–伴随 SU(2) 作用量跨过体一阶相变可落入不同相，精确校准「远离体相变线」前提。
+      </div>
+      <div class="acid-card">
+        <strong>攻关路径 · 跨尺度柯西压缩</strong>
+        需证不同格距 <i>a</i><sub>1</sub>, <i>a</i><sub>2</sub> 的宏观落点测度沿连续轨迹呈 <i>O</i>(<i>a</i><sub>1</sub><sup>2</sup>+<i>a</i><sub>2</sub><sup>2</sup>) Wasserstein / 相对熵柯西收敛。
+      </div>
+    </div>
   </section>
 
   <!-- EPILOGUE -->
