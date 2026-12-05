@@ -4,7 +4,8 @@
 [![Lean 4 Verified](https://img.shields.io/badge/Lean_4-94_Modules_·_770_Public_(786_Total)_Thms_·_0_sorry-185B3C?style=for-the-badge)](paper/ym4d_vol4_lie_acid_formal/main.pdf)
 [![All Simple Groups](https://img.shields.io/badge/Gauge_Groups-All_9_Cartan--Killing_Families_(SU(100),_E8)-3A5A78?style=for-the-badge)](paper/ym4d_clay_general_g/main.pdf)
 [![Zenodo DOI](https://img.shields.io/badge/Zenodo_Vol_III-10.5281%2Fzenodo.24845350-58b4ff?style=for-the-badge)](https://doi.org/10.5281/zenodo.24845350)
-[![Live Observatory](https://img.shields.io/badge/Live_Observatory-GitHub_Pages-42e69c?style=for-the-badge)](https://fujojtop.github.io/yang-mills-mass-gap/)
+[![Live Portal](https://img.shields.io/badge/GitHub_Pages-Clay_%5BT%5D_Portal-d8b46b?style=for-the-badge)](https://fujojtop.github.io/yang-mills-mass-gap/)
+[![Hall of Tribute](https://img.shields.io/badge/Hall_of_Tribute-323_Complete_Full_Names-73a8ff?style=for-the-badge)](https://fujojtop.github.io/yang-mills-mass-gap/tribute.html)
 
 > **Executive Summary (Round 481 — Complete Four-Volume Clay Yang–Mills Monograph Suite):**
 > - **Four-Volume Constructive Monograph Suite (`118` core monograph pages + `20`-page $\mathrm{SU}(2)$ overview = `138` pages total)** — every volume compiles cleanly with **`0` errors, `0` undefined references, `0` undefined citations, and `0` overfull hboxes**.
@@ -62,11 +63,17 @@ pwsh -NoProfile -File tools/mem_guard.ps1 -Script research/c2attack/p2_interface
 
 ---
 
-## 🌐 Live Web Observatory & Interactive Visualizations
+## 🌐 Live GitHub Pages Portal & Complete Hall of Tribute
 
-- **Live Proof Progress Dashboard**: **[https://fujojtop.github.io/yang-mills-mass-gap/](https://fujojtop.github.io/yang-mills-mass-gap/)**
-- **Interactive 60fps Continuum Limit Formula Cinema**: **[https://fujojtop.github.io/yang-mills-mass-gap/continuum-cinema.html](https://fujojtop.github.io/yang-mills-mass-gap/continuum-cinema.html)**
-- **Continuous Position Map**: [`docs/position-current.html`](docs/position-current.html) · **Canonical Corpus Index**: [`docs/INDEX-CANONICAL.md`](docs/INDEX-CANONICAL.md)
+Our GitHub Pages site (`docs/`, rebuilt from scratch in a bilingual `中文 / EN` editorial interface) presents the complete Clay `[T]` proof architecture, interactive group explorer, direct monograph PDF, and a dedicated **Complete Unabridged Hall of Tribute**:
+
+| Page | Live URL | Highlights |
+|---|---|---|
+| **Main Proof Portal (`[T]`)** | **[https://fujojtop.github.io/yang-mills-mass-gap/](https://fujojtop.github.io/yang-mills-mass-gap/)** | Brand-new bilingual (`中文 / EN`) portal featuring the 4D gauge holonomy canvas, Clay `[T]` master statement, 6-stage interactive Proof Architecture Explorer, filterable 17-group All-9-Cartan–Killing-Families table, 6-model Acid Test matrix, and Lean 4 & PDF archive ([`docs/index.html`](docs/index.html)). |
+| **Hall of Tribute (`致敬群星与殿堂`)** | **[https://fujojtop.github.io/yang-mills-mass-gap/tribute.html](https://fujojtop.github.io/yang-mills-mass-gap/tribute.html)** | Dedicated subpage honoring **323 complete, unabridged names** (zero bare middle initials, zero bare acronyms) across 10 categories: the **Clay Mathematics Institute** (founders, presidents, problem authors, advisory board), **113** scientists, mathematicians, physicists & formalization architects, **15** national & international laboratories, **24** research institutes, **57** universities worldwide, **22** national public science & funding agencies, **21** philanthropic foundations, **21** scientific societies & academies, and all **41** cited foundational works with live DOI/arXiv links — with real-time search & category filters ([`docs/tribute.html`](docs/tribute.html)). |
+| **Volume I Direct PDF (43 pp.)** | **[ym4d-clay-general-g-monograph.pdf](https://fujojtop.github.io/yang-mills-mass-gap/ym4d-clay-general-g-monograph.pdf)** | Direct browser viewing & download of the 43-page master monograph ([`docs/ym4d-clay-general-g-monograph.pdf`](docs/ym4d-clay-general-g-monograph.pdf)). |
+| **Continuum Limit Formula Cinema** | **[continuum-cinema.html](https://fujojtop.github.io/yang-mills-mass-gap/continuum-cinema.html)** | Interactive 60fps visualization of the continuum-limit construction. |
+| **Position Map & Corpus Index** | [`docs/position-current.html`](docs/position-current.html) · [`docs/INDEX-CANONICAL.md`](docs/INDEX-CANONICAL.md) | Continuous Round 481 status ledger and canonical documentation index. |
 
 ---
 
@@ -90,7 +97,7 @@ pwsh -NoProfile -File tools/mem_guard.ps1 -Script research/c2attack/p2_interface
 
 This four-volume monograph suite was jointly researched, proved, and machine-verified by human and artificial intelligence (**Yuxuan Jiang** and **Antigravity / Gemini**). In compliance with journal authorship policies, Yuxuan Jiang appears as the sole listed human author and bears full responsibility for all mathematical arguments, Lean 4 modules, and deterministic verification artifacts.
 
-A complete, unabridged **Roll of Honor** naming all founding pioneers, researchers, research institutes, laboratories, universities, mathematical and physical societies, public funding agencies, the Clay Mathematics Institute, and all cited works in full appears in **Volume I, Section 12** and **Volume IV, Section 7**.
+A complete, unabridged **Hall of Tribute & Roll of Honor** naming all founding pioneers, scientists, mathematicians, physicists, laboratories, research institutes, universities, national public funding agencies, philanthropic foundations, mathematical and physical societies, the **Clay Mathematics Institute**, and all 41 cited works in full appears online at **[https://fujojtop.github.io/yang-mills-mass-gap/tribute.html](https://fujojtop.github.io/yang-mills-mass-gap/tribute.html)** ([`docs/tribute.html`](docs/tribute.html)), as well as in **Volume I, Section 12** and **Volume IV, Section 7**.
 
 > **“The Grand Line continues onward; from this point forth, the future has arrived.”**
 > *伟大航路仍然继续，至此，未来已至*
