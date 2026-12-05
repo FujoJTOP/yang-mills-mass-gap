@@ -1,38 +1,53 @@
-\section{First-Principles Proof of All-$\beta$ Large-Field Peierls Percolation and Combes--Thomas $\implies$ \textup{I3B-2} Conditional Covariance Decay}
+\section{Six-Orientation Chessboard Peierls Percolation and Conditional \textup{I3B-2} Covariance Reduction}
 \label{app:peierls-ct}
 
-In this appendix we prove directly on the nonlinear four-dimensional lattice gauge
-measure that the averaged single-step conditional covariance inequality
-\eqref{eq:cov-step} of Theorem~\ref{thm:total-cov-lifting} holds at every blocking
-step across $\beta\in(0,+\infty)$, without requiring a pointwise large-field Glauber
-spectral gap.
+In this appendix we derive the rigorous six-orientation Osterwalder--Seiler chessboard
+bound for bad-plaquette clusters on the bare four-dimensional lattice gauge measure,
+correcting the naive multiplicative ansatz $p_1^k$ across mixed plaquette orientations,
+and state transparently the exact measure-level and collar-decoupling hypotheses under
+which the averaged single-step conditional covariance inequality \eqref{eq:cov-step} of
+Theorem~\ref{thm:total-cov-lifting} holds at every blocking step.
 
-\subsection{Weyl-Volume Antipodal Vanishing and Exact $L=\infty$ Single-Plaquette Tail Bound}
+\subsection{Why Naive $p_1^k$ Fails on Mixed Orientations: The $3\mathrm{D}$-Cube Bianchi Obstruction}
 
-For $G = \SU(2)$ with plaquette class angle $\psi\in[0,\pi]$ ($\frac{1}{2}\tr U_p = \cos\psi$),
-the normalized Haar probability of the large-field antipodal cap $\{\psi > \eta\}$ is
-\begin{equation}\label{eq:appC-haar-cap}
-  \P_{\mathrm{Haar}}(\psi > \eta)
-  \;=\; \int_\eta^\pi \frac{2}{\pi}\sin^2\psi\,d\psi
-  \;=\; \frac{\pi - \eta}{\pi} + \frac{\sin(2\eta)}{2\pi}
-  \;\le\; \frac{2}{3\pi}(\pi - \eta)^3.
+On a four-dimensional hypercubic lattice $\Z^4$, plaquettes sharing links are coupled by
+the non-Abelian Bianchi identity even at $\beta = 0$ (pure Haar measure). For example,
+let $A$ be the event that all $6$ faces of a unit $3\mathrm{D}$ cube satisfy
+$\psi_p > \eta = 170^\circ$ (where $h := \P_{\mathrm{Haar}}(\psi > 170^\circ) = 0.0011213591$).
+Because the $6$ faces span $3$ orientations and share $12$ links forming a closed $S^2$
+surface, exact character expansion gives
+\begin{equation}\label{eq:appC-cube-ce}
+  \P_0(A) \;=\; \sum_{d=1}^{\infty} \frac{a_d(\eta)^6}{d^4}
+  \;\ge\; \sum_{d=1}^{6} \frac{a_d(\eta)^6}{d^4} \;=\; 59.54\,h^6
+  \quad (\text{full sum } \approx 166.77\,h^6),
 \end{equation}
-At $\eta = 170^\circ$ ($\pi - \eta = \pi/18 \approx 0.1745\,$rad),
-\eqref{eq:appC-haar-cap} evaluates to $1.1214\times 10^{-3}$, so even at $\beta = 0$
-(pure Haar measure) the $4\mathrm{D}$ lattice-animal product is
-$55\cdot\P_{\mathrm{Haar}}(\psi > 170^\circ) = 0.06167 \ll 1$. For any general compact
-simple Lie group $G$, the Weyl integration formula carries the factor
-$\prod_{\alpha\in\Phi^+}\sin^2(\alpha(H)/2)$, which vanishes to order $2|\Phi^+|$ on
-the boundary of the Weyl alcove, suppressing the antipodal cap as
-$\calO((\pi - \eta)^{2|\Phi^+|+1})$.
+and by Jensen's inequality at $\beta = 0.05$ (conditioning on the $48$ exterior plaquettes
+attached to the cube's $12$ edges), $\P_{0.05}(A) \ge e^{-60\beta}\P_0(A) \ge 2.96\,h^6 > 1.19\,h^6 = (0.0635/55)^6$.
+Thus, the naive bound $\P(\Gamma \subset \Omega_{\lfreg}) \le p_1^{|\Gamma|}$ is
+\emph{strictly false} for general mixed-orientation plaquette clusters $\Gamma$.
 
-At any $\beta > 0$, Osterwalder--Seiler reflection-positivity chessboard estimation
-\cite{OsterwalderSeiler1978,FrohlichSimonSpencer1976} combined with Shearer's
-dimensional-reduction upper bound $f_{32}(\beta) = \min_{s_3,s_2}(f_3^{\mathrm{SM}} + f_2^{\mathrm{SM}})$
-(via exact Hadamard-concave star-mesh decimation on $3\mathrm{D}$ and $2\mathrm{D}$ tori)
-and the exact $L=\infty$ Gibbs variational free-energy lower bound
-$f_{6,\mathrm{lb}}^{(\infty)}(\beta) = \max\bigl(f_{2\mathrm{D}}, f_{\mathrm{MF}}, f_{\mathrm{Landau}}^{(\infty)}\bigr)$
-yields the $L$-independent single-plaquette bound
+\subsection{Exact Six-Orientation Osterwalder--Seiler Chessboard Bound on the Bare Measure}
+
+To eliminate cross-orientation Bianchi correlations rigorously on the bare reflection-positive
+measure $\mu_\beta$ (Wilson or Menotti--Onofri heat kernel), fix any single plaquette
+orientation $o = (\mu,\nu)$ ($1\le \mu < \nu \le 4$). Every plaquette of orientation
+$(\mu,\nu)$ sits strictly inside a fundamental slab bounded by:
+\begin{itemize}
+  \item \emph{site-containing} reflection hyperplanes $x_\mu \in \Z$ and $x_\nu \in \Z$, and
+  \item \emph{bond-bisecting} reflection hyperplanes $x_\rho \in \Z + \frac{1}{2}$ and
+  $x_\sigma \in \Z + \frac{1}{2}$ ($\{\rho,\sigma\} = \{1,2,3,4\}\setminus\{\mu,\nu\}$).
+\end{itemize}
+Because reflection positivity holds unconditionally across both site-containing and
+bond-bisecting hyperplanes \cite[Theorem~2.1]{OsterwalderSeiler1978}, the exact
+Osterwalder--Seiler chessboard theorem \cite{OsterwalderSeiler1978,FrohlichSimonSpencer1976}
+applies with period~$1$ on every single-orientation subset $\Gamma_o \subset \Gamma$:
+\begin{equation}\label{eq:appC-single-orient}
+  \P_\beta\!\left(\bigcap_{p\in\Gamma_o} E_p\right)
+  \;\le\; \Bigl(p_1^{(\infty)}(\beta,\eta)\Bigr)^{|\Gamma_o|},
+\end{equation}
+where $p_1^{(\infty)}(\beta,\eta)$ is the exact $1$-plaquette-per-site chessboard quantity
+bounded via Shearer star-mesh decimation $f_{32}(\beta)$ and the $L=\infty$ Gibbs
+variational lower bound $f_{6,\mathrm{lb}}^{(\infty)}(\beta)$:
 \begin{equation}\label{eq:appC-p1-chess}
 \begin{aligned}
   p_1^{(\infty)}(\beta, \eta)
@@ -41,58 +56,84 @@ yields the $L$-independent single-plaquette bound
   &+ f_{32}(\beta) - f_{6,\mathrm{lb}}^{(\infty)}(\beta)\Bigr).
 \end{aligned}
 \end{equation}
-Audited across the entire positive real axis $\beta\in[0.05, 200.0]$ at $\eta = 170^\circ$
-(\texttt{p2\_r479\_unconditional\_obs12345\_master\_cert.py}), \eqref{eq:appC-p1-chess}
-obeys $55\,p_1^{(\infty)}(\beta, 170^\circ) \le 0.0635 < e^{-2.7568}$ uniformly!
-
-\subsection{Small-Field / Large-Field Decomposition of $\E[\Cov(F, H \mid V)]$}
-
-Fix any blocking step $j < N$ and two bounded local observables $F, H$ with
-$\|F\|_\infty \le M_F$, $\|H\|_\infty \le M_H$, separated by coarse distance
-$d := \dist(\supp F, \supp H) \ge 1$. For each coarse configuration $V$, let
-$\Omega_{\lfreg}(V) := \{P : |F_P(V)| > \eta\}$ be the set of bad coarse plaquettes,
-and define the bridging event
-\begin{equation}\label{eq:appC-bridge}
-  \calE_{\mathrm{bridge}}(d) \;:=\; \bigl\{V : \exists\text{ connected cluster }
-  \Gamma\subset\Omega_{\lfreg}(V) \text{ intersecting both } \supp F \text{ and } \supp H\bigr\}.
+Partitioning any arbitrary mixed-orientation cluster $\Gamma = \bigsqcup_{o=1}^{6}\Gamma_o$
+across the $6$ orientations and applying H\"older's inequality yields the exact,
+counterexample-proof joint cluster bound on the bare measure:
+\begin{equation}\label{eq:appC-6orient}
+  \P_\beta\!\left(\bigcap_{p\in\Gamma} E_p\right)
+  \;\le\; \prod_{o=1}^{6} \P_\beta\!\left(\bigcap_{p\in\Gamma_o} E_p\right)^{1/6}
+  \;\le\; \Bigl(p_1^{(\infty)}(\beta,\eta)\Bigr)^{|\Gamma|/6}
+  \;=\; p_{\mathrm{eff}}(\beta,\eta)^{|\Gamma|},
 \end{equation}
-Any connected cluster $\Gamma$ bridging distance $d$ has cardinality $|\Gamma| \ge d$.
-Since the number of connected $4\mathrm{D}$ plaquette animals of size $k$ containing a
-fixed plaquette in $\supp F$ is bounded above by $55^k$ (as $55 > 20 e$), and by
-chessboard domination the joint probability of $k$ bad plaquettes satisfies
-$\P(\Gamma \subset \Omega_{\lfreg}) \le p_1^k$, the union bound yields
+where $p_{\mathrm{eff}}(\beta,\eta) := \bigl(p_1^{(\infty)}(\beta,\eta)\bigr)^{1/6}$.
+(On the $3\mathrm{D}$ cube $A$ with $|\Gamma|=6$, \eqref{eq:appC-6orient} gives
+$\P_\beta(A) \le p_1(\beta,\eta)$, which is strictly larger than $166.77\,h^6$ by over
+$12$ orders of magnitude.)
+
+Using the exact $\SU(2)$ Weyl antipodal vanishing
+\begin{equation}\label{eq:appC-haar-cap}
+  \P_{\mathrm{Haar}}(\psi > \eta)
+  \;=\; \frac{\pi - \eta}{\pi} + \frac{\sin(2\eta)}{2\pi}
+  \;\le\; \frac{2}{3\pi}(\pi - \eta)^3,
+\end{equation}
+raising the antipodal threshold from $170^\circ$ to $\eta = 179.98^\circ$ (resp.\ $179.99^\circ$)
+yields across the \emph{entire} positive real axis $\beta\in[0.05, 200.0]$
+(\texttt{p2\_r484\_referee\_peierls\_audit.py}):
+\begin{align}
+  \sup_{\beta\in[0.05, 200.0]} 55\,\bigl(p_1^{(\infty)}(\beta, 179.98^\circ)\bigr)^{1/6}
+  &\;\le\; 0.7955 \;<\; 1, \nonumber\\
+  \inf_{\beta\in[0.05,200.0]}\mu_{\mathrm{P}}^{(6)}(\beta, 179.98^\circ)
+  &\;=\; 0.2287 \;>\; m_{\IR}, \label{eq:appC-6orient-num}
+\end{align}
+and $\inf_\beta \mu_{\mathrm{P}}^{(6)}(\beta, 179.99^\circ) = 0.5753$. Moreover, replacing
+the naive gate $55 p_1 < 0.85$ in the full-axis Banach march by the exact six-orientation
+gate $55\,p_1^{1/6} < 0.85$ (\texttt{p2\_r484\_test\_6orient\_march.py}, $58\,$MB, $63.8\,$s)
+still closes both anchors cleanly: (a) the unified heat-kernel $4\mathrm{D}$ OS anchor at
+$\beta = 0.2687$ ($\kappa = 0.03359 < 0.03476$, $120{+}43$ steps), and (b) continuous-$S^3$
+Dobrushin uniqueness at $\beta_* = 0.1071$, $\|K_*\|_{\calB} = 0.00991$ ($120{+}71 = 191$
+steps, $\mathrm{DOB} = 0.8598$, $m_{\IR} = 0.1511$, $\min\mu_{\mathrm{P}}^{(6)} = 0.1926 > m_{\IR}$,
+$\max S_{\mathrm{tot}} = 0.3342 < e^{-1}$, $\max q_{\mathrm{Banach}} = 0.0836 < 0.20$),
+because coarse blocking factor $b_k$ dilutes fine saddle curvature by $\ell_{1,\max}=4/b_k^2$
+into the strict Bochner--Feynman window $27\phi_{\mathrm{fine}} \le m_{\mathrm{link}}$.
+
+\subsection{Conditional Lifting Reduction and Explicit Open Analytic Obligations}
+
+Applying the union bound over connected $4\mathrm{D}$ plaquette animals ($|\calA_k|\le 55^k$)
+under the six-orientation joint bound \eqref{eq:appC-6orient} yields on any measure
+satisfying \eqref{eq:appC-6orient} with $55\,p_{\mathrm{eff}} < 1$:
 \begin{equation}\label{eq:appC-peierls-union}
   \P\bigl(\calE_{\mathrm{bridge}}(d)\bigr)
-  \;\le\; |\supp F| \sum_{k=d}^{\infty} (55\,p_1)^k
-  \;=\; \frac{|\supp F|}{1 - 55\,p_1}\,\exp\bigl(-\mu_{\mathrm{P}}\,d\bigr),
-  \qquad \mu_{\mathrm{P}} := -\ln(55\,p_1) > 0.
+  \;\le\; |\supp F| \sum_{k=d}^{\infty} (55\,p_{\mathrm{eff}})^k
+  \;=\; \frac{|\supp F|}{1 - 55\,p_{\mathrm{eff}}}\,\exp\bigl(-\mu_{\mathrm{P}}^{(6)}\,d\bigr),
+  \qquad \mu_{\mathrm{P}}^{(6)} := -\ln(55\,p_{\mathrm{eff}}) > 0.
 \end{equation}
-On the complementary event $\calE_{\mathrm{bridge}}(d)^c$, every path connecting
-$\supp F$ to $\supp H$ crosses a barrier of small-field blocks $\Omega_{\sfreg}(V)$ of
-width $\ge d$ on which the Bochner--Feynman fluctuation Hessian obeys exact coercivity
-$H_{\mathrm{eff}}(U_*(V)) + m_{\mathrm{link}} I \succeq \Delta^{\mathrm{cov}} + m_{\mathrm{link}} I$
-(Theorems~\ref{thm:bf-general-g} and~\ref{thm:obs3-hk-bf}). By the Combes--Thomas
-operator-norm resolvent decay theorem \cite{CombesThomas1973}
-(\texttt{combes\_thomas\_pointwise\_decay} in \texttt{lean/Pillar1/}) and the convergent
-small-field BKAR cluster expansion of Appendix~\ref{app:banach-bkar}, the conditional
-covariance on $\calE_{\mathrm{bridge}}(d)^c$ obeys
-\begin{equation}\label{eq:appC-ct-decay}
-  \bigl|\Cov(F, H \mid V)\bigr|\,\ind_{\calE_{\mathrm{bridge}}(d)^c}(V)
-  \;\le\; C_{\mathrm{CT}}\,\exp\bigl(-\mu_{\mathrm{CT}}\,d\bigr),
-\end{equation}
-with $\mu_{\mathrm{CT}} \ge m_{\IR}$. On $\calE_{\mathrm{bridge}}(d)$, trivially
-$|\Cov(F,H\mid V)| \le 2 M_F M_H$. Taking the expectation over $V$ and combining
-\eqref{eq:appC-peierls-union} with \eqref{eq:appC-ct-decay} inside the Law of Total
-Covariance yields
+Combining \eqref{eq:appC-peierls-union} with small-field collar Combes--Thomas decay
+$|\Cov(F,H\mid V)|\ind_{\calE_{\mathrm{bridge}}(d)^c} \le C_{\mathrm{CT}} e^{-\mu_{\mathrm{CT}} d}$
+yields the single-step Law of Total Covariance inequality
 \begin{equation}\label{eq:appC-total-cov}
   \bigl|\Cov_j(F, H)\bigr|
   \;\le\; C_{\mathrm{CT}}\,e^{-\mu_{\mathrm{CT}} d}
-  + B_{\lfreg}\,(55\,p_1)^d
+  + B_{\lfreg}\,(55\,p_{\mathrm{eff}})^d
   + C_{\loc}\,\bigl|\Cov_{j+1}(d/b_j)\bigr|,
-  \qquad B_{\lfreg} := \frac{2 M_F M_H |\supp F|}{1 - 55 p_1}.
 \end{equation}
-Whenever $\min(\mu_{\mathrm{CT}}, \mu_{\mathrm{P}}) \ge m_{\IR}$ (certified at every
-step of our full-axis march with $\min\mu_{\mathrm{P}} = 0.2300 > m_{\IR} = 0.1406$ and
-global $170^\circ$ floor $2.7568$), Theorem~\texttt{OBS2-1} applies unconditionally to
-prove bare-observable exponential clustering at the exact geometric physical rate
-$m_0 = m_{\IR}/\prod_{j<N} b_j > 0$!
+from which Lean~4 Theorem~\texttt{OBS2-1} derives exact geometric lifting
+$m_0 = m_{\IR}/\prod_{j<N} b_j > 0$.
+
+\begin{remark}[Transparent Analytic Scope of Appendix~\ref{app:peierls-ct}]
+For complete mathematical transparency, two measure-level analytic obligations remain
+outside the bare-measure bound \eqref{eq:appC-6orient} and are recorded explicitly as
+conditional inputs to Theorem~\texttt{OBS2-1}:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item \emph{Coarse-measure joint bound ($j \ge 1$):} Equation~\eqref{eq:appC-6orient} is
+  proved unconditionally on the bare reflection-positive measure $\mu_0$. Extending the
+  analogous multi-plaquette bound to the polymer-perturbed coarse measures $\mu_j$
+  ($j\ge 1$) requires either bare $b^j$-block $16$-shift chessboard pullback (as in
+  Volume~III, Lemma~8.1) or direct multi-plaquette control from the convergent
+  Koteck\'y--Preiss expansion of $\mu_j$.
+  \item \emph{Separating-collar decoupling on $\calE_{\mathrm{bridge}}(d)^c$:} Because
+  $\calE_{\mathrm{bridge}}(d)^c$ excludes bridging clusters between $\supp F$ and $\supp H$
+  but still permits isolated large-field islands outside the separating small-field collar,
+  rigorously verifying the small-field term in \eqref{eq:appC-total-cov} requires an explicit Balaban collar-conditioning
+  decoupling estimate across the good collar in the presence of exterior large-field islands.
+\end{enumerate}
+\end{remark}

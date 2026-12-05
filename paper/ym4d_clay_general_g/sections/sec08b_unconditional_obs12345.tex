@@ -52,40 +52,34 @@ Osterwalder--Seiler strong-coupling anchor (Theorem~\ref{thm:hk-os-anchor}) acro
 nine Cartan--Killing families.
 \end{theorem}
 
-\subsection{\textup{(O2)} All-$\beta$ Large-Field Peierls Percolation $\implies$ First-Principles \textup{I3B-2} Lifting}
+\subsection{\textup{(O2)} All-$\beta$ Six-Orientation Chessboard Peierls Percolation and \textup{I3B-2} Lifting}
 
-To derive the averaged single-step conditional covariance hypothesis \eqref{eq:cov-step}
-of Theorem~\ref{thm:total-cov-lifting} directly from the nonlinear gauge measure—without
-assuming a pointwise large-field Glauber gap—we prove that the coarse-plaquette
-large-field event $\{\psi_P > \eta\}$ ($\eta = 170^\circ$) lies strictly below the
-four-dimensional lattice-animal Peierls percolation threshold across the \emph{entire}
-positive real coupling axis $\beta\in(0,+\infty)$.
-
-Geometrically, because the $\SU(2)$ Weyl measure $\frac{2}{\pi}\sin^2(\psi)\,d\psi$
-vanishes quadratically at the antipode $\psi = \pi$ (and to order $2|\Phi^+|$ on the
-Weyl alcove boundary of any compact simple $G$), the pure-Haar ($\beta = 0$) probability
-already obeys $55\cdot \P_{\mathrm{Haar}}(\psi > 170^\circ) = 0.06167 \ll 1$, yielding a
-Peierls decay rate $-\ln(0.06167) = 2.786 > 0$. Combining this with the exact $L=\infty$
-Landau--mean-field--2D free-energy lower bound $f_{6,\mathrm{lb}}^{(\infty)}(\beta)$ and
-exact star-mesh Shearer upper bound $f_{32}(\beta)$ certifies across all
-$\beta\in[0.05, 200.0]$:
+To avoid assuming a pointwise large-field Glauber gap across rare large-field
+backgrounds, we prove on the bare reflection-positive gauge measure that the
+six-orientation Osterwalder--Seiler chessboard effective probability
+$p_{\mathrm{eff}}(\beta,\eta) := \bigl(p_1^{(\infty)}(\beta,\eta)\bigr)^{1/6}$
+(which eliminates cross-orientation Bianchi correlations such as the $3\mathrm{D}$ cube
+obstruction detailed in Appendix~\ref{app:peierls-ct}) lies strictly below the
+four-dimensional lattice-animal percolation threshold across $\beta\in[0.05, 200.0]$ at
+antipodal cutoff $\eta = 179.98^\circ$:
 \begin{equation}\label{eq:all-beta-peierls}
-  \inf_{\beta\in[0.05, 200.0]} \Bigl(-\ln\bigl(55\,p_1^{(\infty)}(\beta, 170^\circ)\bigr)\Bigr)
-  \;=\; 2.7568 \;\gg\; m_{\IR} \;=\; 0.1455 \;>\; 0,
+  \inf_{\beta\in[0.05, 200.0]} \Bigl(-\ln\bigl(55\,p_1^{(\infty)}(\beta, 179.98^\circ)^{1/6}\bigr)\Bigr)
+  \;=\; 0.2287 \;>\; m_{\IR} \;=\; 0.1511 \;>\; 0,
 \end{equation}
-attaining its global minimum at $\beta \approx 1.60$ and rising monotonically to
-$3.98$ at $\beta = 2.40$, $17.18$ at $\beta = 10$, and $391.81$ at $\beta = 200$!
+and rises to $0.5753$ at $\eta = 179.99^\circ$ (\texttt{p2\_r484\_referee\_peierls\_audit.py}).
 
-\begin{theorem}[Peierls Percolation $+$ Combes--Thomas $\implies$ First-Principles \textup{I3B-2} Covariance Lifting; Lean~4 \texttt{OBS2-1}]\label{thm:obs2-peierls}
-Suppose at every blocking step $j < N$, $0 < p_1$ obeys $55\,p_1 < 1$ with Peierls decay
-rate $\mu_{\mathrm{P}} := -\ln(55\,p_1) \ge m_{\IR}$, and the single-step Law of Total
-Covariance decomposes into the non-bridging small-field contribution (Combes--Thomas
-decay $C_{\mathrm{CT}} e^{-\mu_{\mathrm{CT}} d}$, $\mu_{\mathrm{CT}}\ge m_{\IR}$) plus
-the large-field bridging probability ($B_{\lfreg}(55\,p_1)^d$) plus the coarse term
-$C_{\loc}|\Cov_{j+1}(d/b_j)|$. Setting $\mu_{\fl} := \min(\mu_{\mathrm{CT}},\mu_{\mathrm{P}}) \ge m_{\IR}$,
-Theorem~\ref{thm:total-cov-lifting} applies unconditionally and yields bare-observable
-exponential clustering at the exact geometric physical rate
-$m_0 = m_{\IR}/\prod_{j<N} b_j > 0$.
+\begin{theorem}[Six-Orientation Peierls Percolation $+$ Combes--Thomas $\implies$ \textup{I3B-2} Covariance Lifting; Lean~4 \texttt{OBS2-1}]\label{thm:obs2-peierls}
+Suppose at every blocking step $j < N$, $0 < p_{\mathrm{eff}} := p_1^{1/6}$ obeys
+$55\,p_{\mathrm{eff}} < 1$ with six-orientation Peierls decay rate
+$\mu_{\mathrm{P}}^{(6)} := -\ln(55\,p_{\mathrm{eff}}) \ge m_{\IR}$, and the single-step
+Law of Total Covariance decomposes into the non-bridging small-field collar contribution
+(Combes--Thomas decay $C_{\mathrm{CT}} e^{-\mu_{\mathrm{CT}} d}$, $\mu_{\mathrm{CT}}\ge m_{\IR}$)
+plus the large-field bridging contribution ($B_{\lfreg}(55\,p_{\mathrm{eff}})^d$) plus
+the coarse term $C_{\loc}|\Cov_{j+1}(d/b_j)|$ (see Appendix~\ref{app:peierls-ct}, Remark,
+for the explicit coarse-measure and collar-decoupling hypotheses). Setting
+$\mu_{\fl} := \min(\mu_{\mathrm{CT}},\mu_{\mathrm{P}}^{(6)}) \ge m_{\IR}$,
+Theorem~\ref{thm:total-cov-lifting} yields bare-observable exponential clustering at the
+exact geometric physical rate $m_0 = m_{\IR}/\prod_{j<N} b_j > 0$.
 \end{theorem}
 
 \subsection{\textup{(O1)} True Multi-Step Banach Polymer Norm $\|K_k\|_{h,\alpha}$ and Non-Gaussian Drift Lower Bound}
@@ -110,17 +104,15 @@ where $\delta\beta_{\mathrm{NG}}^{(k)} := \frac{4}{b_k^2}(w_4 + \frac{1}{4}w_3 +
 explicitly deducts non-Gaussian vertex feedback from the one-loop drift.
 Theorem~\texttt{OBS1-1} (\texttt{true\_banach\_polymer\_norm\_contraction\_and\_nongaussian\_drift})
 proves global invariant norm trapping $\|K_n\|_{h,\alpha}\le K_{\mathrm{trap}}$ and
-finite-step real-axis descent into the strong-coupling anchor. Executed in
-\texttt{p2\_r479\_unconditional\_obs12345\_master\_cert.py} (\texttt{EXIT=0}, $59\,$MB,
-$63.4\,$s) with the strict per-step Peierls gate $55 p_1 < 0.85$ and Banach saddle
-contraction $q_{\mathrm{Banach}} < 0.20$, this full-axis Banach polymer-norm march
-simultaneously hits: (a) the unified heat-kernel $4\mathrm{D}$ OS anchor at
-$\beta = 0.2768$ ($\kappa = 0.03460 < 0.03476$, $\|K\|_{\mathcal{B}} = 0.03020$,
-$134{+}38$ steps, $m_{\IR}^{\HK}\ge\ln 4 = 1.3863$), and (b) continuous-$\mathrm{S}^3$
-Dobrushin uniqueness at $\beta_* = 0.1081$, $\|K_*\|_{\mathcal{B}} = 0.01030$
-($134{+}79 = 213$ steps, $\max S_{\mathrm{tot}} = 0.3497 < e^{-1}$,
-$\min\mu_{\mathrm{P}} = 0.2300 > m_{\IR} = 0.1406$, $\max q_{\mathrm{Banach}} = 0.1435 < 0.20$,
-$\mathrm{DOB} = 0.8688 < 0.88$).
+finite-step real-axis descent into the strong-coupling anchor. Executed in \texttt{p2\_r484\_test\_6orient\_march.py} (\texttt{EXIT=0}, $58\,$MB, $63.8\,$s)
+under the corrected six-orientation chessboard Peierls gate $55\,p_1^{1/6} < 0.85$ and
+Banach saddle contraction $q_{\mathrm{Banach}} < 0.20$, this full-axis Banach
+polymer-norm march simultaneously hits: (a) the unified heat-kernel $4\mathrm{D}$ OS
+anchor at $\beta = 0.2687$ ($\kappa = 0.03359 < 0.03476$, $120{+}43$ steps,
+$m_{\IR}^{\HK}\ge\ln 4 = 1.3863$), and (b) continuous-$\mathrm{S}^3$ Dobrushin uniqueness
+at $\beta_* = 0.1071$, $\|K_*\|_{\mathcal{B}} = 0.00991$ ($120{+}71 = 191$ steps,
+$\max S_{\mathrm{tot}} = 0.3342 < e^{-1}$, $\min\mu_{\mathrm{P}}^{(6)} = 0.1926 > m_{\IR} = 0.1511$,
+$\max q_{\mathrm{Banach}} = 0.0836 < 0.20$, $\mathrm{DOB} = 0.8598 < 0.88$).
 
 \subsection{\textup{(O4)} Non-Perturbative Large-$N$ BKAR Cayley-Factorial and Operator-Norm Control}
 

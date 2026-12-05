@@ -76,30 +76,31 @@ uniform Glauber gap on arbitrary rare large-field backgrounds $V$. Our proof byp
 pointwise large-field spectral gaps entirely via the averaged Law of Total Covariance
 combined with all-$\beta$ Peierls percolation.
 
-\begin{theorem}[All-$\beta$ Peierls Percolation and Single-Step Covariance Inequality; Lean~4 \texttt{OBS2-1}]\label{thm:v2-peierls-cov}
+\begin{theorem}[Six-Orientation Bare-Measure Peierls Bound and Single-Step Covariance Reduction; Lean~4 \texttt{OBS2-1}]\label{thm:v2-peierls-cov}
 Let $z_4 = 55$ be the upper bound on the number of plaquette-connected $4\mathrm{D}$
-lattice animals per unit length containing a given plaquette. Across the entire positive
-real coupling axis $\beta \in [0.05, 200.0]$, the exact $L=\infty$ chessboard/star-mesh
-single-plaquette probability at large-field threshold $\eta = 170^\circ$ satisfies
+lattice animals per unit length containing a given plaquette. Partitioning any mixed-orientation
+cluster $\Gamma = \bigsqcup_{o=1}^6 \Gamma_o$ across the $6$ plaquette orientations and
+applying Osterwalder--Seiler chessboard domination per orientation with H\"older's
+inequality yields on the bare reflection-positive measure $\mu_\beta$ the exact joint
+cluster bound $\P_\beta(\Gamma\subset\Omega_{\lfreg}) \le \bigl(p_1^{(\infty)}(\beta,\eta)\bigr)^{|\Gamma|/6}$
+(avoiding the mixed-orientation $3\mathrm{D}$-cube Bianchi correlation violation of
+naive $p_1^{|\Gamma|}$; see Volume~I, Appendix~C). Across $\beta \in [0.05, 200.0]$ at
+antipodal threshold $\eta = 179.98^\circ$,
 \begin{align}
-  \sup_{\beta\in[0.05, 200.0]} 55\,p_1^{(\infty)}(\beta, 170^\circ)
-  &\;\le\; 0.0635 \;<\; 1, \nonumber\\
-  \mu_{\mathrm{P}} \;:=\; \inf_{\beta\in[0.05, 200.0]}\bigl(-\ln(55\,p_1^{(\infty)}(\beta, 170^\circ))\bigr)
-  &\;=\; 2.7568 \;\gg\; m_{\IR}. \label{eq:v2-peierls-55}
+  \sup_{\beta\in[0.05, 200.0]} 55\,\bigl(p_1^{(\infty)}(\beta, 179.98^\circ)\bigr)^{1/6}
+  &\;\le\; 0.7955 \;<\; 1, \nonumber\\
+  \mu_{\mathrm{P}}^{(6)} \;:=\; \inf_{\beta\in[0.05, 200.0]}\bigl(-\ln(55\,p_1^{(\infty)}(\beta, 179.98^\circ)^{1/6})\bigr)
+  &\;=\; 0.2287 \;>\; m_{\IR}. \label{eq:v2-peierls-55}
 \end{align}
-Consequently, for any two local bounded gauge-invariant observables $F, G$ with supports
-$X, Y$ separated by $d = \dist(X,Y)$, the event $\calE_{\mathrm{bridge}}(d)$ that a
-connected chain of large-field plaquettes bridges $X$ to $Y$ has probability
-$\P(\calE_{\mathrm{bridge}}(d)) \le C_0\, e^{-\mu_{\mathrm{P}} d}$, while on the
-complementary event $\calE_{\mathrm{bridge}}(d)^c$ small-field Combes--Thomas resolvent
-decay \cite{CombesThomas1973} gives conditional covariance decay $C_{\mathrm{CT}} e^{-\mu_{\mathrm{CT}} d}$.
-Averaging over $V$ proves the single-step Law of Total Covariance inequality
+Under the coarse-measure extension of \eqref{eq:v2-peierls-55} and small-field separating-collar
+Combes--Thomas decoupling (Volume~I, Appendix~C Remark), averaging over $V$ yields the
+single-step Law of Total Covariance inequality
 \begin{equation}\label{eq:v2-cov-step}
   \bigl|\Cov_{\mu_k}(F,G)\bigr|
   \;\le\; \bigl|\Cov_{\mu_{k+1}}(\E[F\mid V],\E[G\mid V])\bigr|
   + C_{\mathrm{loc}}\|F\|_\infty\|G\|_\infty\,e^{-\mu_k\,d(X,Y)}
 \end{equation}
-with $\mu_k := \min(\mu_{\mathrm{P}}^{(k)}, \mu_{\mathrm{CT}}^{(k)}) > m_{\IR}$.
+with $\mu_k := \min(\mu_{\mathrm{P}}^{(6,k)}, \mu_{\mathrm{CT}}^{(k)}) > m_{\IR}$.
 \end{theorem}
 
 \begin{proof}

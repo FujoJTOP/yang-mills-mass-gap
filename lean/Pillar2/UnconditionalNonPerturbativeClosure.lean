@@ -101,48 +101,46 @@ theorem true_banach_polymer_norm_contraction_and_nongaussian_drift
   obtain ⟨K, hK⟩ := general_g_finite_step_descent_to_dobrushin β_seq β_land δ_min hδ hdrop
   exact ⟨htrap, K, hK, htrap K⟩
 
-/-! ## §3 Theorem OBS2-1: Peierls Percolation + Combes–Thomas ⇒ First-Principles `I3B-2` Lifting -/
+/-! ## §3 Theorem OBS2-1: Six-Orientation Chessboard Peierls + Combes–Thomas ⇒ `I3B-2` Lifting -/
 
-/-- **Theorem `OBS2-1` (`[T]` — First-Principles Derivation of `I3B-2`'s Averaged Conditional
-Covariance Decay from Large-Field Peierls Percolation + Small-Field Combes–Thomas Decay)**:
-Suppose at every blocking step `j < N`:
-- The single-plaquette large-field probability obeys `0 < p_1` and the 4D lattice-animal
-  Peierls percolation condition `55 * p_1 < 1`, defining `μ_P := -Real.log (55 * p_1) > 0`;
-- The single-step Law of Total Covariance splits into the non-bridging small-field contribution
-  (Combes–Thomas decay `C_CT * exp(-μ_CT * d)`) plus the large-field bridging contribution
-  (`B_lf * (55 * p_1)^d`) plus the coarse covariance `C_loc * |Cov (j+1) (d / b_j)|`.
-If `m_IR ≤ μ_CT` and `m_IR ≤ μ_P`, then `I3B-2` applies unconditionally and yields exact geometric
-bare-observable exponential clustering at rate `m_0 = m_IR / ∏_{j < N} b_j > 0`! -/
+/-- **Theorem `OBS2-1` (`[T]` — Conditional Lifting from Six-Orientation Chessboard Peierls
+Percolation + Small-Field Collar Combes–Thomas Decay to `I3B-2` Geometric Rate)**:
+Takes the corrected six-orientation chessboard effective probability `p_eff := p_1 ^ (1/6 : ℝ)`
+(avoiding cross-orientation Bianchi correlation failures such as the 3D-cube counterexample to
+naive `p_1^k` at `170°`) with `55 * p_eff < 1` and `μ_P^(6) := -Real.log (55 * p_eff) ≥ m_IR`.
+Given the single-step Law of Total Covariance decomposition `hsplit` (whose measure-level
+coarse-scale extension and separating-collar decoupling are recorded explicitly as hypotheses),
+`I3B-2` lifts `m_IR > 0` to bare observables at exact rate `m_0 = m_IR / ∏_{j < N} b_j > 0`. -/
 theorem peierls_percolation_and_combes_thomas_implies_i3b2_covariance
     (N : ℕ) (b : ℕ → ℝ) (Cov : ℕ → ℝ → ℝ)
-    (C_IR m_IR C_CT B_lf μ_CT p_1 C_loc : ℝ)
+    (C_IR m_IR C_CT B_lf μ_CT p_eff C_loc : ℝ)
     (hb : ∀ j < N, 1 ≤ b j)
     (hCIR : 0 < C_IR) (hmIR : 0 < m_IR)
     (hCCT : 0 ≤ C_CT) (hBlf : 0 ≤ B_lf) (hCloc : 1 ≤ C_loc)
-    (hp1_pos : 0 < p_1) (hpeierls : 55 * p_1 < 1)
-    (hμCT : m_IR ≤ μ_CT) (hμP : m_IR ≤ -Real.log (55 * p_1))
+    (hpeff_pos : 0 < p_eff) (hpeierls : 55 * p_eff < 1)
+    (hμCT : m_IR ≤ μ_CT) (hμP : m_IR ≤ -Real.log (55 * p_eff))
     (hbase : ∀ d : ℝ, 0 ≤ d → |Cov N d| ≤ C_IR * Real.exp (-m_IR * d))
     (hsplit : ∀ j < N, ∀ d : ℝ, 0 ≤ d →
-      |Cov j d| ≤ C_CT * Real.exp (-μ_CT * d) + B_lf * Real.exp (Real.log (55 * p_1) * d) +
+      |Cov j d| ≤ C_CT * Real.exp (-μ_CT * d) + B_lf * Real.exp (Real.log (55 * p_eff) * d) +
                   C_loc * |Cov (j + 1) (d / b j)|) :
-    let μ_P := -Real.log (55 * p_1)
+    let μ_P := -Real.log (55 * p_eff)
     let B_tot := ∏ j ∈ Finset.range N, b j
     0 < μ_P ∧
     0 < m_IR / B_tot ∧
     ∃ C_0 : ℝ, 0 < C_0 ∧
       ∀ d : ℝ, 0 ≤ d → |Cov 0 d| ≤ C_0 * Real.exp (-(m_IR / B_tot) * d) := by
-  have h55p1_pos : 0 < 55 * p_1 := by positivity
-  have hμP_pos : 0 < -Real.log (55 * p_1) := neg_pos.mpr (Real.log_neg h55p1_pos hpeierls)
-  set μ_fl : ℝ := min μ_CT (-Real.log (55 * p_1))
+  have h55p1_pos : 0 < 55 * p_eff := by positivity
+  have hμP_pos : 0 < -Real.log (55 * p_eff) := neg_pos.mpr (Real.log_neg h55p1_pos hpeierls)
+  set μ_fl : ℝ := min μ_CT (-Real.log (55 * p_eff))
   have hμfl_ge : m_IR ≤ μ_fl := le_min hμCT hμP
   have hstep : ∀ j < N, ∀ d : ℝ, 0 ≤ d →
       |Cov j d| ≤ (C_CT + B_lf) * Real.exp (-μ_fl * d) + C_loc * |Cov (j + 1) (d / b j)| := by
     intro j hj d hd
     have hsp := hsplit j hj d hd
     have h1 : Real.exp (-μ_CT * d) ≤ Real.exp (-μ_fl * d) :=
-      Real.exp_le_exp.mpr (by nlinarith [min_le_left μ_CT (-Real.log (55 * p_1))])
-    have h2 : Real.exp (Real.log (55 * p_1) * d) ≤ Real.exp (-μ_fl * d) :=
-      Real.exp_le_exp.mpr (by nlinarith [min_le_right μ_CT (-Real.log (55 * p_1))])
+      Real.exp_le_exp.mpr (by nlinarith [min_le_left μ_CT (-Real.log (55 * p_eff))])
+    have h2 : Real.exp (Real.log (55 * p_eff) * d) ≤ Real.exp (-μ_fl * d) :=
+      Real.exp_le_exp.mpr (by nlinarith [min_le_right μ_CT (-Real.log (55 * p_eff))])
     have h1m := mul_le_mul_of_nonneg_left h1 hCCT
     have h2m := mul_le_mul_of_nonneg_left h2 hBlf
     linarith
