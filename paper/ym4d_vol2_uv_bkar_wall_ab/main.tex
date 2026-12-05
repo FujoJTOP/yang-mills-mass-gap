@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage[margin=0.95in,headsep=18pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+\definecolor{ymNavy}{HTML}{16324F}
+\definecolor{ymSlate}{HTML}{3A5A78}
+\definecolor{ymTint}{HTML}{F4F7FB}
+\definecolor{ymRule}{HTML}{C6D4E1}
+\definecolor{ymGold}{HTML}{7A5A10}
+\definecolor{ymGoldTint}{HTML}{FCF9F0}
+\definecolor{ymGreen}{HTML}{185B3C}
+\definecolor{ymGreenTint}{HTML}{F2FAF5}
+\definecolor{ymRed}{HTML}{8A1C1C}
+\definecolor{ymRedTint}{HTML}{FDF4F4}
+\definecolor{ymInk}{HTML}{1E242B}
+
+\linespread{1.07}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\emergencystretch=2.6em
+\let\origunderscore\_
+\renewcommand{\_}{\origunderscore\allowbreak}
+\setlist{itemsep=3pt, topsep=4pt}
+
+\captionsetup{font=small,labelfont={bf,color=ymNavy},textfont={color=ymInk},margin=8pt}
+
+\hypersetup{
+  colorlinks=true,linkcolor=ymNavy,citecolor=ymGreen,urlcolor=ymSlate,
+  pdftitle={Volume II: Ultraviolet Two-Loop RG, Covariant Balaban B-Spline Blocking, Curved Banach Saddle Contraction, and All-beta Real-Axis Mass Gap Descent},
+  pdfauthor={Yuxuan Jiang}
+}
+
+\makeatletter
+\let\orig@settitle\@settitle
+\def\@settitle{\begingroup\color{ymNavy}\orig@settitle\endgroup}
+\renewcommand{\section}{\@startsection{section}{1}%
+  \z@{1.35\linespacing\@plus\linespacing}{.65\linespacing}%
+  {\normalfont\large\bfseries\color{ymNavy}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}%
+  \z@{.95\linespacing\@plus.5\linespacing}{.45\linespacing}%
+  {\normalfont\normalsize\bfseries\color{ymSlate}}}
+\makeatother
+
+\numberwithin{equation}{section}
+\newtheoremstyle{ymthm}{8pt}{8pt}{\itshape}{}{\bfseries\color{ymNavy}}{.}{.5em}{}
+\newtheoremstyle{ymdef}{8pt}{8pt}{\normalfont}{}{\bfseries\color{ymSlate}}{.}{.5em}{}
+\newtheoremstyle{ymrem}{6pt}{6pt}{\normalfont}{}{\itshape\color{ymSlate}}{.}{.5em}{}
+
+\theoremstyle{ymthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{ymdef}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{ymrem}
+\newtheorem{remark}[theorem]{Remark}
+
+\newtcolorbox{mainthmbox}{
+  enhanced,breakable,colback=ymTint,colframe=ymRule,
+  borderline west={3pt}{0pt}{ymNavy},boxrule=0.5pt,arc=2pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,before skip=10pt,after skip=10pt
+}
+\newtcolorbox{scopebox}{
+  enhanced,breakable,colback=ymGoldTint,colframe=ymGold!35!white,
+  borderline west={3pt}{0pt}{ymGold},boxrule=0.5pt,arc=2pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,before skip=10pt,after skip=10pt
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Uone}{\mathrm{U}(1)}
+\newcommand{\lieg}{\mathfrak{g}}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\phys}{\mathrm{phys}}
+\newcommand{\lat}{\mathrm{lat}}
+\newcommand{\cont}{\mathrm{cont}}
+\newcommand{\sfreg}{\mathrm{sf}}
+\newcommand{\lfreg}{\mathrm{lf}}
+\newcommand{\fl}{\mathrm{fl}}
+\newcommand{\bg}{\mathrm{bg}}
+\newcommand{\IR}{\mathrm{IR}}
+\newcommand{\UV}{\mathrm{UV}}
+\newcommand{\HK}{\mathrm{HK}}
+\newcommand{\OS}{\mathrm{OS}}
+\newcommand{\can}{\mathrm{can}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ive}{\operatorname{ive}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calK}{\mathcal{K}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calN}{\mathcal{N}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\calZ}{\mathcal{Z}}
+
+\title[Clay Yang--Mills Monograph Suite, Vol.\ II: UV RG, Wall A/B \& Mass Gap Descent]{%
+The Four-Dimensional Pure Yang--Mills Monograph Suite, Volume~II:\\
+Ultraviolet Two-Loop Renormalization, Covariant Balaban B-Spline Blocking,\\
+Curved Banach Saddle Contraction, and All-$\beta$ Real-Axis Mass Gap Descent}
+
+\author{Yuxuan Jiang}
+\address{Independent Researcher}
+\email{hooyan2024@gmail.com}
+\date{December 2026}
+
+\subjclass[2020]{Primary 81T08, 81T17, 81T25; Secondary 82B28, 60G60, 47H10, 68V20.}
+\keywords{Four-dimensional Yang--Mills theory, two-loop asymptotic freedom,
+Bochner--Feynman identity, Balaban B-spline blocking, Banach fixed-point theorem,
+Wick normal-ordered variance, star-mesh Shearer bounds, Koteck\'y--Preiss expansion,
+Peierls percolation, Law of Total Covariance lifting.}
+
+\begin{document}
+
+\begin{abstract}
+This monograph is \textbf{Volume~II} of the four-volume constructive monograph suite on
+the Clay Yang--Mills Existence and Mass Gap problem. While Volume~I establishes the
+global six-ring architecture across all nine Cartan--Killing compact simple Lie group
+families, Volume~III develops the full continuum limit (\textup{C-3b}), global Gaussian
+domination, $\mathrm{O}(4)$ restoration, and non-triviality, and Volume~IV provides the
+Cartan--Killing Lie-theoretic atlas, adversarial acid-test compendium, and 94-module
+Lean~4 formalization map, the present volume supplies the complete, self-contained,
+line-by-line constructive analysis of \textbf{Pillar~1 (Ultraviolet Two-Loop RG)},
+\textbf{UV Wall~A}, \textbf{Hard Wall~B}, and \textbf{Strong-Coupling Mass-Gap Lifting
+(\textup{C-2})}.
+
+We give complete proofs of: (1) $H_4$ dimension-$4$ operator uniqueness for simple $G$
+and exact two-loop stopping-time scaling $b^{K_{\mathrm{P1}}(\kappa)}\le c_{\mathrm{hi}}a_G(\kappa)^{-1}$
+with $q(G)\equiv\frac{51}{121}$; (2) the exact $12\times 12 \to 4\times 4$ complex-Hermitian
+single-plaquette Bochner--Feynman diagonalization and symbolic Frobenius bound
+$19396/1024 < (27/6)^2 \implies 27\phi \le m_{\mathrm{link}}$ (together with its
+$(4d_G\times 4d_G)$ general-$G$ and Menotti--Onofri heat-kernel extensions);
+(3) covariant Balaban B-spline blocking ($Q_{\mathrm{Bal}}^{(1)}$ exact $\delta$-blocking
+with $\ell_{1p}\equiv 0$ and smooth $Q_{\mathrm{Bal}}^{(2)}$), multi-step fixed-point
+stiffness $A_k/\lambda_c \ge 1.079$, and the complete-space Banach Fixed-Point
+Contraction Theorem on $\overline{B}(F_{\mathrm{lin}},\eta\phi_0)$ verified directly on
+a $3072$-DOF curved $T_4^4$ lattice; (4) exact symbolic Wick normal-ordered quartic
+variance positivity $\frac{1}{2}\Var(:V_4:)\ge 0$, Hadamard-concave $S_4$ star-mesh
+Shearer free-energy bounds, exact infinite-volume Watson/Bessel integrals (both
+$64$-point deterministic and Lean~4 \texttt{MeasureTheory} closed-form rational bounds),
+and multi-step $C^3$-Banach polymer norm contraction with BKAR Cayley-factorial
+cancellation; and (5) all-$\beta$ large-field Peierls percolation ($\min\mu_{\mathrm{P}}=2.7568$)
+combined with Combes--Thomas decay to derive the zero-loss $N$-step Law-of-Total-Covariance
+exponential clustering lifting $m_0 = m_{\IR}/\prod_{j<N} b_j > 0$ and the Knabe/Birkhoff
+spectral gap bridge.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sections/v2_sec01_intro_architecture}
+\input{sections/v2_sec02_h4_twoloop_pillar1}
+\input{sections/v2_sec03_bf_12x12_exact}
+\input{sections/v2_sec04_balaban_bspline_banach}
+\input{sections/v2_sec05_wick_starmesh_kp}
+\input{sections/v2_sec06_wall_a_b_lifting}
+\input{sections/v2_sec07_acknowledgments}
+
+\bibliographystyle{amsalpha}
+\bibliography{refs}
+
+\end{document}

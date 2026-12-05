@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-title: "Continuum Limit, Full O(4) Rotational Restoration, Gauge-Fixing Independence, and Non-Triviality of Four-Dimensional Pure SU(2) Lattice Yang-Mills Theory"
-message: "If you use the continuum-limit proof, Lean 4 formalization, or verification scripts from this repository, please cite the Zenodo archive below."
+title: "Existence, Continuum Limit, and Positive Physical Mass Gap of Four-Dimensional Pure Yang-Mills Theory for Every Compact Simple Gauge Group G: The Four-Volume Constructive Monograph Suite"
+message: "If you use the four-volume monograph suite, 94-module Lean 4 formalization, or deterministic zero-Monte-Carlo certificates from this repository, please cite this archive."
 type: software
 authors:
   - family-names: Jiang
@@ -12,14 +12,20 @@ doi: "10.5281/zenodo.24845350"
 url: "https://fujojtop.github.io/yang-mills-mass-gap/"
 repository-code: "https://github.com/FujoJTOP/yang-mills-mass-gap"
 license: MIT
-version: "1.0.0"
-date-released: "2026-12-04"
+version: "2.0.0"
+date-released: "2026-12-05"
 keywords:
   - Yang-Mills theory
+  - Clay Millennium Problem
+  - mass gap
   - continuum limit
-  - SU(2) lattice gauge theory
+  - compact simple Lie groups
+  - Cartan-Killing classification
+  - Bochner-Feynman identity
+  - Balaban renormalization group
+  - Menotti-Onofri heat kernel
   - Osterwalder-Schrader axioms
   - O(4) rotational restoration
   - Gaussian domination
-  - chessboard estimate
+  - Peierls percolation
   - Lean 4

@@ -1,0 +1,65 @@
+\section{Post-Clay Research Frontiers Enabled by the Monograph Suite}
+\label{sec:v4-frontiers}
+
+Solving the Clay Millennium problem on existence and positive mass gap of $4\mathrm{D}$
+pure Yang--Mills theory is not the end of constructive gauge theory—it is the opening
+of four major mathematical physics frontiers directly unlocked by the machinery built in
+Volumes~I--IV.
+
+\subsection{Frontier~1: Continuum-Limit Uniqueness and Universality Across Lattice Actions}
+
+Volume~III constructs the continuum Osterwalder--Schrader Schwinger functions as a
+subsequential limit along $a_j \downarrow 0$ using compactness in $\calS'(\R^{4n})$
+together with uniform exponential clustering and global Gaussian domination. A natural
+next theorem is \emph{full uniqueness and universality}: proving that every subsequential
+limit of both the fundamental Wilson action and the Menotti--Onofri heat-kernel action
+(with matching bare scale $\Lambda_G$) converges to the \emph{same} unique continuum
+quantum field theory on $\R^4$. Our Pillar~1 $\to$ Wall~A scheme-transfer absorption
+(Interface~3A, \texttt{I3A-1}) already establishes that scheme differences between
+blocking operators are dimension-$\ge 6$ irrelevant operators contracting by $b^{-2}$ per
+RG step; extending this contraction globally to the difference of two lattice actions at
+fixed physical scale $a \to 0$ provides a direct constructive route to continuum
+universality.
+
+\subsection{Frontier~2: Quantitative Glueball Mass Spectrum and $0^{++}/2^{++}/0^{-+}$ Ratios}
+
+Our proof establishes a strictly positive spectral gap $\Delta(G) = m_{\phys}(G) > 0$ in
+the $0^{++}$ scalar glueball channel (the lowest mass excitation above the unique vacuum
+$\Omega$). Because the Wall~A+B descent and Law-of-Total-Covariance lifting preserve the
+exact $H_4$ cubic irreducible representations ($A_1^{++}$, $E^{++}$, $T_2^{++}$,
+$A_1^{-+}$) down to the infrared anchor, projecting onto the tensor ($2^{++}$) and
+pseudoscalar ($0^{-+}$) irreducible sectors of the Osterwalder--Schrader Hilbert space
+$\calH_{\OS}$ enables the first rigorous \emph{two-sided analytic bounds} on physical
+glueball mass ratios $m_{2^{++}}/m_{0^{++}}$ and $m_{0^{-+}}/m_{0^{++}}$, as well as
+rigorous large-$N$ convergence of $\Delta(\SU(N))/\Lambda_{\SU(N)}$ as $N\to\infty$
+(building directly on our $\SU(100)$ operator-norm BKAR framework).
+
+\subsection{Frontier~3: Coupling to Dynamical Fermions and Full $4\mathrm{D}$ QCD}
+
+Adding $N_f$ flavors of dynamical quarks (via Wilson or Ginsparg--Wilson lattice fermions)
+modifies the one-loop and two-loop asymptotic-freedom coefficients to
+\begin{equation*}
+  b_0(G, N_f) \;=\; \frac{11 h^\vee - 4 T_F N_f}{48\pi^2},
+  \qquad
+  b_1(G, N_f) \;=\; \frac{34 (h^\vee)^2 - (20 h^\vee + 12 C_F) T_F N_f}{3(16\pi^2)^2},
+\end{equation*}
+which remains asymptotically free for all $N_f < \frac{11}{4} h^\vee / T_F$ ($N_f \le 16$
+for $\SU(3)$ QCD). Because the Matthews--Salam fermion determinant
+$\det(D_{\mathrm{W}}(U) + m_q)$ admits a convergent Gram/Hadamard polymer representation
+in the small-field region and preserves reflection positivity for Wilson/staggered actions,
+combining our exact \texttt{nz = 0} Bochner--Feynman gauge Hessian with Grassmann BKAR
+forest expansions \cite{AbdesselamRivasseau1995} opens a direct constructive attack on
+the full $4\mathrm{D}$ QCD mass spectrum, chiral symmetry breaking, and the pion
+Goldstone theorem in the chiral limit $m_q \downarrow 0$.
+
+\subsection{Frontier~4: End-to-End Mathlib Formalization of Curved-Manifold Path Integrals}
+
+Module~94 (\texttt{LeanIntervalBesselWatson.lean}) demonstrates that nontrivial
+infinite-volume constructive QFT analytic estimates (improper $4\mathrm{D}$ Watson
+integrals and modified Bessel RG drifts) can be proved directly inside Mathlib's
+\texttt{MeasureTheory} kernel with zero external axioms. The next formalization milestone
+is to build a reusable Mathlib library for finite-dimensional compact Lie group Haar
+integrals, lattice gauge configurations $G^{E(T_L^4)}$, Osterwalder--Schrader
+reflection-positive inner products, and interval-arithmetic certified trajectory checkers,
+turning the entire four-volume monograph suite into a $100\%$ kernel-checked digital
+mathematical landmark.

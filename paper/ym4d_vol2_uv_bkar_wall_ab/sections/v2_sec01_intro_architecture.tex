@@ -1,0 +1,84 @@
+\section{Position in the Four-Volume Suite and Architectural Overview}
+\label{sec:v2-intro}
+
+\subsection{The Four-Volume Clay Yang--Mills Monograph Suite}
+
+Proving the existence, continuum limit, Euclidean $\mathrm{O}(4)$ invariance,
+non-triviality, and strictly positive physical mass gap of four-dimensional pure
+quantum Yang--Mills theory \cite{YangMills1954,Wilson1974,JaffeWitten2000} across all
+compact simple Lie groups $G$ spans four distinct mathematical disciplines:
+(i) global constructive architecture and cross-pillar synthesis,
+(ii) multiscale ultraviolet renormalization and intermediate-coupling non-perturbative
+polymer dynamics,
+(iii) continuum tightness, Gaussian domination, rotational restoration, and
+Osterwalder--Schrader reconstruction, and
+(iv) compact simple Lie theory, heat-kernel geometry, adversarial counterexample
+falsification, and machine-checked formal verification.
+
+Accordingly, the complete proof is organized as a unified \textbf{Four-Volume Monograph
+Suite}:
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Volume~I (Master Synthesis, 43 pp.):}
+  \emph{Existence, Continuum Limit, and Positive Physical Mass Gap of Four-Dimensional
+  Pure Yang--Mills Theory for Every Compact Simple Gauge Group $G$ via Real-Axis
+  Lattice Bochner--Feynman Renormalization} (\texttt{paper/ym4d\_clay\_general\_g/main.pdf}).
+  \item \textbf{Volume~II (This Monograph):}
+  \emph{Ultraviolet Two-Loop Renormalization, Covariant Balaban B-Spline Blocking,
+  Curved Banach Saddle Contraction, and All-$\beta$ Real-Axis Mass Gap Descent}
+  (\texttt{paper/ym4d\_vol2\_uv\_bkar\_wall\_ab/main.pdf}).
+  \item \textbf{Volume~III (Continuum Limit \& Non-Triviality, 40+ pp.):}
+  \emph{Continuum Limit, Global Gaussian Domination, Full $\mathrm{O}(4)$ Restoration,
+  and Unconditional Non-Triviality of Four-Dimensional Pure Yang--Mills Theory}
+  (\texttt{paper/ym4d\_su2\_continuum/main.pdf}).
+  \item \textbf{Volume~IV (Lie Geometry, Acid Tests \& Lean~4 Atlas):}
+  \emph{Universal Cartan--Killing Lie Geometry, Menotti--Onofri Heat-Kernel Dynamics,
+  Adversarial Acid-Test Taxonomy, and Complete 94-Module Lean~4 Formal Verification Atlas}
+  (\texttt{paper/ym4d\_vol4\_lie\_acid\_formal/main.pdf}).
+\end{itemize}
+
+\subsection{Main Deliverable of Volume~II}
+
+The central theorem established in detail throughout Sections~\ref{sec:v2-pillar1}--\ref{sec:v2-wallab}
+is the unconditional real-axis lattice mass-gap and trajectory-rate theorem (\textup{C-2}
++ Interface~\textup{I1}):
+
+\begin{mainthmbox}
+\begin{theorem}[Volume~II Main Theorem: Complete Pillar~1 $+$ Wall~A $+$ Wall~B $+$ Strong-Coupling Mass Gap Descent]\label{thm:v2-main}
+Let $G$ be any compact simple Lie group equipped with the reflection-positive
+Menotti--Onofri heat-kernel action $d\mu_{G,\kappa,L}^{\HK}$ (and, for
+$G\in\{\SU(2),\SU(3),G_2\}$, also the fundamental Wilson action $d\mu_{G,\kappa,L}^{\mathrm{W}}$).
+Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \emph{Pillar~1 UV trajectory:} For every $\kappa\ge\kappa_{\mathrm{P1}}(G)$,
+  Ba{\l}aban--Magnen--Rivasseau--S\'en\'eor multiscale renormalization descends in
+  $K_{\mathrm{P1}}(\kappa)$ steps to the handoff threshold $\kappa_{\mathrm{P1}}$ with
+  exact two-loop stopping-time bound
+  $b^{K_{\mathrm{P1}}(\kappa)} \le c_{\mathrm{hi}}(G)\,a_G(\kappa)^{-1}$
+  and irrelevant remainder $\|K_0\|_{h,\alpha} \le 0.05$.
+  \item \emph{Unbroken real-axis descent across Wall~A and Hard Wall~B:}
+  Absorbing the scheme transfer in one step ($r_0\le 0.05 \to r_1 < 0.01$), the
+  covariant Balaban B-spline RG flow descends in a finite, $L$-independent number of
+  steps across UV Wall~A $[\kappa_A,\kappa_{\mathrm{P1}}]$ and Hard Wall~B
+  $[\kappa_{\IR}(G),\kappa_A]$ into the strong-coupling basin $\kappa_* < \kappa_{\IR}(G)$
+  with every step obeying $S_{\mathrm{tot}} < e^{-1}$, $q_{\mathrm{Banach}} < 0.20$,
+  and strict Peierls percolation $\mu_{\mathrm{P}} > m_{\IR}(G)$.
+  \item \emph{Exact geometric bare-observable clustering and spectral gap:}
+  Applying the Peierls $+$ Combes--Thomas $\implies$ Law-of-Total-Covariance lifting
+  theorem yields an $L$-uniform bare exponential clustering rate and transfer-matrix
+  spectral gap $m_\phys^\lat(G;\kappa,L)\ge m_0(\kappa,G)\ge c_2(G)\,a_G(\kappa) > 0$.
+\end{enumerate}
+\end{theorem}
+\end{mainthmbox}
+
+\subsection{Complete Notation Dictionary}
+
+Throughout this volume, $T_L^4 = (\Z/L\Z)^4$ is the periodic four-dimensional lattice,
+$d_G = \dim\lieg$, $r_G = \operatorname{rank}(G)$, $h^\vee\ge 2$ is the dual Coxeter
+number, $\langle X,Y\rangle_\can = \frac{1}{T_\rho}\tr_\rho(X^\dagger Y)$ is the
+canonical Killing inner product ($\|\alpha_{\mathrm{long}}\|_\can=1$),
+$\kappa = (h^\vee g^2)^{-1} = \frac{T_\rho}{d_\rho h^\vee}\beta_G$ is the canonical
+'t~Hooft coupling, $b_0(G) = \frac{11 h^\vee}{48\pi^2}$,
+$b_1(G) = \frac{34(h^\vee)^2}{3(16\pi^2)^2}$, $q(G) = \frac{b_1}{2b_0^2} = \frac{51}{121}$,
+$I_4(m^2) = \int_0^\infty e^{-m^2 t}\ive_0(2t)^4 dt$ is the $L=\infty$ $4\mathrm{D}$
+Watson integral, and $a_{\mathrm{KP}}(S) = -W_0(-S)$ is the tight Lambert-$W$
+Koteck\'y--Preiss solution for $0\le S < e^{-1}$.

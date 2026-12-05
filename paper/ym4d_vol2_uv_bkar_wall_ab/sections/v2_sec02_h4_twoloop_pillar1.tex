@@ -1,0 +1,212 @@
+\section{Pillar~1: $H_4$ Dimension-$4$ Uniqueness, Two-Loop Running, and Stopping-Time Scaling}
+\label{sec:v2-pillar1}
+
+Pillar~1 governs the asymptotic ultraviolet regime $\kappa \in [\kappa_{\mathrm{P1}}, +\infty)$
+($\beta \in [200, +\infty)$ for $\SU(2)$), where bare lattice fluctuations are
+perturbatively small ($\sim \kappa^{-1/2}$) and Ba{\l}aban's multiscale renormalization
+group \cite{Balaban1987,Balaban1988a,Balaban1988b,Balaban1989a,Balaban1989b} together
+with Magnen--Rivasseau--S\'en\'eor's phase-space cluster expansion
+\cite{MagnenRivasseauSeneor1993} drive the coupling down to an $\calO(1)$ threshold
+while controlling the exact two-loop stopping time. All seven structural theorems of
+Pillar~1 are machine-checked in \texttt{lean/Pillar1/*.lean} ($7$ modules, $50$
+zero-\texttt{sorry} theorems).
+
+\subsection{$H_4$ Dimension-$4$ Gauge-Invariant Operator Uniqueness for Simple $G$}
+
+Let $H_4 \cong (\Z/2\Z)^4 \rtimes S_4$ ($|H_4| = 384$) be the full signed hypercubic
+symmetry group of $\Z^4$ acting on Euclidean indices $\mu,\nu\in\{1,2,3,4\}$ by signed
+permutations. Any local, gauge-invariant, parity-even, $H_4$-invariant continuum
+operator of canonical dimension $4$ is a linear combination of quadratic forms in the
+field strength $F_{\mu\nu} = \sum_{a=1}^{d_G} F_{\mu\nu}^a T_a$:
+\begin{equation}\label{eq:v2-h4-form}
+  \calO(F) \;=\; \sum_{\mu,\nu,\rho,\sigma=1}^4 \sum_{a,b=1}^{d_G}
+  C_{\mu\nu\rho\sigma}^{ab}\,F_{\mu\nu}^a F_{\rho\sigma}^b.
+\end{equation}
+
+\begin{theorem}[$H_4$ Dimension-$4$ Uniqueness for Simple $G$ vs.\ Failure for Non-Simple Products; Lean~4 \texttt{h4\_invariant\_unique}, \texttt{G-14}]\label{thm:v2-h4-uniq}
+Let $G$ be a compact Lie group.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item \emph{Index tensor rigidity under $H_4$:} Any rank-$4$ tensor
+  $T_{\mu\nu\rho\sigma}$ antisymmetric in $(\mu,\nu)$ and $(\rho,\sigma)$, symmetric
+  under $(\mu\nu)\leftrightarrow(\rho\sigma)$, and invariant under $H_4$ is a scalar
+  multiple of the $\mathrm{O}(4)$-invariant metric tensor
+  $\delta_{\mu\rho}\delta_{\nu\sigma} - \delta_{\mu\sigma}\delta_{\nu\rho}$.
+  \item \emph{Color bilinear form rigidity for simple $G$:} If $G$ is \emph{simple},
+  $\Ad(G)$ acts irreducibly on $\lieg$, so by Schur's lemma every $\Ad(G)$-invariant
+  symmetric bilinear form on $\lieg$ is a real scalar multiple of $\langle\cdot,\cdot\rangle_\can$.
+  Consequently, $\dim \calO_4^{H_4}(G) = 1$, spanned by $\sum_{\mu<\nu}\|F_{\mu\nu}\|_\can^2$.
+  \item \emph{No marginal $\mathrm{O}(4)$-breaking counterterms:} Every $H_4$-invariant,
+  gauge-invariant, parity-even operator that breaks $\mathrm{O}(4)$ invariance has
+  canonical mass dimension $\ge 6$ (the leading example being
+  $\sum_{\mu\neq\nu}\|D_\mu F_{\mu\nu}\|_\can^2$ at dimension $6$, followed by
+  quartic-curvature operators such as $\sum_{\mu<\nu}\|F_{\mu\nu}\|_\can^4$ at dimension $8$).
+  Thus $\mathrm{O}(4)$ rotational symmetry is restored automatically in the continuum
+  limit without fine tuning.
+  \item \emph{Obstruction for non-simple products:} If $G = G_1 \times G_2$ (e.g.\
+  $\SU(2)\times\Uone$), the Killing forms of the two factors are linearly independent
+  $\Ad(G)$-invariants, so $\dim\calO_4^{H_4}(G_1\times G_2) \ge 2 > 1$, breaking
+  one-parameter coupling universality.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Under sign flip $s_\mu : x_\mu \mapsto -x_\mu$ (leaving $x_\nu$ fixed for $\nu\neq\mu$),
+any component $T_{\mu\nu\rho\sigma}$ in which index $\mu$ appears an odd number of times
+flips sign and therefore vanishes. Combined with antisymmetry in $(\mu,\nu)$ and
+$(\rho,\sigma)$, the only surviving components are $T_{\mu\nu\mu\nu} = -T_{\mu\nu\nu\mu}$
+($\mu\neq\nu$). Transitivity of $S_4$ on unordered pairs $\{\mu,\nu\}$ forces all six
+values $T_{\mu\nu\mu\nu}$ to be equal to a single constant $c$, proving (1). Note that
+the unique parity-odd $H_4$-invariant dimension-$4$ tensor $\epsilon_{\mu\nu\rho\sigma}$
+gives the topological density $\tr(F_{\mu\nu}\widetilde{F}_{\mu\nu})$, which is excluded
+by parity invariance (reflection symmetry of the Wilson and heat-kernel lattice actions).
+For (2), irreducibility of the adjoint representation of a simple Lie algebra $\lieg$
+over $\R$ (whose Killing form $B(X,Y) = \Tr(\mathrm{ad}_X\mathrm{ad}_Y) = -2h^\vee\langle X,Y\rangle_\can$
+is negative-definite) implies by Schur's lemma that the real symmetric operator $M$
+defined by $C(X,Y) = \langle M X, Y\rangle_\can$ has a real eigenvalue $\lambda$ whose
+eigenspace is $\Ad(G)$-invariant and hence all of $\lieg$; thus $C = \lambda\langle\cdot,\cdot\rangle_\can$.
+For (3), gauge covariance forces any dimension-$5$ local scalar to contain an odd number
+of covariant derivatives $D_\mu$ or fields $F_{\mu\nu}$, which vanishes by $H_4$
+inversion $x \mapsto -x$; hence every non-Yang--Mills local counterterm has canonical
+dimension $\ge 6$ and contracts by at least $b^{-2}$ per RG blocking step. Part (4) is
+immediate because $C_1\oplus 0$ and $0\oplus C_2$ are linearly independent $\Ad(G_1\times G_2)$-invariant
+symmetric forms on $\lieg_1\oplus\lieg_2$.
+\end{proof}
+
+\subsection{Exact Two-Loop Asymptotic Freedom and Universal Stopping-Time Potential}
+
+In the ultraviolet window $\kappa \ge \kappa_{\mathrm{P1}}$, the one-loop and two-loop
+renormalization group equation in the canonical 't~Hooft variable $\kappa = (h^\vee g^2)^{-1}$
+takes the completely $G$-independent universal form
+\cite{GrossWilczek1973,Politzer1973,Caswell1974,Jones1974}:
+\begin{equation}\label{eq:v2-2loop-rge}
+  \kappa_{k+1} \;=\; \kappa_k - \frac{11}{24\pi^2}\ln b - \frac{17}{192\pi^4}\frac{\ln b}{\kappa_k}
+  + \calE_{3\mathrm{L}}(\kappa_k),
+  \qquad
+  |\calE_{3\mathrm{L}}(\kappa_k)| \;\le\; \frac{C_{3\mathrm{L}}}{\kappa_k^2},
+\end{equation}
+where we used $\beta_0^{\mathrm{can}} := 2b_0(G)/h^\vee = \frac{11}{24\pi^2}$ and
+$\beta_1^{\mathrm{can}} := 2b_1(G)/(h^\vee)^2 = \frac{17}{192\pi^4}$. Remarkably, the
+dual Coxeter number $h^\vee$ cancels completely out of the dimensionless two-loop
+exponent ratio:
+\begin{equation}\label{eq:v2-q51}
+  q(G) \;=\; \frac{b_1(G)}{2 b_0(G)^2}
+  \;=\; \frac{34(h^\vee)^2 / (3\cdot 256\pi^4)}{2\cdot 121(h^\vee)^2 / (2304\pi^4)}
+  \;=\; \frac{34 \cdot 2304}{6 \cdot 256 \cdot 121}
+  \;=\; \frac{51}{121}.
+\end{equation}
+
+\begin{theorem}[Two-Loop Stopping-Time Sandwich; \texttt{TwoLoopTrajectory.lean}]\label{thm:v2-twoloop-stop}
+Fix a blocking factor $b \ge 2$ and let $\kappa_{\mathrm{P1}} > 0$ satisfy
+$\beta_0^{\mathrm{can}}\ln b + \frac{\beta_1^{\mathrm{can}}\ln b}{\kappa_{\mathrm{P1}}} + \frac{C_{3\mathrm{L}}}{\kappa_{\mathrm{P1}}^2} \le \frac{1}{2}\kappa_{\mathrm{P1}}$
+and $\frac{C_{3\mathrm{L}}}{\kappa_{\mathrm{P1}}^2} \le \frac{1}{4}\beta_0^{\mathrm{can}}\ln b$.
+For any initial ultraviolet coupling $\kappa_0 = \kappa \ge \kappa_{\mathrm{P1}}$, define
+the stopping time
+\begin{equation*}
+  K_{\mathrm{P1}}(\kappa) \;:=\; \min\bigl\{k\in\N : \kappa_k < \kappa_{\mathrm{P1}}\bigr\}.
+\end{equation*}
+Then $K_{\mathrm{P1}}(\kappa) < \infty$, the sequence $(\kappa_k)_{0\le k\le K_{\mathrm{P1}}(\kappa)}$
+is strictly decreasing with $\kappa_{K_{\mathrm{P1}}-1}\ge \kappa_{\mathrm{P1}}$ and
+$\kappa_{K_{\mathrm{P1}}} \in [\frac{1}{2}\kappa_{\mathrm{P1}}, \kappa_{\mathrm{P1}})$,
+and there exist explicit constants $0 < c_{\mathrm{lo}}(G) < c_{\mathrm{hi}}(G) < \infty$
+independent of $\kappa$ such that
+\begin{equation}\label{eq:v2-stop-time}
+  c_{\mathrm{lo}}(G)\,\exp\!\Bigl(\frac{6\pi^2}{11}\kappa\Bigr)\,\kappa^{-51/121}
+  \;\le\; b^{K_{\mathrm{P1}}(\kappa)}
+  \;\le\; c_{\mathrm{hi}}(G)\,\exp\!\Bigl(\frac{6\pi^2}{11}\kappa\Bigr)\,\kappa^{-51/121}
+  \;=\; \frac{c_{\mathrm{hi}}(G)}{\Lambda_G\,a_G(\kappa)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Define the exact two-loop Lyapunov potential
+\begin{equation}\label{eq:v2-lyapunov}
+  \Psi(\kappa) \;:=\; \frac{6\pi^2}{11}\,\kappa - \frac{51}{121}\,\ln\kappa
+  \;=\; \frac{1}{\beta_0^{\mathrm{can}}}\,\kappa
+  - \frac{\beta_1^{\mathrm{can}}}{(\beta_0^{\mathrm{can}})^2}\,\ln\kappa.
+\end{equation}
+For each step $0 \le k < K_{\mathrm{P1}}(\kappa)$, set $\Delta_k := \kappa_k - \kappa_{k+1}$.
+By the threshold hypothesis, $\Delta_k \ge \frac{3}{4}\beta_0^{\mathrm{can}}\ln b > 0$
+(giving strict decrease and finiteness of $K_{\mathrm{P1}}(\kappa)$) and
+$\kappa_{k+1} \ge \frac{1}{2}\kappa_k \ge \frac{1}{2}\kappa_{\mathrm{P1}}$. Expanding
+$\ln(\kappa_k/\kappa_{k+1}) = \ln(1 + \Delta_k/\kappa_{k+1})$ via the elementary
+inequality $u - \frac{1}{2}u^2 \le \ln(1+u) \le u$ for $u = \Delta_k/\kappa_{k+1} > 0$,
+we obtain
+\begin{align}
+  \Psi(\kappa_k) - \Psi(\kappa_{k+1})
+  &\;=\; \frac{\Delta_k}{\beta_0^{\mathrm{can}}}
+  - \frac{\beta_1^{\mathrm{can}}}{(\beta_0^{\mathrm{can}})^2}\ln\!\left(1 + \frac{\Delta_k}{\kappa_{k+1}}\right) \nonumber\\
+  &\;=\; \ln b + \frac{\beta_1^{\mathrm{can}}\ln b}{\beta_0^{\mathrm{can}}\kappa_k}
+  - \frac{\beta_1^{\mathrm{can}}}{(\beta_0^{\mathrm{can}})^2}
+  \cdot\frac{\beta_0^{\mathrm{can}}\ln b}{\kappa_{k+1}} + \calR_k, \label{eq:v2-lyap-step}
+\end{align}
+where the two $\calO(\kappa_k^{-1})$ terms differ by
+$\frac{\beta_1^{\mathrm{can}}\ln b}{\beta_0^{\mathrm{can}}}
+\bigl(\frac{1}{\kappa_k} - \frac{1}{\kappa_{k+1}}\bigr)
+= -\frac{\beta_1^{\mathrm{can}}\ln b}{\beta_0^{\mathrm{can}}}\frac{\Delta_k}{\kappa_k\kappa_{k+1}}
+= \calO(\kappa_k^{-2})$, and every remaining error in $\calR_k$ (from $\calE_{3\mathrm{L}}(\kappa_k)$
+and from $\frac{1}{2}(\Delta_k/\kappa_{k+1})^2$) satisfies $|\calR_k| \le C_{\mathrm{R}}/\kappa_k^2$
+for an explicit constant $C_{\mathrm{R}}$ depending only on $b$ and $C_{3\mathrm{L}}$.
+
+Because $\kappa_j$ decreases by at least $\delta := \frac{3}{4}\beta_0^{\mathrm{can}}\ln b$
+per step, the backward indexing $m := K_{\mathrm{P1}}(\kappa) - 1 - k \in \{0,1,\dots,K_{\mathrm{P1}}-1\}$
+satisfies $\kappa_k \ge \kappa_{\mathrm{P1}} + m\delta$. Consequently, the total
+telescoping error is uniformly summable independent of $\kappa$:
+\begin{equation}\label{eq:v2-sum-inv-sq}
+  \sum_{k=0}^{K_{\mathrm{P1}}(\kappa)-1} |\calR_k|
+  \;\le\; C_{\mathrm{R}} \sum_{m=0}^{\infty} \frac{1}{(\kappa_{\mathrm{P1}} + m\delta)^2}
+  \;\le\; C_{\mathrm{R}}\left(\frac{1}{\kappa_{\mathrm{P1}}^2}
+  + \frac{1}{\delta\,\kappa_{\mathrm{P1}}}\right)
+  \;<\; \infty.
+\end{equation}
+Summing \eqref{eq:v2-lyap-step} from $k = 0$ to $K_{\mathrm{P1}}(\kappa) - 1$ gives
+\begin{equation*}
+  \bigl|\Psi(\kappa_0) - \Psi(\kappa_{K_{\mathrm{P1}}}) - K_{\mathrm{P1}}(\kappa)\ln b\bigr|
+  \;\le\; M_0 := C_{\mathrm{R}}\left(\frac{1}{\kappa_{\mathrm{P1}}^2} + \frac{1}{\delta\kappa_{\mathrm{P1}}}\right).
+\end{equation*}
+Since $\kappa_{K_{\mathrm{P1}}} \in [\frac{1}{2}\kappa_{\mathrm{P1}}, \kappa_{\mathrm{P1}})$,
+$\Psi(\kappa_{K_{\mathrm{P1}}})$ is bounded above and below by constants depending only
+on $\kappa_{\mathrm{P1}}$. Exponentiating both sides yields \eqref{eq:v2-stop-time}.
+\end{proof}
+
+\subsection{Pillar~1$\to$Wall~A Scheme-Transfer Absorption (Interface~3A)}
+
+Pillar~1 uses a smeared continuum-adapted blocking operator $T_{b,\alpha,\beta}$, whereas
+Wall~A uses the covariant B-spline operator $Q_{\mathrm{Bal}}^{(2)}$. At the handoff
+threshold $\beta_{\mathrm{P1}} \ge 200$ ($\kappa_{\mathrm{P1}}\ge 25$ for $\SU(2)$),
+both operators share the identical unique $H_4$-invariant dimension-$4$ operator of
+Theorem~\ref{thm:v2-h4-uniq}. Therefore, changing blocking schemes at scale $K_{\mathrm{P1}}$
+produces only a local, gauge-invariant, parity-even perturbation of canonical dimension
+$\ge 6$:
+\begin{equation}\label{eq:v2-scheme-diff}
+  \|S_{\mathrm{cl}}^{\mathrm{P1}} - c_{\mathrm{tr}}\,S_W\|_{h,\alpha}
+  \;\le\; C_{\mathrm{sch}}\,\beta_{\mathrm{P1}}^{-1}.
+\end{equation}
+Adding Pillar~1's landing polymer remainder $\|K_{\mathrm{P1}}\|_{h,\alpha} \le C_* \beta_{\mathrm{P1}}^{-1/4}$
+yields the total handoff norm $r_0 := \|K_{\mathrm{handoff}}\|_{h,\alpha} \le 0.05$ at
+$\beta_{\mathrm{P1}} = 200$.
+
+\begin{proposition}[One-Step Scheme-Transfer Contraction; Lean~4 \texttt{I3A-1}]\label{prop:v2-scheme-absorb}
+Apply a single $b=3$ Wall~A blocking step with $Q_{\mathrm{Bal}}^{(2)}$ at any
+$\beta_{\mathrm{P1}} \in [200, 10^{12}]$ starting from $r_0 \le 0.05$. Because every
+irrelevant dimension-$\ge 6$ operator scales by $b^{-2} = 1/9$ under a $b=3$ blocking
+step, the post-step polymer norm satisfies
+\begin{equation}\label{eq:v2-r1-absorb}
+  r_1 \;\le\; \frac{r_0}{b^2} + \frac{1}{4}\,a_{\mathrm{KP}}\!\bigl(S_{\mathrm{tot}}(\beta_{\mathrm{P1}}, b{=}3)\bigr)
+  \;\le\; \frac{0.05}{9} + 0.001524
+  \;=\; 0.00708 \;<\; 0.01,
+\end{equation}
+while the effective coupling executes a strictly negative asymptotic-freedom drift of
+at least $+0.257412$ per $\ln 2$ doubling uniformly across $[200, 10^{12}]$.
+\end{proposition}
+
+\begin{proof}
+At $\beta_{\mathrm{P1}} \ge 200$ and $b=3$, the exact single-plaquette large-field
+probability satisfies $p_1^{(\infty)}(\beta_{\mathrm{P1}}, \eta) < 10^{-30}$, while
+the quartic/cubic Wick normal-ordered activity satisfies $S_{\mathrm{tot}} \le 0.00606 < e^{-1}$.
+By Lambert-$W$ monotonicity, $a_{\mathrm{KP}}(0.00606) = -W_0(-0.00606) \le 0.006097$,
+giving $\frac{1}{4}a_{\mathrm{KP}} \le 0.001524$ and $r_1 \le 0.005556 + 0.001524 = 0.00708 < 0.01$.
+The exact Bessel--Watson one-loop drift $\Delta\beta_{\mathrm{eff}}/\log_2 b \ge +0.257412$
+is verified uniformly from $\beta_{\mathrm{P1}} = 200$ up to $10^{12}$ by
+\texttt{p2\_interfaces\_234\_master\_cert.py} and formalized in
+\texttt{pillar1\_to\_wall\_a\_scheme\_transfer\_absorption} (\texttt{I3A-1}).
+\end{proof}
