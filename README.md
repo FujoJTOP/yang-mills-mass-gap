@@ -55,7 +55,8 @@ lake build Pillar2.UnconditionalNonPerturbativeClosure
 lake build Pillar2.LeanIntervalBesselWatson
 Set-Location ..
 
-# 3. Run the 3 primary zero-Monte-Carlo deterministic certificates (under mem_guard.ps1)
+# 3. Run the strict verified-interval CAP & primary zero-Monte-Carlo certificates (under mem_guard.ps1)
+pwsh -NoProfile -File tools/mem_guard.ps1 -Script research/c2attack/p2_r482_verified_interval_cap_cert.py -MaxMB 1024 -TimeoutSec 240
 pwsh -NoProfile -File tools/mem_guard.ps1 -Script research/c2attack/p2_r479_unconditional_obs12345_master_cert.py -MaxMB 1024 -TimeoutSec 240
 pwsh -NoProfile -File tools/mem_guard.ps1 -Script research/c2attack/p2_generalg_gaps123_cert.py -MaxMB 1024 -TimeoutSec 240
 pwsh -NoProfile -File tools/mem_guard.ps1 -Script research/c2attack/p2_interfaces_34_direct_verify.py -MaxMB 1024 -TimeoutSec 240

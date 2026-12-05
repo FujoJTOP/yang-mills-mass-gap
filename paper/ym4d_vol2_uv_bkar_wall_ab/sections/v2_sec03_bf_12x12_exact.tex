@@ -146,22 +146,39 @@ $e_4$ & $47/32$ & $23/16$ & $13/16$ & $1$ \\
 \end{table}
 
 \begin{proof}
-Direct symbolic expansion of $B_\C(\phi)$ (verified to $1.928\times 10^{-15}$ against the
-full $12\times 12$ real matrix) shows each diagonal entry has magnitude $\le |1-\cos\phi|\le\phi$
-and each off-diagonal pair $(j,k)$ has rational phase-Lipschitz constant $L_{jk}$ listed
-in Table~\ref{tab:v2-frob-entries}. Computing the exact rational sum:
+Setting $z := e^{-i\phi/2}$ and $M := e^{i\phi}$, exact algebraic evaluation of
+$B_\C(\phi) = H_W - \frac{9}{16}H_{\mathrm{curl}} + \frac{1}{16}L_p + \frac{1}{4}H_{\mathrm{gml}} - \frac{1}{4}I_4$
+at $\phi = 0$ gives the exact rational spectrum $\operatorname{spec}(B_\C(0)) = \{\frac{7}{8}, \frac{1}{8}, 0, 0\}$,
+confirming $B_\C(0) \succeq 0$. Subtracting $B_\C(0)$ yields the exact closed-form entries
+of the Hermitian defect $\Delta B_\C(\phi) := B_\C(\phi) - B_\C(0)$ (verified to exact
+symbolic residual $0$ in SymPy by \texttt{p2\_r482\_verified\_interval\_cap\_cert.py}, Module~\texttt{CAP-A}):
+\begin{align*}
+  \Delta B_\C[j,j] &\;=\; \cos\phi - 1 \quad (j=1,2,3,4), & L_{jj} &= 1,\\
+  \Delta B_\C[1,2] &\;=\; -(e^{i\phi} - 1), & L_{12} &= 1,\\
+  \Delta B_\C[1,3] &\;=\; -(e^{i\phi/2} - 1) + \tfrac{3}{4}(e^{-i\phi/2} - 1), & L_{13} &= \tfrac{1}{2}+\tfrac{3}{8} = \tfrac{7}{8},\\
+  \Delta B_\C[1,4] &\;=\; (e^{-i\phi/2} - 1) - \tfrac{9}{16}(e^{-3i\phi/2} - 1) - \tfrac{1}{4}(e^{i\phi/2} - 1), & L_{14} &= \tfrac{1}{2}+\tfrac{27}{32}+\tfrac{1}{8} = \tfrac{47}{32},\\
+  \Delta B_\C[2,3] &\;=\; (e^{i\phi/2} - 1) - \tfrac{13}{16}(e^{-i\phi/2} - 1), & L_{23} &= \tfrac{1}{2}+\tfrac{13}{32} = \tfrac{29}{32},\\
+  \Delta B_\C[2,4] &\;=\; -(e^{-i\phi/2} - 1) + \tfrac{9}{16}(e^{-3i\phi/2} - 1) + \tfrac{3}{16}(e^{i\phi/2} - 1), & L_{24} &= \tfrac{1}{2}+\tfrac{27}{32}+\tfrac{3}{32} = \tfrac{23}{16},\\
+  \Delta B_\C[3,4] &\;=\; \tfrac{13}{16}(e^{-i\phi} - 1) \quad (\text{exact cancellation } M z^2 \equiv 1), & L_{34} &= \tfrac{13}{16},
+\end{align*}
+with $\Delta B_\C[k,j] = \overline{\Delta B_\C[j,k]}$ for $k > j$. Applying
+$|1 - \cos\phi| = 2\sin^2(\phi/2) \le \phi$ and $|e^{ik\phi} - 1| = 2|\sin(k\phi/2)| \le |k|\phi$
+for all $\phi \ge 0$ yields every entry of Table~\ref{tab:v2-frob-entries}. Computing
+the exact rational sum:
 \begin{align*}
   &4 + 2\left(1 + \frac{49}{64} + \frac{2209}{1024} + \frac{841}{1024} + \frac{529}{256} + \frac{169}{256}\right) \\
   &\quad=\; 4 + 2\cdot\frac{1024 + 784 + 2209 + 841 + 2116 + 676}{1024} \\
-  &\quad=\; \frac{4096 + 15300}{1024} \;=\; \frac{19396}{1024} \;=\; 18.94140625 \;<\; 20.25 \;=\; \Bigl(\frac{27}{6}\Bigr)^2.
+  &\quad=\; \frac{4096 + 15300}{1024} \;=\; \frac{19396}{1024} \;=\; \frac{4849}{256} \;=\; 18.94140625 \;<\; 20.25 \;=\; \Bigl(\frac{27}{6}\Bigr)^2.
 \end{align*}
-By Weyl's inequality, $\lambda_{\min}(B_\C(\phi)) \ge -\|B_\C(\phi)\|_{\mathrm{op}} \ge -\|B_\C(\phi)\|_F \ge -\frac{27}{6}\phi$.
+Since $B_\C(0) \succeq 0$, Weyl's inequality yields
+$\lambda_{\min}(B_\C(\phi)) \ge \lambda_{\min}(B_\C(0)) - \|\Delta B_\C(\phi)\|_{\mathrm{op}} \ge -\|\Delta B_\C(\phi)\|_F \ge -\frac{27}{6}\phi$.
 Consequently $27\phi \le m_{\mathrm{link}}$ guarantees
 $\lambda_{\min}(B_\C(\phi)) + \frac{m_{\mathrm{link}}}{6} \ge 0$ (machine-checked in
-\texttt{exact\_12x12\_analytic\_frobenius\_stability\_bound}, \texttt{I2A-1}). Because
-every link $e\in E(T_L^4)$ belongs to exactly $6$ plaquettes in $4\mathrm{D}$, summing
-\eqref{eq:v2-27phi} over all $p\in P(T_L^4)$ and substituting into \eqref{eq:v2-bf-global}
-yields \eqref{eq:v2-global-coercive}.
+\texttt{exact\_12x12\_analytic\_frobenius\_stability\_bound}, \texttt{I2A-1}, and in exact
+SymPy rational arithmetic in Module~\texttt{CAP-A}). Because every link $e\in E(T_L^4)$
+belongs to exactly $6$ plaquettes in $4\mathrm{D}$, summing \eqref{eq:v2-27phi} over
+all $p\in P(T_L^4)$ and substituting into \eqref{eq:v2-bf-global} yields
+\eqref{eq:v2-global-coercive}.
 \end{proof}
 
 \subsection{General Compact Simple $G$ Root-Space Diagonalization and Menotti--Onofri Heat-Kernel Superiority}

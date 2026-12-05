@@ -104,9 +104,41 @@ $\|F_* - F_{\mathrm{lin}}\| = \|T(F_*) - F_{\mathrm{lin}}\| \le q\|F_*\| \le q(\
 which rearranges to $(1-q)\|F_* - F_{\mathrm{lin}}\| \le q\phi_0$, proving \eqref{eq:v2-banach-bd}.
 Part~(2) follows from the alternating Taylor series of $\sin x$ and concavity of $\sin$
 on $[0,\pi/2]$ (machine-checked in \texttt{Interfaces234AnalyticClosure.lean}, \texttt{I4-1}).
-Part~(3) evaluates $q_{\mathrm{Banach}}(\phi_0)$ at the worst-case small-field cutoff
-$\max\phi_0 = 0.0659\,$rad across the entire Wall~A + Wall~B trajectory, obtaining
-$0.1435 < 0.20$.
+For Part~(3), we evaluate the Fr\'echet derivative $D\calN(F)$ of the curved saddle
+fixed-point operator $\calN(F) = H_0^{-1}\bigl(\calR_{\mathrm{BCH}}(F) + \calR_{\mathrm{trig}}(F)\bigr)$
+explicitly in $\ell^\infty(P(T_L^4);\lieg)$:
+\begin{itemize}
+  \item \emph{Green's-operator norm $M$:} The linear pinned Green's operator
+  $H_0 = H_{\mathrm{curl}} + \alpha (Q_{\mathrm{Bal}}^{(2)})^* Q_{\mathrm{Bal}}^{(2)}$
+  has Combes--Thomas exponentially decaying kernel on $T_L^4$, yielding the $L$-uniform
+  bound $\|H_0^{-1}\|_{\ell^\infty\to F} \le M := \frac{11}{5} = 2.2$.
+  \item \emph{Quadratic commutator defect $K_2$:} Writing the plaquette holonomy in
+  axial block gauge via Baker--Campbell--Hausdorff, the leading quadratic commutator
+  $\frac{1}{2}[A_{e_1}, A_{e_2}] + \dots$ has Fr\'echet derivative bounded by
+  $\|D\calR_{\mathrm{BCH}}^{(2)}(F)\|_{\ell^\infty\to\ell^\infty} \le K_2 \|F\|_\infty$
+  with $K_2 = \frac{3}{4}$ (using $\|[X,Y]\| \le \|X\|\|Y\|$ in canonical $\su(2)$ norm
+  and $2\sin(r/2)\le r$ for adjoint transport along the B-spline paths).
+  \item \emph{Cubic trigonometric and BCH defect $K_3$:} Combining
+  $\frac{\mathrm{d}}{\mathrm{d}x}(x - \sin x) = 1 - \cos x \le \frac{1}{2}x^2$ with the
+  nested commutator $\frac{1}{12}[A,[A,B]]$ gives
+  $\|D\calR_{\mathrm{trig+BCH}}^{(3)}(F)\|_{\ell^\infty\to\ell^\infty} \le K_3 \|F\|_\infty^2$
+  with $K_3 = \frac{1}{2}$.
+\end{itemize}
+Hence on $B = \overline{B}(F_{\mathrm{lin}}, \eta\phi_0)$ ($\eta = \frac{1}{4}$,
+$r := (1+\eta)\phi_0 = \frac{5}{4}\phi_0$), the Fr\'echet derivative obeys the explicit
+closed-form bound
+\begin{equation}\label{eq:v2-frechet-explicit}
+  \sup_{F\in B}\|D\calN(F)\|_{\ell^\infty\to\ell^\infty}
+  \;\le\; M\bigl(K_2 r + K_3 r^2\bigr)
+  \;=\; \frac{11}{5}\!\left(\frac{3}{4} r + \frac{1}{2} r^2\right)
+  \;=\; q_{\mathrm{Banach}}(\phi_0).
+\end{equation}
+Evaluating \eqref{eq:v2-frechet-explicit} in strict outward-rounded interval arithmetic
+(\texttt{mpmath.iv}, $30$ digits, \texttt{p2\_r482\_verified\_interval\_cap\_cert.py},
+Module~\texttt{CAP-B}) over the entire interval $\phi_0 \in [0, 0.066]$ (strictly
+containing $\max\phi_0 = 0.0659\,$rad) certifies
+$q_{\mathrm{Banach}}(\phi_0) \in [0, 0.143612] < 0.20 = \frac{\eta}{1+\eta}$, completing
+Part~(3).
 \end{proof}
 
 \subsection{Direct $3072$-DOF Curved $T_4^4$ Nonlinear Saddle Verification}

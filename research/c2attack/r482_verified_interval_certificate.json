@@ -1,0 +1,303 @@
+{
+  "round": 482,
+  "iv_dps": 30,
+  "modules": {
+    "CAP_A_SymPy_BochnerFeynman": {
+      "status": "EXACT_SYMBOLIC_PASS",
+      "max_symbolic_residual": 0,
+      "Bc0_eigenvalues": {
+        "7/8": 1,
+        "1/8": 1,
+        "0": 2
+      },
+      "frob_sum_sq_rational": "4849/256",
+      "bound_sq_rational": "81/4",
+      "strict_inequality_verified": true
+    },
+    "CAP_B_Frechet_Banach": {
+      "status": "STRICT_INTERVAL_PASS",
+      "phi0_domain": [
+        0.0,
+        0.066
+      ],
+      "q_Banach_interval": [
+        0.0,
+        0.143611875
+      ],
+      "threshold": 0.2
+    },
+    "CAP_C_Strict_Interval_FullAxis": {
+      "status": "STRICT_INTERVAL_PASS",
+      "I4_zero_interval": [
+        0.14243240259419657,
+        0.1682511645027895
+      ],
+      "min_mu_Peierls_iv_lb": 1.4574262047716315,
+      "peierls_table": [
+        {
+          "beta": 0.05,
+          "p1_ub": 0.0011029515445289883,
+          "55_p1_ub": 0.06066233494909436,
+          "mu_Peierls_lb": 2.802432285060696
+        },
+        {
+          "beta": 0.1,
+          "p1_ub": 0.0010434456089720061,
+          "55_p1_ub": 0.057389508493460334,
+          "mu_Peierls_lb": 2.8578937712222836
+        },
+        {
+          "beta": 0.25,
+          "p1_ub": 0.00089801506225187,
+          "55_p1_ub": 0.049390828423852846,
+          "mu_Peierls_lb": 3.007990531461284
+        },
+        {
+          "beta": 0.5,
+          "p1_ub": 0.0007572894617854963,
+          "55_p1_ub": 0.0416509203982023,
+          "mu_Peierls_lb": 3.1784318122172373
+        },
+        {
+          "beta": 1.0,
+          "p1_ub": 0.0007683155209714788,
+          "55_p1_ub": 0.042257353653431334,
+          "mu_Peierls_lb": 3.1639768893552773
+        },
+        {
+          "beta": 2.0,
+          "p1_ub": 0.002249070604371089,
+          "55_p1_ub": 0.1236988832404099,
+          "mu_Peierls_lb": 2.089905027592031
+        },
+        {
+          "beta": 2.4,
+          "p1_ub": 0.0042333595131163835,
+          "55_p1_ub": 0.23283477322140111,
+          "mu_Peierls_lb": 1.4574262047716315
+        },
+        {
+          "beta": 4.0,
+          "p1_ub": 0.0005996612096415157,
+          "55_p1_ub": 0.032981366530283364,
+          "mu_Peierls_lb": 3.4118125275883138
+        },
+        {
+          "beta": 10.0,
+          "p1_ub": 1.3843909811943169e-08,
+          "55_p1_ub": 7.614150396568742e-07,
+          "mu_Peierls_lb": 14.088087240557325
+        },
+        {
+          "beta": 50.0,
+          "p1_ub": 2.1918536594185843e-42,
+          "55_p1_ub": 1.2055195126802215e-40,
+          "mu_Peierls_lb": 91.91649311487446
+        },
+        {
+          "beta": 200.0,
+          "p1_ub": 2.369108155650523e-171,
+          "55_p1_ub": 1.3030094856077877e-169,
+          "mu_Peierls_lb": 388.8722041380557
+        }
+      ],
+      "kp_interval_check_S03498": {
+        "a_ub": 0.7155,
+        "S_exp_a_ub": 0.7154141191017317
+      },
+      "hk_os_anchor_kappa_ub": 0.0346,
+      "hk_os_mIR_lb": 1.3862943611198906,
+      "dob_ub": 0.8686324832983976,
+      "dob_mIR_lb": 0.1408351622765124,
+      "wallb_drift_iv_checks": [
+        {
+          "beta": 2.4,
+          "b_blk": 6,
+          "db_bessel_iv_lb": 0.2778004803734291
+        },
+        {
+          "beta": 1.5,
+          "b_blk": 8,
+          "db_bessel_iv_lb": 0.26380619575667746
+        },
+        {
+          "beta": 0.8,
+          "b_blk": 12,
+          "db_bessel_iv_lb": 0.2047623846451529
+        },
+        {
+          "beta": 0.4,
+          "b_blk": 24,
+          "db_bessel_iv_lb": 0.12675644430159805
+        },
+        {
+          "beta": 0.2,
+          "b_blk": 48,
+          "db_bessel_iv_lb": 0.06153147471595334
+        }
+      ]
+    },
+    "CAP_D_17Groups_Cayley": {
+      "status": "STRICT_INTERVAL_PASS",
+      "cayley_verified_up_to_n": 60,
+      "groups_verified_count": 17,
+      "groups": [
+        {
+          "group": "SU(2)",
+          "family": "A_1",
+          "d_G": 3,
+          "h_dual": 2,
+          "d_rho": 2,
+          "ricci_lb": 1.0,
+          "matrix_gauss_tail_ub": 0.07326255555493671
+        },
+        {
+          "group": "SO(3)",
+          "family": "A_1/Z_2",
+          "d_G": 3,
+          "h_dual": 2,
+          "d_rho": 3,
+          "ricci_lb": 1.0,
+          "matrix_gauss_tail_ub": 0.10989383333240507
+        },
+        {
+          "group": "SU(3)",
+          "family": "A_2",
+          "d_G": 8,
+          "h_dual": 3,
+          "d_rho": 3,
+          "ricci_lb": 1.5,
+          "matrix_gauss_tail_ub": 0.01487251305999815
+        },
+        {
+          "group": "SU(4)",
+          "family": "A_3",
+          "d_G": 15,
+          "h_dual": 4,
+          "d_rho": 4,
+          "ricci_lb": 2.0,
+          "matrix_gauss_tail_ub": 0.0026837010232200944
+        },
+        {
+          "group": "SU(5)",
+          "family": "A_4",
+          "d_G": 24,
+          "h_dual": 5,
+          "d_rho": 5,
+          "ricci_lb": 2.5,
+          "matrix_gauss_tail_ub": 0.0004539992976248485
+        },
+        {
+          "group": "SU(10)",
+          "family": "A_9",
+          "d_G": 99,
+          "h_dual": 10,
+          "d_rho": 10,
+          "ricci_lb": 5.0,
+          "matrix_gauss_tail_ub": 4.122307244877115e-08
+        },
+        {
+          "group": "SU(20)",
+          "family": "A_19",
+          "d_G": 399,
+          "h_dual": 20,
+          "d_rho": 20,
+          "ricci_lb": 10.0,
+          "matrix_gauss_tail_ub": 1.6993417021166355e-16
+        },
+        {
+          "group": "SU(100)",
+          "family": "A_99",
+          "d_G": 9999,
+          "h_dual": 100,
+          "d_rho": 100,
+          "ricci_lb": 50.0,
+          "matrix_gauss_tail_ub": 2.767793053473475e-85
+        },
+        {
+          "group": "Spin(5)",
+          "family": "B_2/C_2",
+          "d_G": 10,
+          "h_dual": 3,
+          "d_rho": 4,
+          "ricci_lb": 1.5,
+          "matrix_gauss_tail_ub": 0.019830017413330864
+        },
+        {
+          "group": "Spin(7)",
+          "family": "B_3",
+          "d_G": 21,
+          "h_dual": 5,
+          "d_rho": 7,
+          "ricci_lb": 2.5,
+          "matrix_gauss_tail_ub": 0.0006355990166747879
+        },
+        {
+          "group": "Sp(3)",
+          "family": "C_3",
+          "d_G": 21,
+          "h_dual": 4,
+          "d_rho": 6,
+          "ricci_lb": 2.0,
+          "matrix_gauss_tail_ub": 0.004025551534830142
+        },
+        {
+          "group": "Spin(8)",
+          "family": "D_4",
+          "d_G": 28,
+          "h_dual": 6,
+          "d_rho": 8,
+          "ricci_lb": 3.0,
+          "matrix_gauss_tail_ub": 9.830739765325134e-05
+        },
+        {
+          "group": "G_2",
+          "family": "G_2",
+          "d_G": 14,
+          "h_dual": 4,
+          "d_rho": 7,
+          "ricci_lb": 2.0,
+          "matrix_gauss_tail_ub": 0.004696476790635166
+        },
+        {
+          "group": "F_4",
+          "family": "F_4",
+          "d_G": 52,
+          "h_dual": 9,
+          "d_rho": 26,
+          "ricci_lb": 4.5,
+          "matrix_gauss_tail_ub": 7.919589467250566e-07
+        },
+        {
+          "group": "E_6",
+          "family": "E_6",
+          "d_G": 78,
+          "h_dual": 12,
+          "d_rho": 27,
+          "ricci_lb": 6.0,
+          "matrix_gauss_tail_ub": 2.0385726539107126e-09
+        },
+        {
+          "group": "E_7",
+          "family": "E_7",
+          "d_G": 133,
+          "h_dual": 18,
+          "d_rho": 56,
+          "ricci_lb": 9.0,
+          "matrix_gauss_tail_ub": 2.5978655698727977e-14
+        },
+        {
+          "group": "E_8",
+          "family": "E_8",
+          "d_G": 248,
+          "h_dual": 30,
+          "d_rho": 248,
+          "ricci_lb": 15.0,
+          "matrix_gauss_tail_ub": 4.343229338297474e-24
+        }
+      ]
+    }
+  },
+  "elapsed_sec": 3.65,
+  "overall_verdict": "ALL_FOUR_CAP_MODULES_STRICTLY_VERIFIED"
+}
