@@ -3,7 +3,8 @@
 [![Four-Volume Monograph Suite](https://img.shields.io/badge/Monograph_Suite-4_Volumes_·_118_pp._·_0_Errors-16324F?style=for-the-badge)](paper/CLAY_MONOGRAPH_SUITE_README.md)
 [![Lean 4 Verified](https://img.shields.io/badge/Lean_4-94_Modules_·_770_Public_(786_Total)_Thms_·_0_sorry-185B3C?style=for-the-badge)](paper/ym4d_vol4_lie_acid_formal/main.pdf)
 [![All Simple Groups](https://img.shields.io/badge/Gauge_Groups-All_9_Cartan--Killing_Families_(SU(100),_E8)-3A5A78?style=for-the-badge)](paper/ym4d_clay_general_g/main.pdf)
-[![Zenodo DOI](https://img.shields.io/badge/Zenodo_Vol_III-10.5281%2Fzenodo.24845350-58b4ff?style=for-the-badge)](https://doi.org/10.5281/zenodo.24845350)
+[![Zenodo Suite DOI](https://img.shields.io/badge/Zenodo_Suite_DOI-10.5281%2Fzenodo.24873466-58b4ff?style=for-the-badge)](https://doi.org/10.5281/zenodo.24873466)
+[![Zenodo Vol III](https://img.shields.io/badge/Zenodo_Vol_III-10.5281%2Fzenodo.24845350-4a90e2?style=for-the-badge)](https://doi.org/10.5281/zenodo.24845350)
 [![Live Portal](https://img.shields.io/badge/GitHub_Pages-Clay_%5BT%5D_Portal-d8b46b?style=for-the-badge)](https://fujojtop.github.io/yang-mills-mass-gap/)
 [![Hall of Tribute](https://img.shields.io/badge/Hall_of_Tribute-323_Complete_Full_Names-73a8ff?style=for-the-badge)](https://fujojtop.github.io/yang-mills-mass-gap/tribute.html)
 
@@ -83,12 +84,12 @@ Our GitHub Pages site (`docs/`, rebuilt from scratch in a bilingual `中文 / EN
 ```bibtex
 @misc{Jiang2026YM4DMonographSuite,
   author    = {Jiang, Yuxuan},
-  title     = {Existence, Continuum Limit, and Positive Physical Mass Gap of Four-Dimensional Pure Yang--Mills Theory for Every Compact Simple Gauge Group G: The Four-Volume Constructive Monograph Suite},
+  title     = {Four-Dimensional Pure Yang--Mills Theory for Compact Simple Gauge Groups: Four-Volume Constructive Research Monograph Suite, Lean 4 Formalization, and Verified-Interval Certificates (Working Draft v2.0)},
   year      = {2026},
-  publisher = {GitHub / Zenodo},
+  publisher = {Zenodo},
   version   = {2.0.0},
-  doi       = {10.5281/zenodo.24845350},
-  url       = {https://github.com/FujoJTOP/yang-mills-mass-gap}
+  doi       = {10.5281/zenodo.24873466},
+  url       = {https://doi.org/10.5281/zenodo.24873466}
 }
 ```
 

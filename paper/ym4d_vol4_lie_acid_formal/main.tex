@@ -88,6 +88,11 @@
   borderline west={3pt}{0pt}{ymRed},boxrule=0.5pt,arc=2pt,
   left=10pt,right=10pt,top=6pt,bottom=6pt,before skip=10pt,after skip=10pt
 }
+\newtcolorbox{epiloguebox}{
+  enhanced,breakable,colback=ymTint,colframe=ymNavy!30!white,
+  borderline north={1.5pt}{0pt}{ymNavy},borderline south={1.5pt}{0pt}{ymNavy},
+  boxrule=0.4pt,arc=2pt,left=12pt,right=12pt,top=10pt,bottom=10pt,before skip=12pt,after skip=12pt
+}
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
@@ -138,7 +143,7 @@
 \newcommand{\calU}{\mathcal{U}}
 \newcommand{\calZ}{\mathcal{Z}}
 
-\title[Clay Yang--Mills Monograph Suite, Vol.\ IV: Lie Geometry, Acid Tests, Lean 4 \& Frontiers]{%
+\title[4D Yang--Mills Monograph Suite, Vol.\ IV: Lie Geometry, Acid Tests \& Lean 4]{%
 The Four-Dimensional Pure Yang--Mills Monograph Suite, Volume~IV:\\
 Universal Cartan--Killing Lie Geometry, Menotti--Onofri Heat-Kernel Dynamics,\\
 Adversarial Acid-Test Compendium, 94-Module Lean~4 Atlas, and Post-Clay Frontiers}
@@ -212,6 +217,43 @@ maximize its long-term research utility:
 
 \input{sections/v4_appA_complete_94_module_manifest}
 \input{sections/v4_appB_deterministic_cert_manifest}
+
+\section*{Statements and Declarations}
+\addcontentsline{toc}{section}{Statements and Declarations}
+
+\noindent\textbf{Funding and Competing Interests.} This research was conducted
+independently without external funding; the author declares no competing financial or
+non-financial interests.
+
+\smallskip\noindent\textbf{Data, Code, and Formal Verification Availability.}
+All four volumes of the Four-Volume Monograph Suite, complete \LaTeX{} sources, all
+$94$ active Lean~4 modules listed in Appendix~\ref{app:v4-lean-manifest}, the
+verified-interval (\texttt{mpmath.iv} / SymPy) and deterministic zero-Monte-Carlo
+certificates listed in Appendix~\ref{app:v4-referee-checklist}, and cryptographic
+\texttt{SHA256SUMS.txt} digests are permanently archived on Zenodo at
+\href{https://doi.org/10.5281/zenodo.24873466}{\texttt{doi:10.5281/zenodo.24873466}}
+and maintained at \url{https://github.com/FujoJTOP/yang-mills-mass-gap}.
+
+\section*{Joint Human--AI Research Disclosure}
+\addcontentsline{toc}{section}{Joint Human--AI Research Disclosure}
+
+\begin{epiloguebox}
+\noindent This volume was jointly researched, developed, and verified through
+collaborative inquiry between the human author (\textbf{Yuxuan Jiang}, ORCID
+\texttt{0009-0006-3517-7211}) and artificial intelligence systems
+(\textbf{Antigravity / Gemini}), encompassing Cartan--Killing Lie-theoretic
+verification, adversarial acid-test auditing, Lean~4 formalization, verified-interval
+certificate generation, and \LaTeX{} typesetting. In compliance with Springer Nature
+and \emph{Communications in Mathematical Physics} authorship policies, the human author
+appears as the sole listed author, has independently reviewed all mathematical results
+and verification artifacts, and bears full responsibility for this work.
+
+\medskip
+\begin{center}
+\large\itshape\color{ymNavy}
+``The Grand Line continues onward; from this point forth, the future has arrived.''
+\end{center}
+\end{epiloguebox}
 
 \bibliographystyle{amsalpha}
 \bibliography{refs}

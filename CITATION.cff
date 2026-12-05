@@ -8,11 +8,11 @@ authors:
     orcid: "https://orcid.org/0009-0006-3517-7211"
     affiliation: "Independent Researcher"
     email: "hooyan2024@gmail.com"
-doi: "10.5281/zenodo.24845350"
-url: "https://fujojtop.github.io/yang-mills-mass-gap/"
+doi: "10.5281/zenodo.24873466"
+url: "https://doi.org/10.5281/zenodo.24873466"
 repository-code: "https://github.com/FujoJTOP/yang-mills-mass-gap"
 license: MIT
-version: "2.0.0"
+version: "2.1.0"
 date-released: "2026-12-05"
 keywords:
   - Yang-Mills theory

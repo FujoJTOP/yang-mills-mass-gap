@@ -21,6 +21,7 @@ if (Test-Path (Join-Path $repoRoot "paper\ym4d_su2_mass_gap\main.pdf")) {
     Copy-Item (Join-Path $repoRoot "paper\ym4d_su2_mass_gap\main.pdf")      (Join-Path $mDir "Companion_SU2_Overview.pdf")
 }
 Copy-Item (Join-Path $repoRoot "paper\CLAY_MONOGRAPH_SUITE_README.md")      (Join-Path $mDir "CLAY_MONOGRAPH_SUITE_README.md")
+Copy-Item (Join-Path $repoRoot "paper\CMP_SUBMISSION_COVER_LETTER.txt")      (Join-Path $mDir "CMP_SUBMISSION_COVER_LETTER.txt")
 Copy-Item (Join-Path $repoRoot "paper\build_all_volumes.ps1")               (Join-Path $mDir "build_all_volumes.ps1")
 
 # 2. Clean LaTeX Sources (02_LaTeX_Sources)

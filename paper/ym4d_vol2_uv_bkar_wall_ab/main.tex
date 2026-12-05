@@ -83,6 +83,11 @@
   borderline west={3pt}{0pt}{ymGold},boxrule=0.5pt,arc=2pt,
   left=10pt,right=10pt,top=6pt,bottom=6pt,before skip=10pt,after skip=10pt
 }
+\newtcolorbox{epiloguebox}{
+  enhanced,breakable,colback=ymTint,colframe=ymNavy!30!white,
+  borderline north={1.5pt}{0pt}{ymNavy},borderline south={1.5pt}{0pt}{ymNavy},
+  boxrule=0.4pt,arc=2pt,left=12pt,right=12pt,top=10pt,bottom=10pt,before skip=12pt,after skip=12pt
+}
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
@@ -137,7 +142,7 @@
 \newcommand{\calU}{\mathcal{U}}
 \newcommand{\calZ}{\mathcal{Z}}
 
-\title[Clay Yang--Mills Monograph Suite, Vol.\ II: UV RG, Wall A/B \& Mass Gap Descent]{%
+\title[4D Yang--Mills Monograph Suite, Vol.\ II: UV RG \& Mass-Gap Descent]{%
 The Four-Dimensional Pure Yang--Mills Monograph Suite, Volume~II:\\
 Ultraviolet Two-Loop Renormalization, Covariant Balaban B-Spline Blocking,\\
 Curved Banach Saddle Contraction, and All-$\beta$ Real-Axis Mass Gap Descent}
@@ -198,6 +203,41 @@ spectral gap bridge.
 \input{sections/v2_sec05_wick_starmesh_kp}
 \input{sections/v2_sec06_wall_a_b_lifting}
 \input{sections/v2_sec07_acknowledgments}
+
+\section*{Statements and Declarations}
+\addcontentsline{toc}{section}{Statements and Declarations}
+
+\noindent\textbf{Funding and Competing Interests.} This research was conducted
+independently without external funding; the author declares no competing financial or
+non-financial interests.
+
+\smallskip\noindent\textbf{Data, Code, and Formal Verification Availability.}
+All four volumes of the Four-Volume Monograph Suite, complete \LaTeX{} sources, the
+$94$-module active Lean~4 proof stack ($0$ \texttt{sorry}, standard axioms only),
+and all deterministic and verified-interval (\texttt{mpmath.iv} / SymPy) certificates
+are permanently archived on Zenodo at
+\href{https://doi.org/10.5281/zenodo.24873466}{\texttt{doi:10.5281/zenodo.24873466}}
+and at \url{https://github.com/FujoJTOP/yang-mills-mass-gap}.
+
+\section*{Joint Human--AI Research Disclosure}
+\addcontentsline{toc}{section}{Joint Human--AI Research Disclosure}
+
+\begin{epiloguebox}
+\noindent This volume was jointly researched, developed, and verified through
+collaborative inquiry between the human author (\textbf{Yuxuan Jiang}, ORCID
+\texttt{0009-0006-3517-7211}) and artificial intelligence systems
+(\textbf{Antigravity / Gemini}), spanning ultraviolet renormalization-group analysis,
+exact symbolic Bochner--Feynman algebra, verified-interval computation, \LaTeX{}
+preparation, and Lean~4 formalization. In accordance with journal authorship policies,
+the human author appears as the sole listed author, has independently reviewed all
+proofs and verification artifacts, and bears full responsibility for this monograph.
+
+\medskip
+\begin{center}
+\large\itshape\color{ymNavy}
+``The Grand Line continues onward; from this point forth, the future has arrived.''
+\end{center}
+\end{epiloguebox}
 
 \bibliographystyle{amsalpha}
 \bibliography{refs}

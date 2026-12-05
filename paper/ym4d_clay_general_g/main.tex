@@ -15,7 +15,7 @@
 \usepackage{caption}
 \usepackage{graphicx}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
 \usepackage[skins,breakable]{tcolorbox}
 \usepackage{hyperref}
 \usepackage{bookmark}
@@ -193,7 +193,7 @@
 \newcommand{\calW}{\mathcal{W}}
 \newcommand{\calZ}{\mathcal{Z}}
 
-\title[Existence and Mass Gap of 4D Pure Yang--Mills Theory for Every Compact Simple $G$]{%
+\title[4D Pure Yang--Mills for Compact Simple $G$]{%
 Existence, Continuum Limit, and Positive Physical Mass Gap\\
 of Four-Dimensional Pure Yang--Mills Theory\\
 for Every Compact Simple Gauge Group $G$\\
@@ -300,6 +300,57 @@ composed in \texttt{ClayYangMillsAllSimpleGroupsMaster.lean},
 \input{sections/appC_peierls_combes_thomas_proof}
 \input{sections/appD_lean_interval_bessel_watson}
 \input{sections/appE_general_g_gd1_os_reconstruction}
+
+\section*{Statements and Declarations}
+\addcontentsline{toc}{section}{Statements and Declarations}
+
+\noindent\textbf{Funding.} This research was conducted independently and received no
+external financial support.
+
+\smallskip\noindent\textbf{Competing Interests.} The author declares no competing
+financial or non-financial interests.
+
+\smallskip\noindent\textbf{Relation to Companion Manuscripts.} This monograph is
+Volume~I of the Four-Volume Constructive Monograph Suite on four-dimensional pure
+Yang--Mills theory. It extends and synthesizes our standalone continuum-limit paper for
+$G = \SU(2)$ (Volume~III, previously submitted to \emph{Communications in Mathematical
+Physics} as \texttt{CIMP-S-26-03210}, archived at
+\href{https://doi.org/10.5281/zenodo.24845350}{\texttt{doi:10.5281/zenodo.24845350}})
+by establishing the full real-axis mass-gap descent across Wall~A and Hard Wall~B,
+closing the five analytic obstructions \texttt{O1}--\texttt{O5}, and generalizing the
+entire construction to all nine Cartan--Killing compact simple Lie group families.
+
+\smallskip\noindent\textbf{Data, Code, and Formal Verification Availability.}
+All four compiled monograph volumes, complete \LaTeX{} sources, the $94$-module active
+Lean~4 proof stack ($770$ public / $786$ total theorems and lemmas, $0$ \texttt{sorry},
+standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only), the deterministic
+zero-Monte-Carlo and verified-interval Computer-Assisted Proof (\texttt{mpmath.iv} /
+SymPy) certificates, and cryptographic \texttt{SHA256SUMS.txt} digests are permanently
+archived on Zenodo at
+\href{https://doi.org/10.5281/zenodo.24873466}{\texttt{doi:10.5281/zenodo.24873466}}
+and maintained at \url{https://github.com/FujoJTOP/yang-mills-mass-gap}.
+
+\section*{Joint Human--AI Research Disclosure}
+\addcontentsline{toc}{section}{Joint Human--AI Research Disclosure}
+
+\begin{epiloguebox}
+\noindent This monograph was jointly researched, developed, and verified through
+sustained collaborative inquiry between the human author (\textbf{Yuxuan Jiang},
+ORCID \texttt{0009-0006-3517-7211}) and artificial intelligence systems
+(\textbf{Antigravity / Gemini}), spanning mathematical architecture, adversarial
+counterexample testing, symbolic algebra and verified-interval computation, \LaTeX{}
+typesetting, and Lean~4 formalization. In full compliance with Springer Nature and
+\emph{Communications in Mathematical Physics} authorship policies, no AI system is
+listed as a co-author; the human author has independently reviewed and checked every
+mathematical statement, proof, Lean~4 module, and verification certificate, and bears
+sole scholarly responsibility for the entire work.
+
+\medskip
+\begin{center}
+\large\itshape\color{ymNavy}
+``The Grand Line continues onward; from this point forth, the future has arrived.''
+\end{center}
+\end{epiloguebox}
 
 \bibliographystyle{amsalpha}
 \bibliography{refs}

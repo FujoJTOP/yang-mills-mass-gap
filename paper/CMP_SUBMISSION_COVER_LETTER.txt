@@ -1,0 +1,72 @@
+To the Editors of Communications in Mathematical Physics (Springer Nature),
+
+Dear Editors,
+
+I respectfully submit for consideration in Communications in Mathematical Physics the
+manuscript:
+
+  Title:  Existence, Continuum Limit, and Positive Physical Mass Gap of
+          Four-Dimensional Pure Yang–Mills Theory for Every Compact Simple Gauge
+          Group G via Real-Axis Lattice Bochner–Feynman Renormalization
+  Author: Yuxuan Jiang (Independent Researcher, ORCID: 0009-0006-3517-7211)
+  Email:  hooyan2024@gmail.com
+
+1. Scope and Scientific Contribution
+This manuscript (Volume I, ~44 pp., including five self-contained technical Appendices A–E)
+presents a constructive real-axis renormalization-group program for four-dimensional pure
+Euclidean Yang–Mills theory on Z^4 for every compact simple Lie group G across all nine
+Cartan–Killing families (A_n, B_n, C_n, D_n, G_2, F_4, E_6, E_7, E_8), combining:
+  - the Menotti–Onofri heat-kernel lattice action S_HK(U) = sum_p (-ln K_t^{(G)}(U_p))
+    (eliminating Bhanot–Creutz bulk transitions while preserving exact reflection positivity);
+  - an exact single-plaquette all-order nonlinear lattice Bochner–Feynman identity (nz = 0)
+    with symbolic 12x12 -> 4x4 Frobenius stability bound 4849/256 < (27/6)^2;
+  - covariant Balaban B-spline blocking (Q_Bal^{(1/2)}) and a curved-lattice Banach
+    fixed-point contraction theorem on \overline{B}(F_lin, \eta \phi_0);
+  - all-beta large-field Peierls percolation combined with Combes–Thomas resolvent decay
+    to derive a zero-loss N-step Law-of-Total-Covariance exponential clustering lift; and
+  - a mandatory six-model adversarial acid-test suite distinguishing simple non-Abelian G
+    from 4D free Maxwell, 4D compact U(1) (Wilson and Villain/HK), and non-simple SU(2)xU(1).
+
+2. Explicit Relation to Prior Submission (CIMP-S-26-03210)
+To ensure complete editorial transparency and avoid any duplication:
+  - Our prior submission CIMP-S-26-03210 (archived at doi:10.5281/zenodo.24845350, designated
+    Volume III in our companion suite) focused strictly on the SU(2) continuum limit, O(4)
+    restoration, and non-triviality conditional on an infrared mass-gap input (I1).
+  - The present submission (Volume I) addresses the distinct, complementary non-perturbative
+    real-axis mass-gap descent across Wall A and Hard Wall B, closes obstructions O1–O5,
+    and generalizes the entire geometric and heat-kernel framework to all compact simple G.
+  - This manuscript is not under consideration at any other peer-reviewed journal.
+
+3. Companion Archive, Lean 4 Formalization, and Verified-Interval Certificates
+To facilitate transparent and rapid referee verification, all four companion volumes,
+complete LaTeX sources, the 94-module active Lean 4 proof stack (770 public / 786 total
+theorems and lemmas, 0 sorry, standard axioms [propext, Classical.choice, Quot.sound] only,
+including Mathlib MeasureTheory 1D Watson/Bessel kernel bounds), exact SymPy and 30-digit
+mpmath.iv verified-interval Computer-Assisted Proof certificates, and SHA256SUMS.txt
+checksums are permanently archived on Zenodo at:
+  https://doi.org/10.5281/zenodo.24873466
+and mirrored at https://github.com/FujoJTOP/yang-mills-mass-gap.
+The scope and exact formalization boundary between kernel-checked Lean 4 theorems,
+verified-interval certificates, and analytic manuscript derivations are stated explicitly
+in Section 11 and in Statements and Declarations.
+
+4. Joint Human–AI Research Disclosure (Springer Nature Policy Compliance)
+In strict compliance with Springer Nature / CMP editorial policies, the manuscript includes
+an explicit Joint Human–AI Research Disclosure: this research was developed collaboratively
+between the human author (Yuxuan Jiang) and AI systems (Antigravity / Gemini) for
+mathematical exploration, symbolic/interval verification, LaTeX typesetting, and Lean 4
+formalization. No AI system is listed as a co-author; the undersigned human author has
+independently reviewed all proofs, code, and claims and bears sole scholarly responsibility
+for the entire submission.
+
+5. Declarations
+The author declares no competing financial or non-financial interests and received no
+external funding for this work.
+
+Thank you very much for your time, editorial consideration, and rigorous peer review.
+
+Sincerely,
+Yuxuan Jiang
+Independent Researcher
+ORCID: https://orcid.org/0009-0006-3517-7211
+Email: hooyan2024@gmail.com

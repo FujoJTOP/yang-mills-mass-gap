@@ -216,38 +216,44 @@ non-Abelian simplicity.
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
-  node distance=0.55cm and 0.65cm,
+  node distance=0.85cm and 1.25cm,
   box/.style={draw=ymNavy, rounded corners=3pt, fill=ymTint, thick, align=center,
               font=\small, minimum height=1.35cm, inner sep=6pt},
   iface/.style={draw=ymGreen, rounded corners=3pt, fill=ymGreenTint, thick, align=center,
-                font=\footnotesize, inner sep=5pt},
+                font=\footnotesize, inner sep=6pt},
   acid/.style={draw=ymRed, rounded corners=3pt, fill=ymRedTint, thick, align=center,
-               font=\footnotesize, inner sep=5pt},
+               font=\footnotesize, inner sep=6pt},
   arr/.style={-{Stealth[length=6pt]}, thick, color=ymNavy}
 ]
-  \node[box, minimum width=3.1cm] (p1) {\textbf{Pillar 1 (UV RG)}\\$\kappa \in [\kappa_{\mathrm{P1}},+\infty)$\\2-loop $b_0(G),\,q=\frac{51}{121}$};
-  \node[box, right=of p1, minimum width=3.3cm] (wa) {\textbf{UV Wall A}\\$\kappa \in [0.30, \kappa_{\mathrm{P1}}]$\\Strict self-trap $r_n{\le}r_{\mathrm{trap}}$};
-  \node[box, right=of wa, minimum width=3.4cm] (wb) {\textbf{Hard Wall B}\\$\kappa \in [\kappa_{\IR}(G), 0.30]$\\Bochner--Feynman + BKAR};
-  \node[box, right=of wb, minimum width=3.2cm] (sc) {\textbf{Strong Coupling}\\$\kappa \in (0,\kappa_{\IR}(G)]$\\HK-OS / Cont.-$G$ Dob.};
+  \node[box, minimum width=3.3cm] (p1) {\textbf{Pillar 1 (UV RG)}\\$\kappa \in [\kappa_{\mathrm{P1}},+\infty)$\\2-loop $b_0(G),\,q=\frac{51}{121}$};
+  \node[box, right=of p1, minimum width=3.5cm] (wa) {\textbf{UV Wall A}\\$\kappa \in [0.30, \kappa_{\mathrm{P1}}]$\\Strict self-trap $r_n{\le}r_{\mathrm{trap}}$};
+  \node[box, right=of wa, minimum width=3.6cm] (wb) {\textbf{Hard Wall B}\\$\kappa \in [\kappa_{\IR}(G), 0.30]$\\Bochner--Feynman + BKAR};
+  \node[box, right=of wb, minimum width=3.4cm] (sc) {\textbf{Strong Coupling}\\$\kappa \in (0,\kappa_{\IR}(G)]$\\HK-OS / Cont.-$G$ Dob.};
 
-  \node[iface, below=0.65cm of wa, xshift=1.8cm, minimum width=10.6cm] (ifaces)
-    {\textbf{Four Sealed Analytic Interfaces:} \;\textbf{I1} All 9 Cartan--Killing families + Heat-Kernel $K_t^{(G)}$ \;$\bullet$\; \textbf{I2} Table-Free $L{=}\infty$ (Frobenius / Watson / Bessel) \;$\bullet$\; \textbf{I3} Scheme Transfer + Zero-Loss Total-Cov Lifting \;$\bullet$\; \textbf{I4} Banach Saddle Contraction};
+  \coordinate (topmid) at ($(wa.south)!0.5!(wb.south)$);
+  \node[iface, below=0.85cm of topmid, minimum width=16.8cm] (ifaces)
+    {\textbf{Four Sealed Analytic Interfaces:}\\[2pt]
+     \textbf{I1} All 9 Cartan--Killing families + Heat-Kernel $K_t^{(G)}$ \;$\bullet$\;
+     \textbf{I2} Table-Free $L{=}\infty$ (Frobenius / Watson / Bessel)\\
+     \textbf{I3} Scheme Transfer + Zero-Loss Total-Cov Lifting \;$\bullet$\;
+     \textbf{I4} Curved Banach Saddle Contraction};
 
-  \node[box, below=0.7cm of ifaces, xshift=-3.6cm, minimum width=6.0cm, fill=ymGoldTint, draw=ymGold] (c2)
+  \node[box, below=0.90cm of ifaces, xshift=-4.4cm, minimum width=6.2cm, fill=ymGoldTint, draw=ymGold] (c2)
     {\textbf{Theorem~\ref{thm:main-c2} (\textup{C-2} + \textup{I1})}\\$m_\phys^\lat(G;\kappa,L)\ge c_2(G)\,a_G(\kappa) > 0$\\Exact rate $m_0 = m_{\IR}/\prod b_j$};
 
-  \node[box, right=0.8cm of c2, minimum width=6.0cm, fill=ymGreenTint, draw=ymGreen] (clay)
+  \node[box, below=0.90cm of ifaces, xshift=4.4cm, minimum width=6.2cm, fill=ymGreenTint, draw=ymGreen] (clay)
     {\textbf{Theorem~\ref{thm:main-clay} (\textup{C-3b} + \textup{C-4a/b})}\\$\mathrm{OS0},\mathrm{OS2},\mathrm{O}(4),\mathrm{I8d/e}$\\$0 < c_2(G)\le m_\phys^\cont(G)\le C_{\mathrm{NT}}(G)$};
 
-  \node[acid, below=0.55cm of c2, xshift=3.4cm, minimum width=12.8cm] (acid)
-    {\textbf{Mandatory 6-Model Acid Test:} Rejects 4D Free Maxwell ($h^\vee{=}0$), 4D Compact $\Uone$ (Wilson \& Villain/HK), and Non-Simple $\SU(2){\times}\Uone$ ($\min h^\vee{=}0$, $\dim H_4{=}2$); Passes 2D YM, $1\mathrm{P}(G)$, and All Compact Simple $G$ (incl.\ centerless $G_2,F_4,E_8$).};
+  \node[acid, below=0.75cm of $(c2.south)!0.5!(clay.south)$, minimum width=16.8cm] (acid)
+    {\textbf{Mandatory 6-Model Acid Test:} Rejects 4D Free Maxwell ($h^\vee{=}0$), 4D Compact $\Uone$ (Wilson \& Villain/HK), and Non-Simple $\SU(2){\times}\Uone$ ($\min h^\vee{=}0$, $\dim H_4{=}2$);\\
+     Passes 2D YM, $1\mathrm{P}(G)$, and All Compact Simple $G$ (incl.\ centerless $G_2,F_4,E_8$).};
 
-  \draw[arr] (p1) -- node[above, font=\scriptsize]{I3A} (wa);
-  \draw[arr] (wa) -- node[above, font=\scriptsize]{$r_n{\le}r_{\mathrm{trap}}$} (wb);
-  \draw[arr] (wb) -- node[above, font=\scriptsize]{$K$ steps} (sc);
-  \draw[arr] (sc.south) |- (ifaces.east);
-  \draw[arr] (ifaces.south) -- ++(0,-0.25) -| (c2.north);
-  \draw[arr] (c2) -- node[above, font=\scriptsize]{\textup{I1} + \textup{GD1} + \textup{NT}} (clay);
+  \draw[arr] (p1) -- node[above=2pt, font=\scriptsize]{I3A} (wa);
+  \draw[arr] (wa) -- node[above=2pt, font=\scriptsize]{$r_n{\le}r_{\mathrm{trap}}$} (wb);
+  \draw[arr] (wb) -- node[above=2pt, font=\scriptsize]{$K$ steps} (sc);
+  \draw[arr] (sc.south) -- (sc.south |- ifaces.north);
+  \draw[arr] (ifaces.south) -- ++(0,-0.32) -| (c2.north);
+  \draw[arr] (c2) -- node[above=2pt, font=\scriptsize]{\textup{I1} + \textup{GD1} + \textup{NT}} (clay);
   \draw[arr, dashed, color=ymRed] (c2.south) -- (c2.south |- acid.north);
   \draw[arr, dashed, color=ymRed] (clay.south) -- (clay.south |- acid.north);
 \end{tikzpicture}}
@@ -280,7 +286,7 @@ the proof of Theorem~\ref{thm:main-c2}. Section~\ref{sec:continuum} establishes
 \textup{C-3b} continuum tightness, $\mathrm{O}(4)$ restoration, non-triviality, and
 proves Theorem~\ref{thm:main-clay}. Section~\ref{sec:acid} presents the mandatory
 six-model acid test and ruled-out obstruction ledger. Section~\ref{sec:lean-repro}
-details the 92-module Lean~4 formalization, honest technical scope ledger, and
+details the 94-module Lean~4 formalization, honest technical scope ledger, and
 deterministic reproducibility. Finally, Section~\ref{sec:acknowledgments} records
 complete unabridged acknowledgments honoring every researcher, laboratory,
 university, institution, and cited work upon whose shoulders this proof stands.

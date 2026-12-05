@@ -149,49 +149,49 @@ establishes~\eqref{eq:neighborhood-lf}.
   refl/.style={draw=ymGold, line width=1.4pt, dashed},
   dipole/.style={draw=ymGreen, fill=ymGreenTint, line width=1.0pt, rounded corners=1pt}
 ]
-  % 4 coarse b^K-cubes along Euclidean time t (2 negative, 2 positive)
+  % 4 coarse b^K-cubes along Euclidean time t (2 negative, 2 positive), height 2.85 for clean breathing room
   \foreach \i/\lbl in {-2/$t_c=-2$,-1/$t_c=-1$,0/$t_c=0$,1/$t_c=1$} {
-    \draw[goodcube] (\i*2.6, 0) rectangle (\i*2.6+2.6, 2.6);
-    \node[font=\scriptsize\color{ymSlate}] at (\i*2.6+1.3, -0.35) {\lbl};
+    \draw[goodcube] (\i*2.8, 0) rectangle (\i*2.8+2.8, 2.85);
+    \node[font=\scriptsize\color{ymSlate}] at (\i*2.8+1.4, -0.35) {\lbl};
   }
   % Bare bond-bisecting hyperplanes H_{0,m}^{(K)}
-  \foreach \x in {-5.2, -2.6, 0, 2.6, 5.2} {
-    \draw[refl] (\x, -0.15) -- (\x, 2.95);
+  \foreach \x in {-5.6, -2.8, 0, 2.8, 5.6} {
+    \draw[refl] (\x, -0.15) -- (\x, 3.25);
   }
-  \node[font=\footnotesize\bfseries\color{ymGold}, above] at (0, 2.95)
+  \node[font=\footnotesize\bfseries\color{ymGold}, above] at (0, 3.25)
     {Reflection plane $t=0$ ($H_{0,0}^{(K)}$)};
 
   % Reflected dipole X = Theta D^{(k_1)} at t_{k_1} = -1
-  \draw[dipole] (-0.85, 0.75) rectangle (-0.25, 1.30);
-  \draw[dipole] (-0.85, 1.45) rectangle (-0.25, 2.00);
-  \node[font=\scriptsize\bfseries\color{ymGreen}] at (-1.55, 1.38) {$X = \Theta D^{(k_1)}$};
+  \draw[dipole] (-0.82, 0.72) rectangle (-0.28, 1.25);
+  \draw[dipole] (-0.82, 1.40) rectangle (-0.28, 1.93);
+  \node[font=\scriptsize\bfseries\color{ymGreen}] at (-1.82, 1.33) {$X = \Theta D^{(k_1)}$};
 
   % Dipole Y_0 at t_{k_1} = +1
-  \draw[dipole] (0.25, 0.75) rectangle (0.85, 1.30);
-  \draw[dipole] (0.25, 1.45) rectangle (0.85, 2.00);
-  \node[font=\scriptsize\color{ymNavy}] at (0.55, 0.45) {$Y_0$};
+  \draw[dipole] (0.28, 0.72) rectangle (0.82, 1.25);
+  \draw[dipole] (0.28, 1.40) rectangle (0.82, 1.93);
+  \node[font=\scriptsize\color{ymNavy}] at (0.55, 0.36) {$Y_0$};
 
   % Shifted dipole Y_s at t_{k_1} = +2
-  \draw[dipole, draw=ymNavy, fill=ymNavy!12] (1.35, 0.75) rectangle (1.95, 1.30);
-  \draw[dipole, draw=ymNavy, fill=ymNavy!12] (1.35, 1.45) rectangle (1.95, 2.00);
-  \node[font=\scriptsize\bfseries\color{ymNavy}] at (1.65, 0.45) {$Y_{s(\beta)}$};
+  \draw[dipole, draw=ymNavy, fill=ymNavy!12] (1.18, 0.72) rectangle (1.72, 1.25);
+  \draw[dipole, draw=ymNavy, fill=ymNavy!12] (1.18, 1.40) rectangle (1.72, 1.93);
+  \node[font=\scriptsize\bfseries\color{ymNavy}] at (1.45, 0.36) {$Y_{s(\beta)}$};
 
-  % Two-gluon fluctuation bridge across t = 0
-  \draw[-{Stealth[length=2.2mm]}, thick, color=ymNavy, bend left=28]
-    (-0.25, 1.78) to node[above, font=\scriptsize\color{ymNavy}]
-    {2-gluon signal $\frac{c_2(D)}{\beta_{k_1}^2} > 0$} (1.35, 1.78);
+  % Two-gluon fluctuation bridge across t = 0 (cleanly inside upper interior, zero border collision)
+  \draw[-{Stealth[length=2.2mm]}, thick, color=ymNavy, bend left=22]
+    (-0.28, 1.98) to node[above=2pt, fill=ymTint, inner sep=1.5pt, font=\scriptsize\color{ymNavy}]
+    {2-gluon signal $\frac{c_2(D)}{\beta_{k_1}^2} > 0$} (1.18, 1.98);
 
-  % Scale annotations
-  \draw[<->, thick, color=ymSlate] (-2.6, -0.85) -- (0, -0.85)
-    node[midway, below, font=\scriptsize] {Coarse cube width $b^{K(\beta)} \asymp a(\beta)^{-1}$};
-  \draw[<->, thick, color=ymGreen] (0.55, -0.85) -- (1.65, -0.85)
-    node[midway, below, font=\scriptsize] {$s(\beta) = b^{K-r_0} = B^{-1} b^K$};
+  % Separated scale annotations (left cube t_c=-2 vs positive shift s(beta): zero overlap)
+  \draw[<->, thick, color=ymSlate] (-5.6, -0.82) -- (-2.8, -0.82)
+    node[midway, below=2pt, font=\scriptsize] {Coarse cube width $b^{K(\beta)} \asymp a(\beta)^{-1}$};
+  \draw[<->, thick, color=ymGreen] (0.55, -0.82) -- (1.45, -0.82)
+    node[midway, below=2pt, xshift=0.35cm, font=\scriptsize] {$s(\beta) = b^{K-r_0} = B^{-1} b^K$};
 
-  % B^{-8} annotation
-  \node[draw=ymGold, fill=ymGoldTint, rounded corners=2pt, font=\scriptsize, align=center, inner sep=4pt]
-    at (3.9, 1.35) {Coarse bg $V^{(K)} \in \calG_{B_0(R)}$ (16-shift):\\
-    $\P(\calG^c) \le 16(2R+1)^4 e^{C_1 - c_\lfreg \beta_0^{2\varepsilon}}$\\
-    Bg interference $\le C B^{-8}\beta_K^{-2+4\varepsilon}$};
+  % B^{-8} annotation (cleanly positioned inside t_c = 1 cube, far right of Y_{s(beta)})
+  \node[draw=ymGold, fill=ymGoldTint, rounded corners=2pt, font=\scriptsize, align=center, inner sep=4pt, anchor=west]
+    at (2.95, 1.42) {Coarse bg $V^{(K)}{\in}\calG_{B_0(R)}$\\(16-shift):\\
+    $\P(\calG^c){\le}16(2R{+}1)^4 e^{C_1 - c_\lfreg \beta_0^{2\varepsilon}}$\\
+    Bg int.\ ${\le} C B^{-8}\beta_K^{-2+4\varepsilon}$};
 \end{tikzpicture}%
 }
 \caption{Geometry of Theorem~\ref{thm:main-NT}. Bare bond-bisecting hyperplanes

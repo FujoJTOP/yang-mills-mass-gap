@@ -12,9 +12,9 @@ followed by the exact zero-loss Law-of-Total-Covariance lifting back to the bare
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
-  node distance=0.85cm and 0.6cm,
-  box/.style={draw=ymNavy,fill=ymTint,rounded corners=3pt,minimum width=3.1cm,minimum height=1.1cm,align=center,font=\footnotesize,thick},
-  gbox/.style={draw=ymGreen,fill=ymGreenTint,rounded corners=3pt,minimum width=3.3cm,minimum height=1.1cm,align=center,font=\footnotesize,thick},
+  node distance=1.0cm and 2.15cm,
+  box/.style={draw=ymNavy,fill=ymTint,rounded corners=3pt,minimum width=3.3cm,minimum height=1.25cm,align=center,font=\footnotesize,thick,inner sep=5pt},
+  gbox/.style={draw=ymGreen,fill=ymGreenTint,rounded corners=3pt,minimum width=3.6cm,minimum height=1.25cm,align=center,font=\footnotesize,thick,inner sep=5pt},
   arr/.style={-{Stealth[length=2.4mm]},thick,ymNavy},
   liftarr/.style={-{Stealth[length=2.4mm]},thick,dashed,ymGreen}
 ]
@@ -23,11 +23,11 @@ followed by the exact zero-loss Law-of-Total-Covariance lifting back to the bare
   \node[box, right=of wa] (wb) {\textbf{Hard Wall B}\\$[\beta_*,2.40]$, $38/79$ steps\\$C^3$-Banach + NG drift};
   \node[gbox, right=of wb] (ir) {\textbf{IR Anchors}\\HK-OS ($\kappa_*<0.03476$)\\DOB ($<0.88$), $m_{\IR}>0$};
 
-  \draw[arr] (p1) -- node[above,font=\scriptsize]{I3A ($r_1<0.01$)} (wa);
-  \draw[arr] (wa) -- node[above,font=\scriptsize]{$q_B\le 0.1435$} (wb);
-  \draw[arr] (wb) -- node[above,font=\scriptsize]{$\max S<e^{-1}$} (ir);
+  \draw[arr] (p1) -- node[above=2pt,align=center,font=\scriptsize]{I3A\\$r_1{<}0.01$} (wa);
+  \draw[arr] (wa) -- node[above=2pt,align=center,font=\scriptsize]{Banach\\$q_B{\le}0.1435$} (wb);
+  \draw[arr] (wb) -- node[above=2pt,align=center,font=\scriptsize]{KP gate\\$\max S{<}e^{-1}$} (ir);
 
-  \draw[liftarr] (ir.south) -- ++(0,-0.75) -| node[pos=0.25,below,font=\scriptsize\color{ymGreen}]{\textbf{Zero-Loss Lifting (\texttt{OBS2-1} + \texttt{I3B-2}):} $m_0 = m_{\IR}/\prod b_j \ge c_{\mathrm{gap}}\,\Lambda_G a_G(\kappa) > 0$} (p1.south);
+  \draw[liftarr] (ir.south) -- ++(0,-0.85) -| node[pos=0.25,below=3pt,font=\scriptsize\color{ymGreen}]{\textbf{Zero-Loss Lifting (\texttt{OBS2-1} + \texttt{I3B-2}):} $m_0 = m_{\IR}/\prod b_j \ge c_{\mathrm{gap}}\,\Lambda_G a_G(\kappa) > 0$} (p1.south);
 \end{tikzpicture}}
 \caption{Complete Volume~II real-axis renormalization group descent and zero-loss
 multiscale exponential-clustering lifting.}

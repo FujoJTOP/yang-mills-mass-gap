@@ -33,9 +33,10 @@ hardening modules \texttt{UnconditionalNonPerturbativeClosure.lean} and
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
-  node distance=0.8cm and 0.55cm,
-  mod/.style={draw=ymNavy,fill=ymTint,rounded corners=3pt,minimum width=3.2cm,minimum height=1.0cm,align=center,font=\scriptsize,thick},
-  apex/.style={draw=ymGreen,fill=ymGreenTint,rounded corners=3pt,minimum width=4.6cm,minimum height=1.1cm,align=center,font=\scriptsize\bfseries,thick},
+  node distance=0.95cm and 0.95cm,
+  mod/.style={draw=ymNavy,fill=ymTint,rounded corners=3pt,minimum width=3.5cm,minimum height=1.15cm,align=center,font=\scriptsize,thick,inner sep=5pt},
+  midmod/.style={draw=ymNavy,fill=ymTint,rounded corners=3pt,minimum width=5.6cm,minimum height=1.15cm,align=center,font=\scriptsize,thick,inner sep=5pt},
+  apex/.style={draw=ymGreen,fill=ymGreenTint,rounded corners=3pt,minimum width=7.2cm,minimum height=1.25cm,align=center,font=\scriptsize\bfseries,thick,inner sep=6pt},
   arr/.style={-{Stealth[length=2.2mm]},thick,ymNavy}
 ]
   \node[mod] (p1) {\texttt{lean/Pillar1/*}\\$7$ mods · $50$ thms\\$H_4$, $q=\frac{51}{121}$, UV stop};
@@ -43,16 +44,17 @@ hardening modules \texttt{UnconditionalNonPerturbativeClosure.lean} and
   \node[mod, right=of if234] (geng) {\texttt{GeneralCompactSimpleGroup}\\$26$ thms (\texttt{G-1}--\texttt{G-14})\\All 9 families};
   \node[mod, right=of geng] (c3b) {\texttt{lean/C3B/*}\\$4$ mods · $22$ thms\\OS0--OS4 + GD + NT};
 
-  \node[mod, below=0.9cm of if234] (obs) {\texttt{UnconditionalNonPerturbativeClosure}\\$6$ thms (\texttt{OBS1-1}--\texttt{OBS5-1})\\Banach, Peierls, HK, Cayley};
-  \node[mod, below=0.9cm of geng] (ibw) {\texttt{LeanIntervalBesselWatson}\\$6$ thms (\texttt{IBW-0}--\texttt{IBW-3})\\\texttt{MeasureTheory} Watson/Bessel};
+  \coordinate (midtop) at ($(if234.south)!0.5!(geng.south)$);
+  \node[midmod, below=1.0cm of midtop, xshift=-3.3cm] (obs) {\texttt{UnconditionalNonPerturbativeClosure}\\$6$ thms (\texttt{OBS1-1}--\texttt{OBS5-1})\\Banach, Peierls, HK, Cayley};
+  \node[midmod, below=1.0cm of midtop, xshift=3.3cm] (ibw) {\texttt{LeanIntervalBesselWatson}\\$6$ thms (\texttt{IBW-0}--\texttt{IBW-3})\\\texttt{MeasureTheory} Watson/Bessel};
 
-  \node[apex, below=2.6cm of $(if234.south)!0.5!(geng.south)$] (master) {\texttt{ClayYangMillsAllSimpleGroupsMaster.lean}\\Apex-1..4 · 94 Active Modules · 770 Theorems · 0 sorry\\Axioms: \texttt{[propext, Classical.choice, Quot.sound]}};
+  \node[apex, below=3.05cm of midtop] (master) {\texttt{ClayYangMillsAllSimpleGroupsMaster.lean}\\Apex-1..4 · 94 Active Modules · 770 Public (786 Total) Thms · 0 sorry\\Axioms: \texttt{[propext, Classical.choice, Quot.sound]}};
 
   \draw[arr] (p1.south) |- (master.west);
-  \draw[arr] (if234.south) -- (obs.north);
-  \draw[arr] (geng.south) -- (ibw.north);
-  \draw[arr] (obs.south) -- (master.north -| obs.south);
-  \draw[arr] (ibw.south) -- (master.north -| ibw.south);
+  \draw[arr] (if234.south) -- (if234.south |- obs.north);
+  \draw[arr] (geng.south) -- (geng.south |- ibw.north);
+  \draw[arr] (obs.south) -- ++(0,-0.32) -| ($(master.north)+(-1.6cm,0)$);
+  \draw[arr] (ibw.south) -- ++(0,-0.32) -| ($(master.north)+(1.6cm,0)$);
   \draw[arr] (c3b.south) |- (master.east);
 \end{tikzpicture}}
 \caption{Dependency architecture of the $94$-module / $770$-theorem active Lean~4 proof stack.}

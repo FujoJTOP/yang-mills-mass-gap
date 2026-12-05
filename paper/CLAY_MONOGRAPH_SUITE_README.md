@@ -1,7 +1,7 @@
 # The Four-Volume Clay Yang–Mills Constructive Monograph Suite
 
-> **Complete, Self-Contained, Machine-Checked Solution Kit for the Four-Dimensional Pure Yang–Mills Existence and Mass Gap Problem for Every Compact Simple Lie Group $G$**
-> Author: **Yuxuan Jiang** (`hooyan2024@gmail.com`) · Repository: `https://github.com/FujoJTOP/yang-mills-mass-gap`
+> **Complete, Self-Contained, Machine-Checked Solution Kit for Four-Dimensional Pure Yang–Mills Theory for Every Compact Simple Lie Group $G$**
+> Author: **Yuxuan Jiang** (`hooyan2024@gmail.com`, ORCID `0009-0006-3517-7211`) · **Zenodo Permanent DOI**: [`10.5281/zenodo.24873466`](https://doi.org/10.5281/zenodo.24873466) · Repository: `https://github.com/FujoJTOP/yang-mills-mass-gap`
 
 ---
 
