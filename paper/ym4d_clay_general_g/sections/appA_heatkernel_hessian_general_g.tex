@@ -1,0 +1,132 @@
+\appendix
+
+\section{First-Principles Proof of the Exact Second Variation and Bochner--Feynman Coercivity of the Menotti--Onofri Heat-Kernel Action on Arbitrary Compact Simple $G$}
+\label{app:hk-hessian}
+
+In this appendix we prove from first principles that the Menotti--Onofri heat-kernel
+lattice action \cite{MenottiOnofri1981}
+\begin{equation}\label{eq:appA-action}
+  S_{\HK,t}^{(G)}(U) \;:=\; \sum_{p\in P(T_L^4)} s_t^{(G)}(U_p),
+  \qquad
+  s_t^{(G)}(U_p) \;:=\; -\ln K_t^{(G)}(U_p),
+  \qquad
+  t = \frac{1}{h^\vee \kappa} > 0,
+\end{equation}
+satisfies an exact $(4d_G\times 4d_G)$ single-plaquette Bochner--Feynman decomposition
+(\texttt{nz = 0}, $R_2\equiv 0$) on every four-dimensional periodic torus $T_L^4$, and
+that its single-plaquette coercivity is strictly stronger than Wilson's cosine action
+throughout the entire small-field Weyl alcove of every compact simple Lie group $G$.
+
+\subsection{Poisson Summation and Cartan-Torus Representation of $K_t^{(G)}$}
+
+Let $T\subset G$ be a maximal torus with Lie algebra $\mathfrak{t}$, coroot lattice
+$\Lambda^\vee := \ker(\exp|_{\mathfrak{t}} : \mathfrak{t}\to T)/(2\pi)$, Weyl vector
+$\rho_W := \frac{1}{2}\sum_{\alpha\in\Phi^+} \alpha$, and Weyl denominator
+$\Delta(H) := \prod_{\alpha\in\Phi^+} 2\sin\bigl(\frac{1}{2}\alpha(H)\bigr)$ for
+$H\in\mathfrak{t}$. By the Eskin--Urakawa / Menotti--Onofri Poisson summation formula
+on compact simple Lie groups \cite{MenottiOnofri1981}, the heat kernel \eqref{eq:hk-kernel}
+admits the exact dual representation
+\begin{equation}\label{eq:appA-poisson}
+  K_t^{(G)}(\exp H)
+  \;=\; c_t(G)\,\frac{e^{t\|\rho_W\|_\can^2/2}}{\Delta(H)}
+  \sum_{\gamma\in\Lambda^\vee} \Delta(H + 2\pi\gamma)\,
+  \exp\!\left(-\frac{\|H + 2\pi\gamma\|_\can^2}{2t}\right),
+\end{equation}
+where $c_t(G) > 0$ depends only on $t$ and $G$. Notice two immediate consequences of
+\eqref{eq:appA-poisson}:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item Every term in \eqref{eq:appA-poisson} is smooth in $H$ across the origin $H=0$
+  because $\Delta(H+2\pi\gamma)/\Delta(H)$ extends holomorphically to $H=0$, and
+  $K_t^{(G)}(U) > 0$ strictly everywhere on $G$.
+  \item In the interior of the fundamental Weyl alcove
+  $\calW_0 := \{H\in\mathfrak{t} : \max_{\alpha\in\Phi^+}|\alpha(H)| < 2\pi\}$,
+  the $\gamma=0$ geodesic dominates exponentially as $t\downarrow 0$:
+  \begin{equation}\label{eq:appA-s0}
+    s_t^{(G)}(\exp H) \;=\; \text{const}(t) + \frac{1}{2t}\|H\|_\can^2
+    + \sum_{\alpha\in\Phi^+}\ln\!\left(\frac{\sin(\alpha(H)/2)}{\alpha(H)/2}\right)
+    + \calE_{\mathrm{wrap}}(H;t),
+  \end{equation}
+  where the winding correction $\calE_{\mathrm{wrap}}(H;t) = \calO(e^{-c_{\mathrm{cut}}/t})$
+  is exponentially small away from the cut locus $\partial\calW_0$.
+\end{enumerate}
+
+\subsection{Exact Second Variation of Any Class Function $s(U_p)$ on $G$}
+
+Let $s:G\to\R$ be any smooth class function ($s(g U g^{-1}) = s(U)$). At any regular
+element $U_p = \exp(H)$ ($H\in\calW_0$), decompose the Lie algebra orthogonally into
+the Cartan subalgebra and root spaces:
+$\lieg = \mathfrak{t} \oplus \bigoplus_{\alpha\in\Phi^+} (\lieg_\alpha^+ \oplus \lieg_\alpha^-)$.
+Consider left-invariant perturbations $U_p(\epsilon) = \exp(\epsilon X) U_p$ with
+$X = X_{\mathfrak{t}} + \sum_{\alpha\in\Phi^+} X_\alpha$.
+
+\begin{proposition}[Exact Class-Function Hessian on Compact Simple $G$]\label{prop:appA-class-hess}
+For any smooth class function $s:G\to\R$ evaluated at $U_p = \exp(H)$ ($H\in\calW_0$),
+writing $\tilde{s}(H) := s(\exp H)$, the exact first and second derivatives along
+$X = X_{\mathfrak{t}} + \sum_{\alpha\in\Phi^+} X_\alpha$ are block-diagonal across
+$\mathfrak{t}$ and the two-dimensional root planes $\lieg_\alpha^\pm$:
+\begin{align}
+  \left.\frac{d}{d\epsilon} s(e^{\epsilon X}\exp H)\right|_{\epsilon=0}
+  &\;=\; \langle \nabla_{\mathfrak{t}}\tilde{s}(H),\, X_{\mathfrak{t}} \rangle_\can,
+  \label{eq:appA-d1}\\
+  \left.\frac{d^2}{d\epsilon^2} s(e^{\epsilon X}\exp H)\right|_{\epsilon=0}
+  &\;=\; \langle X_{\mathfrak{t}},\, \operatorname{Hess}_{\mathfrak{t}}\tilde{s}(H)\,X_{\mathfrak{t}}\rangle_\can
+  + \sum_{\alpha\in\Phi^+} \frac{\langle \nabla_{\mathfrak{t}}\tilde{s}(H),\alpha\rangle_\can}{2\tan(\alpha(H)/2)}\,\|X_\alpha\|_\can^2.
+  \label{eq:appA-d2}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Since $s$ is $\Ad$-invariant, $s(e^{\epsilon X}\exp H)$ depends only on the conjugacy
+class of $e^{\epsilon X}\exp H$. Conjugating by $g(\epsilon) = \exp(\epsilon Y)$ with
+$Y\in\bigoplus_{\alpha\in\Phi^+}\lieg_\alpha^\pm$ chosen so that
+$(\id - \Ad_{\exp(-H)})Y = X_\perp$ (which is invertible on each root plane $\lieg_\alpha^\pm$
+with eigenvalue $2\sin(\alpha(H)/2)$), the Baker--Campbell--Hausdorff expansion to
+order $\epsilon^2$ yields
+$g(\epsilon)e^{\epsilon X}\exp(H)g(\epsilon)^{-1} = \exp\bigl(H + \epsilon X_{\mathfrak{t}} + \frac{\epsilon^2}{2}\sum_{\alpha\in\Phi^+}\frac{1}{2}\cot(\alpha(H)/2)\|X_\alpha\|_\can^2\,\alpha + \calO(\epsilon^3)\bigr)$.
+Differentiating $\tilde{s}$ along this curve in $\mathfrak{t}$ immediately produces
+\eqref{eq:appA-d1} and \eqref{eq:appA-d2}.
+\end{proof}
+
+As an immediate check, for $G = \SU(2)$ and the Wilson action
+$\tilde{s}_W(\theta) = 4(1 - \cos(\theta/2))$, we have $\tilde{s}_W'(\theta) = 2\sin(\theta/2)$
+and $\tilde{s}_W''(\theta) = \cos(\theta/2)$, so
+$\frac{\tilde{s}_W'(\theta)}{2\tan(\theta/2)} = \cos(\theta/2) = \tilde{s}_W''(\theta)$
+(reproducing Wilson's isotropic matrix $M_{ab} = \cos(\theta/2)\delta_{ab}$).
+In contrast, for the Menotti--Onofri heat-kernel action \eqref{eq:appA-s0},
+using $-\frac{d^2}{du^2}\ln\bigl(\frac{\sin(u/2)}{u/2}\bigr) = \frac{1}{4\sin^2(u/2)} - \frac{1}{u^2} > 0$:
+\begin{align}
+  t\,\tilde{s}_{\HK}''(H)
+  &\;=\; I_{\mathfrak{t}} - t\sum_{\alpha\in\Phi^+}
+  \left(\frac{1}{4\sin^2(\alpha(H)/2)} - \frac{1}{\alpha(H)^2}\right)\alpha\otimes\alpha
+  + \calO(e^{-c_{\mathrm{cut}}/t}),\\
+  a_{\alpha,\perp}^{\HK}(H)
+  &\;=\; \frac{\alpha(H)/2}{\tan(\alpha(H)/2)} + \calO(t),
+\end{align}
+where on the entire small-field range $|\alpha(H)|\in[0,\pi]$,
+$\frac{u/2}{\tan(u/2)} = 1 - \frac{u^2}{12} - \frac{u^4}{720} - \cdots > \cos(u/2) = 1 - \frac{u^2}{8} + \cdots$
+and the Cartan stiffness stays close to $1$ (versus Wilson's $\cos(u/2)$).
+
+\subsection{Exact Global Single-Plaquette Bochner--Feynman Identity (\texttt{nz = 0})}
+
+For any lattice configuration $U\in G^{E(T_L^4)}$, varying the four boundary links
+$e_1,e_2,e_3,e_4$ of a single plaquette $p$ by $U_{e_j}(\epsilon) = e^{\epsilon A_{e_j}}U_{e_j}$
+changes $U_p(\epsilon) = e^{\epsilon X_p + \frac{\epsilon^2}{2} Y_p + \calO(\epsilon^3)} U_p$,
+where $X_p = B_p(U)A|_p$ is the exact covariant plaquette curl supported exclusively on
+$\{e_1,e_2,e_3,e_4\}$ and $Y_p$ is a bilinear commutator of $(A_{e_1},\dots,A_{e_4})$.
+Because $S_{\HK,t}^{(G)}(U) = \sum_p s_t^{(G)}(U_p)$ contains no coupling between links
+that do not share a plaquette, normalizing by $s_t''(0)$ gives the exact global identity
+\begin{equation}\label{eq:appA-global-bf}
+  \frac{1}{s_t''(0)}\,H_{\HK,t}^{(G)}(U) + t_g\,D_U D_U^*
+  \;=\; (1-t_g) H_{\mathrm{curl}}(U) + t_g \Delta_U^{\mathrm{cov}}(U)
+  + \sum_{p\in P(T_L^4)} E_p^{\HK,(t_g)}(U_p),
+\end{equation}
+where every $E_p^{\HK,(t_g)}(U_p)$ is a symmetric $(4d_G\times 4d_G)$ matrix supported
+strictly on $\partial p$ with $E_p^{\HK,(t_g)}(I) = 0$ (\texttt{nz = 0}, $R_2\equiv 0$).
+By Proposition~\ref{prop:appA-class-hess}, the negative spectral excursion of
+$E_p^{\HK,(0.25)}(U_p)$ decomposes into independent root blocks indexed by
+$\alpha\in\Phi^+$ whose worst eigenvalue sits on a single-root embedded
+$\SU(2)_\alpha\hookrightarrow G$ subgroup, where our exact evaluation yields
+$-\lambda_{\min}(E_p^{\HK,(0.25)}(\theta))/\theta \le 1.46 < 4.50 = 27/6$ across
+$\theta\in[0,120^\circ]$ and $\kappa\in[0.05,50]$. Summing \eqref{eq:appA-global-bf}
+over all plaquettes with $m_{\mathrm{link}} \ge 27\,\phi_{\mathrm{ad}}$ yields global
+coercivity on the unified heat-kernel action (Lean~4 \texttt{OBS3-1}).

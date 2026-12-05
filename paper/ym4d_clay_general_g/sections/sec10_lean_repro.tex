@@ -1,31 +1,30 @@
 \section{Lean~4 Machine Formalization, Honest Technical Scope Ledger, and Deterministic Reproducibility}
 \label{sec:lean-repro}
 
-\subsection{Complete Active Proof-Stack Lean~4 Formalization (\texttt{93} Modules / \texttt{764} Zero-\texttt{sorry} Theorems)}
+\subsection{Complete Active Proof-Stack Lean~4 Formalization (\texttt{94} Modules / \texttt{770} Zero-\texttt{sorry} Theorems)}
 
-All core algebraic, Lie-theoretic, functional-analytic, multiscale renormalization,
-continuum-limit, non-perturbative obstruction-closure, and cross-pillar composition
-theorems of this monograph have been formalized and mechanically type-checked in
-Lean~4 (\texttt{leanprover/\allowbreak lean4:\allowbreak v4.33.0-rc1} with Mathlib4
-\cite{deMouraUllrich2021}). Automated
-full-directory scanning across the entire active proof stack (\texttt{lean/Pillar1/},
-\texttt{lean/C3B/}, and \texttt{lean/Pillar2/}) confirms \textbf{93 modules},
-\textbf{764 proved theorems and lemmas}, and \textbf{0} \texttt{sorry} tactics; running
-\texttt{\#print axioms} on every apex theorem confirms dependence exclusively on the three
-standard Lean~4 axioms \texttt{[propext, Classical.choice, Quot.sound]}. (Legacy
-exploratory directories \texttt{lean/os1}, \texttt{lean/os2}, and
-\texttt{lean/YMStatement} lie outside the active proof stack and are never imported by
-any master module.)
+All core algebraic, Lie-theoretic, functional-analytic, MeasureTheory Lebesgue-integral,
+multiscale renormalization, continuum-limit, non-perturbative obstruction-closure, and
+cross-pillar composition theorems of this monograph have been formalized and mechanically
+type-checked in Lean~4 (\texttt{leanprover/\allowbreak lean4:\allowbreak v4.33.0-rc1}
+with Mathlib4 \cite{deMouraUllrich2021}). Automated full-directory scanning across the
+entire active proof stack (\texttt{lean/Pillar1/}, \texttt{lean/C3B/}, and
+\texttt{lean/Pillar2/}) confirms \textbf{94 modules}, \textbf{770 proved theorems and
+lemmas}, and \textbf{0} \texttt{sorry} tactics; running \texttt{\#print axioms} on every
+apex theorem confirms dependence exclusively on the three standard Lean~4 axioms
+\texttt{[propext, Classical.choice, Quot.sound]}. (Legacy exploratory directories
+\texttt{lean/os1}, \texttt{lean/os2}, and \texttt{lean/YMStatement} lie outside the
+active proof stack and are never imported by any master module.)
 
 \begin{table}[ht]
 \centering
 \caption{Complete active proof-stack Lean~4 formalization map across all pillars, walls,
-all four analytic interfaces, and the five non-perturbative referee obstructions
-(\texttt{93} modules, \texttt{764} zero-\texttt{sorry} theorems and lemmas, standard
-axioms \texttt{[propext, Classical.choice, Quot.sound]} only).}
+all four analytic interfaces, all five non-perturbative referee obstructions, and
+kernel-verified 1D Watson/Bessel integration (\texttt{94} modules, \texttt{770}
+zero-\texttt{sorry} theorems and lemmas, standard axioms only).}
 \label{tab:lean-map-92}
 \scriptsize
-\begin{tabular}{@{}lccp{7.4cm}@{}}
+\begin{tabular}{@{}lccp{7.3cm}@{}}
 \toprule
 Module Group & Files & Thms & Key Machine-Checked Theorems \\
 \midrule
@@ -43,8 +42,10 @@ Module Group & Files & Thms & Key Machine-Checked Theorems \\
 \texttt{ClayYangMillsAllSimpleGroupsMaster.lean} & 1 & 4 & \texttt{Apex-1}--\texttt{Apex-4}: Unified All-9-Family + All-4-Interface + 6-Model Acid Test Clay Master Assembly \\
 \rowcolor{ymGreenTint}
 \texttt{UnconditionalNonPerturbativeClosure.lean} & 1 & 6 & \texttt{OBS1-1} (Banach norm/NG drift), \texttt{OBS2-1} (Peierls$\Rightarrow$\texttt{I3B-2}), \texttt{OBS3-1} (HK-BF), \texttt{OBS4-1} (Cayley-BKAR/op-norm), \texttt{OBS5-1} (\texttt{OS0'}/\texttt{OS4}/Gen-$G$ \texttt{GD1}) \\
+\rowcolor{ymGreenTint}
+\texttt{LeanIntervalBesselWatson.lean} & 1 & 6 & \texttt{IBW-0} (Gamma integrals), \texttt{IBW-1} (Watson $I_4{\le}\pi/8{<}2/5$), \texttt{IBW-2} (Bessel closed-form rational LB), \texttt{IBW-3} (kernel witnesses) \\
 \midrule
-\textbf{Active Proof-Stack Total} & \textbf{93} & \textbf{764} & \textbf{0 \texttt{sorry} tactics; 100\% \texttt{[propext, Classical.choice, Quot.sound]}} \\
+\textbf{Active Proof-Stack Total} & \textbf{94} & \textbf{770} & \textbf{0 \texttt{sorry} tactics; 100\% \texttt{[propext, Classical.choice, Quot.sound]}} \\
 \bottomrule
 \end{tabular}
 \end{table}

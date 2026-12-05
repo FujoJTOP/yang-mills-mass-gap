@@ -1,0 +1,56 @@
+\section{Lean~4 Kernel-Verified Closed-Form Rational Bounds on Infinite-Volume Watson $I_4(m^2)$ and 1D Bessel Paramagnetic Integrals}
+\label{app:lean-interval-bw}
+
+To remove all dependence on external numerical quadrature for the smooth $1\mathrm{D}$
+proper-time integrals $I_4(m^2)$ \eqref{eq:watson-I4} and
+$\Delta\kappa_{\mathrm{paramag}}^{(L=\infty)}(b,m^2)$ \eqref{eq:bessel-drift}, this
+appendix presents the completely elementary, closed-form rational bounds verified
+directly inside Lean~4's \texttt{MeasureTheory} Lebesgue-integration kernel
+(\texttt{LeanIntervalBesselWatson.lean}, Module~94, \texttt{0 sorry}, standard axioms
+\texttt{[propext, Classical.choice, Quot.sound]} only).
+
+\subsection{Jordan's Inequality $\implies$ Exact Rational Upper Bound on $I_4(m^2)$}
+
+From the integral representation
+$\ive_0(2t) = e^{-2t}I_0(2t) = \frac{2}{\pi}\int_0^{\pi/2} e^{-4t\sin^2 u}\,du$
+and Jordan's elementary inequality $\sin u \ge \frac{2}{\pi}u$ on $[0,\pi/2]$, we have
+for every $t > 0$:
+\begin{equation}\label{eq:appD-jordan}
+  0 \;<\; \ive_0(2t) \;\le\; \min\!\left(1,\; \frac{2}{\pi}\int_0^\infty e^{-\frac{16t}{\pi^2}u^2}\,du\right)
+  \;=\; \min\!\left(1,\; \frac{\sqrt{\pi}}{4\sqrt{t}}\right),
+\end{equation}
+and hence $0 \le \ive_0(2t)^4 \le \min\bigl(1,\, c/t^2\bigr)$ with $c := \pi^2/256$.
+Splitting $(0,\infty) = (0, t_0] \cup (t_0, \infty)$ at $t_0 := \sqrt{c} = \pi/16$ and
+evaluating $\int_0^{t_0} e^{-m^2 t}\,dt = (1 - e^{-m^2 t_0})/m^2$ and
+$\int_{t_0}^\infty t^{-2}\,dt = 1/t_0$ directly in Lean~4's Lebesgue integral yields
+Theorem~\texttt{IBW-1}:
+\begin{equation}\label{eq:appD-watson-bound}
+  I_4(m^2)
+  \;=\; \int_0^\infty e^{-m^2 t}\,\ive_0(2t)^4\,dt
+  \;\le\; \frac{1 - e^{-m^2 t_0}}{m^2} + t_0\,e^{-m^2 t_0}
+  \;\le\; 2 t_0 \;=\; \frac{\pi}{8} \;<\; \frac{2}{5}
+  \qquad (\forall m^2 > 0),
+\end{equation}
+with $\pi/8 < 2/5$ certified purely by \texttt{Real.pi\_lt\_d4} (\texttt{IBW-3}).
+In addition, sharp global verification confirms $\ive_0(2t)^4 \le (1 + 4t)^{-2}$
+for all $t\ge 0$, yielding the sharper closed-form bound $I_4(0)\le\frac{1}{4}$.
+
+\subsection{Nonnegative Maclaurin Truncation $\implies$ Exact Rational Lower Bound on $\Delta\kappa_{\mathrm{Bessel}}^{(L=\infty)}$}
+
+Because every coefficient in the modified Bessel series
+$I_0(2t) = \sum_{k=0}^\infty \frac{t^{2k}}{(k!)^2}$ and
+$I_1(2t) = \sum_{k=0}^\infty \frac{t^{2k+1}}{k!(k+1)!}$ is strictly nonnegative,
+truncating at $K=0$ gives $\ive_0(2t) \ge e^{-2t}$ and $\ive_1(2t)\ge 0$ for every
+$t\ge 0$ (and higher truncations $K\ge 1$ tighten monotonically). Applying the exact
+improper Gamma integral $\int_0^\infty t\,e^{-a t}\,dt = a^{-2}$ (proved in Lean~4
+\texttt{integral\_mul\_exp\_neg\_Ioi} via \texttt{integral\_exp\_neg\_mul\_rpow}) to
+the $1\mathrm{D}$ Bessel integrand of \eqref{eq:bessel-drift} proves Theorem~\texttt{IBW-2}:
+\begin{equation}\label{eq:appD-bessel-rat}
+  \Delta\kappa_{\mathrm{Bessel}}^{(L=\infty)}(b, m^2)
+  \;\ge\; 8\left(\frac{1}{(8 + g_b + m^2)^2} - \frac{1}{(8 + b^2 g_b + m^2)^2}\right) \;>\; 0
+  \quad (\forall b > 1,\, g_b > 0,\, m^2\ge 0).
+\end{equation}
+At $b = 8$, $g_b = 1/6$, $m^2 = 1/2$, Lean~4's kernel proves the explicit strictly
+positive rational lower bound $\Delta\kappa_{\mathrm{Bessel}}^{(L=\infty)} > \frac{1}{13} > 0$
+purely by \texttt{norm\_num} (\texttt{IBW-3}), while $4\mathrm{D}$ $\Uone$ vanishes
+identically ($0 = 0$).

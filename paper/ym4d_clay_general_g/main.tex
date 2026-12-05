@@ -187,6 +187,7 @@
 \newcommand{\calP}{\mathcal{P}}
 \newcommand{\calR}{\mathcal{R}}
 \newcommand{\calS}{\mathcal{S}}
+\newcommand{\calT}{\mathcal{T}}
 \newcommand{\calU}{\mathcal{U}}
 \newcommand{\calV}{\mathcal{V}}
 \newcommand{\calW}{\mathcal{W}}
@@ -268,10 +269,11 @@ Villain/heat-kernel), and the non-simple product $\SU(2)\times\Uone$ (confirming
 why simplicity $h^\vee\ge 2$ and $\dim H_4 = 1$ are indispensable), while passing $2\mathrm{D}$
 pure Yang--Mills, single-plaquette models, and all compact simple $4\mathrm{D}$ Yang--Mills
 theories including centerless $G_2, F_4, E_8$. All core theorems across the active proof stack
-(\texttt{93} Lean~4 modules, \texttt{764} theorems and lemmas, \texttt{0 sorry}, standard
+(\texttt{94} Lean~4 modules, \texttt{770} theorems and lemmas, \texttt{0 sorry}, standard
 axioms \texttt{[propext, Classical.choice, Quot.sound]} only) are mechanically verified and
-composed in \texttt{ClayYangMillsAllSimpleGroupsMaster.lean} and
-\texttt{UnconditionalNonPerturbativeClosure.lean}.
+composed in \texttt{ClayYangMillsAllSimpleGroupsMaster.lean},
+\texttt{UnconditionalNonPerturbativeClosure.lean}, and
+\texttt{LeanIntervalBesselWatson.lean}.
 \end{abstract}
 
 \maketitle
@@ -292,6 +294,12 @@ composed in \texttt{ClayYangMillsAllSimpleGroupsMaster.lean} and
 \input{sections/sec09_acid_tests_obstructions}
 \input{sections/sec10_lean_repro}
 \input{sections/sec11_acknowledgments_roll}
+
+\input{sections/appA_heatkernel_hessian_general_g}
+\input{sections/appB_banach_polymer_bkar_proof}
+\input{sections/appC_peierls_combes_thomas_proof}
+\input{sections/appD_lean_interval_bessel_watson}
+\input{sections/appE_general_g_gd1_os_reconstruction}
 
 \bibliographystyle{amsalpha}
 \bibliography{refs}
