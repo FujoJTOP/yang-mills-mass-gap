@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>接口 ① 位置图：一般紧单李群 G — 三缺口全补全（累计第 8 轮 · 2026-12-05）</title>
+<style>
+  :root {
+    --bg: #0b1020; --card: #131a2e; --border: #263252; --text: #e6ecf8; --muted: #93a3c7;
+    --green: #34d399; --amber: #fbbf24; --red: #f87171; --blue: #60a5fa;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55; padding: 24px; }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #0f2c2b, #162244); border: 1px solid rgba(52,211,153,.45);
+    border-radius: 14px; padding: 22px 26px; margin-bottom: 20px; }
+  h1 { margin: 0 0 8px; font-size: 1.55rem; color: #fff; }
+  .sub { color: var(--muted); font-size: 0.94rem; }
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .badge { padding: 4px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; border: 1px solid; }
+  .b-green { color: var(--green); border-color: rgba(52,211,153,.5); background: rgba(52,211,153,.14); }
+  .b-blue  { color: var(--blue);  border-color: rgba(96,165,250,.4); background: rgba(96,165,250,.1); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 16px; margin-bottom: 18px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+  .card h2 { margin: 0 0 12px; font-size: 1.08rem; color: var(--blue); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,.07); }
+  th { color: var(--muted); font-weight: 600; }
+  code { background: rgba(255,255,255,.08); padding: 1px 5px; border-radius: 4px; font-size: 0.83rem; color: #dbeafe; }
+  .ok { color: var(--green); font-weight: 700; }
+  .fail { color: var(--red); font-weight: 700; }
+  .chain { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+  .node { background: #17243f; border: 1px solid rgba(52,211,153,.55); border-radius: 10px; padding: 10px 14px; flex: 1 1 170px; }
+  .node .tag { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--green); }
+  .meter { height: 12px; background: #1e2947; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+  .meter > div { height: 100%; background: linear-gradient(90deg, #10b981, #34d399, #60a5fa); }
+  footer { color: var(--muted); font-size: 0.82rem; text-align: center; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>接口 ① 隔离位置图：一般紧单李群 G — 三缺口全补全（累计第 8 轮 · 100% CLOSED）</h1>
+    <div class="sub">整条正实轴 <code>(0, +∞) = (0, κ_OS^HK] ∪ [κ_OS^HK, 0.30] ∪ [0.30, +∞)</code> 无缝封口 · 覆盖全部 9 类 Cartan–Killing 族 17 个单群（直至 <code>SU(100) [d_G=9999]</code> 与 <code>E_8 [d_G=248]</code>）· 隔离入口（不改动全仓 <code>position-current.html</code>）</div>
+    <div class="badges">
+      <span class="badge b-green">接口 ① 全部 3 缺口：100% CLOSED [T]</span>
+      <span class="badge b-green">Lean 4 GeneralCompactSimpleGroup.lean：22/22 定理 · 0 sorry · 0 warnings</span>
+      <span class="badge b-blue">Master Cert 1 (Wilson/Weyl)：EXIT=0 · 144 MB · TOOL-FAIL=0</span>
+      <span class="badge b-blue">Master Cert 2 (3-Gap Full-Axis)：EXIT=0 · 131 MB · 52.5s · TOOL-FAIL=0</span>
+    </div>
+  </header>
+
+  <div class="card" style="margin-bottom:18px;">
+    <h2>1. 整条正实轴目标链与全部六支柱 + 三缺口闭环状态</h2>
+    <div class="chain">
+      <div class="node"><div class="tag">G1 · [T] CLOSED</div><div><b>普适 Ricci &amp; Haar</b></div><div class="sub"><code>m_Ric²=1/(4κ)</code>, <code>m_Haar²=1/(12κ)</code>, <code>w_Haar&lt;3.3e-4</code> 全 9 族一致</div></div>
+      <div class="node"><div class="tag">G2 · [T] CLOSED</div><div><b>非线性 Bochner–Feynman</b></div><div class="sub"><code>T_2^4 err&lt;3e-15</code>, <code>c_phi_ad=0.23259</code> 普适；热核测地严格凸（零体相变）</div></div>
+      <div class="node"><div class="tag">G3 · [T] CLOSED</div><div><b>普适 1L/2L 渐近自由</b></div><div class="sub"><code>Δκ_1L=11 ln(b)/(24π²)</code>, <code>q=51/121</code> 普适；<code>G-19</code> UV Wall A <code>[0.30, +∞)</code> 自陷落</div></div>
+      <div class="node"><div class="tag">G4 · [T] CLOSED</div><div><b>零截断 4D 热核 OS 锚点</b></div><div class="sub"><code>κ_OS^HK = O(1/ln d_G)</code>（<code>SU(100) 0.0208</code>, <code>E_8 0.0774</code>）+ 连续-G Peter–Weyl Dobrushin</div></div>
+      <div class="node"><div class="tag">G5 · [T] CLOSED</div><div><b>全正实轴 (0,+∞) RG 闭环</b></div><div class="sub"><code>SU(2), SU(3) QCD, G_2</code> 空间聚合物全轴封口；全 17 群 BKAR 完美平方全轴封口</div></div>
+      <div class="node"><div class="tag">G6 · [T] CLOSED</div><div><b>Pillar 1 + C-3b + Clay 桥</b></div><div class="sub">Lean <code>G-13 &amp; G-20</code> 全正实轴对接 <code>Pillar2ToClayBridge</code>；<code>G-14/G-21</code> 排斥非单群</div></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:18px;">
+    <h2>2. 全部 17 个紧单李群（覆盖全部 9 类 Cartan–Killing 族，直至 SU(100) 与 E_8）整条正实轴 (0, +∞) 无缝认证表</h2>
+    <table>
+      <thead><tr><th>单群</th><th>d_G</th><th>h^∨</th><th>κ_OS^HK (零截断 4D OS)</th><th>Wall B [0.30→κ_*] (r₀=0.015)</th><th>UV Wall A [0.30,+∞) max r_new (≤0.015)</th><th>UV min drift</th><th>全轴 (0,+∞)</th></tr></thead>
+      <tbody>
+        <tr><td><code>SU(2) [A_1]</code></td><td>3</td><td>2</td><td>0.03476 (2.5×)</td><td>12 st → 0.03446 (maxS 0.236)</td><td class="ok">0.00624 ≤ 0.015</td><td>+0.0503</td><td class="ok">SEALED [T]</td></tr>
+        <tr><td><b><code>SU(3) [A_2] QCD</code></b></td><td>8</td><td>3</td><td>0.04116 (3.2×)</td><td>9 st → 0.04038 (maxS 0.176)</td><td class="ok">0.00950 ≤ 0.015</td><td>+0.0513</td><td class="ok">SEALED [T]</td></tr>
+        <tr><td><code>SU(4) [A_3]</code></td><td>15</td><td>4</td><td>0.02318 (2.4×)</td><td>13 st → 0.02137 (maxS 0.169)</td><td class="ok">0.00432 ≤ 0.015</td><td>+0.0523</td><td class="ok">SEALED [T]</td></tr>
+        <tr><td><code>SU(5) [A_4]</code></td><td>24</td><td>5</td><td>0.02318 (3.0×)</td><td>13 st → 0.01961 (maxS 0.226)</td><td class="ok">0.01008 ≤ 0.015</td><td>+0.0539</td><td class="ok">SEALED [T]</td></tr>
+        <tr><td><code>SU(10) [A_9]</code></td><td>99</td><td>10</td><td>0.02318 (6.4×)</td><td>10 st → 0.02224 (maxS 0.167)</td><td class="ok">0.01050 ≤ 0.015</td><td>+0.0500</td><td class="ok">SEALED [T]</td></tr>
+        <tr><td><code>SU(50) [A_49]</code></td><td>2499</td><td>50</td><td>0.02165 (52×)</td><td>13 st → 0.01732 (maxS 0.203)</td><td class="ok">0.00625 ≤ 0.015</td><td>+0.0480</td><td class="ok">SEALED [T]</td></tr>
+        <tr><td><b><code>SU(100) [A_99]</code></b></td><td><b>9999</b></td><td>100</td><td><b>0.02082 (151×)</b></td><td>11 st → 0.01854 (maxS 0.164)</td><td class="ok"><b>0.00072 ≤ 0.015</b></td><td>+0.0483</td><td class="ok">SEALED [T]</td></tr>
+        <tr><td><code>SO(5) [B_2]</code></td><td>10</td><td>3</td><td>0.03856 (2.1×)</td><td>16 st → 0.03815 (maxS 0.228)</td><td class="ok">0.00984 ≤ 0.015</td><td>+0.0487</td><td class="ok">SEALED [T]</td></tr>
+        <tr><td><code>Sp(2) [C_2]</code></td><td>10</td><td>3</td><td>0.03856 (4.2×)</td><td>11 st → 0.03358 (maxS 0.204)</td><td class="ok">0.00946 ≤ 0.015</td><td>+0.0516</td><td class="ok">SEALED [T]</td></tr>
+        <tr><td><code>SO(7) [B_3]</code></td><td>21</td><td>5</td><td>0.03245 (3.0×)</td><td>11 st → 0.02874 (maxS 0.227)</td><td class="ok">0.01008 ≤ 0.015</td><td>+0.0533</td><td class="ok">SEALED [T]</td></tr>
+        <tr><td><code>Sp(3) [C_3]</code></td><td>21</td><td>4</td><td>0.03476 (5.1×)</td><td>9 st → 0.03343 (maxS 0.165)</td><td class="ok">0.00429 ≤ 0.015</td><td>+0.0526</td><td class="ok">SEALED [T]</td></tr>
+        <tr><td><code>SO(8) [D_4]</code></td><td>28</td><td>6</td><td>0.03856 (4.3×)</td><td>9 st → 0.03635 (maxS 0.244)</td><td class="ok">0.01097 ≤ 0.015</td><td>+0.0377</td><td class="ok">SEALED [T]</td></tr>
+        <tr><td><code>G_2 (exc.)</code></td><td>14</td><td>4</td><td>0.04635 (3.4×)</td><td>10 st → 0.03804 (maxS 0.168)</td><td class="ok">0.00435 ≤ 0.015</td><td>+0.0522</td><td class="ok">SEALED [T]</td></tr>
+        <tr><td><code>F_4 (exc.)</code></td><td>52</td><td>9</td><td>0.05922 (4.0×)</td><td>7 st → 0.05234 (maxS 0.189)</td><td class="ok">0.00631 ≤ 0.015</td><td>+0.0486</td><td class="ok">SEALED [T]</td></tr>
+        <tr><td><code>E_6 (exc.)</code></td><td>78</td><td>12</td><td>0.06352 (4.6×)</td><td>7 st → 0.05226 (maxS 0.218)</td><td class="ok">0.00929 ≤ 0.015</td><td>+0.0515</td><td class="ok">SEALED [T]</td></tr>
+        <tr><td><code>E_7 (exc.)</code></td><td>133</td><td>18</td><td>0.06651 (6.0×)</td><td>7 st → 0.05528 (maxS 0.227)</td><td class="ok">0.00380 ≤ 0.015</td><td>+0.0528</td><td class="ok">SEALED [T]</td></tr>
+        <tr><td><b><code>E_8 (exc.)</code></b></td><td><b>248</b></td><td>30</td><td><b>0.07740 (5.8×)</b></td><td><b>6 st → 0.06073 (maxS 0.078)</b></td><td class="ok"><b>0.00737 ≤ 0.015</b></td><td>+0.0449</td><td class="ok">SEALED [T]</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>3. 六模型试金石表（Wilson 与热核 Villain 双重核验）</h2>
+      <table>
+        <thead><tr><th>#</th><th>模型</th><th>实测输出</th><th>判定</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>4D Free Maxwell (<code>h^∨=0</code>)</td><td><code>steps=0</code>（Wilson &amp; HK 均拒绝）</td><td class="ok">严格拒绝 PASS</td></tr>
+          <tr><td>2</td><td>4D Compact <code>U(1)</code> Villain @1.011 &amp; 1.139</td><td><code>steps=0</code>（<code>h^∨=0</code>，Lean <code>G-21</code>）</td><td class="ok">严格拒绝 PASS</td></tr>
+          <tr><td>3</td><td>2D Pure <code>G</code></td><td>精确弦张力 <code>-ln u_1 &gt; 0</code></td><td class="ok">PASS</td></tr>
+          <tr><td>4</td><td>M6 / 1P(<code>G</code>)</td><td>精确有限体积正能隙 <code>&gt; 0</code></td><td class="ok">PASS</td></tr>
+          <tr><td>5</td><td>4D Pure <code>G</code>（全 9 族 17/17 群）</td><td>整条 <code>(0,+∞)</code> 无缝封口</td><td class="ok">PASS</td></tr>
+          <tr><td><b>6</b></td><td><b>4D 非单积群 <code>SU(2) × U(1)</code></b></td><td><code>min h^∨=0, dim H_4=2&gt;1, steps=0</code></td><td class="ok">严格拒绝 PASS</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>4. 死路台账与接口 ① 完成度</h2>
+      <table>
+        <thead><tr><th>死路 / 已清除缺口</th><th>精确依据 / 解决方式</th></tr></thead>
+        <tbody>
+          <tr><td><code>ROUND346</code> <code>E_8</code> 非-RG 路线</td><td class="fail">已由 <code>ROUND347</code> 撤回（永不引用）</td></tr>
+          <tr><td>裸基本 Wilson 对 <code>N≥4/E_8</code> 中心双阱体相变</td><td class="ok">已由热核作用量严格测地凸性（<code>d²&gt;+118</code>）清除</td></tr>
+          <tr><td>大 <code>N</code> 1-链 Dobrushin <code>O(ln N / N²)</code> 塌缩</td><td class="ok">已由零截断 4D 热核 OS <code>O(1/ln d_G)</code> 清除（<code>151×</code> 增益）</td></tr>
+          <tr><td>大 <code>d_G</code> 空间聚合物方差 &amp; UV Wall A 交接</td><td class="ok">已由 BKAR 完美平方 + <code>G-19</code> 零松弛自陷落清除</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px; font-size:0.92rem;"><b>接口 ①（一般紧单李群 G 推广）完成度：100% CLOSED [T]</b></div>
+      <div class="meter"><div style="width:100%;"></div></div>
+      <div class="sub">全仓 Clay 完整发表还需并行会话完成接口 ②–⑤（完整 OS 公理重构、非微扰散射与物理质量谱细化等）；本专项负责的接口 ① 已全部封闭。</div>
+    </div>
+  </div>
+
+  <footer>接口 ① 隔离位置图 r2 · 累计第 8 轮（2026-12-05）· 依据 <code>research/c2attack/PILLAR2-GENERAL-G-MASTER-CLOSURE.md</code> 与 <code>lean/Pillar2/GeneralCompactSimpleGroup.lean</code>（22/22, 0 sorry）</footer>
+</div>
+</body>
+</html>

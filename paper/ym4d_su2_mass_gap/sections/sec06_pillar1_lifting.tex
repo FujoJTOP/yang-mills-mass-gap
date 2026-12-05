@@ -1,0 +1,131 @@
+\section{Pillar~1 Ultraviolet Two-Loop RG, Scheme-Transfer Absorption, and Zero-Loss Multiscale Total-Covariance Lifting}
+\label{sec:pillar1}
+
+\subsection{Pillar~1: Self-Contained Multi-Scale Smeared UV Renormalization Group ($[\beta_{\mathrm{P1}},\infty)$)}
+
+Above a fixed ultraviolet threshold $\beta_{\mathrm{P1}}$ (independent of $\beta$ and $L$),
+Pillar~1 \cite{Balaban1987,Balaban1988a,Balaban1988b,Balaban1989a,Balaban1989b} (fully
+formalized in the seven zero-\texttt{sorry} Lean~4 modules \texttt{lean/Pillar1/*.lean})
+propagates the bare measure $\mu_{\beta,L}$ down to the landing band
+$[\beta_{\mathrm{P1}}, \beta_{\mathrm{P1}} + \Delta]$ via a globally smooth, exact-normalized
+smeared blocking kernel $T_{b,\alpha,\beta_k}(V,U)$ ($b=4$, $\alpha=4$, $\int dV\,T\equiv 1$).
+Its seven core components are:
+\begin{enumerate}[label=\textup{(P\arabic*)},leftmargin=2.2em]
+  \item \emph{Uniformly gapped fluctuation/ghost operators and Combes--Thomas decay:}
+  The coarse-gauge-covariant fluctuation operator $\calH_\alpha^{\mathrm{int}}$ and
+  internal Dirichlet ghost Laplacian $-\Delta_{\bg}^{\mathrm{Dir}}$ possess $L$-uniform
+  spectral gaps, yielding Combes--Thomas exponential decay
+  $|C_k(x,y)| \le \frac{2}{\lambda_{\min}} e^{-\gamma_{\mathrm{CT}} d_1(x,y)}$
+  \cite{CombesThomas1973} (Lean~4 \texttt{CombesThomas.lean}).
+  \item \emph{$H_4$ dimension-$4$ marginal operator uniqueness:}
+  The space of hypercubic- and parity-invariant dimension-$4$ gauge-invariant local
+  operators is strictly one-dimensional, spanned by $\tr F^2$ (Lean~4 \texttt{H4Invariance.lean}).
+  \item \emph{Exact one-loop Landau heat kernel and two-loop scheme invariance:}
+  The one-loop flow shift equals $-8 b_0\ln b = -\frac{11}{3\pi^2}\ln b$ (vanishing on
+  $\Uone$; Lean~4 \texttt{LandauOneLoop.lean}), and two-loop universality fixes
+  $b_1 = \frac{17}{96\pi^4}$ (Lean~4 \texttt{Pillar1Handoff.lean}).
+  \item \emph{BKAR forest expansion and self-contained Koteck\'y--Preiss theorem:}
+  Using the Brydges--Kennedy--Abdesselam--Rivasseau forest identity \cite{BrydgesKennedy1987}
+  and a completely self-contained Lean~4 proof of the Koteck\'y--Preiss polymer theorem
+  \cite{KoteckyPreiss1986} (\texttt{KoteckyPreiss.lean}, eliminating any external cluster-expansion
+  black box \texttt{ext-CE3}), irrelevant small-field polymers contract by $\rho_b = C_{\dim} b^{-2}\le 1/2$.
+  \item \emph{Large-field $R$-operation and inductive closure:}
+  Peierls stretched-exponential suppression $\exp(-c_{\mathrm{LF}}\beta_k^{2\varepsilon})$
+  dominates Gaussian volume costs $\beta_k^{C_{\mathrm{vol}}}$ and re-exponentiates into
+  the small-field polymer norm $\|\calV_k^{\sfreg}\|_{\kappa,h_k} \le C_* \beta_k^{-1/4}$
+  uniformly for all $k\le K_{\mathrm{P1}}(\beta)$ (Lean~4 \texttt{InductiveClosure.lean}),
+  yielding uniform UV free-energy stability $|f_{\ren}(\beta,L)|\le F_{\max}/(1-b^{-4})$.
+  \item \emph{Exact non-asymptotic two-loop stopping-time scaling:}
+  Telescoping the two-loop RG potential $\Phi(\beta) = \beta/c_1 - (c_2/c_1^2)\ln\beta$
+  with summable lattice-artifact ($b^{-2k}$) and three-loop ($\beta_k^{-3/2}$) errors
+  proves (Lean~4 \texttt{TwoLoopTrajectory.lean})
+  \begin{equation}\label{eq:p1-scaling}
+    c_-\, e^{\gamma^*\beta}\,\beta^{-51/121} \;\le\; b^{K_{\mathrm{P1}}(\beta)}
+    \;\le\; c_+\, e^{\gamma^*\beta}\,\beta^{-51/121}
+    \qquad (\forall \beta\ge\beta_{\mathrm{P1}}).
+  \end{equation}
+\end{enumerate}
+
+\subsection{Pillar~1 $\to$ Wall~A Scheme-Transfer Absorption (Interface~3A)}
+
+At Pillar~1's stopping time $K_{\mathrm{P1}}(\beta)$, all fine fields at scales
+$0,\dots,K_{\mathrm{P1}}-1$ have been integrated out, leaving a normalized coarse lattice
+measure $\mu_{K_{\mathrm{P1}}}$ on $T_{L_c}^4$ with effective action
+$\beta_{\mathrm{land}} S_W(V) + R_0(V)$, where $\beta_{\mathrm{land}} \ge \beta_{\mathrm{P1}} \ge 200$
+and $R_0$ absorbs both Pillar~1's polymer norm $C_*\beta_{\mathrm{land}}^{-1/4}$ and the
+dimension-$\ge 6$ scheme difference $\calS^{\mathrm{cl}}_{K_{\mathrm{P1}}} - c S_W$
+(since $H_4$ uniqueness forces all dimension-$4$ differences into the coupling shift).
+Applying Wall~A's $Q_{\mathrm{Bal}}^{(2)}$ blocking kernel directly to $\mu_{K_{\mathrm{P1}}}$
+requires zero operator compatibility beyond $\|R_0\|\le 0.05$:
+
+\begin{proposition}[Pillar~1 $\to$ Wall~A Scheme-Transfer Absorption; Lean~4 \texttt{I3A-1}]
+\label{prop:p1-wall-a-handoff}
+For any Pillar~1 landing coupling $\beta_{\mathrm{P1}}\ge 200$, any landing remainder
+$0\le r_0\le 0.05$, and $b=3$ single-step polymer activity $0\le a_{\mathrm{KP}}\le 0.0061$,
+a single Wall~A step contracts the remainder to $r_1 = r_0/9 + \frac{1}{4}a_{\mathrm{KP}}
+\le 0.00708 < 0.01$ with per-doubling drift $0.257512 - c_{\mathrm{irr}} r_1 > 0.257 > 0$.
+\end{proposition}
+
+\subsection{Exact Zero-Loss Multiscale Total-Covariance Lifting (Interface~3B)}
+
+Rather than requiring a pointwise large-field Glauber spectral gap at intermediate scales
+(which could degrade with large-field island size), we lift exponential clustering directly
+via the \emph{Law of Total Covariance}
+\begin{equation}\label{eq:law-total-cov}
+  \Cov_{\mu_j}(F_0, G_d) \;=\;
+  \E_{\mu_{j+1}}\!\big[\Cov_{\mu_j}(F_0, G_d \mid V)\big]
+  + \Cov_{\mu_{j+1}}\!\big(\E[F_0\mid V],\, \E[G_d\mid V]\big),
+\end{equation}
+combined with an exact loss-free discrete convolution inequality:
+
+\begin{lemma}[Exact Loss-Free Discrete Exponential Convolution; Lean~4 \texttt{I3B-1}]
+\label{lem:conv-no-loss}
+For every $0 < \beta < \alpha$ and every integer separation $t\in\N$,
+\begin{equation}\label{eq:conv-no-loss}
+  \sum_{n=0}^{t} e^{-\alpha n} e^{-\beta(t-n)} \;\le\; \frac{e^{-\beta t}}{1 - e^{-(\alpha - \beta)}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Factor out $e^{-\beta t}$: $\sum_{n=0}^t e^{-(\alpha-\beta)n} = (1-r^{t+1})/(1-r) \le (1-r)^{-1}$
+for $r = e^{-(\alpha-\beta)}\in(0,1)$.
+\end{proof}
+
+Because the fluctuation cluster expansion ($S_{\mathrm{tot}} < e^{-1}$) decays at rate
+$\mu_{\fl} \ge m_{\IR}$ and localizes $\E[F_0\mid V]$ at rate $\kappa_{\loc} > m_{\IR}$,
+Lemma~\ref{lem:conv-no-loss} transmits the coarse clustering rate across every blocking
+step with \emph{zero} $1/2^N$ rate degradation:
+
+\begin{theorem}[Exact $N$-Step Multiscale Total-Covariance Lifting; Lean~4 \texttt{I3B-2}]
+\label{thm:total-cov-lifting}
+Let $N\in\N$ and let blocking factors $b_0,\dots,b_{N-1}\ge 1$ have total scale product
+$B_{\mathrm{tot}} := \prod_{j=0}^{N-1} b_j$. Suppose $|\Cov_N(d)|\le C_{\IR} e^{-m_{\IR} d}$
+($C_{\IR}, m_{\IR} > 0$) and at every step $j<N$,
+\begin{equation}\label{eq:tc-step}
+  |\Cov_j(d)| \;\le\; A_{\fl} e^{-\mu_{\fl} d} + C_{\loc}\, |\Cov_{j+1}(d / b_j)|
+  \qquad (\forall d\ge 0),
+\end{equation}
+with $\mu_{\fl}\ge m_{\IR}$, $A_{\fl}\ge 0$, and $C_{\loc}\ge 1$. Then there exists an
+explicit $L$-independent constant $C_0 > 0$ such that the bare local observable covariance
+decays exponentially at the exact geometric physical rate:
+\begin{equation}\label{eq:bare-decay}
+  |\Cov_0(d)| \;\le\; C_0\,\exp\!\Big(-\frac{m_{\IR}}{B_{\mathrm{tot}}}\, d\Big)
+  \qquad (\forall d\ge 0), \qquad \frac{m_{\IR}}{B_{\mathrm{tot}}} > 0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-c2}]
+Part~(a) follows from Theorems~\ref{thm:analytic-12x12}, \ref{thm:banach-saddle},
+\ref{thm:bessel-para}, \ref{thm:ir-dobrushin}, and \ref{thm:full-axis-descent}.
+Part~(b) follows by applying Theorem~\ref{thm:total-cov-lifting} (or the parallel
+Law-of-Total-Variance spectral recurrence \texttt{WB-37} / \texttt{M3}) over the finite
+$K(\beta_0)$-step descent to the IR Dobrushin floor $m_{\IR} \ge -\ln\alpha_D > 0.13$,
+and using reflection positivity (\textup{C-1}) to translate uniform exponential clustering
+into the spectral gap lower bound $m_\phys^\lat(\beta_0, L) \ge m_{\mathrm{floor}}(\beta_0) > 0$.
+Part~(c) composes Pillar~1's two-loop scaling \eqref{eq:p1-scaling} with
+Proposition~\ref{prop:p1-wall-a-handoff} and the $L_c$-uniform landing gap
+$m_0(\beta_{\mathrm{P1}}) > 0$ via \texttt{Pillar1Handoff.pillar1\_plus\_pillar2\_gives\_c3b\_rate}
+and Lean~4 Theorem~\texttt{M4}, yielding
+$m_\phys^\lat(\beta, L) \ge m_0(\beta_{\mathrm{P1}}) / b^{K_{\mathrm{P1}}(\beta)}
+\ge (m_0(\beta_{\mathrm{P1}})/(c_+\Lambda^{-1}))\,a(\beta) = c_2\, a(\beta) > 0$.
+\end{proof}

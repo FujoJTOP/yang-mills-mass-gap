@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>接口 ① 位置图快照 r2：一般紧单李群 G — 三缺口全补全（累计第 8 轮 · 2026-12-05）</title>
+<style>
+  :root { --bg: #0b1020; --card: #131a2e; --border: #263252; --text: #e6ecf8; --muted: #93a3c7; --green: #34d399; --blue: #60a5fa; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 24px; line-height: 1.55; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #0f2c2b, #162244); border: 1px solid rgba(52,211,153,.5); border-radius: 14px; padding: 20px 24px; margin-bottom: 18px; }
+  h1 { margin: 0 0 8px; font-size: 1.45rem; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+  th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  th { color: var(--muted); }
+  .ok { color: var(--green); font-weight: 700; }
+  code { background: rgba(255,255,255,.08); padding: 1px 5px; border-radius: 4px; color: #dbeafe; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>接口 ① 位置图快照 r2：三缺口全补全 · 100% CLOSED [T]（累计第 8 轮）</h1>
+    <div style="color:var(--muted);">对应主图 <code>docs/position-general-g-current.html</code> · Lean 4 <code>22/22</code> 定理（<code>0 sorry / 0 warnings</code>）· 零-MC 主脚本双双 <code>EXIT=0 / TOOL-FAIL=0</code></div>
+  </header>
+  <div class="card">
+    <table>
+      <thead><tr><th>缺口 / 支柱</th><th>最终闭环证据</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr><td>缺口 1：非微扰色索引 BKAR</td><td>Lean <code>G-18</code>（完美平方 <code>‖dA+t[A,A]‖²≥0</code> + 全圈 <code>h^∨</code> 消去）+ 全 17 群 <code>maxS ≤ 0.2657 &lt; 1/e</code></td><td class="ok">100% CLOSED [T]</td></tr>
+        <tr><td>缺口 2a：消除 <code>N≥4/E_8</code> 体相变</td><td>热核作用量 <code>K_t^{(G)}</code>（Lean <code>G-16</code>，测地二阶导 <code>&gt; +118</code> 严格凸 vs 裸 Wilson <code>-4.65</code>）</td><td class="ok">100% CLOSED [T]</td></tr>
+        <tr><td>缺口 2b：任意大 <code>N</code> 强耦合锚点</td><td>零截断 4D 热核 OS 锚点 <code>O(1/ln d_G)</code>（Lean <code>G-17</code>；<code>SU(100) 0.0208 [151×]</code>, <code>E_8 0.0774</code>）</td><td class="ok">100% CLOSED [T]</td></tr>
+        <tr><td>缺口 3：一般 <code>G</code> 紫外 Wall A 衔接</td><td>Lean <code>G-19/G-20</code> 严格自陷落 <code>r_new ≤ 0.015</code>，全 17 群及空间聚合物 <code>SU(2)/SU(3) QCD/G_2</code> 封死 <code>(0,+∞)</code></td><td class="ok">100% CLOSED [T]</td></tr>
+        <tr><td>6 模型酸测试（Wilson &amp; 热核）</td><td>Maxwell / <code>U(1)</code> Villain / 非单 <code>SU(2)×U(1)</code> 全部严格 <code>0</code> 步拒绝（Lean <code>G-14/G-21</code>）</td><td class="ok">6/6 PASS</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

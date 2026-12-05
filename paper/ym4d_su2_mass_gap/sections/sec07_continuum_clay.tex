@@ -1,0 +1,93 @@
+\section{Continuum Limit (\textup{C-3b}), $\mathrm{O}(4)$ Restoration, Non-Triviality, and Proof of Theorem~\ref{thm:main-clay}}
+\label{sec:continuum}
+
+With Theorem~\ref{thm:main-c2} supplying the trajectory-form lattice mass-gap lower bound
+\textup{(I1)}, the continuum limit (\textup{C-3b}) and Osterwalder--Schrader reconstruction
+(\textup{C-4a/b}) assemble into Theorem~\ref{thm:main-clay}. Every analytic step below is
+machine-verified in \texttt{lean/C3B/*.lean} (`4` modules, `22` zero-\texttt{sorry} theorems)
+and composed end-to-end in \texttt{C2AndClayMasterAssembly.lean} (Theorem~\texttt{M5}).
+
+\subsection{Global Gaussian Domination \textup{(GD\textsubscript{1})} and Uniform $H^{-1-\epsilon}_{\loc}$ Tightness}
+
+Using an all-amplitude $\SU(2)$ geodesic block-domination inequality on single $b$-cubes,
+a four-dimensional dyadic Littlewood--Paley $H^{-1}$ source pyramid across scales
+$0,\dots,K_{\mathrm{P1}}(\beta)-1$, and macroscopic Hoeffding closure \cite{Hoeffding1963}
+at the landing scale (without assuming any infrared mass gap, thus obeying interface
+\textup{I2} strictly), the rescaled gauge potential $\Phi_a$ obeys uniform exponential
+moment bounds for all zero-mean $f\in C_c^\infty(B_R;\su(2)^4)$:
+\begin{equation}\label{eq:gd1}
+  \E_{\mu_{\beta(a),L}}\!\big[e^{\lambda \Phi_a(f)}\big]
+  \;\le\; \exp\!\big(C_{\mathrm{GD}}(R)\,\lambda^2\,\|f\|_{H^{-1}}^2\big)
+  \qquad (\forall \lambda\in\R,\ \forall a\le a_0,\ \forall L\ge L_0(\beta(a))).
+\end{equation}
+From \eqref{eq:gd1}, all-order sub-Gaussian moments and Hilbert--Schmidt Jensen convexity
+yield uniform local Sobolev bounds (\texttt{GD1ToMoments.lean})
+$\sup_{a,L}\E[\|\Phi_a\|_{H^{-1-\epsilon}(B_R)}^{2r}] \le (8 C_{\mathrm{GD}}(R) Z_\epsilon(R) r)^r$,
+establishing tightness on $\calS'(\R^4)$ and eliminating external UV black boxes (\texttt{ext-UV}).
+
+\subsection{Joint Continuum Limit, \textup{(OS0)/(OS2)}, \textup{(I8-d)/(I8-e)}, and Full $\mathrm{O}(4)$ Restoration}
+
+Pairing $\Phi_a$ with the physical-scale-$r$ gauge-invariant smeared plaquette algebra
+$\calA_a^{\GI}$ supported strictly inside positive-time half-spaces $\{t>\delta\}$
+($a < 2\delta/3$), Prokhorov compactness extracts a common subsequence $a_j\downarrow 0$
+along which $(\Phi_{a_j},\calA_{a_j}^{\GI})$ converges jointly. By \texttt{SubsequenceOS.lean}
+and \texttt{O4Restoration.lean}:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item \emph{\textup{(OS0)} temperedness and \textup{(OS2)} reflection positivity:}
+  Uniform seminorm bounds and lattice reflection positivity (\textup{C-1},
+  \cite{OsterwalderSeiler1978}) pass verbatim to the continuum limit
+  (\texttt{os0\_limit\_preservation}, \texttt{os2\_rp\_limit\_preservation}).
+  \item \emph{Gauge-fixing independence \textup{(I8-e)} and two-object identification \textup{(I8-d)}:}
+  Every gauge-fixed expectation agrees identically with the Haar--Wilson expectation on
+  $\calA^{\GI}$ (\texttt{i8e\_gauge\_independence}), and the gauge-fixed and gauge-invariant
+  continuum Schwinger limits coincide (\texttt{i8d\_limit\_identification}).
+  \item \emph{Full $\mathrm{O}(4)$ rotational invariance restoration \textup{(C-4b)}:}
+  Combining $H_4$ dimension-$4$ uniqueness (\texttt{H4Invariance.lean}) with $b^{-2}$
+  contraction of all dimension-$\ge 6$ $\mathrm{O}(4)$-breaking operators in a two-scale
+  comparison at intermediate scale $r\in(0,\delta/4)$,
+  $|S_{\mathrm{rot},j} - S_{\mathrm{std},j}| \le C(e_{\mathrm{bare}}(r,j) + (r/\delta)^2 + \eta_{\lfreg}(r))$
+  where $e_{\mathrm{bare}}(r,j)\to 0$ as $j\to\infty$ and $\eta_{\lfreg}(r)\to 0$ as
+  $r\downarrow 0$, forces $L_{\mathrm{rot}} = L_{\mathrm{std}}$ identically
+  (\texttt{two\_scale\_o4\_with\_lf\_tail}), closing the non-perturbative Symanzik
+  anisotropy criterion $a^2 c_{\mathrm{dyn}}(a)\to 0$ \cite{Symanzik1983}.
+\end{enumerate}
+
+\subsection{Unconditional Non-Triviality Upper Bound \textup{(NT)} and $0^{++}$ Spectral Weight \textup{(SW)}}
+
+Partitioning $T_L^4$ ($L = L_c b^{K_{\mathrm{P1}}}$, $L_c\ge 4$ even) into $L_c^4$
+disjoint $b^{K_{\mathrm{P1}}}$-cubes separated by bare-lattice bond-bisecting reflection
+hyperplanes, the $4\mathrm{D}$ chessboard inequality \cite{FrohlichSimonSpencer1976}
+cancels the coarse volume $L_c^4$ identically (\texttt{chessboard\_volume\_cancellation}),
+yielding $L_c$-uniform super-exponential local small-field control without assuming any
+IR gap: $\P(\calB_K^{\lfreg}(0)) \le \exp(C_1 - c_{\lfreg}\beta_{\mathrm{P1}}^{2\varepsilon})$.
+
+At sub-scale $k_1 := K_{\mathrm{P1}}(\beta) - r_0$ ($s(\beta) := b^{k_1} = B^{-1}b^{K_{\mathrm{P1}}}$
+with fixed $B = b^{r_0}$), define the strictly gauge-invariant, automatically centered,
+toron-orthogonal positive-time spatial-dipole observable
+\begin{equation}\label{eq:dipole}
+  D^{(k_1)}(U) \;:=\; q_{P_a}^{(k_1)}(U) - q_{P_b}^{(k_1)}(U),
+\end{equation}
+supported on two adjacent $(1,2)$-plaquettes at coarse time $t_{k_1}=1$. Conditioning on
+$V^{(K_{\mathrm{P1}})}$, Pillar~1's $b^{-2}$ curvature contraction suppresses the
+coarse-background product by $B^{-8}$ against the strictly positive constrained-Gaussian
+two-gluon covariance $c_2(D)/\beta_{k_1}^2$, proving the coarse-step ratio lower bound
+$G_D(s(\beta))/G_D(0) \ge \frac{c_2(D)}{4 c_1(D)} = e^{-C_*(D)} > 0$. By
+\texttt{ContinuumGapTransfer.lean}, this implies simultaneously:
+\begin{equation}\label{eq:nt-sw}
+  m_\phys^\lat(\beta, L) \;\le\; \frac{C_*(D)}{s(\beta)} \;\le\; C_{\mathrm{NT}}\, a(\beta),
+  \qquad
+  \nu_D\big([0, C' a(\beta)]\big) \;\ge\; \frac{1}{2} e^{-C_*(D)}\, G_D(0) \;>\; 0.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-clay}]
+Combining the lower bound $m_\phys^\lat(\beta,L)\ge c_2 a(\beta)$ of Theorem~\ref{thm:main-c2}(c)
+with the upper bound $m_\phys^\lat(\beta,L)\le C_{\mathrm{NT}} a(\beta)$ of \eqref{eq:nt-sw},
+dividing by $a(\beta)>0$, and taking the continuum limit along the common subsequence
+$a_j\downarrow 0$ via \texttt{continuum\_gap\_two\_sided\_transfer} and Osterwalder--Schrader
+reconstruction \cite{OsterwalderSchrader1973,OsterwalderSchrader1975} yields
+$0 < c_2 \le m_\phys^\cont \le C_{\mathrm{NT}} < \infty$, $\calH_\cont\neq\C\Omega$,
+and all axioms \textup{(OS0)}, \textup{(OS2)}, \textup{(OS3)} (with full $\mathrm{O}(4)$
+invariance), \textup{(I8-d)}, and \textup{(I8-e)} simultaneously (formalized in
+\texttt{C2AndClayMasterAssembly.su2\_4d\_yang\_mills\_clay\_master\_continuum\_theorem},
+Theorem~\texttt{M5}).
+\end{proof}

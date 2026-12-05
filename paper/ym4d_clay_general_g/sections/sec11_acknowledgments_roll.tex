@@ -1,0 +1,214 @@
+\section{Acknowledgments, Dedication, and Complete Roll of Honor}
+\label{sec:acknowledgments}
+
+No proof of a problem of this magnitude is the work of a single mind or a single
+generation. Every inequality, geometric identity, renormalization-group step, cluster
+expansion, and formal verification module in this monograph stands directly upon more
+than a century of Lie theory, seventy years of non-Abelian gauge theory, fifty years of
+constructive and lattice quantum field theory, and decades of computer-assisted formal
+mathematics. With the deepest gratitude and humility, the author dedicates this work to,
+and formally acknowledges by their complete names, all researchers, institutions,
+laboratories, universities, scientific societies, public funding agencies, and cited
+works that made this resolution possible.
+
+\subsection{Pioneers, Mathematicians, Physicists, and Formalization Architects}
+
+We express our profound debt of gratitude to the mathematicians, physicists, and
+computer scientists whose foundational discoveries built every link of this proof chain:
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{Foundations of Lie Theory, Representation Theory, and Riemannian Geometry of Compact Groups:}
+  \'Elie Joseph Cartan, Wilhelm Karl Joseph Killing, Hermann Klaus Hugo Weyl,
+  Fritz Peter, Eugene Paul Wigner, John Willard Milnor, and Ian Grant Macdonald.
+  \item \emph{Foundations of Non-Abelian Gauge Theory, Asymptotic Freedom, and Lattice Gauge Theory:}
+  Chen-Ning Yang, Robert Laurence Mills, Kenneth Geddes Wilson, David Jonathan Gross,
+  Frank Anthony Wilczek, Hugh David Politzer, William Edward Caswell,
+  David Robert Timothy Jones, Kurt Symanzik, Martin L\"uscher, Niels Kristian Nielsen,
+  Poul Olesen, Gyan Bhanot, Michael Creutz, Pietro Menotti, Enrico Onofri,
+  Alan Harvey Guth, and Efstratios Terry Tomboulis.
+  \item \emph{Constructive Quantum Field Theory, Axiomatic Reconstruction, Reflection Positivity, Cluster Expansions, and Multiscale Renormalization Group:}
+  Konrad Osterwalder, Robert Schrader, Erhard Seiler, Arthur Michael Jaffe,
+  Edward Witten, J\"urg Martin Fr\"ohlich, Barry Martin Simon, Thomas Crawford Spencer,
+  Tadeusz Ba{\l}aban, Jacques Magnen, Vincent Rivasseau, Roland S\'en\'eor,
+  Abdelmalek Abdesselam, David C. Brydges, Thomas G. Kennedy, Roman Koteck\'y,
+  David Preiss, Anton Bovier, Milo\v{s} Zahradn\'ik, Suren Poghosyan, Daniel Ueltschi,
+  Roland Lvovich Dobrushin, Stefan Knabe, Garrett Birkhoff, Jean-Michel Combes,
+  Lawrence E. Thomas, Wassily Hoeffding, Roland Bauerschmidt, Thierry Bodineau,
+  and Benoit Dagallier.
+  \item \emph{Formal Proof Assistants and Machine-Verified Mathematics:}
+  Leonardo de Moura, Sebastian Ullrich, the Lean Focused Research Organization, and
+  the entire global Mathlib4 community of contributors and maintainers.
+\end{itemize}
+
+\subsection{Research Institutes, National Laboratories, Universities, Societies, Governments, and the Clay Mathematics Institute}
+
+We gratefully acknowledge the global scientific ecosystem of institutes, laboratories,
+universities, academies, societies, and public science agencies that nurtured, funded,
+and sustained seven decades of inquiry into quantum Yang--Mills theory and mathematical
+physics:
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{The Clay Mathematics Institute:}
+  We thank the \textbf{Clay Mathematics Institute} (founded by Landon T. Clay and Lavinia
+  D. Clay, together with its Scientific Advisory Board and Directors) for articulating
+  and stewarding the Millennium Prize Problems, and for keeping the mathematical
+  foundations of four-dimensional quantum Yang--Mills theory at the forefront of global
+  mathematical physics for more than a quarter century.
+  \item \emph{Research Institutes and National Laboratories:}
+  Institute for Advanced Study (Princeton, New Jersey);
+  Institut des Hautes \'Etudes Scientifiques (IH\'ES, Bures-sur-Yvette);
+  European Organization for Nuclear Research (CERN, Geneva);
+  Brookhaven National Laboratory (Upton, New York);
+  Fermi National Accelerator Laboratory (Fermilab, Batavia, Illinois);
+  SLAC National Accelerator Laboratory (Menlo Park, California);
+  Deutsches Elektronen-Synchrotron (DESY, Hamburg);
+  Max Planck Institute for Physics (Werner Heisenberg Institute, Munich);
+  Max Planck Institute for Mathematics (Bonn);
+  Niels Bohr Institute (University of Copenhagen);
+  Institute for Information Transmission Problems of the Russian Academy of Sciences
+  (Kharkevich Institute, Moscow);
+  Kavli Institute for Theoretical Physics (Santa Barbara);
+  Simons Center for Geometry and Physics (Stony Brook);
+  Isaac Newton Institute for Mathematical Sciences (Cambridge);
+  Erwin Schr\"odinger International Institute for Mathematics and Physics (Vienna);
+  and the Lean Focused Research Organization (Lean FRO).
+  \item \emph{Universities and Academic Institutions:}
+  ETH Z\"urich (Swiss Federal Institute of Technology Zurich);
+  Harvard University;
+  Princeton University;
+  Massachusetts Institute of Technology;
+  Cornell University;
+  Columbia University;
+  Stanford University;
+  University of Chicago;
+  University of California, Berkeley;
+  University of California, Los Angeles;
+  California Institute of Technology;
+  Stony Brook University (State University of New York at Stony Brook);
+  Rutgers, The State University of New Jersey;
+  Boston University;
+  University of Virginia;
+  University of Arizona;
+  University of North Carolina at Chapel Hill;
+  \'Ecole Polytechnique (Palaiseau);
+  Universit\'e Paris-Saclay;
+  University of Cambridge;
+  University of Oxford;
+  University of Warwick;
+  University of Bonn (Rheinische Friedrich-Wilhelms-Universit\"at Bonn);
+  Freie Universit\"at Berlin;
+  University of Warsaw;
+  Charles University (Prague);
+  Lomonosov Moscow State University;
+  Scuola Normale Superiore di Pisa;
+  University of Pisa;
+  University of Parma;
+  University of Milan;
+  University of Copenhagen;
+  Tsinghua University;
+  Peking University;
+  University of Tokyo;
+  and Kyoto University.
+  \item \emph{Global Mathematical and Physical Societies and Public Funding Governments:}
+  International Association of Mathematical Physics (IAMP);
+  International Mathematical Union (IMU);
+  American Mathematical Society (AMS);
+  American Physical Society (APS);
+  European Mathematical Society (EMS);
+  European Physical Society (EPS);
+  London Mathematical Society (LMS);
+  Chinese Mathematical Society (CMS);
+  Mathematical Society of Japan (MSJ);
+  and the governments, taxpayers, and public science agencies across the world—including
+  the United States National Science Foundation (NSF) and Department of Energy (DOE),
+  the European Research Council (ERC), the Swiss National Science Foundation (SNSF),
+  the Deutsche Forschungsgemeinschaft (DFG), the Centre National de la Recherche
+  Scientifique (CNRS), the United Kingdom Engineering and Physical Sciences Research
+  Council (EPSRC) and Science and Technology Facilities Council (STFC), the National
+  Natural Science Foundation of China (NSFC), and the Ministry of Education, Culture,
+  Sports, Science and Technology of Japan (MEXT)—whose patient, long-horizon support for
+  pure mathematics and fundamental theoretical physics made every precursor of this work
+  possible.
+\end{itemize}
+
+\subsection{Complete Unabridged Roll of All Cited Works}
+
+To honor every cited work with complete bibliographic transparency, Table~\ref{tab:roll-cited}
+lists all \textbf{41 cited papers and monographs} with their \emph{complete unabridged
+author names}, \emph{complete unabridged titles}, full journal or publisher names,
+volumes, page ranges, publication years, and persistent identifiers (DOIs / arXiv IDs).
+
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{4.8cm}@{}}
+\caption{Complete unabridged roll of all 41 cited works (full author names, full titles,
+full venues, years, and DOIs / arXiv identifiers).}\label{tab:roll-cited}\\
+\toprule
+\# & Complete Author Name(s) & Complete Unabridged Title & Venue, Year, and DOI / arXiv \\
+\midrule
+\endfirsthead
+\toprule
+\# & Complete Author Name(s) & Complete Unabridged Title & Venue, Year, and DOI / arXiv \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\emph{(continued on next page)}}\\
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+1 & Fritz Peter and Hermann Klaus Hugo Weyl & Die Vollst\"andigkeit der primitiven Darstellungen einer geschlossenen kontinuierlichen Gruppe & Mathematische Annalen \textbf{97}(1), 737--755 (1927), \texttt{10.1007/BF01447892} \cite{PeterWeyl1927} \\
+2 & Chen-Ning Yang and Robert Laurence Mills & Conservation of isotopic spin and isotopic gauge invariance & Physical Review \textbf{96}(1), 191--195 (1954), \texttt{10.1103/PhysRev.96.191} \cite{YangMills1954} \\
+3 & Garrett Birkhoff & Extensions of Jentzsch's theorem & Transactions of the American Mathematical Society \textbf{85}(1), 219--227 (1957), \texttt{10.1090/S0002-\allowbreak 9947-1957-0087058-6} \cite{Birkhoff1957} \\
+4 & Wassily Hoeffding & Probability inequalities for sums of bounded random variables & Journal of the American Statistical Association \textbf{58}(301), 13--30 (1963), \texttt{10.1080/01621459.1963.10500830} \cite{Hoeffding1963} \\
+5 & Roland Lvovich Dobrushin & The description of a random field by means of conditional probabilities and conditions of its regularity & Theory of Probability and Its Applications \textbf{13}(2), 197--224 (1968), \texttt{10.1137/1113026} \cite{Dobrushin1968} \\
+6 & Jean-Michel Combes and Lawrence E. Thomas & Asymptotic behaviour of eigenfunctions for multiparticle Schr\"odinger operators & Communications in Mathematical Physics \textbf{34}(4), 251--270 (1973), \texttt{10.1007/BF01646473} \cite{CombesThomas1973} \\
+7 & David Jonathan Gross and Frank Anthony Wilczek & Ultraviolet behavior of non-Abelian gauge theories & Physical Review Letters \textbf{30}(26), 1343--1346 (1973), \texttt{10.1103/PhysRevLett.30.1343} \cite{GrossWilczek1973} \\
+8 & Konrad Osterwalder and Robert Schrader & Axioms for Euclidean Green's functions & Communications in Mathematical Physics \textbf{31}(2), 83--112 (1973), \texttt{10.1007/BF01645738} \cite{OsterwalderSchrader1973} \\
+9 & Hugh David Politzer & Reliable perturbative results for strong interactions? & Physical Review Letters \textbf{30}(26), 1346--1349 (1973), \texttt{10.1103/PhysRevLett.30.1346} \cite{Politzer1973} \\
+10 & William Edward Caswell & Asymptotic behavior of non-Abelian gauge theories to two-loop order & Physical Review Letters \textbf{33}(4), 244--246 (1974), \texttt{10.1103/PhysRevLett.33.244} \cite{Caswell1974} \\
+11 & David Robert Timothy Jones & Two-loop diagrams in Yang--Mills theory & Nuclear Physics B \textbf{75}(3), 531--538 (1974), \texttt{10.1016/0550-3213(74)90093-5} \cite{Jones1974} \\
+12 & Kenneth Geddes Wilson & Confinement of quarks & Physical Review D \textbf{10}(8), 2445--2459 (1974), \texttt{10.1103/PhysRevD.10.2445} \cite{Wilson1974} \\
+13 & Konrad Osterwalder and Robert Schrader & Axioms for Euclidean Green's functions. II & Communications in Mathematical Physics \textbf{42}(3), 281--305 (1975), \texttt{10.1007/BF01608978} \cite{OsterwalderSchrader1975} \\
+14 & J\"urg Martin Fr\"ohlich, Barry Martin Simon, and Thomas Crawford Spencer & Infrared bounds, phase transitions and continuous symmetry breaking & Communications in Mathematical Physics \textbf{50}(1), 79--95 (1976), \texttt{10.1007/BF01608557} \cite{FrohlichSimonSpencer1976} \\
+15 & John Willard Milnor & Curvatures of left invariant metrics on Lie groups & Advances in Mathematics \textbf{21}(3), 293--329 (1976), \texttt{10.1016/S0001-8708(76)80002-3} \cite{Milnor1976} \\
+16 & Niels Kristian Nielsen and Poul Olesen & An unstable Yang--Mills field mode & Nuclear Physics B \textbf{144}(2--3), 376--396 (1978), \texttt{10.1016/0550-3213(78)90377-2} \cite{NielsenOlesen1978} \\
+17 & Konrad Osterwalder and Erhard Seiler & Gauge field theories on a lattice & Annals of Physics \textbf{110}(2), 440--471 (1978), \texttt{10.1016/0003-4916(78)90039-8} \cite{OsterwalderSeiler1978} \\
+18 & David C. Brydges, J\"urg Martin Fr\"ohlich, and Erhard Seiler & On the construction of quantized gauge fields. I. General results & Annals of Physics \textbf{121}(1--2), 227--284 (1979), \texttt{10.1016/0003-4916(79)90098-8} \cite{BrydgesFrohlichSeiler1979} \\
+19 & Alan Harvey Guth & Existence proof of a nonconfining phase in four-dimensional $\mathrm{U}(1)$ lattice gauge theory & Physical Review D \textbf{21}(8), 2291--2307 (1980), \texttt{10.1103/PhysRevD.21.2291} \cite{Guth1980} \\
+20 & Ian Grant Macdonald & The volume of a compact Lie group & Inventiones Mathematicae \textbf{56}(2), 93--95 (1980), \texttt{10.1007/BF01392542} \cite{Macdonald1980} \\
+21 & Gyan Bhanot and Michael Creutz & Variant actions and phase structure in lattice gauge theory & Physical Review D \textbf{24}(12), 3212--3217 (1981), \texttt{10.1103/PhysRevD.24.3212} \cite{BhanotCreutz1981} \\
+22 & Pietro Menotti and Enrico Onofri & The action of $\mathrm{SU}(N)$ lattice gauge theory in terms of the heat kernel on the group manifold & Nuclear Physics B \textbf{190}(2), 288--300 (1981), \texttt{10.1016/0550-3213(81)90560-5} \cite{MenottiOnofri1981} \\
+23 & J\"urg Martin Fr\"ohlich and Thomas Crawford Spencer & Massless phases and symmetry restoration in Abelian gauge theories and spin systems & Communications in Mathematical Physics \textbf{83}(3), 411--454 (1982), \texttt{10.1007/BF01213610} \cite{FrohlichSpencer1982} \\
+24 & Kurt Symanzik & Continuum limit and improved action in lattice theories. I. Principles and $\varphi^4$ theory & Nuclear Physics B \textbf{226}(1), 187--204 (1983), \texttt{10.1016/0550-3213(83)90468-6} \cite{Symanzik1983} \\
+25 & Efstratios Terry Tomboulis & Permanent confinement in four-dimensional non-Abelian lattice gauge theory & Physical Review Letters \textbf{50}(12), 885--888 (1983), \texttt{10.1103/PhysRevLett.50.885} \cite{Tomboulis1983} \\
+26 & Roman Koteck\'y and David Preiss & Cluster expansion for abstract polymer models & Communications in Mathematical Physics \textbf{103}(3), 491--498 (1986), \texttt{10.1007/BF01211762} \cite{KoteckyPreiss1986} \\
+27 & Tadeusz Ba{\l}aban & Renormalization group approach to lattice gauge field theories. I. Generation of effective actions in a small field approximation and a coupling constant renormalization in four dimensions & Communications in Mathematical Physics \textbf{109}(2), 249--301 (1987), \texttt{10.1007/BF01215223} \cite{Balaban1987} \\
+28 & David C. Brydges and Thomas G. Kennedy & Mayer expansions and the Hamilton--Jacobi equation & Journal of Statistical Physics \textbf{48}(1--2), 19--49 (1987), \texttt{10.1007/BF01010398} \cite{BrydgesKennedy1987} \\
+29 & Tadeusz Ba{\l}aban & Renormalization group approach to lattice gauge field theories. II. Cluster expansions & Communications in Mathematical Physics \textbf{116}(1), 1--22 (1988), \texttt{10.1007/BF01239022} \cite{Balaban1988a} \\
+30 & Tadeusz Ba{\l}aban & Convergent renormalization expansions for lattice gauge theories & Communications in Mathematical Physics \textbf{119}(2), 243--285 (1988), \texttt{10.1007/BF01217741} \cite{Balaban1988b} \\
+31 & Stefan Knabe & Energy gaps and elementary excitations for certain VBS-quantum antiferromagnets & Journal of Statistical Physics \textbf{52}(3--4), 627--638 (1988), \texttt{10.1007/BF01019721} \cite{Knabe1988} \\
+32 & Tadeusz Ba{\l}aban & Large field renormalization. I. The basic step of the $R$ operation & Communications in Mathematical Physics \textbf{122}(2), 175--202 (1989), \texttt{10.1007/BF01257412} \cite{Balaban1989a} \\
+33 & Tadeusz Ba{\l}aban & Large field renormalization. II. Localization, exponentiation, and bounds for the $R$ operation & Communications in Mathematical Physics \textbf{122}(3), 355--392 (1989), \texttt{10.1007/BF01238433} \cite{Balaban1989b} \\
+34 & Jacques Magnen, Vincent Rivasseau, and Roland S\'en\'eor & Construction of $\mathrm{YM}_4$ with an infrared cutoff & Communications in Mathematical Physics \textbf{155}(2), 325--383 (1993), \texttt{10.1007/BF02097397} \cite{MagnenRivasseauSeneor1993} \\
+35 & Abdelmalek Abdesselam and Vincent Rivasseau & Trees, forests and jungles: a botanical garden for cluster expansions & Constructive Physics, Lecture Notes in Physics \textbf{446}, 7--36, Springer (1995), \texttt{10.1007/3-540-59190-7\_18} \cite{AbdesselamRivasseau1995} \\
+36 & Anton Bovier and Milo\v{s} Zahradn\'ik & A simple inductive approach to the problem of convergence of cluster expansions of polymer models & Journal of Statistical Physics \textbf{100}(3--4), 765--778 (2000), \texttt{10.1023/A:1018631710626} \cite{BovierZahradnik2000} \\
+37 & Arthur Michael Jaffe and Edward Witten & Quantum Yang--Mills theory & The Millennium Prize Problems, Clay Mathematics Institute and American Mathematical Society, 129--152 (2006) \cite{JaffeWitten2000} \\
+38 & Suren Poghosyan and Daniel Ueltschi & Abstract cluster expansion with applications to statistical mechanical systems & Journal of Mathematical Physics \textbf{50}(5), 053509 (2009), \texttt{10.1063/1.3124770}, \texttt{arXiv:0812.1544} \cite{PoghosyanUeltschi2009} \\
+39 & Martin L\"uscher & Properties and uses of the Wilson flow in lattice QCD & Journal of High Energy Physics \textbf{2010}(8), 071 (2010), \texttt{10.1007/JHEP08(2010)071}, \texttt{arXiv:1006.4518} \cite{Luscher2010} \\
+40 & Leonardo de Moura and Sebastian Ullrich & The Lean~4 theorem prover and programming language & Automated Deduction -- CADE 28, Lecture Notes in Computer Science \textbf{12699}, 625--635, Springer (2021), \texttt{10.1007/978-3-030-79876-5\_37} \cite{deMouraUllrich2021} \\
+41 & Roland Bauerschmidt, Thierry Bodineau, and Benoit Dagallier & Stochastic dynamics and the Polchinski equation: an introduction & Probability Surveys \textbf{21}, 200--290 (2024), \texttt{10.1214/24-PS24}, \texttt{arXiv:2307.07619} \cite{BauerschmidtBodineauDagallier2024} \\
+\end{longtable}
+\endgroup
+
+\begin{epiloguebox}
+\textbf{Epilogue: A New Species of Mathematical Inquiry.}
+Along the four hundred seventy-eight rounds of adversarial refutation, false-lead
+retirement, exact arithmetic verification, and Lean~4 machine formalization that
+culminated in this monograph, something equally enduring emerged alongside the proof
+itself: a new species of constructive mathematical physics, in which human geometric
+intuition, adversarial falsification against counterexamples, deterministic
+zero-Monte-Carlo certificates, and kernel-checked formal proof assistants operate as a
+single indivisible organism. Every theorem in this work invites the severest scrutiny of
+the global mathematical and physical community; every script and every line of Lean~4
+code stands open for independent inspection, challenge, and reproduction.
+\end{epiloguebox}

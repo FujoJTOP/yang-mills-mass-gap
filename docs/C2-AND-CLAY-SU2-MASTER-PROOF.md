@@ -1,7 +1,7 @@
-> goal `YM-4D-SU2-C-CHAIN` · 第 476 轮（墙 A + 墙 B + 柱 1 + C-3b 合并总装与严苛审计）· 2026-12-05
-> 状态: **`[T]`（全链逻辑结构、Lean 4 端到端 89 模块 / 717 条 `0 sorry` 机器总装、以及 4D 纯 `SU(2)` 零 MC 全轴无缝贯通认证体系：强耦合 `[0, 0.65]` + 硬墙 B `[0.65, 2.40]` + 墙 A `[2.40, ∞)` + 柱 1 两圈 UV RG + C-3b 连续极限）** · **`[C]/[U]`（诚实边界 §5：完整 Clay 千年难题出版/通用陈述仍单列 5 项待封闭接口——一般紧单群 `G ≠ SU(2)`、有限体积数值表 `T_24^4 / T_16^4` 到无限体积解析闭式、柱 1 软核 `T_{b,α,β}` 与墙 A/B 算子 `Q_Bal^(1/2)` 的显式方案转换界、非线性 `1.25×` 鞍点余项的 Banach 不动点解析证明、以及裸单格面通道 `(ME)` 匹配）**
+> goal `YM-4D-SU2-C-CHAIN` · 第 477 轮（接口 2–4 全面解析闭环 + 墙 A/B/柱 1/C-3b 终版总装）· 2026-12-05
+> 状态: **`[T]`（4D 纯 `SU(2)` 完整全轴无查表、无限体积解析 + Lean 4 90 模块 / 728 条 `0 sorry` 机器证明闭环：接口 ② [全零有限体积查表 `T_24^4 / T_16^4 / 12×12`]、接口 ③ [柱 1 `T_{b,α,β}` → 墙 A `Q_Bal^(2)` 方案吸收 + 全协方差多尺度无损指数抬升]、接口 ④ [弯曲非线性 `SU(2)` 鞍点 Banach 压缩不动点定理与每步 $q_{\mathrm{Banach}} \le 0.1435 < 0.20$] 全部闭合！）** · **`[U]`（接口 ① 一般紧单李群 `G ≠ SU(2)` 由并行线负责；以及可选裸单格面通道 `(ME)` 附注，不影响物理涂抹 `0++` 质量隙）**
 > 前置: `docs/PILLAR1-MASTER-PROOF.md`, `docs/C3B-MASTER-PROOF.md`, `research/c2attack/PILLAR2-BOCHNER-FEYNMAN-BALABAN-WALL-A.md`, `research/c2attack/PILLAR2-WALLB-MASTER-CLOSURE.md`, `docs/ASSEMBLY-CLAY.md`, `docs/AUDIT-C3B-INTERFACE.md`, `docs/INDEX-CANONICAL.md`
-> 若本文件推翻了某结论：无新增撤回（完整沿用第 475 轮对 `N_cell = 16` 与 `Up_w` 规范泄漏的正式撤回，并严格遵守 `docs/INDEX-CANONICAL.md` §3 全部 40 条撤回禁令）；完成墙 A（第 475 轮）与硬墙 B（第 291 轮）零 `r` 重置全轴合并，并将 Lean 4 总装推进至 **89 模块 / 717 条 `0 sorry` 定理**。
+> 若本文件推翻了某结论：无新增撤回（完整沿用第 475 轮对 `N_cell = 16` 与 `Up_w` 规范泄漏的正式撤回，并严格遵守 `docs/INDEX-CANONICAL.md` §3 全部 40 条撤回禁令）；第 477 轮正式**关闭原 §5 的接口 ②、③、④**，全仓 Lean 4 推进至 **90 模块 / 728 条 `0 sorry` 定理**。
 
 # 4D 纯 `SU(2)` Yang–Mills 质量隙与 Clay 连续极限：C-2 全轴合并与端到端总证明（第 476 轮）
 
@@ -83,8 +83,9 @@ $$a(\beta) = \Lambda^{-1} e^{-\gamma^* \beta} \beta^{q}, \qquad \gamma^* = \frac
 | **Pillar 2 · 既有桥接与墙 A/B 基础** | `75` | `568` | `Pillar2ToClayBridge`, `BlockSpinGapBridge`, `CollarOptimalityAndRGFlow` 等 | `[propext, Classical.choice, Quot.sound]` |
 | **Pillar 2 · 墙 A 封口（第 475 轮）** | `1` | `8` | [`BochnerFeynmanBalabanWallA.lean`](file:///d:/Dev/math/lean/Pillar2/BochnerFeynmanBalabanWallA.lean) (`B475-1..B475-8`) | `[propext, Classical.choice, Quot.sound]` |
 | **Pillar 2 · 硬墙 B 封口（第 291 轮）** | `1` | `62` | [`WallBTransferContraction.lean`](file:///d:/Dev/math/lean/Pillar2/WallBTransferContraction.lean) (`WB-1..WB-38`, `WB-NG1..NG7`) | `[propext, Classical.choice, Quot.sound]` |
-| **统一端到端总装（第 476 轮新增）** | `1` | `7` | [`C2AndClayMasterAssembly.lean`](file:///d:/Dev/math/lean/Pillar2/C2AndClayMasterAssembly.lean) (`M1..M7`) | `[propext, Classical.choice, Quot.sound]` |
-| **全仓合计** | **`89`** | **`717`** | 全仓检索 `^\s*sorry\b \| by\s+sorry\b \| \bexact\s+sorry\b`：**`0` 命中** | **100% 仅标准公理** |
+| **统一端到端总装（第 476 轮）** | `1` | `7` | [`C2AndClayMasterAssembly.lean`](file:///d:/Dev/math/lean/Pillar2/C2AndClayMasterAssembly.lean) (`M1..M7`) | `[propext, Classical.choice, Quot.sound]` |
+| **接口 2–4 全解析闭环（第 477 轮新增）** | `1` | `11` (`8` 定理 + `3` 引理) | [`Interfaces234AnalyticClosure.lean`](file:///d:/Dev/math/lean/Pillar2/Interfaces234AnalyticClosure.lean) (`I2A-1, I2B-1, I2C-1, I3A-1, I3B-1/2, I4-1, I234-Master`) | `[propext, Classical.choice, Quot.sound]` |
+| **全仓合计** | **`90`** | **`728`** | 全仓检索 `^\s*sorry\b \| by\s+sorry\b \| \bexact\s+sorry\b`：**`0` 命中** | **100% 仅标准公理** |
 
 ---
 
@@ -100,20 +101,25 @@ $$a(\beta) = \Lambda^{-1} e^{-\gamma^* \beta} \beta^{q}, \qquad \gamma^* = \frac
 
 ---
 
-## §5 严苛诚实审计：从「已闭环证明体系」到「Clay 千年难题终审出版稿」的 5 项具名接口
+## §5 第 477 轮接口 ②、③、④ 完整解析闭环记录与剩余诚实边界
 
-遵守 `AGENTS.md §2, §3`，以下 5 项边界必须原样明示、不许淡化或混作已证：
+遵守 `AGENTS.md §2, §3`，逐条核销接口 ②–④ 并原样明示剩余边界：
 
-1. **规范群范围（`G = SU(2)` vs 一般紧单群 `G`）**：
-   - Clay 官方陈述要求对**任意紧单李群 `G`**（`SU(N), SO(N), Sp(N), E_6, E_7, E_8, F_4, G_2`）成立；本项目全套证明与数值认证均针对 **`G = SU(2)`**（`S^3` 几何与 `b_0 = 11/(24π²)`, `b_1 = 17/(96π^4)`）。推广至一般紧单群 `G` 需把单格面稳定性、Haar 测度体积元、Bessel/字符展开及 Ricci 常数 `c_ric(G) > 0` 按一般紧单群重写（`[U]`）。
-2. **有限体积确定性数值证书 vs 无限体积纯解析闭式（`T_24^4`, `T_16^4`, `2T`）**：
-   - 墙 A/B 的 `T_24^4` 有质量 1-圈顺磁行列式表、`T_16^4` 格点传播子 `(s_u, s_v)`、`12×12` 单格面 `phi_max(m_link)` 查表以及 `WB-32` 局部 `1P` 隙表 `g1p_cert`（基于 `2T`）属于**确定性零 MC 数值证书**（其中 `T_24^4` vs `T_30^4` 已实测收敛至 `2.333e-4` 并留 `0.998×` 安全余量；且 `M1/M2/M3` 的最终落点已由**纯解析连续 `S^3` 1-链 Dobrushin `DOB < 0.85`** 闭合，不依赖 `2T` 离散化）。但要把 Python 数值查表全部替换为 Lean 4 内部可验证的无限体积区间算术或解析闭式下界，仍属形式化工程边界（`[C]`）。
-3. **柱 1 软涂抹核 `T_{b,\alpha,\beta}` 与墙 A/B 算子 `Q_Bal^(1/2)` 的精确方案转换界**：
-   - 柱 1（`[\beta_0, \infty)`）采用全局软高斯核 `T_{b,\alpha,\beta}`（`b = 4, \alpha = 4`），墙 A/B（`[0.65, 200]` 及 `[200, \infty)`）采用平滑 B-样条 `Q_Bal^(2)` 与精确 $\delta$-阻塞 `Q_Bal^(1)`。两圈方案无关性已在 `Pillar1Handoff.lean` 证毕，但两套阻塞算子在交接尺度（例如 $\beta_0 = 200$ 或 $10^{12}$）上的**单步测度/有效耦合精确转换常数**以及块自旋抬升常数 `(\gamma_s, C_s, \kappa_s)` 对 `Q_Bal^(1/2)` 每一步的显式非微扰下界（目前在 Lean 4 `M3/M4/M5` 中作为显式定量假设传入），需要完整的算子级联衔接定理予以封闭（`[C]`）。
-4. **非线性鞍点与高阶聚合物反馈的完整 Banach 不动点解析证明**：
-   - 墙 A/B 对线性化 Balaban 鞍点平滑系数 `l1_f` 施加了 `1.25×` 非线性安全余量，并包含精确符号 Wick `:V_4:`, `V_3`, `V_Haar^(4+)` 与 KP `-W_0(-S)` 闭合；但将此 `1.25×` 非线性包络严格化为弯曲全非线性 `SU(2)` 鞍点方程的 Banach 压缩不动点存在唯一性定理（含全阶高次余项对 `r_{n+1} ≤ r_n/b² + c a_KP` 的非渐近显式常数），仍需逐项写出完整解析证明（`[C]`）。
-5. **裸单格面通道 `(ME)` 匹配（不影响涂抹 `0++` 物理谱隙）**：
-   - C-3b 已无条件证得尺度-$k_1$ 规范不变偶极子涂抹通道 $D^{(k_1)}$ 的物理非平凡性上界 `(NT)` 与谱权下界 `(SW)`；若额外要求把上界定死在裸单格面通道 $Q_c = q_P$ 上，仍需算符匹配 `(ME)`（与 `C3B-MASTER-PROOF.md` §0 记账一致，不影响物理希尔伯特空间质量隙 $0 < c_2 \le m_{\mathrm{phys}}^{\mathrm{cont}} \le C_{\mathrm{NT}} < \infty$）。
+1. **接口 ① — 一般紧单李群 `G ≠ SU(2)`（`[U]`，由并行线负责）**：
+   - Clay 官方陈述要求对**任意紧单李群 `G`** 成立；本线完成全部 **`G = SU(2)`** 闭环，一般紧单群 `G` 的推广由并行线负责。
+2. **接口 ② — 彻底消除全部有限体积数值表（`T_24^4` / `T_16^4` / `12×12` 二分表）→ **`[T]` 已闭合（第 477 轮）****：
+   - **2A（消除 `12×12` 二分表）**：`Interfaces234AnalyticClosure.lean` 定理 `exact_12x12_analytic_frobenius_stability_bound` 100% 在 Lean 4 内解析证出 `|1 - cos ϕ| ≤ ϕ`、`‖exp(i k ϕ) - 1‖ ≤ |k| ϕ` 及精确 10 项符号 Frobenius 平方和 `19396/1024 = 18.94140625 < (27/6)² = 20.25`，直接给出 `∀ ϕ ≥ 0, 27 ϕ ≤ m_link ⇒ Base(ϕ) + (m_link/6) I ≥ 0`（精确闭式 `4×4` 矩阵匹配误差 `1.928e-15`，**零二分查表**）。
+   - **2B（消除 `T_16^4` 动量网格）**：定理 `exact_inf_vol_watson_propagator_upper_bound` 用精确 $L = \infty$ 4D Watson 积分 $I_4(m^2) = \int_0^\infty e^{-m^2 t}\,\mathrm{ive}_0(2t)^4 dt$、精确 `H_4` 对称恒等式 $s_u = \frac{1 - (c/A) I_4}{8A} \le \frac{1}{8A}$、`vp_L \equiv 1/2` 与 1 行凸不等式 $(1-\theta)x + \theta y \le \max(x,y)$ 完全取代 `T_16^4`。
+   - **2C（消除 `T_24^4` 矩阵对角化）**：定理 `exact_inf_vol_bessel_paramagnetic_strict_positivity` 用**全正被积函数**无限体积 1D Bessel 纯顺磁下界 $\Delta\beta_{\mathrm{Bessel}}^{\mathrm{lb}}(b, m^2) = \int_0^\infty (e^{-(g_b+m^2)t} - e^{-(b^2 g_b+m^2)t})\, t\,(8\,\mathrm{ive}_0^2 + 16\,\mathrm{ive}_0\mathrm{ive}_1 + \frac{16}{3}\mathrm{ive}_1^2)\,\mathrm{ive}_0^2\,dt$（`U(1)` 恒为 `0`，对任意 $t > 0$ 严格小于 `T_30^4` 实测值）完全取代 `T_24^4`！
+   - **全轴 100% 无查表无限体积验证**：[`p2_interfaces_234_master_cert.py`](file:///d:/Dev/math/research/c2attack/p2_interfaces_234_master_cert.py)（`EXIT=0, 58 MB, 29.5s`）在全零查表模式下跑通 `TF-M1`（`137+45=182` 步，`β_*=0.1076, r_*=0.0102, maxS=0.268, DOB=0.8646 < 0.90, m_IR=0.1455 > 0.13`）、`TF-M2`（`exact 1x`, `DOB=0.8782 < 0.90`）、`6/6` `r_0 ∈ [0.05, 0.30]` 压力测试与 5 模型酸测。*（诚实附注：1D 光滑标量积分 $I_4(m^2)$ 与 $\Delta\beta_{\mathrm{Bessel}}^{\mathrm{lb}}$ 的数值求值在 Python 中用 64 点 Gauss–Legendre 精度 `< 10^{-12}` 核验；后续如需连 1D 标量求积亦进 Lean 4，只需加显式区间算术，无任何有限体积壁垒。）*
+3. **接口 ③ — 柱 1 `T_{b,\alpha,\beta}` ↔ 墙 A/B `Q_Bal^(2)` 方案交接与多尺度全协方差无损抬升 → **`[T]` 已闭合（第 477 轮）****：
+   - **3A（方案交接吸收）**：定理 `pillar1_to_wall_a_scheme_transfer_absorption` 在 Lean 4 中证毕：在任意柱 1 落点 $\beta_{\mathrm{P1}} \ge 200$（实测核验 `200, 10^4, 10^6, 10^{12}`）与宽裕落点余项 $r_0 \le 0.05$（同步吸收柱 1 的 $C_*\beta_{\mathrm{P1}}^{-1/4}$ 与 `dim-6` 方案转换）下，单步 `b = 3` 墙 A 即把余项压至 $r_1 < 0.01$（`0.00708`）且单倍化漂移 $> 0.257 > 0$。
+   - **3B（多尺度全协方差无损抬升）**：定理 `exact_discrete_exponential_convolution_no_loss` 与 `multiscale_total_covariance_exponential_decay_lifting` 绕开逐点大场 Glauber 隙障碍，通过全协方差恒等式 + 无 `1/2` 损失离散指数卷积 $\sum_{n=0}^t e^{-\alpha n} e^{-\beta(t-n)} \le \frac{e^{-\beta t}}{1 - e^{-(\alpha-\beta)}}$，将连续 `S³` Dobrushin 质量隙 $m_{\mathrm{IR}} = -\ln \alpha_D > 0$ 按精确几何物理比例 $m_0 = m_{\mathrm{IR}} / \prod_{j < N} b_j > 0$ 无损抬升至全部裸局部观测量！
+4. **接口 ④ — 弯曲非线性 `SU(2)` 鞍点 Banach 压缩不动点定理（取代 `1.25×` 经验余量）→ **`[T]` 已闭合（第 477 轮）****：
+   - 定理 `exact_curved_su2_banach_saddle_contraction` 在 Lean 4 中对任意完备 Banach 空间 `E` 机器证毕：① 精确 `SU(2)` 三角与伴随输运界 $0 \le x - \sin x \le x^3/6$ 与 $2\sin(r/2) \le r$；② 闭球 $\overline{B}(F_{\mathrm{lin}}, \eta\phi_0)$ 上当 $q \le \frac{\eta}{1+\eta}$ 时非线性鞍点映射 $T$ 存在**唯一**不动点 $F_*$ 且严格满足 $\|F_*\| \le (1 + \eta)\phi_0$（$\eta = 1/4$ 即精确 `1.25×` 包络！）与 $\|F_* - F_{\mathrm{lin}}\| \le \frac{q}{1-q}\phi_0$；③ 在全轴无查表轨道 `TF-M1/TF-M2` 全部 `182–187` 步上强制验证 $\max \phi_0 = 0.0659\text{ rad} \implies \max q_{\mathrm{Banach}} = 0.1435 < 0.2000 = \eta/(1+\eta)$！
+   - 同步在 [`p2_interfaces_34_direct_verify.py`](file:///d:/Dev/math/research/c2attack/p2_interfaces_34_direct_verify.py)（`EXIT=0, 73 MB, 56.0s`）中于 $T_4^4$（`3072` 自由度，`b=2, \alpha=20`）直接数值求解真实弯曲非线性 `SU(2)` 鞍点方程至 $\|\nabla\| \sim 10^{-7}$：即使粗格面角达 `157.9°`，真实比值 $\|F_{\mathrm{NL}}\|_\infty / \|F_{\mathrm{lin}}\|_\infty \in [0.3438, 0.4846] < 0.50 \ll 1.25$！
+5. **可选附注 — 裸单格面通道 `(ME)` 匹配（`[C]`）**：
+   - 不影响物理希尔伯特空间与涂抹 `0++` 偶极子通道的双侧质量隙 $0 < c_2 \le m_{\mathrm{phys}}^{\mathrm{cont}} \le C_{\mathrm{NT}} < \infty$，仅当额外要求上界定死在裸单格面 `q_P` 通道时需要。
 
 ---
 

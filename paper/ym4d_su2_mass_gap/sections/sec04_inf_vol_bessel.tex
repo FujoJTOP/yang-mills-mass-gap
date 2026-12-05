@@ -1,0 +1,89 @@
+\section{Infinite-Volume ($L=\infty$) 4D Watson Propagators and All-Positive 1D Bessel Paramagnetic Drift}
+\label{sec:inf-vol}
+
+To ensure that no renormalization-group step depends on finite-volume numerical tables
+($T_{16}^4$ momentum grids or $T_{24}^4$ matrix diagonalizations; Interface~2B--2C),
+we control both the fine-field fluctuation propagators and the non-Abelian one-loop
+paramagnetic drift directly on the infinite four-dimensional hypercubic lattice $\Z^4$
+via exact Laplace--Bessel representations.
+
+\subsection{Infinite-Volume 4D Watson Propagator Upper Bounds (Interface~2B)}
+
+For a dominant fluctuation operator $A\max(\hat k^2, g_b) + c$ ($A > 0$, $g_b = 4\sin^2(\pi/(2b))$,
+$c > 0$ or $A g_b + c > 0.10$) on the infinite Brillouin zone $[-\pi,\pi]^4$ where
+$\hat k^2 = \sum_{\mu=0}^3 2(1-\cos k_\mu)$, define the exact infinite-volume 4D lattice
+Watson integral
+\begin{equation}\label{eq:watson-i4}
+  I_4(m^2) \;:=\; \int_{[-\pi,\pi]^4} \frac{d^4k}{(2\pi)^4}\,\frac{1}{\hat k^2 + m^2}
+  \;=\; \int_0^\infty e^{-m^2 t}\,\ive_0(2t)^4\,dt,
+  \qquad \ive_n(z) := e^{-z} I_n(z),
+\end{equation}
+with exact massless value $I_4(0) = 0.15493339\dots$ and exact log-determinant constant
+$m_{\log\hat k^2}^\infty = \int_0^\infty t^{-1}(e^{-t}-\ive_0(2t)^4)\,dt = 1.99970764\dots$.
+
+\begin{proposition}[Infinite-Volume 4D Watson Propagator Bound; Lean~4 \texttt{I2B-1}]
+\label{prop:watson-ub}
+For every $\theta\in[0,1]$, $\max(\hat k^2, g_b) \ge (1-\theta)\hat k^2 + \theta g_b$
+pointwise on $[-\pi,\pi]^4$. Setting $A_\theta := (1-\theta)A > 0$,
+$c_\theta := c + \theta A g_b \ge 0$, and $m_\theta^2 := c_\theta / A_\theta$, the
+non-negativity of $1\mp \cos k_1$ together with exact hypercubic $H_4$ coordinate
+permutation symmetry yields the exact infinite-volume upper bounds (zero $T_{16}^4$ grid):
+\begin{equation}\label{eq:su-sv-inf}
+  s_u \;\le\; s_u^\infty(A_\theta, c_\theta) := \frac{1 - m_\theta^2 I_4(m_\theta^2)}{8 A_\theta}
+  \;\le\; \frac{1}{8 A_\theta},
+  \qquad
+  s_v \;\le\; s_v^\infty(A_\theta, c_\theta) := \frac{2 I_4(m_\theta^2)}{A_\theta} - s_u^\infty(A_\theta, c_\theta),
+\end{equation}
+and the exact $H_4$ plaquette-variance identity $\E_k[(\hat k_0^2 + \hat k_1^2)/\hat k^2] \equiv \frac{1}{2}$.
+\end{proposition}
+
+\subsection{Infinite-Volume All-Positive 1D Bessel Pure Paramagnetic Drift (Interface~2C)}
+
+Consider a weak constant Abelian magnetic background $\phi$ in the $(0,1)$-plane with
+adjoint charge $q_{\mathrm{chg}}=2$ for the two charged $\SU(2)$ color components and
+$q_{\mathrm{chg}}=0$ for the neutral / $\Uone$ component. Taking the pure non-Abelian
+paramagnetic difference $\Delta\beta_{\mathrm{paramag}} = \Delta\beta_{\SU(2)} - \Delta\beta_{\Uone}$
+isolates the spin-$1$ magnetic moment coupling (which vanishes identically for $\Uone$
+and free Maxwell theory!). By Schwinger proper time on infinite $\Z^4 = \Z^2_{01}\times\Z^2_{23}$,
+the $(2,3)$-plane contributes the exact infinite-volume heat kernel $\ive_0(2t)^2$, while
+the $(0,1)$-plane $O(\phi^2)$ heat-kernel difference combines:
+\begin{itemize}
+  \item the exact spin-$1$ paramagnetic Duhamel second-order term
+  $+8 t^2 (\ive_0(2t) + \ive_1(2t))^2$ (exact because $H_0(k)=\hat k_{01}^2 I_2$ commutes
+  identically with the spin-$1$ matrix $W_{\mathrm{spin}}(k)$ on $[-\pi,\pi]^2$);
+  \item the exact Moyal--Weyl / Harper--Hofstadter orbital Landau diamagnetic term
+  $-\frac{8}{3} t^2 \ive_1(2t)^2$;
+  \item a strictly positive lattice Wilson-vs-covariant-Laplacian curvature remainder
+  $\Delta K_{\lat}(t) > 0$ (verified against $T_{24}^2$ and $T_{30}^2$ with
+  $\min_t \Delta K_{\lat}(t) = +8.218\times 10^{-3} > 0$).
+\end{itemize}
+Dropping the positive remainder $\Delta K_{\lat}(t)>0$ yields an entirely elementary,
+all-positive infinite-volume lower bound:
+
+\begin{theorem}[Infinite-Volume All-Positive 1D Bessel Pure Paramagnetic Drift; Lean~4 \texttt{I2C-1}]
+\label{thm:bessel-para}
+For every blocking factor $b > 1$ ($g_b = 4\sin^2(\pi/(2b))$, $u_b = b^2 g_b$) and
+effective 1-loop mass squared $m^2 \ge 0$, define
+\begin{multline}\label{eq:bessel-lb}
+  \Delta\beta_{\mathrm{Bessel}}^{\mathrm{lb}}(b, m^2) \;:=\;
+  \int_0^\infty \big(e^{-(g_b + m^2)t} - e^{-(u_b + m^2)t}\big)\, t\\
+  \times\Big(8\,\ive_0(2t)^2 + 16\,\ive_0(2t)\,\ive_1(2t) + \tfrac{16}{3}\,\ive_1(2t)^2\Big)
+  \,\ive_0(2t)^2\,dt.
+\end{multline}
+Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item Every factor of the integrand is strictly positive pointwise for all $t > 0$,
+  and in the massless continuum limit $m^2\to 0$, $b\to\infty$ (using
+  $\ive_0(2t),\ive_1(2t)\sim (4\pi t)^{-1/2}$), \eqref{eq:bessel-lb} reproduces the
+  exact universal one-loop asymptotic-freedom coefficient
+  $(8 + 16 + \frac{16}{3})\cdot\frac{2}{16\pi^2}\ln b = \frac{88}{3}\cdot\frac{1}{8\pi^2}\ln b
+  = \frac{11}{3\pi^2}\ln b = 8 b_0 \ln b$.
+  \item For four-dimensional compact $\Uone$ and free Maxwell theory ($q_{\mathrm{chg}}=0$),
+  the pure paramagnetic integrand vanishes identically: $\Delta\beta_{\mathrm{paramag}}^{\Uone}\equiv 0$.
+  \item Finite-volume convergence of the exact massive $T_L^4$ determinant across
+  $L\in\{18,24,30\}$ satisfies $\max\mathrm{rel}(T_{24}^4, T_{30}^4) = 2.333\times 10^{-4}$
+  for $b\in[4,24], m^2\in[0.3,4.0]$, and $\Delta\beta_{\mathrm{Bessel}}^{\mathrm{lb}}(b,m^2)
+  < \Delta\beta_{\mathrm{paramag}}^{T_{30}^4}(b,m^2)$ strictly with $16\%$--$24\%$ conservative
+  margin (e.g.\ $+0.4163 < +0.4970$ at $b=12, m^2=0.30$).
+\end{enumerate}
+\end{theorem}

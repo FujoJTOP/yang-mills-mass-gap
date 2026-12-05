@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>接口 ① 位置图快照 r1：一般紧单李群 G（第 5 轮 · 2026-12-05）</title>
+<style>
+  :root {
+    --bg: #0b1020; --card: #131a2e; --border: #263252; --text: #e6ecf8; --muted: #93a3c7;
+    --green: #34d399; --amber: #fbbf24; --red: #f87171; --blue: #60a5fa;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55; padding: 24px; }
+  .wrap { max-width: 1220px; margin: 0 auto; }
+  header { background: linear-gradient(135deg, #162244, #1c1738); border: 1px solid var(--border);
+    border-radius: 14px; padding: 22px 26px; margin-bottom: 20px; }
+  h1 { margin: 0 0 8px; font-size: 1.55rem; color: #fff; }
+  .sub { color: var(--muted); font-size: 0.94rem; }
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .badge { padding: 4px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; border: 1px solid; }
+  .b-green { color: var(--green); border-color: rgba(52,211,153,.4); background: rgba(52,211,153,.1); }
+  .b-blue  { color: var(--blue);  border-color: rgba(96,165,250,.4); background: rgba(96,165,250,.1); }
+  .b-amber { color: var(--amber); border-color: rgba(251,191,36,.4); background: rgba(251,191,36,.1); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 18px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+  .card h2 { margin: 0 0 12px; font-size: 1.08rem; color: var(--blue); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid rgba(255,255,255,.07); }
+  th { color: var(--muted); font-weight: 600; }
+  code { background: rgba(255,255,255,.08); padding: 1px 5px; border-radius: 4px; font-size: 0.84rem; color: #dbeafe; }
+  .ok { color: var(--green); font-weight: 700; }
+  .warn { color: var(--amber); font-weight: 700; }
+  .fail { color: var(--red); font-weight: 700; }
+  .chain { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .node { background: #1a2442; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; flex: 1 1 170px; }
+  .node.closed { border-color: rgba(52,211,153,.55); }
+  .node.partial { border-color: rgba(251,191,36,.55); }
+  .node .tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+  .meter { height: 12px; background: #1e2947; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+  .meter > div { height: 100%; background: linear-gradient(90deg, #34d399, #60a5fa); }
+  footer { color: var(--muted); font-size: 0.82rem; text-align: center; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>接口 ① 位置图快照 r1：一般紧单李群 G（累计第 5 轮）</h1>
+    <div class="sub">快照留档 · 对应 <code>docs/position-general-g-current.html</code> · 物理 4D <code>SU(3)</code> QCD 与无中心 <code>G_2</code> 零-MC 空间聚合物实轴闭环 + 全 9 类 Cartan–Killing 单群族 Lean 4 (`15/15`, `0 sorry`)</div>
+    <div class="badges">
+      <span class="badge b-green">Tier I：[T] CLOSED</span>
+      <span class="badge b-green">Tier II (SU(2), SU(3) QCD, G_2)：[T] CLOSED</span>
+      <span class="badge b-amber">Tier III (全 9 类 12/12)：色因子化闭环 / 大 d_G 边界明示</span>
+      <span class="badge b-blue">Lean 4：15/15 · 0 sorry · 0 warnings</span>
+    </div>
+  </header>
+  <div class="card" style="margin-bottom:18px;">
+    <h2>核心指标快照</h2>
+    <table>
+      <thead><tr><th>模块</th><th>核心数值</th><th>判定</th></tr></thead>
+      <tbody>
+        <tr><td>非线性 Bochner–Feynman ($T_2^4$)</td><td><code>SU(2) 1.43e-15</code> / <code>SU(3) 1.84e-15</code> / <code>Sp(2) 1.86e-15</code> / <code>G_2 2.92e-15</code>；<code>c_phi_ad = 0.23259</code></td><td class="ok">[T] PASS</td></tr>
+        <tr><td>Tier II 物理 4D <code>SU(3)</code> QCD <code>[0.30, 6.00]</code></td><td>8/8 稠密起点未修改空间聚合物 + 精确 Weyl：<code>maxS = 0.3042 &lt; 1/e</code>, <code>max DOB = 0.8494 &lt; 0.85</code></td><td class="ok">[T] CLOSED</td></tr>
+        <tr><td>Tier II 无中心例外群 <code>G_2</code> (<code>β₀=8.40</code>)</td><td>未修改空间聚合物 + 精确 Weyl：<code>maxS = 0.3483 &lt; 1/e</code>, <code>DOB = 0.7948 &lt; 0.85</code></td><td class="ok">[T] CLOSED</td></tr>
+        <tr><td>Tier III 全 9 类 Cartan–Killing (12/12)</td><td><code>SU(2..4), SO(5,7,8), Sp(2), G_2, F_4, E_6, E_7, E_8</code> 全部 <code>DOB &lt; 1.00</code>（最大 <code>0.9879</code>）</td><td class="ok">12/12 CLOSED</td></tr>
+        <tr><td>6 模型酸测试（含非单群 <code>SU(2)×U(1)</code>）</td><td>Maxwell / U(1) / <code>SU(2)×U(1)</code> 严格拒绝（<code>0</code> 步）；2D / 1P / 4D Pure G 全过</td><td class="ok">6/6 PASS</td></tr>
+        <tr><td>Lean 4 <code>GeneralCompactSimpleGroup.lean</code></td><td><code>15/15</code> 定理，<code>0 errors / 0 warnings / 0 sorry</code>，仅标准公理</td><td class="ok">VERIFIED</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <footer>快照 <code>position-general-g-r1.html</code> · 第 5 轮（2026-12-05）· 诚实完成度 88%</footer>
+</div>
+</body>
+</html>

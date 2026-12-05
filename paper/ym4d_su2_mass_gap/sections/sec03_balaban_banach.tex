@@ -1,0 +1,114 @@
+\section{Balaban B-Spline Blocking, Exact $\delta$-Blocking, and Curved $\SU(2)$ Saddle Banach Contraction}
+\label{sec:balaban-banach}
+
+\subsection{Smooth Balaban B-Spline ($Q_{\mathrm{Bal}}^{(2)}$) and Exact $\delta$-Blocking ($Q_{\mathrm{Bal}}^{(1)}$)}
+
+In order to avoid the corner-funnel $\ell^1$ singularities of naive box or tent block-spin
+averages, we employ the $p$-th order gauge-covariant Balaban B-spline blocking operator
+$Q_{\mathrm{Bal}}^{(p)}$ ($p\in\{1,2\}$) with blocking factor $b\ge 3$. In momentum space
+on $T_L^4$, the linearized kernel along direction $\mu$ acts as
+\begin{equation}\label{eq:qbal-def}
+  \widehat{Q}_{\mathrm{Bal}}^{(p)}(k) \;=\; Q_0(k_\perp)^p \sum_{t=0}^{b-1} e^{\mathrm{i} t k_\mu},
+  \qquad Q_0(k_\perp) := \prod_{\nu\neq\mu} \Big(\frac{1}{b}\sum_{s=0}^{b-1} e^{\mathrm{i} s k_\nu}\Big),
+\end{equation}
+coupled to the coarse field $V$ either via a soft penalty $\alpha\sum_E (1-\frac{1}{2}\tr(V_E^\dagger Q_E(U)))$
+($Q_{\mathrm{Bal}}^{(2)}$ at $\alpha=20$) or an exact $\delta$-constraint $Q_E(U)=V_E$
+($Q_{\mathrm{Bal}}^{(1)}$ at $\alpha=\infty$, where the parallel-projection leakage
+$\ell_{1,p}\equiv 0$ vanishes identically).
+
+\begin{proposition}[Exact Algebraic Gauge Covariance and Multi-Step Stiffness; Lean~4 \texttt{B475-3, B475-8}]
+\label{prop:qbal-cov}
+For every blocking factor $b\in\N$, spline order $p\in\N$, and complex phase $z\in\C$,
+\begin{equation}\label{eq:qbal-alg-cov}
+  \Big(Q_0^p \sum_{t=0}^{b-1} z^t\Big)(z - 1) \;=\; Q_0^p (z^b - 1),
+\end{equation}
+implying exact discrete gauge covariance $Q_{\mathrm{Bal}}^{(p)} d_f = Q_0^p d_c$
+(verified to $<10^{-12}$ on $T_L^4$). Moreover, the linearized saddle-point smoothing
+factor obeys $\ell_{1,f}^{\mathrm{lin}}(b) \le 3.2/b^2$ for $Q_{\mathrm{Bal}}^{(2)}$
+($\alpha=20$) and $\ell_{1,f}^{\mathrm{lin}}(b)\le 9.0\ln(b)/b^2$ for $Q_{\mathrm{Bal}}^{(1)}$
+$\delta$-blocking ($\ell_{1,p}\equiv 0$), with $L_c=4\to 10$ exponential convergence
+(zero $\ln L$ divergence) and three-level multi-step fixed-point stiffness
+$A_n/\lambda_c \in [1.0790, 10.7670] \ge 1.000$ ($n=1,2,3$).
+\end{proposition}
+
+\subsection{Exact Curved Nonlinear $\SU(2)$ Saddle Banach Contraction Theorem (Interface~4)}
+
+Given a coarse gauge field $V$ with coarse plaquette curvature
+$\max_P \theta(V_P) \le \varepsilon_m$, the background minimizer $U_{\bg}(V)$ solves the
+nonlinear Euler--Lagrange equation $\nabla_U S_{\mathrm{tot}}(U;V) = 0$. In axial-tree
+gauge inside each $b$-block, writing $U_e = \exp(A_e)$ reformulates the stationarity
+condition as the fixed-point equation in curvature space
+\begin{equation}\label{eq:saddle-fp}
+  F \;=\; T(F) \;:=\; F_{\mathrm{lin}} + d H_0^{-1} \calN(F, V),
+  \qquad \|F_{\mathrm{lin}}\|_\infty \;\le\; \phi_0 := \ell_{1,f}^{\mathrm{lin}}(b)\,\varepsilon_m,
+\end{equation}
+where $\calN(F,V)$ collects the exact Wilson trigonometric nonlinearity $\sin\theta_p - \theta_p$
+and the $\su(2)$ Baker--Campbell--Hausdorff curvature and parallel-transport commutators.
+
+\begin{theorem}[Exact Curved $\SU(2)$ Balaban Saddle Banach Contraction; Lean~4 \texttt{I4-1}]
+\label{thm:banach-saddle}
+Let $E$ be a Banach space, $F_{\mathrm{lin}}\in E$ with $\|F_{\mathrm{lin}}\|\le \phi_0$,
+$\eta>0$, and $B := \overline{B}(F_{\mathrm{lin}},\eta\phi_0)$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item For all $x, r\ge 0$, the exact $\SU(2)$ trigonometric force and adjoint-transport
+  bounds hold:
+  \begin{equation}\label{eq:su2-trig}
+    0 \;\le\; x - \sin x \;\le\; \frac{x^3}{6}, \qquad
+    \|\Ad(e^X) - I\|_{\mathrm{op}} \;=\; 2\sin\frac{\|X\|}{2} \;\le\; \|X\|.
+  \end{equation}
+  \item Suppose $T:E\to E$ satisfies $\|T(F)-F_{\mathrm{lin}}\|\le q\|F\|$ and
+  $\|T(F_1)-T(F_2)\|\le q\|F_1-F_2\|$ on $B$, with contraction parameter
+  \begin{equation}\label{eq:banach-q-cond}
+    0 \;\le\; q \;\le\; \frac{\eta}{1 + \eta} \;<\; 1.
+  \end{equation}
+  Then $T(B)\subset B$ is a strict contraction and admits a \emph{unique} nonlinear saddle
+  solution $F_* \in B$ ($T(F_*)=F_*$) obeying the exact curvature and deviation bounds
+  \begin{equation}\label{eq:banach-conc}
+    \|F_*\| \;\le\; (1 + \eta)\,\phi_0, \qquad
+    \|F_* - F_{\mathrm{lin}}\| \;\le\; \frac{q}{1 - q}\,\phi_0.
+  \end{equation}
+  \item Specializing to $\eta = \frac{1}{4}$ (which proves the exact $1.25\times$ nonlinear
+  curvature envelope $\|F_*\|_\infty \le 1.25\,\phi_0$), on the entire 100\% table-free
+  full-axis trajectory \textup{TF-M1/TF-M2} (Section~\ref{sec:walls}), every step
+  satisfies $\phi_0 \le 0.0659\,\mathrm{rad}$ ($r = 1.25\phi_0 \le 0.0824\,\mathrm{rad}$)
+  and
+  \begin{equation}\label{eq:banach-num}
+    q_{\mathrm{Banach}} \;=\; 2.2\,\big(0.75\, r + 0.5\, r^2\big) \;\le\; 0.1435
+    \;<\; 0.2000 \;=\; \frac{\eta}{1 + \eta}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), successive monotonicity on $[0,\infty)$ of $t-\sin t$, $\cos t-(1-t^2/2)$,
+and $t^3/6-(t-\sin t)$ yields \eqref{eq:su2-trig}. For (2), any $F\in B$ obeys
+$\|F\|\le \|F-F_{\mathrm{lin}}\|+\|F_{\mathrm{lin}}\|\le (1+\eta)\phi_0$, so
+$\|T(F)-F_{\mathrm{lin}}\|\le q(1+\eta)\phi_0 \le \eta\phi_0$, proving $T(B)\subset B$.
+Since $B$ is a closed nonempty subset of the complete space $E$ and $q<1$, the Banach
+Fixed-Point Theorem yields a unique fixed point $F_*\in B$, with
+$\|F_*-F_{\mathrm{lin}}\| \le q\|F_*\| \le q(\|F_*-F_{\mathrm{lin}}\|+\phi_0)$,
+rearranging to \eqref{eq:banach-conc}. Inequality \eqref{eq:banach-num} is verified by
+exact rational arithmetic.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Direct nonlinear $\SU(2)$ Balaban saddle-point verification on $T_4^4$ ($3072$
+real DOFs, $b=2$, $\alpha=20$, gradient converged to $\|\nabla\|\sim 10^{-7}$--$10^{-5}$;
+\texttt{p2\_interfaces\_34\_direct\_verify.py}). Even near the cut locus ($157.9^\circ$),
+compact $\mathrm{S}^3$ geometry keeps the true nonlinear curvature strictly smoother than
+the linearized prediction.}
+\label{tab:nl-saddle}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Amplitude & $\max_P\theta(V_P)$ (rad / deg) & $\|F_{\mathrm{lin}}\|_\infty$ & $\|F_{\mathrm{NL}}\|_\infty$ & $\|F_{\mathrm{NL}}\|_\infty / \|F_{\mathrm{lin}}\|_\infty$ & Margin vs.\ $1.25$ \\
+\midrule
+$0.15$ & $0.517$ / $29.6^\circ$  & $0.1694$ & $0.0623$ & $0.3680$ & PASS ($<0.50\ll 1.25$) \\
+$0.35$ & $1.185$ / $67.9^\circ$  & $0.3750$ & $0.1642$ & $0.4379$ & PASS ($<0.50\ll 1.25$) \\
+$0.70$ & $2.720$ / $155.9^\circ$ & $0.8428$ & $0.4084$ & $0.4846$ & PASS ($<0.50\ll 1.25$) \\
+$1.10$ & $2.756$ / $157.9^\circ$ & $1.4029$ & $0.5293$ & $0.3773$ & PASS ($<0.50\ll 1.25$) \\
+$1.50$ & $2.729$ / $156.4^\circ$ & $2.0770$ & $0.7141$ & $0.3438$ & PASS ($<0.50\ll 1.25$) \\
+\bottomrule
+\end{tabular}
+\end{table}
