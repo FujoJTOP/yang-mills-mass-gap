@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Yang–Mills 硬墙 B (β ∈ [0.65, 2.40]) · 独立位置图快照 r248（第 248 轮 · 54 条 Lean 4 0 sorry 定理 · 248 探针 · WB-29/30）</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.4rem;border-bottom:2px solid #333;padding-bottom:.4rem}
+ h2{font-size:1.1rem;margin-top:1.6rem;border-left:4px solid #444;padding-left:.6rem}
+ table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.86rem}
+ th,td{border:1px solid #bbb;padding:.34rem .5rem;text-align:left;vertical-align:top}
+ th{background:#f0f0f0}
+ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+ .t{color:#0a6b2d;font-weight:600}.u{color:#a11;font-weight:600}.ng{color:#777;font-weight:600}
+ .new{border:2px solid #0a6b2d;padding:.7rem 1rem;margin:1rem 0;background:#f4fff4}
+ .warn{border:2px solid #8a1c1c;padding:.7rem 1rem;margin:1rem 0;background:#fff6f6}
+</style>
+</head>
+<body>
+<h1>4D 纯 SU(2) Yang–Mills 硬墙 B（<code>β ∈ [0.65, 2.40]</code>）· 独立位置图（快照 r248）</h1>
+<p><b>第 248 轮（Wall B 独立线，快照 <code>position-wallb-r248.html</code>，上份 <code>r235</code>）</b> · <code>248</code> 项精确探针（<code>TOOL-FAIL = 0</code>，全部在 <code>mem_guard.ps1</code> 护航下通过）· <b>Lean 4 形式化 <code>54 / 54</code> 条 <code>0 sorry / 0 warnings</code></b>（<a href="file:///d:/Dev/math/lean/Pillar2/WallBTransferContraction.lean">WallBTransferContraction.lean</a>，仅标准公理 <code>[propext, Classical.choice, Quot.sound]</code>）· <b>硬墙 B 完整闭合度：<code>[U]</code>（无条件 <code>[T]</code> 左钳 <code>[0, 0.85+]</code>，核心未闭区间 <code>(0.85, 2.40]</code>；Clay 整体诚实保持 <code>[U]</code>）</b></p>
+
+<div class="new">
+<b>第 237–248 轮核心新进展（新增 2 条 Lean 4 <code>0 sorry / 0 warnings</code> 定理，累计 <code>54 / 54</code> 条；12 项新探针）：</b><br>
+1. <b>定理 WB-29（Free Maxwell 三行零屏蔽恒等式 + Step 2/3 纯 Onsager 2D+FKG 含分支 <code>2^{1/3}</code> 通过，Lean 4 <code>[T]</code>，Probes 235A, 240A, 244B）</b>：① 严格证明高斯定向 Bianchi 不动点 <code>s = (b/c)φ ⇒ (φ + 4s)/(1 + 4b/c) ≡ φ ⇒ b_s' ≡ 2b</code>；② 纯 1 行解析 Onsager 2D Ising + FKG 即使对所有面元叠乘最坏分支因子 <code>2^{1/3}</code>，仍以 <code>1.18×</code>（Step 2）和 <code>1.52×</code>（Step 3）严格收束各向异性 3D 奇切片；③ 零 MC 水填 FSS + <code>3×3×∞</code> Griffiths-II 严格改进 <code>WB-17</code>（<code>2.6994 &lt; 2.767</code>）。<br>
+2. <b>定理 WB-30（2D <code>D_2/Q_2</code> 重叠块 Knabe + 全局 Peter–Weyl 压缩 + 玻尔兹曼权棱柱压制 + 全协方差定律质量隙提升，Lean 4 <code>[T]</code>，Probes 240B, 241A, 242A, 243A, 245A, 246A, 248B）</b>：① <code>2D D_2</code>（<code>7/4 g - 3/4</code>）与 <code>2D Q_2</code>（<code>3/2 g - 1/2</code>）精确组合认证；② 全局 Peter–Weyl 压缩：2D 未加权 <code>‖J_x‖₁ ≤ 0.3286 &lt; 1/3</code>（全 48 元含横模 <code>W^±</code> <code>≤ 0.3806</code>），3D 加权 <code>ℓ¹</code> <code>≤ 0.6082 &lt; 1</code>；③ <b>2D 奇平面双步精确零维单链抽稀（Probes 247A &amp; 248B）</b>：含任意非零外场 <code>|H| ∈ [0, 4]</code> 严格单调下降，<code>‖K_{2×2}(H)‖_HS ≤ 0.1189</code>，满足 <code>4.0626 × 0.1189 = 0.4829 &lt; 1</code>；④ <b>玻尔兹曼权空间 <code>1×1×2</code> 棱柱误差</b>仅 <code>|B_exact - B_add|_∞ ≤ 0.03466</code>（较对数空间 <code>0.606</code> 压低 <code>17.5×</code>），有限程 Bethe 变分二次收束 <code>O(0.31^r)</code>（<code>r=3</code> 仅 <code>0.0057</code>，<code>r=6</code> 仅 <code>0.0002</code>）；⑤ 精确全协方差定律将粗边际 <code>μ^{(k)}</code> 与条件奇切片质量隙无损提升回原细格点 <code>μ^{(0)}</code>。<br>
+3. <b>2 周期 8 步（<code>a → 2a → 4a</code>）全谐波定向 Bianchi 流与 5 模型酸测（Probes 237B, 241C, 243C）</b>：4D <code>SU(2)@2.40</code> 经 Cycle 1 (`2a`) 落至 <code>u_{1/2} = 0.24038</code>（<code>eq_β = 0.9944</code>，与精确 4D <code>T_4^4</code> 直环 <code>0.2406</code> 吻合至 <b><code>0.08%</code></b>！），第 5 步即抵 <code>0.4926</code>（深穿 <code>WB-25</code> 左钳口），Cycle 2 (`4a`) 抵 <code>0.0173</code>（<code>u = 0.0048</code>），可承受每步高达 <code>+0.25</code> 对抗误差；Step 2 实际各向异性 <code>2O T_4^3</code> 比 Step 1 更优（<code>ρ = 0.372</code>，尾巴降至 <code>2.58%</code>）；同时 <code>U(1) Villain@1.5–2.5</code> 与 <code>Wilson@1.35</code> 留驻库仑相（<code>93×–166×</code> 分离），而 <code>U(1)@1.139</code> 的 3-立方回路修正 <code>+0.0182</code> 为 <code>SU(2)@2.40</code>（<code>+0.0002</code>）的 <code>90×</code>。
+</div>
+
+<h2>1. 目标链与三亚区间解剖</h2>
+<table>
+<tr><th>环节</th><th>范围 / 对象</th><th>状态</th><th>关键数值与出处</th></tr>
+<tr><td>强耦合无条件左钳</td><td><code>β ∈ [0, 0.85+]</code></td><td class="t">[T]</td><td>WB-25 <code>3D 1P Knabe + WB-1</code>（<code>2O</code> 7-design 认证）；在 <code>β_eff ≤ 0.60</code> 对多面元尾巴余量 <code>+0.32..+0.54</code>；<code>2-Slice Prism</code> 经 Probe 248A 诚实证伪</td></tr>
+<tr><td>硬墙 B 核心区间</td><td><code>β ∈ (0.85, 2.40]</code></td><td class="u">[U]</td><td>待闭合非均匀玻尔兹曼权聚合物递归 <code>(W^{(k)}, K^{(k)})</code> 与连续 <code>SU(2)</code> <code>3D C_3</code> 认证</td></tr>
+<tr><td>结构禁行群（WB-NG .. WB-NG7）</td><td>7 组结构禁行定理 + 43 类排雷台账</td><td class="t">[T] 禁行</td><td>全部 <code>7</code> 组已 Lean 4 <code>0 sorry</code> 认证</td></tr>
+</table>
+</body>
+</html>

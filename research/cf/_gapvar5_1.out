@@ -1,0 +1,90 @@
+SELF-CHECK synthetic 2-atom (w=0.25/0.25, lam=0.606531/0.2500): D3=5.51e-20  D2=7.944632e-03
+
+[A-spec-literal] |X|=2^4=16  #spatial links=4  #time links=2  #plaquettes=2
+[A-spec-literal] distinct-link count per plaquette = [3, 3] (4 = non-degenerate)
+EST PEAK(A-spec-literal): 0.000 GB
+beta     K0=chi_zm     D3/scale      D2            #atoms        2atom_res
+0.010    3.99840e+00   3.41e-33      -2.6470e-23   1             n/a     
+0.273    2.78624e+00   3.42e-33      0.0000e+00    1             n/a     
+0.535    7.40472e-01   0.00e+00      0.0000e+00    1             n/a     
+0.798    1.05593e-01   6.45e-33      0.0000e+00    1             6.3e-21 
+1.254    2.80703e-03   0.00e+00      0.0000e+00    1             n/a     
+2.356    4.17670e-07   8.37e-27      0.0000e+00    1             n/a     
+3.458    6.21088e-11   7.30e-17      2.0966e-43    2             9.1e-18 
+4.559    9.23576e-15   6.75e-17      1.1678e-45    3             4.0e-18 
+5.661    1.37339e-18   1.58e-14      1.6190e-55    4             1.4e-16 
+min D3/scale = 0.00e+00 at beta=0.0302  (D2=0.000e+00, #atoms=1)
+atom-count range over beta grid: min=1 max=4
+
+detail A-spec-literal beta=0.737: #atoms=1  D3/scale=0.00e+00  D2=0.000e+00
+   K(0..4) = 1.69046748e-01 7.03243326e-03 2.92552907e-04 1.21703541e-05 5.06293106e-07
+   matvec-vs-spectral resid/max = 3.08e-17
+   O5: ||T1-mean||/||T1|| = 6.0368e-01
+   O6: max|f/prod(1+t q_P)-const|/const = 2.03e-16
+   O7: #nonzero Q_c characters = 2 / 16
+
+detail A-spec-literal beta=1.424: #atoms=1  D3/scale=0.00e+00  D2=0.000e+00
+   K(0..4) = 7.23720166e-04 2.40114869e-06 7.96649766e-09 2.64311350e-11 8.76928515e-14
+   matvec-vs-spectral resid/max = 4.68e-17
+   O5: ||T1-mean||/||T1|| = 7.0000e-01
+   O6: max|f/prod(1+t q_P)-const|/const = 1.44e-16
+   O7: #nonzero Q_c characters = 2 / 16
+
+[B-non-degenerate] |X|=2^8=256  #spatial links=8  #time links=4  #plaquettes=4
+[B-non-degenerate] distinct-link count per plaquette = [4, 4, 4, 4] (4 = non-degenerate)
+EST PEAK(B-non-degenerate): 0.003 GB
+beta     K0=chi_zm     D3/scale      D2            #atoms        2atom_res
+0.010    4.00080e+00   1.04e-05      1.2788e-18    2             8.1e-34 
+0.267    4.40571e+00   0.00e+00      1.1565e-04    2             7.5e-25 
+0.523    3.82289e+00   4.31e-18      6.3965e-03    2             4.3e-20 
+0.780    7.84117e-01   2.97e-18      2.7241e-04    2             6.8e-23 
+1.156    2.84704e-02   1.59e-17      1.6231e-08    2             2.2e-23 
+2.250    3.90657e-06   4.54e-13      9.1315e-22    2             1.7e-25 
+3.344    6.17836e-10   5.53e-06      4.5793e-35    2             5.0e-24 
+4.438    9.79007e-14   3.13e-07      2.4979e-46    4             2.6e-20 
+5.531    1.55135e-17   2.32e-10      2.3335e-52    12            2.0e-16 
+min D3/scale = 0.00e+00 at beta=0.2117  (D2=1.501e-05, #atoms=2)
+atom-count range over beta grid: min=2 max=20
+
+detail B-non-degenerate beta=0.725: #atoms=2  D3/scale=5.22e-18  D2=8.482e-04
+   K(0..4) = 1.24144540e+00 1.08730650e-01 1.02063072e-02 9.65784600e-04 9.14704080e-05
+   2-atom fit: lam=(0.09472153, 0.01047588) w=(1.136265, 0.105180); predict K4..K8 resid=1.36e-21
+   matvec-vs-spectral resid/max = 1.79e-16
+   O5: ||T1-mean||/||T1|| = 7.3489e-01
+   O6: max|f/prod(1+t q_P)-const|/const = 1.83e-16
+   O7: #nonzero Q_c characters = 5 / 256
+
+detail B-non-degenerate beta=1.391: #atoms=2  D3/scale=2.59e-18  D2=2.474e-11
+   K(0..4) = 4.00570195e-03 1.75904972e-05 8.34222159e-08 4.15101627e-10 2.12237570e-12
+   2-atom fit: lam=(0.00526642, 0.00262944) w=(0.002676, 0.001329); predict K4..K8 resid=5.04e-25
+   matvec-vs-spectral resid/max = 8.88e-17
+   O5: ||T1-mean||/||T1|| = 9.2641e-01
+   O6: max|f/prod(1+t q_P)-const|/const = 1.83e-16
+   O7: #nonzero Q_c characters = 5 / 256
+
+[C-cross-check] |X|=2^12=4096  #spatial links=12  #time links=6  #plaquettes=6
+[C-cross-check] distinct-link count per plaquette = [4, 4, 4, 4, 4, 4] (4 = non-degenerate)
+EST PEAK(C-cross-check): 0.807 GB
+beta     K0=chi_zm     D3/scale      D2            #atoms        2atom_res
+0.500    5.52379e+00   1.79e-05      3.3742e-02    7             5.2e-08 
+1.000    1.37959e-01   3.05e-05      3.6783e-06    7             2.2e-09 
+min D3/scale = 1.79e-05 at beta=0.5000  (D2=3.374e-02, #atoms=7)
+atom-count range over beta grid: min=7 max=7
+
+detail C-cross-check beta=0.500: #atoms=7  D3/scale=1.79e-05  D2=3.374e-02
+   K(0..4) = 5.52379395e+00 4.53902448e-01 4.34066400e-02 4.26908181e-03 4.22116080e-04
+   2-atom fit: lam=(0.09890029, 0.01606501) w=(4.408298, 1.115496); predict K4..K8 resid=5.17e-08
+   matvec-vs-spectral resid/max = 1.81e-16
+   O5: ||T1-mean||/||T1|| = 5.7179e-01
+   O6: max|f/prod(1+t q_P)-const|/const = 4.13e-16
+   O7: #nonzero Q_c characters = 7 / 4096
+
+detail C-cross-check beta=1.000: #atoms=7  D3/scale=3.05e-05  D2=3.678e-06
+   K(0..4) = 1.37959116e-01 4.51509119e-03 1.74430675e-04 7.11441289e-06 2.94959629e-07
+   2-atom fit: lam=(0.04165158, 0.01107119) w=(0.097701, 0.040259); predict K4..K8 resid=2.20e-09
+   matvec-vs-spectral resid/max = 3.02e-16
+   O5: ||T1-mean||/||T1|| = 9.4557e-01
+   O6: max|f/prod(1+t q_P)-const|/const = 8.14e-16
+   O7: #nonzero Q_c characters = 7 / 4096
+
+TOTAL elapsed 18.4 s

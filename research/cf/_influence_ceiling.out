@@ -1,0 +1,39 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; S^3 vMF ; d_s=3 -> 3+1D
+  (A) TV(0,delta) : small-delta linear law and LARGE-delta saturation
+  (B) the influence ceiling: c(beta) <= N_eff * TV(0,2beta)
+      small beta:  beta_D = 3 pi /(4 N_eff)      (TV ~ 2 delta/(3 pi))
+      large beta:  TV -> 1  =>  c -> N_eff  =>  Dobrushin holds for ALL beta iff N_eff = 1
+  (C) contrast with the L^2 route: conditional Poincare constant SHRINKS with beta (CF406)
+EST PEAK: ~0.2 GB
+
+  (A) TV(0,delta):  delta      TV             2d/(3pi)      
+      0.01     0.002135       0.002122      
+      0.10     0.021346       0.021221      
+      0.30     0.063864       0.063662      
+      1.00     0.206597       0.212207      
+      3.00     0.508042       0.636620      
+      10.00    0.843538       2.122066      
+      30.00    1.035426       6.366198      
+      100.00   1.353167       21.220659     
+
+  (B) ceiling table:  c = N*TV(0,2 beta)
+beta      N=1           N=2           N=4           N=15         
+0.02      0.0085        0.0171        0.0342        0.1281       
+0.10      0.0426        0.0853        0.1706        0.6397       
+0.50      0.2066        0.4132        0.8264        3.0990       
+1.00      0.3792        0.7583        1.5166        5.6873       
+2.50      0.6695        1.3389        2.6779        10.0420      
+5.00      0.8435        1.6871        3.3742        12.6531      
+20.00     1.0869        2.1738        4.3475        16.3032      
+
+  (C) conditional Poincare constant of the single link (CF406): DECREASING in gamma
+      gamma    c(gamma)
+      0.0      0.333330  
+      2.5      0.274940  
+      20.0     0.088730  
+      160.0    0.028995  
+
+  CONCLUSION (structural):
+    * influence/TV route: needs N_eff=1 for all beta; N_eff=15 gives beta_D=pi/20
+    * L^2/conditional-Poincare route: constant <= 1/3 and DECREASING => the two routes
+      have OPPOSITE behaviour at large beta.  The TV route dies, the L^2 route gets BETTER.

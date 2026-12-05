@@ -1,0 +1,237 @@
+% =====================================================================
+%  Figures for paper-c2-conditional (vector, TikZ)
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% F1 — architecture of the conditional proof
+% ---------------------------------------------------------------------
+\newcommand{\figArchC}{%
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \tikzset{bx/.style={draw=cB!55, fill=cB!5, rounded corners=2pt, align=center,
+                      inner sep=4pt, minimum height=1.45cm, font=\footnotesize,
+                      text width=2.9cm}}
+  \node[bx] (flow) at (1.95,4.0)
+    {\textbf{1. Flow}\\ to the anchor\\ $\beta^{\mathrm{cert}}$};
+  \node[bx] (stab) at (5.55,4.0)
+    {\textbf{2. Stability}\\ at the anchor\\ $m\ge c_s$};
+  \node[bx] (trans) at (9.15,4.0)
+    {\textbf{3. Transport}\\ blocked $\to$ fundamental\\ $b^{-K}$};
+  \node[bx] (unit) at (12.75,4.0)
+    {\textbf{4. Units}\\ $b^{-K}\ge a(\beta)/a_{\max}$};
+  \foreach \a/\b in {flow/stab, stab/trans, trans/unit}
+    \draw[-{Stealth[length=5pt]}, cB!70, thick] (\a) -- (\b);
+  \draw[-{Stealth[length=5pt]}, cB!70, thick] (unit.east) -- (15.1,4.0);
+  \node[align=center, font=\scriptsize] at (15.1,3.35) {$m_L\ge$\\$c\,a(\beta)$};
+
+  % hypothesis chips above
+  \node[draw=cC!70, fill=cC!8, rounded corners=2pt, inner sep=3pt, font=\scriptsize]
+    at (1.9,5.55) {(H1) no fixed point \ \textperiodcentered\ (H2) continuity \ \textperiodcentered\ (H3) $u_k\le0$};
+  \node[draw=cC!70, fill=cC!8, rounded corners=2pt, inner sep=3pt, font=\scriptsize]
+    at (9.1,5.55) {(H4) operator matching \ \textperiodcentered\ (H5) Symanzik};
+  \draw[-{Stealth[length=4pt]}, cC!80] (1.9,5.3) -- (flow.north);
+  \draw[-{Stealth[length=4pt]}, cC!80] (9.1,5.3) -- (trans.north);
+
+  % status under boxes
+  \node[font=\scriptsize, text=cU] at (1.95,2.65) {\U{} open};
+  \node[font=\scriptsize, text=cU] at (6.75,2.65) {\T{} stability};
+  \node[font=\scriptsize, text=cU] at (9.15,2.65) {\C{} mod (H4)--(H5)};
+
+  % finite head branch
+  \node[bx, fill=cC!6, draw=cC!55, text width=4.9cm] (head) at (5.55,0.95)
+    {\textbf{Finite head} $L<L_0(\beta)$: compactness gives $m(\beta)>0$ only};
+  \draw[-{Stealth[length=5pt]}, cC!70, thick] (head.north) -- (stab.south);
+  \node[font=\scriptsize, text=cU, align=center] at (12.0,1.0)
+    {combining the two branches:\\ $\forall\beta\ \exists m(\beta)\ \forall L\ge2:\ \nu_{\beta,L}([0,m(\beta)])=0$};
+\end{tikzpicture}
+\caption{Architecture of the conditional theorem. The four arrows are the four steps of
+Section~\ref{sec:strategy}; the amber cards carry the hypotheses that enter at each step, and the
+grey line records their status. The finite head is a separate branch: it supplies positivity of
+the mass, not the rate.}
+\label{fig:c2arch}
+\end{figure}
+}
+
+% ---------------------------------------------------------------------
+% F2 — the scale function a(beta)
+% ---------------------------------------------------------------------
+\newcommand{\figScaleC}{%
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  \draw[->, thick] (0.8,0.4) -- (10.6,0.4) node[below] {$\beta$};
+  \draw[->, thick] (0.8,0.4) -- (0.8,4.9) node[left] {$a(\beta)$};
+  % plot a(beta) = exp(-gamma beta) beta^q, rescaled to the box
+  \draw[cB!80, very thick, domain=0.09:2.6, samples=140, smooth]
+    plot ({0.8+3.4*\x},{0.4+13.0*(exp(-2.692*\x)*pow(\x,0.4215))});
+  % maximum
+  \draw[dashed, cR!70] (0.8+3.4*0.1566,0.4) -- (0.8+3.4*0.1566,0.4+13.0*0.3003);
+  \fill[cR!85] ({0.8+3.4*0.1566},{0.4+13.0*0.3003}) circle (2pt);
+  \node[cR!85, above right] at ({0.8+3.4*0.1566},{0.4+13.0*0.3003})
+    {$a_{\max}=a(q/\gamma^*)=0.300296$};
+  \node[below] at ({0.8+3.4*0.1566},0.4) {$q/\gamma^*$};
+  % strong-coupling boundary
+  \draw[dashed, cU] ({0.8+3.4*(1/9)},0.4) -- ({0.8+3.4*(1/9)},4.2);
+  \node[cU, above, rotate=90, anchor=south west] at ({0.8+3.4*(1/9)+0.05},0.55) {$\beta=1/9$};
+  \node[align=left, text width=5.2cm] at (7.6,3.6)
+    {$a(\beta)=\Lambda^{-1}e^{-\gamma^*\beta}\beta^{q}$\\
+     $\gamma^*=3\pi^2/11$,\quad $q=51/121$};
+  \node[align=left, text width=5.2cm, text=cU] at (7.6,2.1)
+    {the conditional rate is $c\,a(\beta)$ with $c=c_s/a_{\max}$;\\
+     it is asserted only for $\beta\ge\beta_0$};
+\end{tikzpicture}
+\caption{The scale function $a(\beta)$. It is the physical scale of the blocked operator, and the
+conditional theorem bounds the mass by a fixed fraction of it. The function is plotted with
+$\Lambda=1$; its maximum is at $\beta=q/\gamma^*$ and equals $a_{\max}$, which is exactly the
+normalisation constant in the definition of $c$.}
+\label{fig:c2scale}
+\end{figure}
+}
+
+% ---------------------------------------------------------------------
+% F3 — the exact block-spin flow
+% ---------------------------------------------------------------------
+\newcommand{\figFlowC}{%
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  % fine lattice
+  \foreach \i in {0,...,4}{\draw[cU!55] (\i*0.55,2.6) -- (\i*0.55,4.8);}
+  \foreach \j in {0,...,4}{\draw[cU!55] (0,2.6+\j*0.55) -- (2.2,2.6+\j*0.55);}
+  \node[below] at (1.1,2.55) {fine lattice, spacing $a$};
+  % arrow
+  \draw[-{Stealth[length=6pt]}, thick, cB!75] (2.45,3.7) -- (4.15,3.7)
+    node[midway, above, font=\scriptsize] {block $b=2$};
+  % coarse lattice
+  \foreach \i in {0,...,2}{\draw[cB!80, thick] (4.4+\i*0.9,2.6) -- (4.4+\i*0.9,4.4);}
+  \foreach \j in {0,...,2}{\draw[cB!80, thick] (4.4,2.6+\j*0.9) -- (6.2,2.6+\j*0.9);}
+  \fill[cC!85] (5.3,3.5) circle (2.2pt);
+  \node[below] at (5.3,2.55) {coarse lattice, spacing $ba$};
+  % arrow to flow line
+  \draw[-{Stealth[length=6pt]}, thick, cB!75] (6.5,3.7) -- (7.9,3.7);
+  % coupling line
+  \draw[->, thick] (8.1,3.7) -- (15.2,3.7) node[right] {$k$};
+  \foreach \x/\l in {8.4/{$\beta$},10.2/{$\beta_1$},12.0/{$\beta_2$},13.8/{$\beta_K$}}{%
+    \fill[cB!85] (\x,3.7) circle (2pt); \node[below] at (\x,3.55) {\l};}
+  \draw[decorate, decoration={brace, amplitude=3pt, mirror}, cC!80]
+    (13.95,4.05) -- (15.0,4.05) node[midway, above=3pt, text=cC!85] {anchor $\beta^{\mathrm{cert}}$};
+  \node[align=center, text width=6.6cm] at (11.8,2.35)
+    {the exact flow $\beta_{k+1}=f_b(\beta_k)+u_k$;\\ (H3) says $u_k\le0$};
+\end{tikzpicture}
+\caption{The exact block-spin flow. Blocking replaces $b^4$ fine plaquettes by one coarse
+plaquette; the induced map on the plaquette coupling is the projected flow $f_b$, and the exact
+flow differs from it by the signed defect $u_k$. The theorem needs the flow to reach the
+strong-coupling anchor in finitely many steps, which is where (H1)--(H3) enter.}
+\label{fig:c2flow}
+\end{figure}
+}
+
+% ---------------------------------------------------------------------
+% F4 — hypothesis dependency graph
+% ---------------------------------------------------------------------
+\newcommand{\figHypC}{%
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  \node[draw=cC!65, fill=cC!7, rounded corners=2pt, text width=2.6cm, align=center]
+    (h1) at (1.6,4.6) {(H1)\\ no fixed point\\ \U};
+  \node[draw=cC!65, fill=cC!7, rounded corners=2pt, text width=2.6cm, align=center]
+    (h2) at (4.6,4.6) {(H2)\\ continuity\\ \U};
+  \node[draw=cC!65, fill=cC!7, rounded corners=2pt, text width=2.6cm, align=center]
+    (h3) at (7.6,4.6) {(H3)\\ one-sided exact flow\\ \U};
+  \node[draw=cC!65, fill=cC!7, rounded corners=2pt, text width=2.6cm, align=center]
+    (h4) at (10.6,4.6) {(H4)\\ operator matching\\ \U};
+  \node[draw=cU!65, fill=cU!7, rounded corners=2pt, text width=2.6cm, align=center]
+    (h5) at (13.6,4.6) {(H5)\\ Symanzik OPE\\ external};
+
+  \node[draw=cB!55, fill=cB!5, rounded corners=2pt, text width=3.4cm, align=center]
+    (s1) at (4.6,2.4) {\textbf{Step 1}\\ flow reaches anchor};
+  \node[draw=cB!55, fill=cB!5, rounded corners=2pt, text width=3.4cm, align=center]
+    (s3) at (12.1,2.4) {\textbf{Step 3}\\ transport $b^{-K}$};
+  \node[draw=cB!55, fill=cB!5, rounded corners=2pt, text width=6.4cm, align=center]
+    (thm) at (8.0,0.45) {\textbf{Theorem (\ref{thm:conditional})} --- conditional gap};
+
+  \foreach \h in {h1,h2,h3} \draw[-{Stealth[length=4pt]}, cC!75] (\h) -- (s1.north);
+  \foreach \h in {h4,h5} \draw[-{Stealth[length=4pt]}, cC!75] (\h) -- (s3.north);
+  \draw[-{Stealth[length=5pt]}, cB!75, thick] (s1) -- (6.6,2.4);
+  \node[font=\scriptsize, text=cU, fill=white, inner sep=1pt] at (8.0,2.72) {stability (unconditional)};
+  \draw[-{Stealth[length=5pt]}, cB!75, thick] (6.9,2.4) .. controls (9.4,2.4) .. (s3.west);
+  \draw[-{Stealth[length=5pt]}, cB!75, thick] (s3.south) -- (10.4,0.9);
+  \draw[-{Stealth[length=5pt]}, cB!75, thick] (s1.south) -- (5.4,0.9);
+\end{tikzpicture}
+\caption{Dependency graph of the five hypotheses. (H4) is a conjunct of (H5): it is drawn as an
+independent box because the proof consumes it at a different step. Everything drawn in amber or
+grey is an input, not a result; the only unconditional ingredient is the absolute-stability
+theorem used inside Step 2.}
+\label{fig:c2hyp}
+\end{figure}
+}
+
+% ---------------------------------------------------------------------
+% F5 — quantifier discipline
+% ---------------------------------------------------------------------
+\newcommand{\figQuantC}{%
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \draw[rounded corners=6pt, cB!55, thick] (0.3,0.3) rectangle (15.6,5.3);
+  \node[anchor=north west, font=\footnotesize, text=cB] at (0.5,5.2)
+    {$\forall\beta\ge\beta_0$ \ (the rate holds only above a finite threshold)};
+  \draw[rounded corners=5pt, cB!45] (1.1,0.75) rectangle (14.8,4.35);
+  \node[anchor=north west, font=\footnotesize, text=cB] at (1.3,4.25)
+    {$\exists L_0(\beta)<\infty$ \ (allowed to grow as $\beta\to\infty$)};
+  \draw[rounded corners=4pt, cB!35] (1.9,1.2) rectangle (14.0,3.45);
+  \node[anchor=north west, font=\footnotesize, text=cB] at (2.1,3.35)
+    {$\forall L\ge L_0(\beta)$ \ (the bound is uniform in the volume)};
+  \draw[rounded corners=3pt, fill=cB!5, draw=cB!30] (2.7,1.65) rectangle (13.2,2.6);
+  \node[align=center] at (7.95,2.12)
+    {$\nu_{\beta,L}\bigl([0,\,c\,a(\beta)]\bigr)=0$,\qquad $m_L(\beta)\ge c\,a(\beta)$};
+  \node[anchor=west, font=\footnotesize, text=cU] at (15.7,4.0)
+    {finite head: $\forall L<L_0$};
+  \node[anchor=west, font=\footnotesize, text=cU] at (15.7,1.9)
+    {positivity only};
+\end{tikzpicture}
+\caption{Quantifier discipline. The order $\forall\beta\ \exists L_0\ \forall L$ is the whole
+content of the conditional statement: $L_0$ may grow with $\beta$ (the head is handled
+separately), but the constant $c$ may not. A statement with $c$ depending on $L$ or with
+$\exists L_0$ uniform in $\beta$ would be strictly stronger and is not proved here.}
+\label{fig:c2quant}
+\end{figure}
+}
+
+% ---------------------------------------------------------------------
+% F6 — the forbidden interval in the spectral measure
+% ---------------------------------------------------------------------
+\newcommand{\figThreshC}{%
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  \draw[->, thick] (6.0,0.6) -- (15.2,0.6) node[below] {$s$};
+  \draw[->, thick] (6.0,0.6) -- (6.0,3.9) node[left] {$d\nu_{\beta,L}$};
+  % forbidden interval
+  \fill[pattern=north west lines, pattern color=cR!70] (6.0,0.6) rectangle (8.4,3.5);
+  \draw[cR!80, thick] (8.4,0.6) -- (8.4,3.6);
+  % measure above threshold
+  \fill[black!70] (8.6,0.6) rectangle (8.73,2.2);
+  \node[anchor=west] at (8.85,2.3) {first atom};
+  \fill[cU!25] (9.2,0.6) -- (9.2,1.5) -- (10.4,1.2) -- (12.0,0.95) -- (13.8,0.8) -- (14.8,0.72)
+    -- (14.8,0.6) -- cycle;
+  \draw[cU!60] (9.2,0.6) -- (9.2,1.5) -- (10.4,1.2) -- (12.0,0.95) -- (13.8,0.8) -- (14.8,0.72);
+  \node[text=black!60] at (12.0,1.35) {continuum};
+  % labels
+  \node[cR!85, align=center, text width=5.4cm] at (2.6,2.5)
+    {\textbf{forbidden interval}\\ $\nu_{\beta,L}([0,c\,a(\beta)])=0$\\[2pt]
+     $m_L(\beta)\ge c\,a(\beta)$};
+  \draw[-{Stealth[length=4pt]}, cR!80] (5.2,2.35) -- (6.0,2.1);
+  \node[anchor=east] at (8.3,0.28) {$c\,a(\beta)$};
+  \node[anchor=west] at (8.85,0.28) {$m_L$};
+\end{tikzpicture}
+\caption{The content of the theorem as a statement about the spectral measure. The interval
+$[0,c\,a(\beta)]$ carries no spectral weight, uniformly in $L$ above the head; the first atom
+(the $0^{++}$ level of the plaquette channel) lies at or above the threshold. Everything the
+theorem asserts is this emptiness; nothing is asserted about the shape of the continuum above
+it.}
+\label{fig:c2threshold}
+\end{figure}
+}

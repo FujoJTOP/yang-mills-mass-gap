@@ -1,0 +1,33 @@
+BLOCK GATE: block = 4 links of one plaquette (12 params); each link has 5 external staples
+  V(U) = -beta[(1/2)Re tr(plaquette) + sum_{i,k}(1/2)Re tr(U_i S_ik)] ; Ric=2 per direction
+EST PEAK: 0.002 GB
+
+boundary   beta   E_min          lam_min(Hess)  rho_BE=2+b*lam #wells    
+vacuum     0.5    -10.50000000   0.62497772     2.31248886     40        
+vacuum     1.0    -21.00000000   1.24997958     3.24997958     40        
+vacuum     2.0    -42.00000000   2.49993457     6.99986914     40        
+vacuum     3.0    -63.00000000   3.74991965     13.24975896    40        
+anti       0.5    -10.50000000   -0.00001551    1.99999225     40        
+anti       1.0    -21.00000000   -0.00001260    1.99998740     40        
+anti       2.0    -42.00000000   -0.00005298    1.99989404     40        
+anti       3.0    -63.00000000   -0.00006983    1.99979051     40        
+random/r0  0.5    -5.21455303    0.09681124     2.04840562     40        
+random/r0  1.0    -10.42910605   0.19362671     2.19362671     40        
+random/r0  2.0    -20.85821211   0.38724017     2.77448034     40        
+random/r0  3.0    -31.28731816   0.58082152     3.74246456     40        
+
+SUMMARY over all scanned boundaries:
+beta   min rho_BE         max rho_BE         min #wells
+0.5    1.99999225         2.31248886         40        
+1.0    1.99998740         3.24997958         40        
+2.0    1.99989404         6.99986914         40        
+3.0    1.99979051         13.24975896        40        
+
+REFERENCE (free block, M_i=0, GAP-VAR-10): rho_BE = 2-beta ; exact gap = 3.18/3.39/3.88/4.48 at beta=0.5/1/2/3
+
+MULTI-WELL / degeneracy check (vacuum & anti):
+  vacuum   beta=1.0 : E_min=-21.0000000000  #wells=60  spread(E)=2.31e-13
+  vacuum   beta=3.0 : E_min=-63.0000000000  #wells=60  spread(E)=2.13e-12
+  anti     beta=1.0 : E_min=-21.0000000000  #wells=60  spread(E)=1.88e-13
+  anti     beta=3.0 : E_min=-63.0000000000  #wells=60  spread(E)=4.97e-13
+TOTAL 103.4 s

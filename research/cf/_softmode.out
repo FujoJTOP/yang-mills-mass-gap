@@ -1,0 +1,24 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3 -> 3+1D
+  WHY the region Poincare constant CANNOT be bounded by oscillation:
+  at a PURE-GAUGE minimum (q_P=1), the Hessian of S_Lambda is  beta * (-D^2) on the region.
+  the lowest non-gauge eigenvalue of -D^2 on a region of diameter R is (pi/R)^2
+  => c_Lambda ~ R^2 / (beta (pi/R)^2 * ...) => c_Lambda ~ R^2/beta : GROWS like R^2.
+  compare a MASSIVE Gaussian: Hessian = -D^2 + m^2 => c_Lambda ~ 1/(beta m^2) : BOUNDED.
+  => bounded c_Lambda  <=>  the field has a mass  <=>  the conclusion we want.
+EST PEAK: ~0.1 GB
+
+  numerical illustration: lowest eigenvalue of -D^2 on a box of side R (Dirichlet)
+  R      (pi/R)^2         c ~ R^2/(beta pi^2) at beta=2.5
+  2      2.467401e+00     1.621139e-01    
+  4      6.168503e-01     6.484556e-01    
+  8      1.542126e-01     2.593822e+00    
+  16     3.855314e-02     1.037529e+01    
+  32     9.638286e-03     4.150116e+01    
+  64     2.409571e-03     1.660046e+02    
+  128    6.023928e-04     6.640185e+02    
+
+  the R^2 growth is EXACTLY the free massless field. Any bound that is uniform in Lambda
+  must therefore EXCLUDE the soft modes, i.e. must already know there is a mass.
+
+  CONCLUSION: Zegarlinski's hypothesis (c_Lambda bounded uniformly) is, for Gaussian models,
+  EQUIVALENT to the mass gap.  It is a RESTATEMENT, not a reduction.

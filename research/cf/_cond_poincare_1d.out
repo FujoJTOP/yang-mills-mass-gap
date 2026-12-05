@@ -1,0 +1,21 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; 1D conditional class-angle measure ; dimension-free
+  conditional measure: mu_gamma(theta) ~ exp(gamma cos theta) sin^2 theta ,  theta in (0,pi)
+  Poincare constant c1(gamma) = 1/lambda1 of  L f = -f'' - (ln mu)' f'   (natural BC)
+  if sup_gamma c1(gamma) < inf  =>  Dobrushin-Shlosman complete analyticity => exponential clustering
+EST PEAK: ~0.2 GB
+
+gamma      c1(gamma)     
+0.00       7662189.074805
+0.50       7090070.077345
+1.00       5781346.044953
+2.00       3294347.987586
+2.50       2571715.503464
+3.00       2057816.090073
+4.00       1404127.292149
+6.00       797135.350220 
+8.00       526678.741573 
+12.00      291827.418129 
+20.00      137440.223073 
+
+  gamma = beta * |coefficient| ; for the Wilson action the coefficient is <= 1 per plaquette
+  so gamma in [0, beta] suffices; a bounded c1 over that range is what we need.

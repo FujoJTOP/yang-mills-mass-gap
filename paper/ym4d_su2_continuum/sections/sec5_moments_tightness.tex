@@ -1,0 +1,151 @@
+\section{Uniform \texorpdfstring{$H^{-1-\epsilon}_{\loc}$}{H\^{}\{-1-eps\}\_loc} Moments, Tightness, and Sharpness of \texorpdfstring{\textup{(GD$_1$)}}{(GD1)}}
+\label{sec:moments}
+
+\subsection{Sub-Gaussian Even Moments from \texorpdfstring{\textup{(GD$_1$)}}{(GD1)}}
+
+We first deduce all-order polynomial moment bounds directly from~\eqref{eq:main-GD1} by
+an elementary optimization argument requiring no measure-theoretic tail integration
+(machine-verified in \texttt{lean/C3B/GD1ToMoments.lean}).
+
+\begin{lemma}[Sub-Gaussian even moments]
+\label{lem:subgauss-moments}
+\textup{(Lean~4: \texttt{subgaussian\_even\_moment\_bound}.)}
+Let $X$ be a real-valued random variable satisfying $\E[e^{\lambda X}] \le e^{C\lambda^2}$
+for all $\lambda \in \R$ (with $C > 0$). Then for every integer $r \ge 1$,
+\begin{equation}
+\label{eq:subgauss-2r}
+\E\big[ X^{2r} \big]
+\;\le\;
+(2r)!\,\Big(\frac{C e}{r}\Big)^r
+\;\le\;
+(8 C r)^r.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For every $\lambda > 0$ and every $x \in \R$, the Taylor series of $\cosh(\lambda x)$ has
+strictly non-negative terms, so
+\begin{equation}
+\frac{\lambda^{2r}}{(2r)!}\, x^{2r} \;\le\; \cosh(\lambda x) \;=\; \frac{e^{\lambda x} + e^{-\lambda x}}{2}.
+\end{equation}
+Taking expectations and using the sub-Gaussian hypothesis at both $+\lambda$ and $-\lambda$
+gives $\frac{\lambda^{2r}}{(2r)!} \E[X^{2r}] \le e^{C\lambda^2}$ for all $\lambda > 0$.
+Optimizing at $\lambda := \sqrt{r/C} > 0$ yields
+$\E[X^{2r}] \le (2r)!\, (r/C)^{-r} e^r = (2r)!\, (C e / r)^r$.
+For the cruder clean bound $(8 C r)^r$, Stirling's upper bound
+$(2r)! \le 2\sqrt{\pi r}\,(2r/e)^{2r} e^{1/(24r)}$ gives
+$(2r)!\,(e/r)^r \le (4r/e)^r \cdot 2\sqrt{\pi r}\, e^{1/(24r)} \le (8r)^r$ for all $r \ge 1$
+(directly checked for $r = 1$: $2 e \approx 5.44 < 8$, and inductively $(2r+2)(2r+1) e / (r+1) \cdot (r/(r+1))^r \le 8(r+1)$).
+\end{proof}
+
+\subsection{Hilbert--Schmidt \texorpdfstring{$H^{-1-\epsilon}_{\loc}$}{H\^{}\{-1-eps\}\_loc} Bound and Proof of Theorem~\ref{thm:main-UM}}
+
+\begin{lemma}[Elementary tangent-line Jensen inequality]
+\label{lem:hs-jensen}
+\textup{(Lean~4: \texttt{hilbert\_schmidt\_jensen\_moment}.)}
+For any finite index set $s$, non-negative weights $w_i \ge 0$ with $Z := \sum_{i\in s} w_i > 0$,
+non-negative numbers $u_i \ge 0$, and integer $r \ge 1$,
+\begin{equation}
+\label{eq:hs-jensen}
+\Big(\sum_{i \in s} w_i u_i\Big)^r
+\;\le\;
+Z^{r-1} \sum_{i \in s} w_i u_i^r.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First note the elementary tangent inequality $y^r - x^r \ge r x^{r-1}(y-x)$ for all
+$x, y \ge 0$ and $r \ge 1$, which follows by induction on $r$ from the exact polynomial
+identity
+\begin{equation}
+y^{k+1} - x^{k+1} - (k+1)x^k(y-x)
+= y\big(y^k - x^k - k x^{k-1}(y-x)\big) + k x^{k-1}(y-x)^2 \ge 0.
+\end{equation}
+Setting $x := Z^{-1}\sum_{i\in s} w_i u_i \ge 0$ and $y = u_i$, multiplying by $w_i \ge 0$,
+and summing over $i \in s$ yields $\sum_i w_i(u_i^r - x^r) \ge r x^{r-1}\sum_i w_i(u_i - x) = 0$,
+i.e., $Z x^r \le \sum_i w_i u_i^r$, which rearranges to~\eqref{eq:hs-jensen}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-UM}]
+Fix a ball $B_R \subset \R^4$ and $\epsilon > 0$. Let $\{e_m\}_{m \ge 1}$ be an
+$L^2(B_R)$-orthonormal eigenbasis of the zero-mean Neumann Laplacian $-\Delta_{B_R}$ on
+$B_R$ (excluding the constant mode $\lambda_0 = 0$), with eigenvalues
+$0 < \lambda_1 \le \lambda_2 \le \dots$ (repeated with multiplicity).
+In dimension $d = 4$, Weyl's asymptotic law gives $\lambda_m \asymp c_R\, m^{2/d} = c_R\, m^{1/2}$
+as $m \to \infty$. Consequently,
+\begin{equation}
+\label{eq:weyl-sum}
+Z_\epsilon(R) := \sum_{m=1}^\infty \lambda_m^{-2-\epsilon}
+\;\asymp\;
+\sum_{m=1}^\infty m^{-1 - \epsilon/2} \;<\; \infty
+\qquad \Longleftrightarrow \qquad \epsilon > 0.
+\end{equation}
+(Note that $\epsilon = 0$ diverges logarithmically as $\sum m^{-1} = \infty$, matching
+the exact critical free-field regularity threshold $H^{-1-\epsilon}$ in $d = 4$; see
+Appendix~\ref{app:numerics}.)
+
+Define the normalized mode random variables $X_m := \lambda_m^{1/2}\,\Phi_a(e_m)$. Since
+$\|e_m\|_{H^{-1}(B_R)} = \lambda_m^{-1/2}$ and $\int_{B_R} e_m = 0$, Theorem~\ref{thm:main-GD1}
+implies $\E[e^{\lambda X_m}] \le \exp(C_{\mathrm{GD}}(R)\lambda^2)$ for every $m \ge 1$
+and every $\lambda \in \R$. By Lemma~\ref{lem:subgauss-moments},
+$\E[|X_m|^{2r}] \le (8 C_{\mathrm{GD}}(R)\, r)^r$ uniformly in $m, a$, and $L$.
+
+Now expand the squared $H^{-1-\epsilon}(B_R)$ norm in the eigenbasis $\{e_m\}$:
+\begin{equation}
+\|\Phi_a\|_{H^{-1-\epsilon}(B_R)}^2
+\;=\; \sum_{m=1}^\infty \lambda_m^{-1-\epsilon}\,|\Phi_a(e_m)|^2
+\;=\; \sum_{m=1}^\infty \lambda_m^{-2-\epsilon}\,|X_m|^2.
+\end{equation}
+Applying Lemma~\ref{lem:hs-jensen} on every finite truncation $m \in \{1,\dots,N\}$ with
+weights $w_m := \lambda_m^{-2-\epsilon}$ and $u_m := |X_m|^2$, taking expectations, and
+letting $N \to \infty$ by monotone convergence yields
+\begin{align}
+\E_{\mu_{\beta(a),L}}\!\Big[ \|\Phi_a\|_{H^{-1-\epsilon}(B_R)}^{2r} \Big]
+&\le Z_\epsilon(R)^{r-1} \sum_{m=1}^\infty \lambda_m^{-2-\epsilon}\, \E\big[ |X_m|^{2r} \big] \nonumber \\
+&\le Z_\epsilon(R)^r\, \big(8 C_{\mathrm{GD}}(R)\, r\big)^r
+\;=\; \big(8 C_{\mathrm{GD}}(R)\, Z_\epsilon(R)\, r\big)^r.
+\end{align}
+Taking $L \to \infty$ along $L_m = 2m b^{K(\beta(a))}$ preserves the bound for the
+thermodynamic-limit measure $\mu_a^\infty$ (Proposition~\ref{prop:C3a}).
+By the Rellich--Kondrachov theorem, the embedding
+$H^{-1-\epsilon}(B_R) \hookrightarrow H^{-1-2\epsilon}(B_R)$ is compact for every
+$\epsilon > 0$ and $R > 0$. By Markov's inequality on~\eqref{eq:main-UM} with $r = 1$,
+the family of laws of $\{\Phi_a\}_{a \le a_0}$ under $\mu_a^\infty$ is tight on
+$H^{-1-2\epsilon}(B_R)$ for every $R \in \N$, hence tight on the Fr{\'e}chet space
+$H^{-1-2\epsilon}_\loc(\R^4) \hookrightarrow \calS'(\R^4;\su(2)^4)$ by Prokhorov's
+theorem. Moreover, for any $n \ge 1$ and $f_1,\dots,f_n \in C_c^\infty(B_R)$, H{\"o}lder's
+inequality and~\eqref{eq:main-UM} yield uniform temperedness \textup{(OS0)}:
+\begin{equation}
+\E_{\mu_a^\infty}\!\Big[\prod_{i=1}^n |\Phi_a(f_i)|\Big]
+\;\le\;
+C_{n,\epsilon,R} \prod_{i=1}^n \|f_i\|_{H^{1+\epsilon}(B_R)}.
+\end{equation}
+\end{proof}
+
+\subsection{Why Pointwise Covariance Bounds Do Not Suffice: The Square-Wave Obstruction}
+
+To underscore why Theorem~\ref{thm:main-GD1} proves the \emph{signed quadratic-form}
+exponential moment \textup{(GD$_1$)} directly rather than routing through a pointwise
+covariance bound $|\Cov(\Phi(x),\Phi(y))| \le C|x-y|^{-2}$, we record the following
+sharp negative result.
+
+\begin{proposition}[Square-wave obstruction]
+\label{prop:square-wave}
+Let $\chi \in C_c^\infty(B_R)$ be a smooth cutoff with $\chi \equiv 1$ on $B_{R/2}$, and
+set $f_k(x) := \chi(x)\sin(k x_1)$ (projected to zero mean) for $k \to \infty$. Then:
+\begin{equation}
+\|f_k\|_{H^{-1}(\R^4)}^2 \;\asymp\; \frac{R^4}{k^2},
+\qquad
+\iint_{\R^4 \times \R^4} |f_k(x)|\,|f_k(y)|\,|x-y|^{-2}\,dx\,dy \;\asymp\; R^6,
+\end{equation}
+so the ratio of the unsigned pointwise kernel bound to $\|f_k\|_{H^{-1}}^2$ diverges as
+$R^2 k^2 \to \infty$.
+\end{proposition}
+
+\begin{proof}
+Since $\widehat{f_k}(p)$ is concentrated in an $O(R^{-1})$ neighborhood of
+$p = (\pm k, 0, 0, 0)$ with $\|\widehat{f_k}\|_{L^2}^2 = \|f_k\|_{L^2}^2 \asymp R^4$, we
+have $\|f_k\|_{H^{-1}}^2 = \int |\widehat{f_k}(p)|^2 |p|^{-2} dp \asymp R^4 / k^2$.
+Conversely, $|f_k(x)| = |\chi(x)|\,|\sin(k x_1)|$ has local average $\frac{2}{\pi}|\chi(x)|$,
+so the unsigned double integral is bounded below by $c R^4 \int_{|z|\le R/2} |z|^{-2} dz \asymp R^6$.
+\end{proof}

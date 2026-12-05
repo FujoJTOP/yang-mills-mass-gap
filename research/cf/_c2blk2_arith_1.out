@@ -1,0 +1,40 @@
+DIMCHECK: N/A (pure arithmetic, no lattice/transfer-matrix operator)
+EST PEAK: 0.0001 GB
+
+=== 1. constants ===
+gamma = 1/(8b0)                  | 2.69171029120619         | 2.69171029120619 | MATCH  (|diff|=1.33e-15, half-ulp=5.0e-15, doc sec2.2 'gamma_*=2.69171029120619')
+8b0 = 1/gamma                    | 0.371511006688572        | 0.371511006688572 | MATCH  (|diff|=0.00e+00, half-ulp=5.0e-13, identity)
+d = 8b0*log2                     | 0.257511806833171        | 0.257511806833171 | MATCH  (|diff|=4.44e-16, half-ulp=5.0e-16, doc sec2.2 'Delta beta=0.257511806833171')
+
+=== 2. certification point ===
+x^cert = 1/(2e*Delta)            | 0.00919698602928606      | 0.009197       | MATCH  (|diff|=1.40e-08, half-ulp=5.0e-07, doc sec1.1 'x^cert=0.009197')
+beta^cert = 1/(2e*Delta*A_b)     | 6.3907900974818e-09      | 6.391e-09      | MATCH  (|diff|=2.10e-13, half-ulp=5.0e-13, doc sec1.1 '6.391e-9')
+   relative diff |beta_cert-6.391e-9|/6.391e-9 = 3.284345e-05
+
+=== 3-5. residual steps / last-step factor / K shift ===
+N* = ceil((1-beta_b)/d)          | 4                        | 4              | MATCH  (|diff|=0.00e+00, half-ulp=5.0e-01, doc sec2.2 table)
+beta3 = 1-3d                     | 0.227464579500488        | 0.2274645795   | MATCH  (|diff|=4.88e-13, half-ulp=5.0e-11, doc sec2.2 table)
+b4 = exp(gamma*(beta3-beta_b))   | 1.84461158505434         | 1.84474        | DIFF  (|diff|=1.28e-04, half-ulp=5.0e-06, doc sec2.2 table)
+Kshift = (0.015712-beta_b)/d     | 0.0610146532783215       | 0.06101        | MATCH  (|diff|=4.65e-06, half-ulp=5.0e-06, doc sec2.2 'K 增 0.06101 步')
+
+=== 6-7. (stability) arithmetic ===
+eps = 1/18                       | 0.0555555555555556       | 0.0555555555555556 | MATCH  (|diff|=0.00e+00, half-ulp=5.0e-16, identity)
+lhs = 9*(beta_b+eps)             | 0.500000057519           | 0.5000000575   | MATCH  (|diff|=1.90e-11, half-ulp=5.0e-11, doc sec1.2 '0.5000000575')
+lhs - 1                          | -0.499999942481          | -0.4999999425  | MATCH  (|diff|=1.90e-11, half-ulp=5.0e-11, identity (1/2+9beta_b-1))
+9*beta_b                         | 5.7519e-08               | 5.752e-08      | MATCH  (|diff|=1.00e-12, half-ulp=5.0e-12, doc sec1.2 '9beta_b<=5.752e-8')
+1/18 - beta_b                    | 0.0555555491645556       | 0.0555555491645556 | MATCH  (|diff|=0.00e+00, half-ulp=5.0e-16, identity)
+
+=== 8. self-checks ===
+gamma - 3*pi^2/11        = 0.000e+00
+d - log(2)/gamma         = 0.000e+00
+8b0*gamma - 1            = 0.000e+00
+lhs - (0.5 + 9*beta_b)   = 0.000e+00
+N* (three-point check)   = [4, 4, 4] ; all equal 4 : True
+
+=== summary ===
+DIMCHECK: N/A (pure arithmetic, no lattice/transfer-matrix operator)
+EST PEAK: 0.0001 GB
+elapsed = 0.01 s
+verdict = MISMATCH
+items = 14 ; MISMATCH = 1
+TOOL-FAIL: 0

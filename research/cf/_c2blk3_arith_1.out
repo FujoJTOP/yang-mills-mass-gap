@@ -1,0 +1,35 @@
+DIMCHECK: N/A (pure arithmetic, no lattice/transfer-matrix operator)
+EST PEAK: 0.0001 GB
+
+=== 1-4. window / margin arithmetic ===
+t12 = 12*beta1                 | 0.0012                   | 0.0012         | MATCH  (|diff|=2.17e-19, half-ulp=5.0e-05, doc sec6 table '12e-4=1.2e-3')
+eps = t12 + 12*Bmax            | 0.001200144              | 0.001200144    | MATCH  (|diff|=0.00e+00, half-ulp=5.0e-16, identity)
+Bmax + eps  [id: t12+13*Bmax]  | 0.001200156              | 0.001200156    | MATCH  (|diff|=0.00e+00, half-ulp=5.0e-16, identity (doc sec3.1 uses 13*Bmax))
+lhs = 9*(Bmax+eps)             | 0.010801404              | 0.010801404    | MATCH  (|diff|=1.73e-18, half-ulp=5.0e-10, doc sec3.1 / sec6 table)
+margin1 = 1 - lhs              | 0.989198596              | 0.9891986      | MATCH  (|diff|=4.00e-09, half-ulp=5.0e-08, doc sec6 table '1-1.0801404e-2')
+cons = 1/2 - 9Bmax - 9eps      | 0.489198596              | 0.489199       | MATCH  (|diff|=4.04e-07, half-ulp=5.0e-07, doc sec4.1 '0.489199 c0')
+
+=== 5-6. sufficient couplings ===
+beta_suff = 1/108              | 0.00925925925925926      | 0.0092593      | MATCH  (|diff|=4.07e-08, half-ulp=5.0e-08, doc sec6 table '1/108=9.2593e-3')
+beta_suff2 = (1-117Bmax)/108   | 0.00925924625925926      | 0.00925924625925926 | MATCH  (|diff|=0.00e+00, half-ulp=5.0e-16, identity)
+sqrt(1/(9*C)) , C=1            | 0.333333333333333        | 0.333333333333333 | MATCH  (|diff|=0.00e+00, half-ulp=5.0e-16, identity)
+
+=== extra (doc-quoted) ===
+1/lhs (doc sec3.2 '余量 approx 92.6x') | 92.580557120167          | 92.6           | MATCH  (|diff|=1.94e-02, half-ulp=5.0e-02, doc sec3.2)
+m_L lower coeff = margin1      | 0.989198596              | 0.989199       | MATCH  (|diff|=4.04e-07, half-ulp=5.0e-07, doc sec4.1 '0.989199 c0')
+
+=== 7. self-checks ===
+B(1e-4) = 1.2e-8*(1e-4/1e-4)^5 = 1.2e-08 ; residual vs 1.2e-8 = 0.000e+00
+lhs < 1  : True   (lhs = 0.010801404)
+margin1 > 0 : True   (margin1 = 0.989198596)
+eps - (12*beta1+12*Bmax) = 0.000e+00
+cons - (0.5 - 9*(Bmax+eps)) = 0.000e+00
+lhs - 9*(13*Bmax + t12) = 0.000e+00
+
+=== summary ===
+DIMCHECK: N/A (pure arithmetic, no lattice/transfer-matrix operator)
+EST PEAK: 0.0001 GB
+elapsed = 0.02 s
+verdict = OK
+items = 11 ; MISMATCH = 0
+TOOL-FAIL: 0

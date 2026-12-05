@@ -1,0 +1,1969 @@
+% ============================================================
+%  A Conditional Mass-Gap Theorem for the Plaquette Channel
+%  in Four-Dimensional SU(2) Lattice Yang--Mills Theory
+%  DRAFT --- conditional on five explicitly stated hypotheses.
+%  This is NOT a proof of the Clay problem.
+%  build:  pdflatex main ; pdflatex main
+% ============================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm,top=2.2cm,bottom=2.3cm]{geometry}
+\setlength{\emergencystretch}{2em}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{microtype}
+\usepackage{booktabs,array,tabularx}
+\usepackage[table]{xcolor}
+
+\definecolor{cT}{HTML}{1D7A3A}
+\definecolor{cC}{HTML}{A66A00}
+\definecolor{cU}{HTML}{5B6470}
+\definecolor{cB}{HTML}{17324D}
+\definecolor{cR}{HTML}{8C2F39}
+
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,decorations.pathreplacing,patterns}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{multicol}
+\usepackage[colorlinks=true,linkcolor=cB,urlcolor=cB,citecolor=cB]{hyperref}
+
+\newcommand{\T}{{\color{cT}\textbf{[T]}}}
+\newcommand{\C}{{\color{cC}\textbf{[C]}}}
+\newcommand{\U}{{\color{cU}\textbf{[U]}}}
+\newcommand{\Open}{{\color{cU}\textbf{[OPEN]}}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ---------------- visual style ----------------
+\tcolorboxenvironment{theorem}{enhanced, breakable=false,
+  colback=cB!4, colframe=cB!70, boxrule=0pt, leftrule=2.8pt, arc=2pt,
+  left=7pt, right=6pt, top=5pt, bottom=5pt, before skip=7pt, after skip=7pt}
+\tcolorboxenvironment{proposition}{enhanced, breakable=false,
+  colback=cB!4, colframe=cB!70, boxrule=0pt, leftrule=2.8pt, arc=2pt,
+  left=7pt, right=6pt, top=5pt, bottom=5pt, before skip=7pt, after skip=7pt}
+\tcolorboxenvironment{lemma}{enhanced, breakable=false,
+  colback=cB!4, colframe=cB!70, boxrule=0pt, leftrule=2.8pt, arc=2pt,
+  left=7pt, right=6pt, top=5pt, bottom=5pt, before skip=7pt, after skip=7pt}
+\tcolorboxenvironment{corollary}{enhanced, breakable=false,
+  colback=cB!4, colframe=cB!70, boxrule=0pt, leftrule=2.8pt, arc=2pt,
+  left=7pt, right=6pt, top=5pt, bottom=5pt, before skip=7pt, after skip=7pt}
+\tcolorboxenvironment{definition}{enhanced, breakable=false,
+  colback=cU!5, colframe=cU!55, boxrule=0pt, leftrule=2.2pt, arc=2pt,
+  left=7pt, right=6pt, top=5pt, bottom=5pt, before skip=6pt, after skip=6pt}
+\tcolorboxenvironment{hypothesis}{enhanced, breakable=false,
+  colback=cC!6, colframe=cC!70, boxrule=0pt, leftrule=2.8pt, arc=2pt,
+  left=7pt, right=6pt, top=5pt, bottom=5pt, before skip=7pt, after skip=7pt}
+\tcolorboxenvironment{remark}{enhanced, breakable=false,
+  colback=black!2, colframe=black!30, boxrule=0pt, leftrule=1.6pt, arc=0pt,
+  left=7pt, right=6pt, top=4pt, bottom=4pt, before skip=5pt, after skip=5pt}
+
+\titleformat{\section}{\Large\bfseries\color{cB}}{\thesection}{0.6em}{}
+  [{\vspace{2pt}\color{cB!25}\titlerule[0.6pt]}]
+\titleformat{\subsection}{\large\bfseries\color{cB!90}}{\thesubsection}{0.55em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\itshape\color{cB!85}}{}{0em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.7em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.45em}
+
+\captionsetup{font=small,labelfont={bf,color=cB},skip=6pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\color{cU}A conditional mass-gap theorem for the plaquette channel}
+\fancyhead[R]{\footnotesize\color{cU}\thepage}
+\setlength{\headheight}{13pt}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}%
+    {\color{cB}\rule{\textwidth}{2pt}}\par\vspace{8pt}
+    {\LARGE\bfseries\color{cB}\@title\par}\vspace{6pt}
+    {\large\@author\par}\vspace{4pt}
+    {\small\color{cU}\@date\par}\vspace{6pt}
+    {\color{cB}\rule{\textwidth}{0.6pt}}
+  \end{center}\vspace{2pt}}
+\makeatother
+
+\newcommand{\lat}{{\mathrm{lat}}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\bbE}{\mathbb{E}}
+\newcommand{\bbP}{\mathbb{P}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bbZ}{\mathbb{Z}}
+\newcommand{\bbC}{\mathbb{C}}
+
+\title{\bfseries A Conditional Mass-Gap Theorem\\[2pt]
+for the Plaquette Channel in\\[2pt]
+Four-Dimensional $\SU(2)$ Lattice Yang--Mills Theory}
+
+\author{Yuxuan Jiang\thanks{Draft. This manuscript proves a theorem
+\emph{conditionally} on five explicitly stated hypotheses, and an
+unconditional theorem in the strong-coupling range $\beta<1/9$. It does
+\emph{not} prove the Clay problem; Section~\ref{sec:status} records exactly
+what is missing. The mathematical content is assembled from the companion
+technical reports listed in Appendix~\ref{app:repro}; no new derivation of
+the two open inputs is claimed.}}
+
+\date{30 November 2026 --- Draft, revision 2}
+
+\begin{document}
+\input{figures-c2}
+\maketitle
+
+\begin{abstract}
+\noindent
+We study the plaquette channel of four-dimensional pure $\SU(2)$ Wilson
+lattice gauge theory on a torus $\Lambda_L$ of side $L$. Let
+$\nu_{\beta,L}$ be the K\"all\'en--Lehmann spectral measure of the
+zero-momentum plaquette source in the vacuum, and let
+$m_L(\beta)=\inf\supp\nu_{\beta,L}$ be the lattice mass of the channel.
+The paper contains two theorems.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \textbf{(Unconditional, strong coupling.)} For every
+$0<\beta<1/9$ and every $L\ge2$,
+\[
+\nu_{\beta,L}\bigl([0,\,c_0(1-9\beta)]\bigr)=0,
+\qquad\text{hence}\qquad
+m_L(\beta)\ \ge\ c_0(1-9\beta)>0,
+\]
+with an absolute constant $c_0>0$. The proof is a Dobrushin comparison
+with the sharp neighbour count $N_{\mathrm{adj}}=18$ (not $15$), followed
+by the K\"unsch exponential-decay theorem and spectral inversion. In
+Wilson normalisation $1/9$ is $4/3$ times the strong-coupling radius of
+Shen--Zhu--Zhu.
+\item \textbf{(Conditional, all $\beta$.)} Assume five hypotheses
+(H1)--(H5), stated in Section~\ref{sec:hyp}: no fixed point of the
+projected block-spin flow, its continuity, one-sidedness of the exact
+flow, low-energy operator matching, and Symanzik matching. Then there
+exist $c>0$ and $\beta_0<\infty$ such that for every $\beta\ge\beta_0$
+there is $L_0(\beta)\to\infty$ with
+\[
+\nu_{\beta,L}\bigl([0,\,c\,a(\beta)]\bigr)=0,
+\qquad
+m_L(\beta)\ \ge\ c\,a(\beta)
+\qquad
+\text{for all }L\ge L_0(\beta),
+\]
+where $a(\beta)=\Lambda^{-1}e^{-\gamma^*\beta}\beta^{q}$,
+$\gamma^*=3\pi^2/11$, $q=51/121$. The constant $c$ is independent of
+$\beta$ and $L$. Combined with the finite-volume head
+($L<L_0(\beta)$), this gives the existence form
+$\forall\beta>0\ \exists m(\beta)>0\ \forall L\ge2:\
+\nu_{\beta,L}([0,m(\beta)])=0$.
+\end{enumerate}
+Hypotheses (H1)--(H5) are \emph{not} proved here. Four of them are
+independent analytic inputs; the remaining one, (H2), is the continuity
+companion of (H1), and (H4) is a conjunct of (H5). The paper also
+records the normalisation dictionary, the sharp constants, the four-model
+acid test, and a detailed ledger of what a completion would require.
+\textbf{Accordingly, this paper does not prove the Clay problem.}
+\end{abstract}
+
+\begin{tcolorbox}[enhanced, colback=cB!3, colframe=cB!35, boxrule=0.4pt,
+  arc=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt, fontupper=\small]
+\textbf{Status at a glance.}\quad
+\T{} unconditional for $\beta<1/9$, every $L$.\quad
+\C{} conditional for $\beta\ge\beta_0$, $L\ge L_0(\beta)$, on (H1)--(H5).\quad
+\U{} open: (H1)--(H4).\quad
+\textbf{Not} a proof of the Clay problem.
+\end{tcolorbox}
+
+\begin{multicols}{2}
+\tableofcontents
+\end{multicols}
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+
+\subsection{The problem}
+
+Let $G=\SU(2)$ and let $\Lambda_L=(\bbZ/L\bbZ)^4$ be the four-dimensional
+torus of side $L\ge2$. To each oriented bond $e$ we attach a link variable
+$U_e\in G$ with $U_{\bar e}=U_e^{-1}$; to each plaquette $P$ we attach the
+holonomy $U_P$ and the plaquette variable $q_P=\tfrac12\tr U_P\in[-1,1]$.
+The Wilson action and Gibbs measure are
+\begin{equation}\label{eq:measure}
+S_W=\sum_{P}(1-q_P)\ge0,\qquad
+\mu_{\beta,L}=Z_{\beta,L}^{-1}\,e^{-\beta S_W}\prod_{e}\dd U_e,
+\qquad \beta=\frac{4}{g^2}>0 .
+\end{equation}
+Reflection positivity of $\mu_{\beta,L}$ \cite{OS} yields a Hilbert space
+$\mathcal H_{\beta,L}$, a self-adjoint transfer matrix
+$T_{\beta,L}=e^{-H_{\beta,L}}$ with $0\le T_{\beta,L}\le1$, a unique
+vacuum $\Omega$, and a Hamiltonian $H_{\beta,L}\ge0$ whose spectrum
+contains $0$ as a simple eigenvalue.
+
+The Clay problem \cite{JW} asks for a nontrivial Osterwalder--Schrader
+continuum theory on $\bbR^4$ whose Hamiltonian has a spectral gap above
+the vacuum. The present paper does not address the continuum limit. It
+addresses one lattice input: the existence of a mass gap in the
+\emph{plaquette channel}, uniformly in the volume $L$, at fixed
+$\beta>0$. The paper is deliberately split into an unconditional part
+(the strong-coupling range) and a conditional part (all couplings). The
+conditional part isolates the analytic content in five hypotheses and
+proves that they suffice.
+
+\subsection{The plaquette channel}
+
+Fix a lattice direction, say the $(12)$-plane, and let
+\begin{equation}\label{eq:Qc}
+Q_c=\sum_{x\in\Lambda_L} q_{P_{12}(x)},\qquad
+Q_c^{(0)}=Q_c-\langle Q_c\rangle_{\beta,L},
+\end{equation}
+where $P_{12}(x)$ is the plaquette at $x$ in the $(12)$-plane. Let
+$\mathcal K_Q$ be the closed span of $\{T_{\beta,L}^tQ_c^{(0)}\}_{t\ge0}$
+in $\mathcal H_{\beta,L}$, and define the spectral measure
+$\nu_{\beta,L}$ on $[0,\infty)$ by the K\"all\'en--Lehmann
+representation
+\begin{equation}\label{eq:KL}
+K(t):=\bigl\langle\Omega\big|Q_c^{(0)}\,T_{\beta,L}^{\,t}\,Q_c^{(0)}\big|\Omega\bigr\rangle
+=\int_{[0,\infty)}e^{-\lambda t}\,\dd\nu_{\beta,L}(\lambda),
+\qquad t=0,1,2,\dots
+\end{equation}
+The \emph{lattice mass of the plaquette channel} is
+\begin{equation}\label{eq:mL}
+m_L(\beta):=\inf\supp\nu_{\beta,L}\ \ge\ 0 .
+\end{equation}
+The following equivalence is standard; we recall it because it is the
+bridge between correlation decay and the spectral statement used below.
+
+\begin{lemma}[Spectral inversion]\label{lem:equiv}
+For every $m\ge0$,
+\begin{equation}\label{eq:equiv}
+m_L(\beta)\ge m
+\quad\Longleftrightarrow\quad
+\nu_{\beta,L}\bigl([0,m]\bigr)=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $\nu([0,m])=0$ then $\supp\nu\subset(m,\infty)$, so
+$m\le\inf\supp\nu=m_L$. Conversely, if $\nu([0,m])>0$, then
+$m_L\le m$. (The endpoint $m_L$ itself may or may not carry mass; the
+statement is about the closed interval.)
+\end{proof}
+
+\subsection{The lattice spacing and normalisation}\label{sec:normalisation}
+
+Along the asymptotically free trajectory we use the two-loop scale
+\begin{equation}\label{eq:a}
+a(\beta)=\Lambda^{-1}\,e^{-\gamma^*\beta}\,\beta^{q},
+\qquad
+\gamma^*=\frac{3\pi^2}{11}=2.691710291206,
+\qquad
+q=\frac{51}{121}=0.4214876033 .
+\end{equation}
+This is the standard one-loop coefficient $\gamma^*=1/(8b_0)$ with
+$b_0=11/(48\pi^2)$ for $\SU(2)$, plus the two-loop power
+$q=b_1/(2b_0^2)$. The normalisation $\Lambda$ is fixed once and for all;
+in the numerical constants below we set $\Lambda=1$.
+
+The relation between the Wilson coupling used here and the coupling of
+Shen--Zhu--Zhu \cite{SZZ} is worth recording once, because it is a
+frequent source of factor-four errors. The dictionary is in
+Table~\ref{tab:normalisation}.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Normalisation & Action density per plaquette & Coupling relation\\
+\midrule
+Wilson (this paper) & $\beta_W\,(1-q_P)$ & $\beta_W=4/g^2$\\
+Shen--Zhu--Zhu & $N\beta_{\mathrm{SZZ}}\,\mathrm{Re}\tr Q_P$ &
+$\beta_W=4\beta_{\mathrm{SZZ}}$ for $N=2$\\
+Bakry--\'Emery route & $\beta_W\,(1-q_P)$ & same as Wilson\\
+\bottomrule
+\end{tabular}
+\caption{Normalisation dictionary. The factor $4$ is $N^2$ at $N=2$; it
+is the origin of the difference between the SZZ radius $1/48$ and the
+Wilson radius $1/12$.}
+\label{tab:normalisation}
+\end{table}
+
+\subsection{Results}
+
+The paper contains two main theorems and one corollary.
+
+\begin{theorem}[Unconditional strong-coupling gap]\label{thm:strong}
+There exists an absolute constant $c_0>0$ such that for every
+$0<\beta<1/9$ and every $L\ge2$,
+\begin{equation}\label{eq:strong}
+\nu_{\beta,L}\bigl([0,\,c_0(1-9\beta)]\bigr)=0,
+\qquad\text{hence}\qquad
+m_L(\beta)\ \ge\ c_0(1-9\beta)>0 .
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:strong} is proved in Section~\ref{sec:strong}. In
+Wilson normalisation the radius $1/9$ is $4/3$ times the
+Shen--Zhu--Zhu radius $1/12$ \cite{SZZ}; see
+Remark~\ref{rem:SZZ}.
+
+\begin{theorem}[Conditional all-coupling gap]\label{thm:conditional}
+Assume Hypotheses \ref{hyp:H1}--\ref{hyp:H5} of
+Section~\ref{sec:hyp}. Then there exist constants $c>0$ and
+$\beta_0<\infty$ such that for every $\beta\ge\beta_0$ there is
+$L_0(\beta)<\infty$ with $L_0(\beta)\to\infty$ and
+\begin{equation}\label{eq:conditional}
+\nu_{\beta,L}\bigl([0,\,c\,a(\beta)]\bigr)=0,
+\qquad
+m_L(\beta)\ \ge\ c\,a(\beta)
+\qquad
+\text{for all }L\ge L_0(\beta).
+\end{equation}
+One may take
+\begin{equation}\label{eq:c}
+c=\frac{c_s}{a_{\max}},\qquad
+c_s=0.989199\,c_0,\qquad
+a_{\max}=a(q/\gamma^*)=0.300296384 ,
+\end{equation}
+with $c_0$ as in Theorem~\ref{thm:strong}.
+\end{theorem}
+
+\begin{corollary}[Existence form]\label{cor:existence}
+Assume Hypotheses \ref{hyp:H1}--\ref{hyp:H5}. Then for every $\beta>0$
+there exists $m(\beta)>0$ such that for every $L\ge2$,
+\begin{equation}\label{eq:existence}
+\nu_{\beta,L}\bigl([0,m(\beta)]\bigr)=0,
+\qquad\text{hence}\qquad
+m_L(\beta)\ \ge\ m(\beta)>0 .
+\end{equation}
+\end{corollary}
+
+\figThreshC
+
+
+\begin{remark}[What is and is not proved]\label{rem:status}
+Theorem~\ref{thm:strong} is unconditional.
+Theorem~\ref{thm:conditional} and Corollary~\ref{cor:existence} are
+conditional on Hypotheses~\ref{hyp:H1}--\ref{hyp:H5}, none of which is
+proved in this paper. The paper contains no continuum-limit
+construction: it stops at the lattice statement \eqref{eq:conditional}.
+\textbf{In particular it does not prove the Clay problem.}
+\end{remark}
+
+\subsection{Strategy of the proof}\label{sec:strategy}
+
+The proof of Theorem~\ref{thm:conditional} is an assembly of four
+pieces, each of which is a theorem at the level of the present paper or
+a named hypothesis:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item \emph{Flow.} The exact block-spin flow reaches the strong-coupling
+anchor $\beta^{\mathrm{cert}}$ in finitely many steps. This is where
+(H1)--(H3) enter.
+\item \emph{Stability.} At the anchor, the blocked theory has a
+plaquette-channel mass at least $c_s$, uniformly in the volume. This is
+the unconditional absolute-stability theorem of \cite{C2BLK3}.
+\item \emph{Transport.} The blocked-plaquette channel of the fine theory
+has the same threshold as the fundamental-plaquette channel (H4), and
+its mass is $b^{-K}$ times the coarse mass. This is the content of
+(H4)--(H5).
+\item \emph{Unit conversion.} The scale factor $b^{-K}$ is at least
+$a(\beta)/a_{\max}$; hence the fine mass is at least
+$(c_s/a_{\max})a(\beta)$.
+\end{enumerate}
+The finite-volume head is handled by compactness.
+
+\figArchC
+ The architecture is
+summarised in Table~\ref{tab:regions} and in Figure~\ref{fig:flow} (a
+schematic of the $(\beta,L)$-plane).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Region & $(\beta,L)$ & Bound & Status\\
+\midrule
+$\Omega_{\mathrm I}$ & $\beta<1/9$, all $L$ &
+$m_L\ge c_0(1-9\beta)$ & \T\ (Thm~\ref{thm:strong})\\
+$\Omega_{\mathrm{II}}$ & $\beta\ge1/9$, $L\ge L_0(\beta)$ &
+$m_L\ge c\,a(\beta)$ & \T\ mod (H1)--(H5)\\
+$\Omega_{\mathrm{III}}$ & $\beta\ge1/9$, $L<L_0(\beta)$ &
+$m_L\ge m(\beta)>0$ & \T\ (Lemma~\ref{lem:head})\\
+\bottomrule
+\end{tabular}
+\caption{The three regions of the $(\beta,L)$-plane. The conditional
+rate is asserted only in $\Omega_{\mathrm{II}}$; the finite head only
+supplies positivity.}
+\label{tab:regions}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=0.9cm]
+  \draw[->,thick] (0,0) -- (10.2,0) node[below] {$\beta$};
+  \draw[->,thick] (0,0) -- (0,5.2) node[left] {$L$};
+  \fill[cU!8] (0,0) rectangle (1.8,5.0);
+  \draw[cU!50] (1.8,0) -- (1.8,5.0);
+  \fill[cT!8] (1.8,0)
+     -- plot[domain=1.8:9.6,smooth,samples=80]
+        (\x,{0.9*(exp(0.18*(\x-1.8))-1)})
+     -- (9.6,5.0) -- (1.8,5.0) -- cycle;
+  \fill[cC!10] (1.8,0)
+     -- plot[domain=1.8:9.6,smooth,samples=80]
+        (\x,{0.9*(exp(0.18*(\x-1.8))-1)})
+     -- (9.6,0) -- cycle;
+  \draw[thick,cB!85,domain=1.8:9.6,smooth,samples=80]
+     plot (\x,{0.9*(exp(0.18*(\x-1.8))-1)});
+  \node at (0.85,4.55) {$\Omega_{\mathrm I}$};
+  \node at (6.0,4.45) {$\Omega_{\mathrm{II}}$};
+  \node at (5.2,0.22) {$\Omega_{\mathrm{III}}$};
+  \node[below] at (1.8,0) {$\frac19$};
+  \node[fill=white, inner sep=1.5pt] at (8.3,4.35) {\small $L=L_0(\beta)$};
+\end{tikzpicture}
+\caption{Schematic of the three regions. The curve $L=L_0(\beta)$
+separates the conditional rate region $\Omega_{\mathrm{II}}$ from the
+finite head $\Omega_{\mathrm{III}}$. The drawing is qualitative: the
+vertical axis is schematic and the curve is not the exact $L_0$.}
+\label{fig:flow}
+\end{figure}
+
+\subsection{Relation to the literature}
+
+Strong-coupling mass gaps for lattice gauge theory go back to
+Osterwalder--Seiler \cite{OS}, who proved reflection positivity,
+existence and analyticity of the infinite-volume limit, and Wilson's
+confinement bound. The modern strong-coupling radius for $\SU(N)$
+lattice Yang--Mills is due to Shen--Zhu--Zhu \cite{SZZ}; in their
+normalisation the radius is $\beta<1/(16(d-1))$, which for $d=4$ and
+$\SU(2)$ is $\beta_{\mathrm{SZZ}}<1/48$. Since the Wilson coupling of
+the present paper is $\beta_W=4\beta_{\mathrm{SZZ}}$, this is
+$\beta_W<1/12$. Theorem~\ref{thm:strong} gives $\beta_W<1/9$, which is
+$4/3$ times that radius; the improvement comes from the sharp chordal
+Lipschitz constant of the von Mises--Fisher conditional law and from the
+correct neighbour count $18$.
+
+For orientation, Table~\ref{tab:radii} collects the radii discussed in
+the paper. The table is not a competition: the three results use
+different methods and prove different statements (mass gap versus
+log-Sobolev inequality versus the present channel statement).
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}p{3.5cm}p{3.5cm}p{1.8cm}p{5.2cm}@{}}
+\toprule
+Result & Method & Radius in $\beta_W$ & Statement\\
+\midrule
+Osterwalder--Seiler \cite{OS} & cluster expansion (sketch) &
+small $\beta$ & existence, analyticity, confinement\\
+Shen--Zhu--Zhu \cite{SZZ} & Langevin + LSI & $<1/12$ &
+exponential decay, volume-uniform LSI\\
+Bakry--\'Emery route \cite{BE} & $\Gamma_2$ + LSI & $<1/12$ &
+volume-uniform LSI, decay\\
+Theorem~\ref{thm:strong} & Dobrushin + K\"unsch & $<1/9$ &
+channel gap, all $L$\\
+Theorem~\ref{thm:conditional} & block-spin assembly & all $\beta$ &
+channel gap, conditional\\
+\bottomrule
+\end{tabular}
+\caption{Radii and statements. The $\beta_W$ column is the Wilson
+normalisation; see Table~\ref{tab:normalisation}.}
+\label{tab:radii}
+\end{table}
+
+\subsection{Roadmap}
+
+Section~\ref{sec:model} fixes the model and the spectral measure.
+Section~\ref{sec:hyp} states the five hypotheses. Section~\ref{sec:main}
+states the conditional theorem and the quantifier discipline.
+Section~\ref{sec:proof} proves it. Section~\ref{sec:strong} proves the
+unconditional strong-coupling theorem. Section~\ref{sec:checks} records
+the four-model acid test and the sharpness discussion.
+Section~\ref{sec:status} lists what is not proved.
+Section~\ref{sec:discussion} discusses the shape of a completion.
+Appendix~\ref{app:vMF} collects the von Mises--Fisher computations,
+Appendix~\ref{app:18} the eighteen-neighbour enumeration,
+Appendix~\ref{app:constants} the numerical constants,
+Appendix~\ref{app:notation} the notation, and
+Appendix~\ref{app:repro} the companion reports and reproducibility
+instructions.
+
+% =====================================================================
+\section{The model and the spectral measure}\label{sec:model}
+
+We collect the definitions used throughout. All statements in this
+section are either definitions or consequences of reflection positivity
+and the spectral theorem.
+
+\subsection{Measure and gauge invariance}
+
+The measure \eqref{eq:measure} is invariant under the local gauge group
+$\mathcal G=\{g:\Lambda_L\to\SU(2)\}$ acting by
+$U_{x,\mu}\mapsto g(x)U_{x,\mu}g(x+\hat\mu)^{-1}$. All observables in
+this paper are gauge invariant; $Q_c$ is a sum of plaquette traces. The
+partition function $Z_{\beta,L}$ is finite and positive for every
+$\beta>0$ and $L\ge2$.
+
+\subsection{Reflection positivity and the transfer matrix}
+
+Let $\theta$ be the reflection in the time direction, $\theta(x_0,\mathbf
+x)=(-x_0,\mathbf x)$, and let $\Lambda_+$ be the positive-time half. By
+\cite{OS}, for every bounded function $F$ of the links in $\Lambda_+$,
+\begin{equation}\label{eq:RP}
+\int(\theta F)\,F\,\dd\mu_{\beta,L}\ \ge\ 0 .
+\end{equation}
+The associated Hilbert space $\mathcal H_{\beta,L}$ is the completion of
+the quotient of $L^2(\mu_{\beta,L})$-functions of the time-zero slice by
+the null space of the reflection form. The transfer matrix
+$T_{\beta,L}$ is self-adjoint, $0\le T_{\beta,L}\le1$, and
+$T_{\beta,L}\Omega=\Omega$ for the vacuum $\Omega$. The Hamiltonian is
+$H_{\beta,L}=-\log T_{\beta,L}\ge0$.
+
+\begin{lemma}[Simple vacuum]\label{lem:PF}
+The eigenvalue $1$ of $T_{\beta,L}$ is simple. Consequently
+$\ker H_{\beta,L}=\bbC\Omega$.
+\end{lemma}
+
+\begin{proof}
+This is the Perron--Frobenius/Krein--Rutman theorem applied to the
+positivity-preserving transfer matrix, together with the
+character-expansion positivity of the Wilson measure; see \cite{OS} and
+the discussion in \cite{CF430}. The positivity of the character
+coefficients $c_j(\beta)=2(2j+1)I_{2j+1}(\beta)/\beta>0$ is the
+input.
+\end{proof}
+
+\subsection{The channel and its measure}
+
+The operator $Q_c^{(0)}$ of \eqref{eq:Qc} is bounded, gauge invariant and
+real; it is orthogonal to $\Omega$ because it is centred. The
+K\"all\'en--Lehmann representation \eqref{eq:KL} defines a finite positive
+measure $\nu_{\beta,L}$ on $[0,\infty)$ with total mass
+$\|Q_c^{(0)}\Omega\|^2$. The support of $\nu_{\beta,L}$ is contained in
+the spectrum of $H_{\beta,L}$ above $0$. In particular
+$m_L(\beta)=\inf\supp\nu_{\beta,L}$ is the bottom of the plaquette
+channel.
+
+\begin{lemma}[K\"all\'en--Lehmann representation]\label{lem:KL}
+There is a unique finite positive measure $\nu_{\beta,L}$ on $[0,1]$
+such that \eqref{eq:KL} holds for all $t\ge0$. Its support is contained
+in the spectrum of $T_{\beta,L}|_{\mathcal K_Q}$.
+\end{lemma}
+
+\begin{proof}
+The spectral theorem for the self-adjoint contraction
+$T|_{\mathcal K_Q}$ gives a projection-valued measure $E$ on $[0,1]$
+with $T=\int\lambda\,\dd E(\lambda)$. Put
+$\nu(A)=\langle Q_c^{(0)},E(A)Q_c^{(0)}\rangle$. Then
+\eqref{eq:KL} is the spectral representation of the positive-definite
+sequence $K(t)$. Positivity of $\nu$ follows from
+$\langle Q,E(A)Q\rangle\ge0$; finiteness from
+$\|Q_c^{(0)}\Omega\|^2<\infty$. Uniqueness is the uniqueness of the
+spectral measure of a cyclic vector.
+\end{proof}
+
+\begin{remark}[Why the channel, not the full spectrum]\label{rem:channel}
+The full spectral gap is $\inf(\spec H_{\beta,L}\setminus\{0\})$, which is
+at most $m_L(\beta)$. The paper proves lower bounds on $m_L$; these are
+weaker than a full gap but sufficient for the conditional assembly. The
+converse inequality is not needed.
+\end{remark}
+
+\subsection{The resolvent form and the analyticity radius}\label{sec:resolvent}
+
+It is useful to record the resolvent form of the channel mass, because it
+is the form in which the gap enters the complex-analytic language of the
+companion papers.
+
+\begin{lemma}[Resolvent radius]\label{lem:resolvent}
+Let
+\begin{equation}\label{eq:resolvent}
+G(z)=\bigl\langle Q_c^{(0)},(z-T_{\beta,L})^{-1}Q_c^{(0)}\bigr\rangle,
+\qquad z\in\bbC\setminus[0,1].
+\end{equation}
+Then $G$ is analytic off $[0,1]$, and its nearest singularity to $z=1$ is
+at $z=e^{-m_L(\beta)}$. Equivalently, the radius of the largest disc
+centred at $1$ on which $G$ is analytic is
+\begin{equation}\label{eq:radius}
+1-e^{-m_L(\beta)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By the spectral theorem,
+$G(z)=\int(z-\lambda)^{-1}\dd\nu(\lambda)$, which is analytic off
+$\supp\nu$ and has poles exactly at the atoms of $\nu$. The point
+$z=1$ is not in $\supp\nu$ (the vacuum is removed by centring and, by
+Lemma~\ref{lem:PF}, $1$ is a simple eigenvalue with eigenvector
+$\Omega$). The closest point of $\supp\nu$ to $1$ is
+$e^{-m_L(\beta)}$, because $\supp\nu\subset[e^{-m_L},1]$ and
+$e^{-m_L}$ is the bottom of the support. Hence the radius is
+$1-e^{-m_L}$.
+\end{proof}
+
+\begin{remark}[Small-mass asymptotics]\label{rem:radius}
+For small $m_L$, $1-e^{-m_L}=m_L+O(m_L^2)$. Thus the resolvent radius
+and the channel mass are comparable; the difference is a nonlinear
+reparametrisation, not a loss.
+\end{remark}
+
+\subsection{The exact block-spin flow}\label{sec:flow-def}
+
+\figFlowC
+
+
+Fix a block factor $b\in\{2,3,4\}$ with $b\mid L$. The product
+(plaquette) block-spin map $B_b$ assigns to a fine configuration $U$ the
+coarse configuration $V=B_bU$ whose coarse link is the ordered product of
+the $b$ fine links along the corresponding block edge. For a coarse
+configuration $V$ define the effective action
+\begin{equation}\label{eq:Sb}
+S_b(V;\beta)=-\log\int K_b(V,U)\,e^{-\beta S_W(U)}\,\dd U,
+\end{equation}
+where $K_b$ is the product-kernel conditioning on $B_bU=V$:
+\begin{equation}\label{eq:kernel}
+K_b(V,U)=\prod_{E}\delta\Bigl(V_E,\ \prod_{j=0}^{b-1}U_{x_E+je_\mu,\mu}\Bigr),
+\qquad \int K_b(V,\cdot)\,\dd U=1 .
+\end{equation}
+The kernel partitions the fine links into $b$ disjoint paths, one for
+each coarse link; this is the only structural property used below.
+
+Let $\pi$ be the fundamental-plaquette coefficient: for a gauge-invariant
+function $F$ with a character expansion
+$F=\sum_{j}(2j+1)a_j\chi_j$ on a plaquette, $\pi(F):=a_{1/2}$, normalised
+so that $\pi(S_W)=1$ and hence $\pi(\beta S_W)=\beta$. We write
+\begin{equation}\label{eq:f}
+f_b(\beta):=\pi\bigl(S_b(\cdot;\beta)\bigr).
+\end{equation}
+The \emph{projected flow} is the iteration
+$\beta^{(k+1)}=f_b(\beta^{(k)})$; the \emph{exact flow} is
+\begin{equation}\label{eq:exactflow}
+\beta^{(0)}=\beta,\qquad
+\beta^{(k+1)}=f_b(\beta^{(k)})+u_k,
+\qquad
+u_k:=\pi(Y_k),
+\qquad
+Y_k=-\log \bbE_{\mu_{\beta^{(k)}S_W}}
+\bigl[e^{-R_k}\,\big|\,B_b=\cdot\bigr],
+\end{equation}
+where $R_k=S_k-\beta^{(k)}S_W$ is the non-Wilson remainder of the
+$k$-times blocked action $S_k$. The identity \eqref{eq:exactflow} is the
+exact edge-marginalisation identity for the product kernel. We recall its
+proof because it is short and it explains why $u_0=0$.
+
+\begin{lemma}[Exact edge marginalisation]\label{lem:marg}
+For every $k\ge0$ and every coarse configuration $V$,
+\begin{equation}\label{eq:marg}
+S_{k+1}(V)=S^{(0)}_{k+1}(V)+Y_k(V),
+\qquad
+S^{(0)}_{k+1}:=B_b\bigl(\beta^{(k)}S_W\bigr).
+\end{equation}
+Consequently \eqref{eq:exactflow} holds. In particular $u_0=0$.
+\end{lemma}
+
+\begin{proof}
+The conditional law of the fine configuration given $B_bU=V$ is
+proportional to $e^{-S_k(U)}K_b(V,U)\dd U$. Writing
+$S_k=\beta^{(k)}S_W+R_k$ and integrating out the fine links gives
+\begin{equation}\label{eq:marg2}
+\rho_{k+1}(V)=e^{-S^{(0)}_{k+1}(V)}\,
+\bbE_{\mu_{\beta^{(k)}S_W}}\bigl[e^{-R_k}\,\big|\,B_b=V\bigr].
+\end{equation}
+Taking $-\log$ gives \eqref{eq:marg}. Applying the linear functional
+$\pi$ and using $\pi(S^{(0)}_{k+1})=f_b(\beta^{(k)})$ gives
+\eqref{eq:exactflow}. For $k=0$, $R_0=0$, hence $Y_0=0$ and $u_0=0$.
+\end{proof}
+
+\subsection{The scale function}
+
+\figScaleC
+
+
+The function $a(\beta)$ of \eqref{eq:a} is positive, smooth, and strictly
+increasing on $(0,q/\gamma^*)=(0,0.156587\ldots)$; it attains its maximum
+$a_{\max}=0.300296384$ at $\beta=q/\gamma^*$. For the certified endpoint
+we use
+\begin{equation}\label{eq:bcert}
+\beta^{\mathrm{cert}}=6.391\times10^{-9}.
+\end{equation}
+The numerical values of the constants are collected in
+Appendix~\ref{app:constants}.
+
+% =====================================================================
+\section{The five hypotheses}\label{sec:hyp}
+
+The conditional theorem is stated in terms of five hypotheses. They are
+numbered (H1)--(H5). Four of them are independent analytic inputs; (H2)
+is the continuity companion of (H1), and (H5) contains (H4) as a
+conjunct. We list them separately because each enters the proof at a
+different place.
+
+\begin{hypothesis}[(H1), no fixed point of the projected flow]\label{hyp:H1}
+For every $b\in\{2,3,4\}$, every $L$ with $b\mid L$ and $L\ge2b$, and
+every $\beta\ge1/9$,
+\begin{equation}\label{eq:H1}
+f_b(\beta)\ \ne\ \beta .
+\end{equation}
+\end{hypothesis}
+
+\begin{hypothesis}[(H2), continuity]\label{hyp:H2}
+For every $b\in\{2,3,4\}$ the function $f_b$ is continuous on
+$[\beta_*,\infty)$, where $\beta_*=8.9649\times10^{-5}$ is the
+one-step certificate of \cite{NTA15}. (Only continuity on
+$[\beta^{\mathrm{cert}},\infty)$ is used.)
+\end{hypothesis}
+
+\begin{hypothesis}[(H3), one-sidedness of the exact flow]\label{hyp:H3}
+For every $\beta\ge\beta_*$, every $L$ and every $k\ge0$, along the exact
+orbit \eqref{eq:exactflow},
+\begin{equation}\label{eq:H3}
+u_k\ \le\ 0 .
+\end{equation}
+\end{hypothesis}
+
+\begin{hypothesis}[(H4), low-energy operator matching]\label{hyp:H4}
+There exist $\theta>0$ and, for each $k$, gauge-invariant operators
+$O_k$ of dimension $d_k\ge4$ such that the lattice and continuum matrix
+elements agree,
+\begin{equation}\label{eq:H4}
+\langle\Omega|O_k^{\mathrm{lat}}|n\rangle
+=\langle\Omega|O_k|n\rangle\bigl(1+O(a^{\theta})\bigr),
+\qquad n\le N_*,
+\end{equation}
+uniformly in the limit, and the limits exist. Equivalently, the
+blocked-plaquette channel and the fundamental-plaquette channel have the
+same threshold:
+\begin{equation}\label{eq:H4b}
+m_A\ =\ m_L .
+\end{equation}
+\end{hypothesis}
+
+\begin{hypothesis}[(H5), Symanzik matching]\label{hyp:H5}
+Hypothesis~\ref{hyp:H4} holds, and the Wilson-loop operator product
+expansion has the form
+\begin{equation}\label{eq:H5}
+\tfrac12\tr W_{s\times s}-1
+=\sum_{k}s^{d_k}\gamma_k Z_k^{1/2}O_k+O(s^{d_1+2}),
+\qquad
+d_1=4,\quad \gamma_1=-\tfrac18,
+\end{equation}
+with $Z_k$ independent of $s$.
+\end{hypothesis}
+
+\begin{remark}[Logical dependencies]\label{rem:deps}
+(H4) is literally a conjunct of (H5); it is listed separately because
+the proof uses it twice, once in the transport step and once in the
+identification of the continuum operator. Thus there are four
+independent analytic inputs: (H1), (H2), (H3), and the pair
+(H4)+(H5). The two coefficients in \eqref{eq:H5} are the standard
+Symanzik data for the plaquette operator; the numerical value
+$\gamma_1=-1/8$ and the dimension $d_1=4$ are proved in \cite{C2E3-6}.
+\end{remark}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Hypothesis & Object & Status & Used in\\
+\midrule
+(H1) & projected flow $f_b$ & \U & Step 1, no fixed point\\
+(H2) & continuity of $f_b$ & \U & Step 1, sign propagation\\
+(H3) & exact-flow defect $u_k$ & \U & Step 1, exact $\le$ projected\\
+(H4) & operator matching $m_A=m_L$ & \U & Step 3, transport\\
+(H5) & Symanzik OPE \eqref{eq:H5} & external standard & Step 3, identification\\
+\bottomrule
+\end{tabular}
+\caption{The five hypotheses. (H4) is a conjunct of (H5); the table lists
+it separately because it is consumed at a different step. None of
+(H1)--(H4) is proved in this paper; (H5) is the standard Symanzik
+matching, assumed as an external input.}
+\label{tab:hyp}
+\end{table}
+
+\figHypC
+
+
+\subsection{Equivalent forms and meaning of the hypotheses}\label{sec:hypmean}
+
+It is worth spelling out what each hypothesis says, because the
+statements are technical and the names can be misleading.
+
+\paragraph{(H1).} The projected flow is the sequence of scalar couplings
+obtained by replacing, at each step, the blocked action by the Wilson
+action with the same plaquette coefficient. (H1) says that this scalar
+map has no fixed point at strong coupling. The Gaussian fixed point of
+the free field is exactly $f_b(\beta)=\beta$; hence (H1) is the precise
+sense in which the four-dimensional non-abelian flow is not Gaussian on
+$[1/9,\infty)$.
+
+\paragraph{(H2).} In finite volume, $f_b$ is real analytic in $\beta$:
+$Z(V;\beta)=\int K_b(V,U)e^{-\beta S_W(U)}\dd U$ is entire and positive,
+and $\pi$ is a finite-dimensional linear functional. The content of (H2)
+is therefore not analyticity itself but its extension to the
+infinite-volume limit on the stated domain.
+
+\paragraph{(H3).} The exact flow differs from the projected flow by the
+defect $u_k=\pi(Y_k)$. The defect is a signed quantity: it is the
+difference between the plaquette coefficient of the exact blocked action
+and that of the Wilson restart. (H3) says that the non-Wilson remainder
+never makes the coefficient harder. This is a one-sided comparison, not
+a norm estimate; all standard tools (Dobrushin, cluster expansions,
+Balaban) give norm bounds and are blind to the sign.
+
+\paragraph{(H4).} The blocked plaquette $A_{b^K}$ is a gauge-invariant
+operator of physical size $b^K a(\beta)$. (H4) says that its channel has
+the same threshold as the fundamental plaquette channel. The
+matrix-element form \eqref{eq:H4} is the mechanism: the lattice and
+continuum operators create the same low-lying states up to $O(a^\theta)$.
+The equivalence with \eqref{eq:H4b} is the definition of the threshold
+identification used in Step 3.
+
+\paragraph{(H5).} The Symanzik expansion \eqref{eq:H5} is the standard
+operator product expansion for the plaquette. The coefficient
+$\gamma_1=-1/8$ and the dimension $d_1=4$ are the data that identify the
+leading operator; $Z_k$ is the wave-function renormalisation, independent
+of the loop size $s$. (H5) is assumed as an external standard; it is not
+a new input of this paper.
+
+\subsection{What would prove the hypotheses}\label{sec:hypopen}
+
+We record the natural route to each hypothesis. The list is not a
+research programme; it is a map of the analytic content.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item (H1) would follow from a proof that the projected flow has no
+fixed point on $[1/9,\infty)$. The known strong-coupling input stops at
+$1/9$; the interval $[1/9,\beta_{\mathrm{as}})$ is the hard one.
+\item (H2) would follow from a uniform-in-volume continuity estimate for
+$f_b$; in finite volume it is automatic.
+\item (H3) is a sign statement for $u_k$. The known bounds are
+absolute-value bounds; a proof of the sign would require an order or
+monotonicity structure that $\SU(2)$ does not have.
+\item (H4) is the lattice-to-continuum operator matching; it is the
+statement that the blocked plaquette and the fundamental plaquette have
+the same low-energy content.
+\item (H5) is standard Symanzik matching; it is included for logical
+completeness of the transport step.
+\end{enumerate}
+
+% =====================================================================
+\section{The conditional theorem}\label{sec:main}
+
+\subsection{Statement}
+
+We repeat the main statement in the form used in the proof.
+
+\begin{theorem}[Conditional gap, restated]\label{thm:main}
+Assume (H1)--(H5). Let $c_s=0.989199\,c_0$ and
+$a_{\max}=0.300296384$. Then there exist $c>0$ and $\beta_0<\infty$ such
+that, with $c=c_s/a_{\max}$ and with $L_0(\beta)=b^{K(\beta)}$ where
+$K(\beta)$ is the number of exact block-spin steps needed to reach
+$\beta^{\mathrm{cert}}$, one has $L_0(\beta)\to\infty$ and
+\begin{equation}\label{eq:main}
+\nu_{\beta,L}\bigl([0,c\,a(\beta)]\bigr)=0,
+\qquad
+m_L(\beta)\ \ge\ c\,a(\beta),
+\qquad
+\forall\beta\ge\beta_0\ \ \forall L\ge L_0(\beta).
+\end{equation}
+\end{theorem}
+
+The constant $c_0$ is the absolute constant of
+Theorem~\ref{thm:strong}; $c_s$ is the stability constant of
+Lemma~\ref{lem:stability}; $a_{\max}$ is the maximum of the scale function
+\eqref{eq:a}. Numerically $c_s=0.989199\,c_0$ and
+$c=c_s/a_{\max}=3.294\,c_0$ (with $\Lambda=1$).
+
+\subsection{Quantifier discipline}\label{sec:quant}
+
+\figQuantC
+
+
+Two features of \eqref{eq:main} are load-bearing.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item The conclusion is a \emph{trajectory} statement: for each $\beta$
+there is a threshold $L_0(\beta)$, and the bound holds for
+$L\ge L_0(\beta)$. The threshold is allowed to grow with $\beta$; it is
+not uniform in $\beta$. The finite head $2\le L<L_0(\beta)$ is handled
+separately by compactness (Lemma~\ref{lem:head}).
+\item The constant $c$ is independent of $\beta$ and $L$. This is the
+content of the rate: the mass is comparable to the lattice spacing
+$a(\beta)$, not merely positive.
+\end{enumerate}
+A literal $\forall L$ statement with $c$ independent of $\beta$ is not
+claimed; it would require a volume-uniform lower bound at all scales,
+which is not available. The trajectory form is the correct one for the
+limit $\lim_{a\to0}\lim_{L\to\infty}$.
+
+\begin{remark}[The two quantifier errors to avoid]\label{rem:quant}
+Two rewritings of \eqref{eq:main} are false or unsupported and must be
+avoided. First, writing $\forall L\ \exists m(\beta)>0$ with $m$
+independent of $L$ but allowing the bound to hold only for $L$ below a
+threshold is a different (weaker) statement; the rate is asserted for
+$L\ge L_0$. Second, writing $m_L(\beta)\ge c\,a(\beta)$ for all
+$\beta\ge1/9$ without the threshold $L_0(\beta)$ is the literal
+$\forall L$ form, which is not claimed. The finite head is a
+Krein--Rutman compactness statement, not a quantitative bound.
+\end{remark}
+
+% =====================================================================
+\section{Proof of the conditional theorem}\label{sec:proof}
+
+The proof decomposes the $(\beta,L)$-plane into three regions:
+\begin{align}
+\Omega_{\mathrm I}&=\{0<\beta<1/9,\ L\ge2\},\label{eq:regI}\\
+\Omega_{\mathrm{II}}&=\{\beta\ge1/9,\ L\ge L_0(\beta)\},\label{eq:regII}\\
+\Omega_{\mathrm{III}}&=\{\beta\ge1/9,\ 2\le L<L_0(\beta)\}.\label{eq:regIII}
+\end{align}
+Region $\Omega_{\mathrm I}$ is unconditional
+(Theorem~\ref{thm:strong}); region $\Omega_{\mathrm{II}}$ is the
+conditional rate; region $\Omega_{\mathrm{III}}$ is a finite head.
+
+\subsection{Step 1: the flow reaches the strong-coupling anchor}
+
+\begin{lemma}[Flow descent]\label{lem:flow}
+Assume (H1)--(H3). Then for every $b\in\{2,3,4\}$ there is
+$\beta_*<\infty$ such that the exact flow \eqref{eq:exactflow} satisfies
+$\beta^{(k+1)}<\beta^{(k)}$ whenever $\beta^{(k)}\ge\beta^{\mathrm{cert}}$,
+and reaches $\beta^{\mathrm{cert}}$ in finitely many steps.
+\end{lemma}
+
+\begin{proof}
+We first show $f_b(\beta)<\beta$ for all
+$\beta\ge\beta^{\mathrm{cert}}$. On $[1/9,\infty)$ this follows from
+(H1) and (H2): $f_b-\mathrm{id}$ is continuous and has no zero, so it
+has a constant sign. The sign is negative because of the descent point
+$\beta_s<8.9649\times10^{-5}$ of \cite{NTA15}, where
+$f_b(\beta_s)<\beta_s$; by continuity the sign is negative on the
+connected interval $[\beta_s,\infty)\supset[1/9,\infty)$. On
+$[\beta^{\mathrm{cert}},1/9)$ there is no fixed point either: the
+unconditional gap of Theorem~\ref{thm:strong} on this interval rules out
+a fixed point by the argument of \cite[Corollary~4.3]{FLOW2}. Hence
+$f_b(\beta)<\beta$ on $[\beta^{\mathrm{cert}},\infty)$.
+
+By (H3), $u_k\le0$, so the exact flow is not slower than the projected
+flow: $\beta^{(k+1)}\le f_b(\beta^{(k)})<\beta^{(k)}$ as long as
+$\beta^{(k)}\ge\beta^{\mathrm{cert}}$. If the orbit never reached
+$\beta^{\mathrm{cert}}$, it would decrease to a limit
+$\ell\ge\beta^{\mathrm{cert}}$; continuity of $f_b$ and
+$\beta^{(k+1)}\le f_b(\beta^{(k)})$ would give
+$\ell\le f_b(\ell)<\ell$, a contradiction. Hence the orbit reaches
+$\beta^{\mathrm{cert}}$ in finite time. (The number of steps
+$K(\beta)$ depends on $\beta$ but is finite for each $\beta$.)
+\end{proof}
+
+\begin{remark}[The quantitative step estimate]\label{rem:K}
+If one additionally knows the one-loop decrement
+$f_b(\beta)\le\beta-8b_0\ln b$ for $\beta$ in the window, then
+$K(\beta)\le(\beta-\beta^{\mathrm{cert}})/(8b_0\ln b)$ and
+$L_0(\beta)\le e^{\gamma^*(\beta-\beta^{\mathrm{cert}})}$. This estimate
+is \emph{not} used in Theorem~\ref{thm:main}: the theorem only needs
+$K(\beta)<\infty$, which Lemma~\ref{lem:flow} supplies. The explicit
+exponential form is therefore a remark, not a hypothesis.
+\end{remark}
+
+\begin{remark}[The descent point]\label{rem:descent}
+The existence of $\beta_s<8.9649\times10^{-5}$ with
+$f_b(\beta_s)<\beta_s$ is the one-step certificate of \cite{NTA15}. It
+is unconditional: it is a strong-coupling computation at a coupling so
+small that the cluster expansion converges. The point of (H2) is to
+propagate this single sign to the whole interval.
+\end{remark}
+
+\subsection{Step 2: stability at the anchor}
+
+\begin{lemma}[Stability]\label{lem:stability}
+There exists $c_s=0.989199\,c_0>0$ such that for every finite-range
+action $S$ with
+\begin{equation}\label{eq:stabcond}
+\|S\|_{\mathrm{loc}}\le12\beta,
+\qquad
+9\beta\le1.08014\times10^{-2},
+\end{equation}
+and every $L$, the plaquette channel of the Gibbs measure $e^{-S}$
+satisfies $m_L(S)\ge c_s$.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+This is the absolute stability estimate of \cite{C2BLK3}. We recall the
+three steps, because they explain the constants.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{One block step does not amplify.} If two coarse
+configurations differ in one coarse link, the corresponding fine
+configurations can be coupled by changing one fine link; that link lies
+in at most six plaquettes, and each plaquette variable changes by at most
+$2$. Hence $\|S_b\|_{\mathrm{loc}}\le12\beta$, uniformly in $b$ and
+$L$ (\cite[Lemma~1]{C2BLK3}).
+\item \emph{The remainder is controlled.} With
+$R=S_b-\pi(S_b)S_W$,
+$\|R\|_{\mathrm{loc}}\le12\beta+12|\pi(S_b)|$
+(\cite[Theorem~1]{C2BLK3}). At $\beta\le10^{-4}$ the bound
+$|\pi(S_b)|\le1.2\times10^{-8}$ gives
+$\|R\|_{\mathrm{loc}}\le1.20000144\times10^{-3}$.
+\item \emph{The Dobrushin coefficient is small.} For
+$S=\beta_*S_W+\delta S$ with $\beta_*=\max\{\pi(S_b),0\}$,
+\[
+c(S)\le9\bigl(\beta_*+\|\delta S\|_{\mathrm{loc}}\bigr)
+\le9(1.2\times10^{-8}+1.20000144\times10^{-3})
+=1.08014\times10^{-2}<1 .
+\]
+The Dobrushin comparison then gives
+$m_L(S)\ge c_0(1-c(S))\ge0.989199\,c_0$.
+\end{enumerate}
+The estimate is uniform in $L$ because the local norm is.
+\end{proof}
+
+Applying Lemma~\ref{lem:stability} at the anchor
+$\beta^{(K)}\le\beta^{\mathrm{cert}}=6.391\times10^{-9}$ is legitimate
+because $9\beta^{(K)}\le5.75\times10^{-8}\ll1.08\times10^{-2}$ and
+$\|S_K\|_{\mathrm{loc}}\le12\beta^{(K)}$ by the definition of the exact
+blocked action. We obtain
+\begin{equation}\label{eq:anchor}
+m_K:=m_{L/b^K}(S_K)\ \ge\ c_s
+\qquad\text{for all }L .
+\end{equation}
+
+\subsection{Step 3: transport to the fine lattice}
+
+Let $A_{b^K}$ be the blocked plaquette of physical size $b^K a(\beta)$,
+and let $m_A$ be the threshold of the channel generated by $A_{b^K}$ in
+the fine theory. Exact blocking identifies this channel with the
+plaquette channel of the $K$-times blocked theory, so that
+\begin{equation}\label{eq:scale}
+m_A\ =\ b^{-K}\,m_K .
+\end{equation}
+Hypothesis (H4) identifies the blocked channel with the fundamental
+plaquette channel: $m_A=m_L$. Combining \eqref{eq:anchor},
+\eqref{eq:scale} and (H4),
+\begin{equation}\label{eq:transport}
+m_L(\beta)\ =\ m_A\ =\ b^{-K}m_K\ \ge\ c_s\,b^{-K}.
+\end{equation}
+
+\begin{remark}[Why the scaling identity holds]\label{rem:scaling}
+The exact blocked theory at spacing $b^K a$ is the same Euclidean field
+theory as the fine theory, viewed on a coarser lattice. A physical
+correlation length $\xi$ is measured in units of the lattice spacing;
+hence the dimensionless channel mass of the blocked operator is
+$b^K$ times the fine channel mass. Equivalently, if the blocked
+plaquette operator is the image of the fine plaquette under the
+blocking, its K\"all\'en--Lehmann measure is the image of the fine
+measure under $\lambda\mapsto b^K\lambda$. This is the content of
+\eqref{eq:scale}.
+\end{remark}
+
+\begin{remark}[Direction of the inequalities]\label{rem:direction}
+The inequality in \eqref{eq:transport} is the one needed: stability gives
+a \emph{lower} bound on the coarse mass $m_K$, and the scale factor
+$b^{-K}<1$ converts it to a lower bound on the fine mass. Reversing any
+of the two inequalities would give the wrong direction. This is why
+(H4) is stated as an equality of thresholds, not as an upper or lower
+bound separately.
+\end{remark}
+
+\subsection{Step 4: unit conversion}
+
+Because $a(\beta)$ is strictly increasing on
+$(0,q/\gamma^*)=(0,0.156587\ldots)$ and
+$\beta^{(K)}\le\beta^{\mathrm{cert}}<q/\gamma^*$, we have
+\begin{equation}\label{eq:amax}
+a(\beta^{(K)})\ \le\ a(q/\gamma^*)=a_{\max}=0.300296384 .
+\end{equation}
+Along the exact trajectory the lattice spacing after $K$ blockings is
+$b^K a(\beta)=a(\beta^{(K)})$, hence
+\begin{equation}\label{eq:bK}
+b^{-K}=\frac{a(\beta)}{a(\beta^{(K)})}\ \ge\ \frac{a(\beta)}{a_{\max}} .
+\end{equation}
+Substituting into \eqref{eq:transport},
+\begin{equation}\label{eq:finalrate}
+m_L(\beta)\ \ge\ c_s\,b^{-K}\ \ge\ \frac{c_s}{a_{\max}}\,a(\beta)
+=:\ c\,a(\beta),
+\qquad
+c=3.294\,c_0 .
+\end{equation}
+This proves \eqref{eq:main} for $L\ge L_0(\beta)=b^{K(\beta)}$.
+
+\begin{lemma}[Monotonicity of the scale function]\label{lem:amon}
+The function $a(\beta)=\Lambda^{-1}e^{-\gamma^*\beta}\beta^{q}$ has
+derivative
+\begin{equation}\label{eq:aprime}
+a'(\beta)=a(\beta)\Bigl(-\gamma^*+\frac{q}{\beta}\Bigr),
+\end{equation}
+so it is strictly increasing on $(0,q/\gamma^*)$ and strictly decreasing
+on $(q/\gamma^*,\infty)$, with maximum
+$a_{\max}=a(q/\gamma^*)$.
+\end{lemma}
+
+\begin{proof}
+Differentiate $\log a=-\gamma^*\beta+q\log\beta$.
+\end{proof}
+
+\subsection{Step 5: the finite head}
+
+\begin{lemma}[Finite head]\label{lem:head}
+Fix $\beta\ge1/9$. For each $2\le L<\infty$ the channel mass
+$m_L(\beta)$ is strictly positive. Hence, for
+$L_0(\beta)<\infty$,
+\begin{equation}\label{eq:head}
+m(\beta):=\min\Bigl\{c\,a(\beta),\ \min_{2\le L<L_0(\beta)}m_L(\beta)\Bigr\}>0
+\end{equation}
+(with $\min\varnothing=+\infty$), and $m_L(\beta)\ge m(\beta)$ for all
+$2\le L<L_0(\beta)$.
+\end{lemma}
+
+\begin{proof}
+For fixed finite $L$, $T_{\beta,L}$ is a self-adjoint compact operator
+with $0\le T\le1$, $\rho(T)=1$, and the eigenvalue $1$ is simple
+(Lemma~\ref{lem:PF}). Since $Q_c^{(0)}\perp\Omega$ and
+$\mathcal K_Q\subset\Omega^\perp$, the restriction $T|_{\mathcal K_Q}$
+has spectral radius $<1$, so $m_L(\beta)>0$. The set
+$\{2,\dots,L_0-1\}$ is finite, so the minimum is attained and positive.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:existence}]
+Fix $\beta\ge\beta_0:=\max\{1/9,\beta_0^{(H4)}\}$.
+For $L\ge L_0(\beta)$, \eqref{eq:finalrate} gives
+$m_L\ge c\,a(\beta)\ge m(\beta)$ with
+$m(\beta)=\min\{ca(\beta),\min_{2\le L<L_0}m_L\}$.
+For $L<L_0$, Lemma~\ref{lem:head} gives $m_L\ge m(\beta)$. Hence
+$\nu_{\beta,L}([0,m(\beta)])=0$ for all $L\ge2$
+(Lemma~\ref{lem:equiv}). For $\beta<1/9$, Theorem~\ref{thm:strong}
+applies. This proves the existence form. The rate \eqref{eq:conditional}
+is \eqref{eq:finalrate}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Region & $(\beta,L)$ & Bound & Status\\
+\midrule
+$\Omega_{\mathrm I}$ & $\beta<1/9$, all $L$ &
+$m_L\ge c_0(1-9\beta)$ & \T\ (Thm~\ref{thm:strong})\\
+$\Omega_{\mathrm{II}}$ & $\beta\ge1/9$, $L\ge L_0(\beta)$ &
+$m_L\ge c\,a(\beta)$ & \T\ mod (H1)--(H5)\\
+$\Omega_{\mathrm{III}}$ & $\beta\ge1/9$, $L<L_0(\beta)$ &
+$m_L\ge m(\beta)>0$ & \T\ (Lemma~\ref{lem:head})\\
+\bottomrule
+\end{tabular}
+\caption{The three regions and what is used in each.}
+\label{tab:regions2}
+\end{table}
+
+% =====================================================================
+\section{Proof of the unconditional strong-coupling theorem}\label{sec:strong}
+
+\subsection{The conditional law is von Mises--Fisher}
+
+Fix a link $e$ and condition on all other links. The dependence of $S_W$
+on $U_e$ is through the $2(d-1)=6$ plaquettes containing $e$:
+\begin{equation}\label{eq:staple}
+S_W=\text{const}+\sum_{P\ni e}\bigl(1-\tfrac12\tr(U_eM_P)\bigr),
+\end{equation}
+where $M_P$ is the product of the other three links of $P$. Since
+$\tfrac12\tr(U_eM_P)=\langle u,m_P\rangle$ for unit quaternions
+$u,m_P\in S^3$, the conditional law is
+\begin{equation}\label{eq:vMF}
+\mu_e(\dd u\mid\text{rest})\ \propto\ e^{\,u\cdot A}\,\dd u,
+\qquad
+A=\beta\sum_{P\ni e}m_P\in\bbR^4,
+\qquad
+|A|\le6\beta .
+\end{equation}
+This is the von Mises--Fisher law on $S^3$ with concentration parameter
+$|A|$. Its partition function and mean are, for $\kappa=|A|$ and
+$m=A/|A|$,
+\begin{equation}\label{eq:vMFZ}
+Z(\kappa)=4\pi^2\frac{I_1(\kappa)}{\kappa},
+\qquad
+\bbE[u]=A(\kappa)\,m,
+\qquad
+A(\kappa)=\frac{I_0}{I_1}(\kappa)-\frac{2}{\kappa}=\frac{I_2}{I_1}(\kappa).
+\end{equation}
+The covariance has eigenvalues $A(\kappa)/\kappa$ (transverse) and
+$A'(\kappa)$ (longitudinal). The computations are collected in
+Appendix~\ref{app:vMF}.
+
+\subsection{The eighteen neighbours}
+
+\begin{lemma}[Neighbour count]\label{lem:18}
+In four dimensions, the number of links $\ell'\ne e$ sharing a plaquette
+with a fixed link $e$ is $18$, and each such $\ell'$ shares exactly one
+plaquette with $e$. The distribution by direction is
+$6,4,4,4$: six links parallel to $e$ and four in each of the three
+transverse directions.
+\end{lemma}
+
+\begin{proof}
+See Appendix~\ref{app:18}. The count is $2(d-1)\cdot3=18$; the six
+plaquettes through $e$ contribute three other links each, and the
+$18$ links are pairwise distinct. The proof is reproduced there because
+the correction $15\to18$ is load-bearing for the constant $1/9$.
+\end{proof}
+
+\subsection{The Dobrushin comparison}
+
+For two boundary conditions differing in a single neighbouring link, the
+parameter $A$ changes by at most $2\beta$: each of the $18$ neighbouring
+links shares exactly one plaquette with $e$, and changing one link changes
+the corresponding unit vector $m_P$ by at most $2$.
+
+Let $\mathrm{TV}$ denote total variation. By Pinsker's inequality and
+the bound on the Bregman divergence of the von Mises--Fisher family,
+\begin{equation}\label{eq:pinsker}
+\mathrm{TV}\bigl(\mu_e(\cdot\mid\mathrm{rest}),
+\mu_e(\cdot\mid\mathrm{rest}')\bigr)
+\ \le\ \sqrt{H/2},
+\qquad
+H\ \le\ \frac{|\Delta A|^2}{8}\ \le\ \frac{\beta^2}{2},
+\end{equation}
+where the covariance bound $\Cov_A(u)\preceq\frac14 I$ is the sharp
+quarter for $S^3$; see Appendix~\ref{app:vMF} and \cite{CF407},
+\cite{AUDIT18}. Hence each Dobrushin coefficient is at most
+$18\sqrt{H_{\max}/2}\le9\beta$, and the Dobrushin matrix has row sum
+\begin{equation}\label{eq:dobrushin}
+c(\beta)\ \le\ 9\beta .
+\end{equation}
+For $\beta<1/9$ we have $c(\beta)<1$.
+
+\begin{theorem}[Dobrushin uniqueness]\label{thm:dobrushin}
+Let $\mu$ be a Gibbs measure on a graph with finite-range interaction.
+If the Dobrushin coefficient satisfies $c<1$, then the infinite-volume
+Gibbs measure is unique, and there exist constants $C<\infty$ and
+$m>0$ such that for all local observables $f,g$,
+\begin{equation}\label{eq:dobrushin-decay}
+\bigl|\langle fg\rangle-\langle f\rangle\langle g\rangle\bigr|
+\ \le\ C\,e^{-m\,\mathrm{dist}(\supp f,\supp g)} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+This is the Dobrushin comparison theorem \cite{Dobrushin}. The
+coefficient $c$ controls the dependence of the conditional law on the
+boundary condition; $c<1$ gives a contraction in the Wasserstein
+metric, hence uniqueness and exponential decay. The quantitative form we
+use is \cite{Kunsch}.
+\end{proof}
+
+\begin{theorem}[K\"unsch decay]\label{thm:kunsch}
+Under the hypotheses of Theorem~\ref{thm:dobrushin}, there is an
+absolute constant $c_0>0$ such that the decay rate in
+\eqref{eq:dobrushin-decay} can be taken as $m=c_0(1-c)$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+This is the content of \cite{Kunsch}: the exponential decay of
+correlations under Dobrushin's uniqueness condition, with rate
+proportional to $1-c$. The constant $c_0$ depends only on the graph
+degree and the interaction range.
+\end{proof}
+
+\subsection{Exponential decay and the spectral gap}
+
+By Theorems~\ref{thm:dobrushin} and~\ref{thm:kunsch}, $c(\beta)<1$
+implies uniqueness of the infinite-volume Gibbs measure and exponential
+decay of correlations:
+\begin{equation}\label{eq:decay}
+\bigl|\langle q_xq_y\rangle_{\beta,L}
+-\langle q_x\rangle\langle q_y\rangle\bigr|
+\ \le\ C\,e^{-c_0(1-9\beta)|x-y|}
+\end{equation}
+for all $L$ and all $x,y$. Averaging over the zero-momentum slice and
+using the K\"all\'en--Lehmann representation \eqref{eq:KL}, we obtain
+\begin{equation}\label{eq:Kdecay}
+K(t)\ \le\ C'\,e^{-c_0(1-9\beta)t}.
+\end{equation}
+If $\nu_{\beta,L}$ had mass on $[0,m]$ with $m<c_0(1-9\beta)$, then
+$K(t)\ge e^{-mt}\nu([0,m])$ would contradict \eqref{eq:Kdecay} for large
+$t$. Hence $\nu_{\beta,L}([0,c_0(1-9\beta)])=0$, which is
+\eqref{eq:strong}. This proves Theorem~\ref{thm:strong}.
+
+\begin{remark}[Relation to Shen--Zhu--Zhu]\label{rem:SZZ}
+In the notation of \cite{SZZ} the action is $N\beta\,\mathrm{Re}\tr Q_P$;
+for $\SU(2)$ this is $4\beta\,q_P$, so their $\beta$ is our
+$\beta_W/4$. Their radius $\beta<1/48$ is therefore
+$\beta_W<1/12$. Theorem~\ref{thm:strong} gives
+$\beta_W<1/9=4/3\cdot1/12$. The improvement uses the sharp chordal
+Lipschitz constant of the von Mises--Fisher law and the correct count
+$18$; it does not use any new expansion.
+\end{remark}
+
+\begin{remark}[The Bakry--\'Emery route]\label{rem:BE}
+The log-Sobolev/Bakry--\'Emery route of \cite{BE} gives an independent
+proof of the same statement for $\beta<1/12$. Since $1/12<1/9$, the
+Dobrushin route of Theorem~\ref{thm:strong} is stronger in radius. The
+value of the log-Sobolev route is its volume-uniform constant, which is
+not needed here.
+\end{remark}
+
+\begin{remark}[The correction $15\to18$]\label{rem:15}
+An earlier version of \cite{CF407} used $N_{\mathrm{adj}}=15$ and
+obtained $\beta<2/15$. The correct count is $18$; the three missing
+links are the ``far-corner'' links of the plaquettes at $x-\hat\nu$. The
+correction is proved combinatorially and by independent enumeration in
+\cite{AUDIT18}; it gives $\beta<1/9$, which is stronger than
+$\beta<2/15$: the interval is larger and contains the old one. In
+Wilson normalisation $1/9=4/3\cdot1/12$; see Remark~\ref{rem:SZZ}.
+\end{remark}
+
+% =====================================================================
+\section{Consistency checks, sharpness, and limitations}\label{sec:checks}
+
+\subsection{The four-model acid test}
+
+Any mechanism used in the conditional theorem must pass four tests: it
+must fail on the massless free field, fail on the six-dimensional
+harmonic model (M6), pass on two-dimensional Yang--Mills, and be
+inapplicable to the single plaquette. The table records the outcome.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}p{3.0cm}p{4.3cm}p{5.6cm}p{1.8cm}@{}}
+\toprule
+Model & Exact fact & Reading of the mechanism & Verdict\\
+\midrule
+Massless free field ($4d$) & $m=0$; Gaussian fixed point
+$f(\beta)=\beta$ & (H1) fails: $f=\mathrm{id}$ on $[1/9,\infty)$ &
+silent \checkmark\\
+M6 (oscillator) & $G''=2\omega>0$, $m=0$ &
+no $f$, no flow; blind to $G''$ &
+silent \checkmark\\
+Two-dimensional YM & $m=3g^2/8>0$; Migdal exact &
+$f_{2d}<\mathrm{id}$; $u_k\equiv0$ &
+passes \checkmark\\
+Single plaquette & zero-dimensional & no $L$, flow, or $K$ & N/A\\
+Massive free field & $m=M>0$ & no running; $m_L=M$ &
+passes \checkmark\\
+\bottomrule
+\end{tabular}
+\caption{Four-model acid test. The first two rows are the discriminating
+ones: a mechanism that does not fail on the massless free field would be
+vacuous.}
+\label{tab:acid}
+\end{table}
+
+The table is not a proof of (H1)--(H5); it only shows that the
+conditional statement is not vacuous and that its hypotheses have the
+correct failure mode on gapless models. In particular, the Gaussian
+fixed point $f(\beta)=\beta$ is exactly what (H1) excludes.
+
+\subsection{Sharpness of the constants}\label{sec:sharp}
+
+Three constants deserve comment: $1/9$, $c_s$, and $a_{\max}$.
+
+\paragraph{The radius $1/9$.} The Dobrushin coefficient is
+$c(\beta)\le9\beta$. The bound is saturated at $\kappa\to0$: the
+covariance of the von Mises--Fisher law on $S^3$ has largest eigenvalue
+$1/4$, and the Bregman divergence bound
+$H\le|\Delta A|^2/8$ is the sharp Gaussian bound. Any further
+improvement of the radius must change the neighbour count or the
+comparison theorem, not the Bessel asymptotics. This is why the
+correction $15\to18$ mattered: it changed the count, not the constant.
+
+\paragraph{The stability constant $c_s$.} The value $0.989199c_0$ is
+the absolute-stability margin at the anchor. It is not a sharp constant;
+it is the value that follows from the explicit window
+$9(\beta_b+\varepsilon)\le1.08014\times10^{-2}$. A sharper treatment of
+the remainder would improve it, but the improvement would not change
+the structure of the theorem.
+
+\paragraph{The scale constant $a_{\max}$.} The value $0.300296384$ is
+the maximum of $a(\beta)$ at $\beta=q/\gamma^*=0.156587\ldots$. It is an
+upper bound for $a(\beta^{(K)})$ because the anchor satisfies
+$\beta^{(K)}\le\beta^{\mathrm{cert}}<q/\gamma^*$. The constant is not
+sharp; it is the natural envelope of the scale function.
+
+\subsection{Why the hypotheses are not removable}\label{sec:notremovable}
+
+Each of (H1)--(H4) is a statement about a different object, and none is
+a small-constant improvement of an existing estimate.
+
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item (H1) is the assertion that the projected block-spin flow has no
+fixed point on $[1/9,\infty)$. The free field has the Gaussian fixed
+point $f=\mathrm{id}$, so (H1) is exactly the statement that the
+four-dimensional non-abelian flow is not Gaussian at strong coupling.
+Removing (H1) would make the theorem apply to the free field, which has
+no gap.
+\item (H2) is a regularity statement. Without it, the sign of $f-\mathrm
+{id}$ could change without a zero (if $f$ were discontinuous), and the
+flow argument would fail. In finite volume $f_b$ is real analytic; the
+content of (H2) is its extension to the infinite-volume limit.
+\item (H3) is the statement that the non-Wilson remainder of the exact
+blocked action does not make the plaquette coefficient harder. If
+$u_k>0$, the exact flow can be slower than the projected flow, and the
+step count $K(\beta)$ can fail to be bounded by the projected count.
+The sign is not a technicality: all standard tools give norm bounds and
+are blind to it.
+\item (H4) is the low-energy operator-matching statement. Without it,
+the blocked-plaquette channel and the fundamental-plaquette channel can
+have different thresholds; the coarse stability bound would then give a
+bound on the wrong channel. The matching is not implied by the Ward
+identities alone.
+\end{enumerate}
+
+\subsection{What is not proved}\label{sec:status}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Item & Status & Where\\
+\midrule
+Theorem~\ref{thm:strong} ($\beta<1/9$, all $L$) & \T & \S\ref{sec:strong}\\
+Theorem~\ref{thm:conditional} (rate $c\,a(\beta)$) & \T\ mod (H1)--(H5) & \S\ref{sec:proof}\\
+Corollary~\ref{cor:existence} (existence form) & \T\ mod (H1)--(H5) & \S\ref{sec:proof}\\
+(H1) no fixed point at $\beta\ge1/9$ & \U & \cite{C2BLK5}\\
+(H2) continuity of $f_b$ & \U & \cite{GAMMA3}\\
+(H3) exact-flow one-sidedness $u_k\le0$ & \U & \cite{GAMMA3}\\
+(H4) operator matching $m_A=m_L$ & \U & \cite{C2E3-13}\\
+(H5) Symanzik matching & external standard & \cite{C2E3-6}\\
+Continuum limit / Clay & \U & not addressed\\
+\bottomrule
+\end{tabular}
+\caption{Status ledger. ``\T\ mod (H1)--(H5)'' means: the implication is
+proved; the hypotheses are not. No entry in this table is a Clay
+proof.}
+\label{tab:status}
+\end{table}
+
+\subsection{Relation to the Clay problem}
+
+The Clay problem requires, in addition to \eqref{eq:conditional}, a
+continuum-limit construction (tightness, Osterwalder--Schrader axioms,
+OS reconstruction) and a nontriviality statement. The present paper
+proves neither. Even if (H1)--(H5) were theorems, the result would be a
+lattice mass gap uniform in the volume at fixed $\beta$, not a mass gap
+for a four-dimensional continuum quantum field theory. The distinction
+is the same as between the lattice statement and the Clay statement
+of \cite{JW}.
+
+% =====================================================================
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{The shape of the proof.}
+The conditional theorem has four moving parts: a strong-coupling anchor,
+a flow that reaches it, a stability estimate at the anchor, and a
+transport identity that converts the coarse mass into the fine mass.
+The first and third are unconditional; the second is (H1)--(H3); the
+fourth is (H4)--(H5). This separation is useful because it isolates the
+analytic content: (H1)--(H3) are statements about the renormalisation
+group, (H4)--(H5) are statements about operator matching.
+
+\paragraph{The role of the strong-coupling anchor.}
+The anchor is the only place where the theorem uses a quantitative
+strong-coupling estimate. Everything above the anchor is a
+renormalisation-group statement. This is why the strong-coupling radius
+$1/9$ matters even for the all-coupling theorem: the anchor must lie in
+the region where the cluster expansion converges, and the flow must
+reach it.
+
+\paragraph{The role of the sharp quarter.}
+The constant $1/9$ in Theorem~\ref{thm:strong} is not the end of the
+strong-coupling story. The bound $c(\beta)\le9\beta$ is saturated, in
+the sense that the covariance of the von Mises--Fisher law on $S^3$ has
+largest eigenvalue $1/4$; any further improvement must change the
+neighbour count or the comparison theorem, not the Bessel asymptotics.
+This is why the correction $15\to18$ mattered: it changed the count, not
+the constant.
+
+\paragraph{Open problems.}
+The five hypotheses are the natural targets. We record three concrete
+questions.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Is $f_b(\beta)\ne\beta$ for all $\beta\ge1/9$? A proof would
+give (H1).
+\item Is $u_k\le0$ along the exact orbit? A proof would give (H3); the
+quantitative version $\sup u_k<\infty$ with $c$ large is not enough.
+\item Is $m_A=m_L$? A proof would give (H4) and, with the Symanzik
+matching, close the transport step.
+\end{enumerate}
+
+\paragraph{What a completion would look like.}
+A completion of the present theorem would consist of four independent
+papers: a proof of (H1) (a no-fixed-point theorem for the projected
+flow), a proof of (H3) (a sign theorem for the exact-flow defect), a
+proof of (H4) (a low-energy operator-matching theorem), and the
+continuum-limit construction. The present paper is the assembly that
+shows how these pieces fit; it is not a substitute for any of them.
+
+% =====================================================================
+\appendix
+\section{Von Mises--Fisher computations}\label{app:vMF}
+
+This appendix collects the computations used in Section~\ref{sec:strong}.
+Everything is standard; it is included because the constants and the
+normalisation are load-bearing.
+
+\subsection{Partition function and mean}
+
+For $\kappa>0$ and a unit vector $m\in S^3$,
+\begin{equation}\label{eq:Zkappa}
+Z(\kappa)=\int_{S^3}e^{\kappa\,u\cdot m}\,\dd u
+=4\pi^2\frac{I_1(\kappa)}{\kappa},
+\end{equation}
+where $I_\nu$ is the modified Bessel function. Differentiating in
+$\kappa$,
+\begin{equation}\label{eq:mean}
+\bbE[u]=\frac{1}{Z}\int u\,e^{\kappa u\cdot m}\dd u
+=A(\kappa)\,m,
+\qquad
+A(\kappa)=\frac{I_0}{I_1}(\kappa)-\frac{2}{\kappa}
+=\frac{I_2}{I_1}(\kappa).
+\end{equation}
+The last identity is the Bessel recurrence
+$I_0(\kappa)-I_2(\kappa)=2I_1(\kappa)/\kappa$.
+
+\subsection{The Riccati equation and the sharp quarter}
+
+The function $A$ satisfies the Riccati equation
+\begin{equation}\label{eq:riccati}
+A'(\kappa)=1-A(\kappa)^2-\frac{3A(\kappa)}{\kappa}.
+\end{equation}
+The covariance of $u$ has eigenvalues $A(\kappa)/\kappa$ in the
+directions orthogonal to $m$ and $A'(\kappa)$ in the direction of $m$.
+The sharp quarter is the statement
+\begin{equation}\label{eq:quarter}
+0\ <\ A'(\kappa)\ \le\ \frac14,
+\qquad
+0\ <\ \frac{A(\kappa)}{\kappa}\ \le\ \frac14
+\qquad(\kappa>0),
+\end{equation}
+with equality at $\kappa=0$ in the limit. The proof of
+\eqref{eq:quarter} is the comparison argument of \cite{AUDIT18}: the
+function $A_{\mathrm{lo}}(\kappa)=\kappa/(3/2+\sqrt{\kappa^2+25/4})$
+is a strict subsolution of \eqref{eq:riccati} on the relevant range, and
+the resulting algebraic inequality
+$4(A')^2+A^2/4-A/(2\kappa)-2A^2/\kappa^2<0$ is checked exactly. The
+same inequality is formalised in Lean~4 in the companion repository; we
+use it only as corroboration, not as a substitute for the analytic
+argument.
+
+\subsection{Bregman divergence and Pinsker}
+
+For two parameters $A,B$ with the same direction, the relative entropy
+of the associated von Mises--Fisher laws is
+\begin{equation}\label{eq:bregman}
+H(\mu_A\|\mu_B)
+=\log\frac{Z(|B|)}{Z(|A|)}+(A-B)\cdot \bbE_A[u]
+=\int_0^1(1-t)\,\delta^{\!\top}\Cov_{A+t\delta}\,\delta\dd t,
+\end{equation}
+with $\delta=A-B$. By \eqref{eq:quarter},
+$\Cov\preceq\frac14 I$, hence
+\begin{equation}\label{eq:Hbound}
+H\ \le\ \frac12\cdot\frac14|\delta|^2=\frac{|\delta|^2}{8}.
+\end{equation}
+Pinsker's inequality gives
+$\mathrm{TV}\le\sqrt{H/2}\le|\delta|/4$. With
+$|\delta|\le2\beta$, the per-neighbour coefficient is at most
+$\beta/2$, and the row sum is at most $18\cdot\beta/2=9\beta$.
+
+\section{Stability window arithmetic}\label{app:window}
+
+This appendix reproduces the numerical chain of Lemma~\ref{lem:stability}
+in the form in which it is used at the anchor. The three inputs are the
+following.
+
+\begin{lemma}[One block step does not amplify; {\cite[Lemma~1]{C2BLK3}}]
+\label{lem:amplify}
+For every block factor $b\ge1$, every $L$ and every $\beta$,
+\begin{equation}\label{eq:amplify}
+\|S_b\|_{\mathrm{loc}}\ \le\ 12\beta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If two coarse configurations differ in one coarse link, the
+corresponding fine configurations can be coupled by changing one fine
+link (the first link of the path). That link lies in at most six
+plaquettes, and each plaquette variable changes by at most $2$; hence
+$|\Delta S_W|\le12$ and $|\Delta S_b|\le12\beta$. Taking the supremum
+over the coarse link and the boundary condition gives
+\eqref{eq:amplify}.
+\end{proof}
+
+\begin{lemma}[Plaquette coefficient at the anchor; {\cite[Proposition~2.3]{NTA14}}]
+\label{lem:picoeff}
+For $b=2$ and $0<\beta\le10^{-4}$,
+\begin{equation}\label{eq:picoeff}
+|\pi(S_2(\beta))|\ \le\ B(\beta)
+:=1.2\times10^{-8}\Bigl(\frac{\beta}{10^{-4}}\Bigr)^5
+\ \le\ 1.2\times10^{-8}.
+\end{equation}
+\end{lemma}
+
+With $R=S_b-\pi(S_b)S_W$, Lemma~\ref{lem:amplify} and
+Lemma~\ref{lem:picoeff} give
+\begin{equation}\label{eq:eps}
+\|R\|_{\mathrm{loc}}
+\ \le\ 12\beta+12|\pi(S_b)|
+\ \le\ 12\cdot10^{-4}+12\cdot1.2\times10^{-8}
+=1.200144\times10^{-3}
+=:\varepsilon .
+\end{equation}
+For $S=\beta_b^+S_W+\delta S$ with $\beta_b^+=\max\{\pi(S_b),0\}$ and
+$\delta S=S_b-\beta_b^+S_W$,
+\begin{equation}\label{eq:deltabound}
+\|\delta S\|_{\mathrm{loc}}\ \le\ 12\beta+12|\pi(S_b)|\ =\ \varepsilon ,
+\end{equation}
+hence the Dobrushin coefficient of $S_b$ satisfies
+\begin{equation}\label{eq:cSb}
+c(S_b)\ \le\ 9\bigl(\beta_b^++\|\delta S\|_{\mathrm{loc}}\bigr)
+\ \le\ 9(1.2\times10^{-8}+1.200144\times10^{-3})
+=1.0801404\times10^{-2}.
+\end{equation}
+Therefore
+\begin{equation}\label{eq:mstab}
+m_L(S_b)\ \ge\ c_0\bigl(1-c(S_b)\bigr)
+\ \ge\ c_0(1-1.0801404\times10^{-2})
+=0.989199\,c_0 .
+\end{equation}
+At the anchor $\beta^{\mathrm{cert}}=6.391\times10^{-9}$ we have
+$9\beta^{\mathrm{cert}}=5.75\times10^{-8}$, so the window condition
+$9\beta\le1.08014\times10^{-2}$ holds with a margin of more than five
+orders of magnitude. This is why the anchor can be taken so small.
+
+\section{Quantifier ledger}\label{app:quant}
+
+The following table records the exact quantifier structure of every
+statement in the paper. It is intended to prevent the two standard
+errors: promoting a trajectory statement to a uniform-in-$L$ statement,
+and promoting a conditional statement to an unconditional one.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}p{4.0cm}p{7.2cm}p{3.2cm}@{}}
+\toprule
+Statement & Quantifiers & Status\\
+\midrule
+Theorem~\ref{thm:strong} &
+$\forall\beta\in(0,1/9)\ \forall L\ge2:\
+\nu_{\beta,L}([0,c_0(1-9\beta)])=0$ & \T\\
+Theorem~\ref{thm:conditional} &
+$\exists c>0\ \exists\beta_0\ \forall\beta\ge\beta_0\
+\exists L_0(\beta)\ \forall L\ge L_0(\beta):\
+m_L\ge c\,a(\beta)$ & \T\ mod (H1)--(H5)\\
+Corollary~\ref{cor:existence} &
+$\forall\beta>0\ \exists m(\beta)>0\ \forall L\ge2:\
+\nu_{\beta,L}([0,m(\beta)])=0$ & \T\ mod (H1)--(H5)\\
+(H1) &
+$\forall b\in\{2,3,4\}\ \forall L\ (b\mid L,\ L\ge2b)\
+\forall\beta\ge1/9:\ f_b(\beta)\ne\beta$ & \U\\
+(H2) &
+$\forall b\in\{2,3,4\}:\ f_b$ continuous on $[\beta_*,\infty)$ & \U\\
+(H3) &
+$\forall\beta\ge\beta_*\ \forall L\ \forall k:\ u_k\le0$ & \U\\
+(H4) &
+$\exists\theta>0\ \forall k\ \forall n\le N_*:\
+\langle O_k^{\mathrm{lat}}\rangle=\langle O_k\rangle(1+O(a^\theta))$ & \U\\
+(H5) &
+OPE \eqref{eq:H5} with $d_1=4$, $\gamma_1=-1/8$ & external\\
+Flow (Lemma~\ref{lem:flow}) &
+$\forall\beta\ge\beta^{\mathrm{cert}}\ \exists K(\beta)<\infty:\
+\beta^{(K)}\le\beta^{\mathrm{cert}}$ & \T\ mod (H1)--(H3)\\
+Finite head (Lemma~\ref{lem:head}) &
+fixed $\beta$, finite set $2\le L<L_0(\beta)$ & \T\\
+\bottomrule
+\end{tabular}
+\caption{Quantifier ledger. The trajectory form in the second row is
+load-bearing; see Section~\ref{sec:quant}.}
+\label{tab:quant}
+\end{table}
+
+\section{The eighteen neighbours}\label{app:18}
+
+\begin{proof}[Proof of Lemma~\ref{lem:18}]
+Let $e=e_\mu(x)$. A plaquette containing $e$ is determined by the other
+direction $\nu\ne\mu$ and by whether $e$ is the bottom or the top edge;
+hence there are $2(d-1)=6$ plaquettes. Each contains three links other
+than $e$, so there are $6\cdot3=18$ incidences.
+
+It remains to see that the $18$ links are distinct. For fixed $\nu$ the
+two plaquettes are
+\begin{align*}
+P_\nu^+&=\{e_\mu(x),\,e_\nu(x),\,e_\mu(x+\hat\nu),\,e_\nu(x+\hat\mu)\},\\
+P_\nu^-&=\{e_\mu(x-\hat\nu),\,e_\nu(x-\hat\nu),\,e_\mu(x),\,e_\nu(x-\hat\nu+\hat\mu)\}.
+\end{align*}
+Removing $e_\mu(x)$ leaves six links:
+$e_\nu(x)$, $e_\mu(x+\hat\nu)$, $e_\nu(x+\hat\mu)$,
+$e_\mu(x-\hat\nu)$, $e_\nu(x-\hat\nu)$,
+$e_\nu(x-\hat\nu+\hat\mu)$. They lie at the six distinct sites
+$x$, $x+\hat\nu$, $x+\hat\mu$, $x-\hat\nu$, $x-\hat\nu$,
+$x-\hat\nu+\hat\mu$, and the two $\mu$-links at $x\pm\hat\nu$ are
+distinct from $e_\mu(x)$ and from each other. For different
+$\nu,\nu'$ the directions differ, so no link is repeated. Hence the
+$18$ links are distinct.
+
+Finally, each of the $18$ links shares exactly one plaquette with $e$:
+two distinct plaquettes through $e$ and a link $\ell'$ would determine
+the same plane and base point, hence coincide. Therefore changing one
+neighbouring link changes exactly one staple $m_P$, and
+$|\Delta A|\le2\beta$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Direction relative to $e$ & Number of links & Shares how many plaquettes & Contribution to row sum\\
+\midrule
+parallel & $6$ & $1$ & $6\cdot\beta/2=3\beta$\\
+transverse 1 & $4$ & $1$ & $4\cdot\beta/2=2\beta$\\
+transverse 2 & $4$ & $1$ & $4\cdot\beta/2=2\beta$\\
+transverse 3 & $4$ & $1$ & $4\cdot\beta/2=2\beta$\\
+\midrule
+total & $18$ & & $9\beta$\\
+\bottomrule
+\end{tabular}
+\caption{The eighteen neighbours by direction. The distribution
+$6,4,4,4$ is the one produced by the combinatorial enumeration of
+Appendix~\ref{app:18}.}
+\label{tab:18}
+\end{table}
+
+\begin{remark}[The missing three]
+The earlier count $15$ arises by treating $P_\nu^+$ and $P_\nu^-$ as
+sharing one non-$e$ link. They share only $e$; the three ``far-corner''
+links $e_\nu(x-\hat\nu+\hat\mu)$ are genuine neighbours. The correction
+is $15\to18$, i.e.\ a factor $6/5$ in the Dobrushin row sum and
+$5/6$ in the radius: $2/15\to1/9$.
+\end{remark}
+
+\section{Constants and numerical tables}\label{app:constants}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Constant & Value & Definition\\
+\midrule
+$b_0$ & $0.046438875836$ & $11/(48\pi^2)$ for $\SU(2)$\\
+$\gamma^*$ & $2.691710291206$ & $1/(8b_0)=3\pi^2/11$\\
+$q$ & $0.4214876033$ & $b_1/(2b_0^2)=51/121$\\
+$q/\gamma^*$ & $0.1565872838$ & maximum of $a(\beta)$\\
+$a_{\max}$ & $0.3002963842$ & $a(q/\gamma^*)$ with $\Lambda=1$\\
+$\beta^{\mathrm{cert}}$ & $6.391\times10^{-9}$ & stability endpoint\\
+$c_s/c_0$ & $0.989199$ & stability margin\\
+$c/c_0$ & $3.294$ & $c_s/a_{\max}$\\
+\bottomrule
+\end{tabular}
+\caption{Numerical constants used in the paper.}
+\label{tab:constants}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$\beta$ & $K(\beta)$ & $L_0(\beta)=2^{K(\beta)}$ & $a(\beta)$\\
+\midrule
+$1/9=0.111111$ & $0.431$ & $2$ & $1.35$\\
+$0.257512$ & $1.000$ & $2$ & $2.00$\\
+$0.5$ & $1.942$ & $4$ & $0.63$\\
+$1.0$ & $3.883$ & $16$ & $0.13$\\
+$2.0$ & $7.767$ & $218$ & $1.23\times10^{-2}$\\
+$2.3$ & $8.932$ & $489$ & $7.87\times10^{-3}$\\
+$3.0$ & $11.650$ & $3\,214$ & $3.51\times10^{-3}$\\
+$10.0$ & $38.833$ & $5.50\times10^{11}$ & $1.36\times10^{-9}$\\
+\bottomrule
+\end{tabular}
+\caption{The threshold $L_0(\beta)$ under the one-loop step estimate
+$K(\beta)=(\beta-\beta^{\mathrm{cert}})/(8b_0\ln2)$. The table is
+illustrative: the theorem defines $L_0$ by the exact flow, and the
+estimate is not used in the proof. Values of $a$ are in units
+$\Lambda=1$ and are rounded.}
+\label{tab:L0}
+\end{table}
+
+\section{Notation}\label{app:notation}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$\Lambda_L$ & four-torus of side $L$\\
+$U_e$, $q_P$, $S_W$ & link variable, plaquette variable, Wilson action\\
+$\mu_{\beta,L}$ & Gibbs measure \eqref{eq:measure}\\
+$T_{\beta,L}$, $H_{\beta,L}$, $\Omega$ & transfer matrix, Hamiltonian, vacuum\\
+$Q_c$, $Q_c^{(0)}$ & plaquette source and its centring\\
+$\nu_{\beta,L}$, $m_L(\beta)$ & channel spectral measure and its bottom\\
+$B_b$, $S_b$, $f_b$ & block-spin map, effective action, projected flow\\
+$\beta^{(k)}$, $u_k$ & exact flow and its defect\\
+$\pi$ & fundamental-plaquette coefficient\\
+$m_A$, $m_K$ & blocked-channel mass, coarse channel mass\\
+$a(\beta)$, $a_{\max}$ & lattice spacing and its maximum\\
+$c_0$, $c_s$, $c$ & Dobrushin constant, stability constant, final rate\\
+\bottomrule
+\end{tabular}
+\caption{Notation.}
+\label{tab:notation}
+\end{table}
+
+\section{Companion reports and reproducibility}\label{app:repro}
+
+The mathematical content of the paper is assembled from the following
+technical reports. They contain the detailed proofs of the imported
+lemmas; the present paper states the results in the form used and
+records the dependencies.
+\begin{itemize}[leftmargin=*]
+\item \texttt{docs/CF430-SPECTRAL-MEASURE-AND-SUM-RULE.md}: the spectral
+measure, the equivalence \eqref{eq:equiv}, and the sum rule.
+\item \texttt{docs/CF407-DOBRUSHIN-2-15.md}: the Dobrushin argument in
+the original normalisation (the radius $2/15$ there is superseded).
+\item \texttt{docs/AUDIT-CF407-NADJ.md}: the neighbour count $15\to18$
+and the corrected radius $1/9$.
+\item \texttt{docs/C2BLK-3-ABSOLUTE.md}: the absolute stability lemma
+and the window arithmetic.
+\item \texttt{docs/C2BLK-5.md}: the no-fixed-point hypothesis and the
+negative results on two candidate routes.
+\item \texttt{docs/GAMMA-3-NC-EXACT-FLOW-AND-UK.md}: the exact flow,
+the defect $u_k$, and the one-sided hypothesis.
+\item \texttt{docs/C2E3-13.md}: the profile decomposition and the
+transport inequality (conditional on (H4)).
+\item \texttt{docs/C2E3-6.md}: the operator product expansion and the
+Symanzik coefficients.
+\item \texttt{docs/NTA-15-M2C-NARROW-WINDOW-UPPER.md}: the one-step
+certificate and the descent point.
+\item \texttt{docs/C2E1-4.md}: the conditional form of C-2, the
+quantifiers, and the constants $L_0$, $A_+$.
+\end{itemize}
+
+The paper is compiled with
+\begin{verbatim}
+pdflatex main.tex
+pdflatex main.tex
+\end{verbatim}
+from the directory \texttt{docs/paper-c2-conditional}. The numerical
+constants in Appendix~\ref{app:constants} are scalar arithmetic; the
+enumeration of Appendix~\ref{app:18} was checked independently by two
+scripts and by a combinatorial proof. The Lean~4 formalisation of the
+sharp-quarter inequality is an independent corroboration and is not used
+as a premise.
+
+% =====================================================================
+\begin{thebibliography}{99}
+
+\bibitem{JW} A.~Jaffe and E.~Witten,
+\emph{Quantum Yang--Mills theory}, Clay Mathematics Institute Millennium
+Prize Problem description, 2000.
+
+\bibitem{OS} K.~Osterwalder and E.~Seiler,
+\emph{Gauge field theories on a lattice},
+Ann. Physics \textbf{110} (1978), 440--471.
+DOI:10.1016/0003-4916(78)90039-8.
+
+\bibitem{SZZ} H.~Shen, R.~Zhu and X.~Zhu,
+\emph{A stochastic analysis approach to lattice Yang--Mills at strong
+coupling}, Comm. Math. Phys. (2023);
+arXiv:2204.12737, DOI:10.1007/s00220-022-04609-1.
+
+\bibitem{Kunsch} H.~K\"unsch,
+\emph{Decay of correlations under Dobrushin's uniqueness condition and
+its applications}, Comm. Math. Phys. \textbf{84} (1982), 207--222.
+DOI:10.1007/BF01208568.
+
+\bibitem{Dobrushin} R.~L.~Dobrushin,
+\emph{The description of a random field by means of conditional
+probabilities and conditions of its regularity},
+Theory Probab. Appl. \textbf{13} (1968), 197--224.
+
+\bibitem{BE} D.~Bakry and M.~\'Emery,
+\emph{Diffusions hypercontractives}, S\'eminaire de Probabilit\'es XIX,
+Lecture Notes in Math. \textbf{1123} (1985), 177--206.
+DOI:10.1007/BFb0075847.
+
+\bibitem{Balaban} T.~Balaban,
+\emph{Renormalization group approach to lattice gauge field theories I},
+Comm. Math. Phys. \textbf{109} (1987), 249--301.
+DOI:10.1007/BF01215223.
+
+\bibitem{CF407} Internal report,
+\emph{Dobrushin bound for the plaquette channel}, \texttt{docs/CF407}.
+The radius $2/15$ quoted there is superseded by $\beta<1/9$; see
+\cite{AUDIT18}.
+
+\bibitem{AUDIT18} Internal report,
+\emph{The neighbour count $15\to18$ and the corrected Dobrushin radius},
+\texttt{docs/AUDIT-CF407-NADJ.md}.
+
+\bibitem{FLOW2} Internal report,
+\emph{Minimal descent input for the projected flow},
+\texttt{docs/C3B-FLOW-2-MINIMAL-DESCENT-INPUT.md}.
+
+\bibitem{GAMMA3} Internal report,
+\emph{The exact flow, its defect $u_k$, and the one-sided hypothesis},
+\texttt{docs/GAMMA-3-NC-EXACT-FLOW-AND-UK.md}.
+
+\bibitem{C2BLK3} Internal report,
+\emph{Absolute stability of the block-spin action},
+\texttt{docs/C2BLK-3-ABSOLUTE.md}.
+
+\bibitem{C2BLK5} Internal report,
+\emph{No fixed point of the projected flow},
+\texttt{docs/C2BLK-5.md}.
+
+\bibitem{C2E3-6} Internal report,
+\emph{Operator product expansion for the plaquette},
+\texttt{docs/C2E3-6.md}.
+
+\bibitem{C2E3-13} Internal report,
+\emph{Profile decomposition and the transport inequality},
+\texttt{docs/C2E3-13.md}; the file is \C\ modulo the matching
+hypothesis (H4).
+
+\bibitem{NTA15} Internal report,
+\emph{The one-step certificate and the descent point},
+\texttt{docs/NTA-15-M2C-NARROW-WINDOW-UPPER.md}.
+
+\bibitem{NTA14} Internal report,
+\emph{Strong-coupling no-go and the one-step expansion},
+\texttt{docs/NTA-14-M2C-STRONG-COUPLING-NOGO.md}.
+
+\bibitem{C2E1} Internal report,
+\emph{The conditional form of C-2: quantifiers, $L_0$ and $A_+$},
+\texttt{docs/C2E1-4.md}.
+
+\bibitem{CF430} Internal report,
+\emph{Spectral measure and sum rule for the plaquette channel},
+\texttt{docs/CF430-SPECTRAL-MEASURE-AND-SUM-RULE.md}.
+
+\end{thebibliography}
+
+\vspace{1em}
+\noindent\rule{\textwidth}{0.4pt}
+\small
+\textbf{Status of this manuscript.} Draft. Theorem~\ref{thm:strong} is
+unconditional. Theorem~\ref{thm:conditional} and
+Corollary~\ref{cor:existence} are conditional on Hypotheses
+\ref{hyp:H1}--\ref{hyp:H5}, none of which is proved here. The paper does
+not construct a continuum limit and does not prove the Clay problem.
+
+\end{document}

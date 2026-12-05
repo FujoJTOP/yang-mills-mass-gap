@@ -1,0 +1,21 @@
+BLOCK GATE: block = 4 links of one plaquette; 5 external staples per link
+  C(boundary) = sup_U lambda_max(Hess E) ; rho_BE = 2 - beta*C
+EST PEAK: 0.004 GB
+
+boundary     rep    C=sup lam_max    rho_BE(beta=1)  
+vacuum       0      2.06126455       -0.06126455        (argmax sign)
+anti         0      2.06126455       -0.06126455        (argmax sign)
+random       0      1.22794170       0.77205830         (argmax sign)
+random       1      1.26719062       0.73280938         (argmax rand)
+random       2      1.24437554       0.75562446         (argmax sign)
+
+FREE-block self-check (M_i = 0): C must be 1 => rho_BE = 2-beta
+   C(free) = 1.00000008   (expect 1)   argmax sign
+
+SUMMARY over scanned boundaries (C = sup lambda_max):
+   vacuum   C in [2.0613, 2.0613]  =>  rho_BE(beta) = 2 - beta*C in [-0.0613, -0.0613] at beta=1
+   anti     C in [2.0613, 2.0613]  =>  rho_BE(beta) = 2 - beta*C in [-0.0613, -0.0613] at beta=1
+   random   C in [1.2279, 1.2672]  =>  rho_BE(beta) = 2 - beta*C in [0.7328, 0.7721] at beta=1
+
+=> the strongest boundary gives C = 2.0613, so rho_BE turns negative for beta > 0.9703
+TOTAL 45.7 s

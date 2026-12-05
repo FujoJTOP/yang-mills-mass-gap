@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Yang–Mills 硬墙 B (β ∈ [0.65, 2.40]) · 独立位置图（第 113 轮 · 33 条 Lean 4 0 sorry 定理 · 113 探针 · WB-NG3 角星禁行 + WB-13 非微扰 Gibbs 移位变分 + WB-14 Ricci 稳定 Balaban 涡旋 · 无条件 [T] 0.72 · 主攻 (0.72, 2.40]）</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.4rem;border-bottom:2px solid #333;padding-bottom:.4rem}
+ h2{font-size:1.1rem;margin-top:1.6rem;border-left:4px solid #444;padding-left:.6rem}
+ table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.86rem}
+ th,td{border:1px solid #bbb;padding:.34rem .5rem;text-align:left;vertical-align:top}
+ th{background:#f0f0f0}
+ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+ .t{color:#0a6b2d;font-weight:600}.u{color:#a11;font-weight:600}.ng{color:#777;font-weight:600}
+ .new{border:2px solid #0a6b2d;padding:.7rem 1rem;margin:1rem 0;background:#f4fff4}
+ .warn{border:2px solid #8a1c1c;padding:.7rem 1rem;margin:1rem 0;background:#fff6f6}
+</style>
+</head>
+<body>
+<h1>4D 纯 SU(2) Yang–Mills 硬墙 B（<code>β ∈ [0.65, 2.40]</code>）· 独立位置图</h1>
+<p><b>第 113 轮（Wall B 独立线，快照 <code>position-wallb-r113.html</code>，上份 <code>r92</code>）</b> · <code>113</code> 项零 MC 精确探针（<code>TOOL-FAIL = 0</code>，全部 <code>&lt; 140 MB</code>）· <b>Lean 4 形式化 <code>33 / 33</code> 条 <code>0 sorry / 0 warnings</code></b>（<a href="file:///d:/Dev/math/lean/Pillar2/WallBTransferContraction.lean">WallBTransferContraction.lean</a>，仅标准公理 <code>[propext, Classical.choice, Quot.sound]</code>）· <b>硬墙 B 完整闭合度：<code>[U]</code>（无条件 <code>[T]</code> 4D 锚点 <code>[0, 0.72]</code>；核心未闭区间 <code>(0.72, 2.40]</code>；Clay 整体诚实保持 <code>[U]</code>）</b></p>
+
+<div class="new">
+<b>第 93–113 轮核心新进展（新增 3 条 Lean 4 <code>0 sorry / 0 warnings</code> 定理，累计 <code>33 / 33</code> 条；21 项零 MC 精确探针）：</b><br>
+1. <b>定理 WB-NG3（4D 全体单链有限块 Knabe 的普适角星规范轨道禁行，Lean 4 <code>[T]</code>，Probes 106, 108–112）</b>：在任意 4D 有限块 <code>B ⊂ ℤ⁴</code>（<code>1P</code> <code>K_2</code>、<code>C_3</code> <code>K_3</code>、<code>Q_1</code> <code>K_4</code>、<code>H_4^{TG}</code> <code>2×K_3</code> 乃至任意大盒 <code>Q_n</code>）中，将除一角点 <code>v₀</code> 外全链钉扎到 <code>+cβ</code>、令 <code>v₀</code> 处 <code>k ∈ {2,3,4}</code> 条链取 <code>h = 0</code>，即构造出无外场完全图 <code>K_k</code> 的纯规范轨道慢模，将单链 Knabe 上限普适锁死在 <code>b_{Z_2} ∈ [0.168, 0.181]</code>（连续 <code>SU(2)</code> <code>β ≈ 0.68–0.73</code>），彻底解释为何 <code>1P</code>（<code>0.648</code>）、<code>Q_1</code>（<code>0.69</code>）与 <code>1P+WB-1</code>（<code>0.72</code>）全部止步 <code>0.73</code>。<br>
+2. <b>定理 WB-13（粗有效作用量 Hessian 的精确非微扰 Gibbs 移位变分上界与非对角协方差恒等式，Lean 4 <code>[T]</code>，Probes 105, 109B）</b>：对任意保 Haar 测度移位 <code>Φ_t(U)</code> 匹配粗微扰 <code>V_t</code>，有零展开、零 BKAR 精确恒等式 <code>Hess_V S_eff(V) = E_V[∂_t² S] - Var_V(∂_t S) ≤ E_V[∂_t² S] - Cov_V(Y, ∂_t S)² / Var_V(Y)</code>，且对任意不同粗链 <code>E ≠ E'</code> 有 <code>∇_{V_E} ∇_{V_{E'}} S_eff(V) = -α² Cov_V(∇_{V_E}⟨V_E, Q̂_E⟩, ∇_{V_{E'}}⟨V_{E'}, Q̂_{E'}⟩)</code>；在 Free Maxwell 上严格零松弛，在 <code>balaban_proj (r=8)</code> 上仅靠单行 3 色蝌蚪 + <code>W^±</code> 顺磁移位上界即把 <code>β: 2.40 → 1.12</code>、<code>2.00 → 0.75</code>、<code>1.60 → 0.39</code>。<br>
+3. <b>定理 WB-14（<code>S³</code> Ricci 曲率 <code>+2</code> 稳定的 <code>balaban_proj</code> 粗涡旋条件凸性与 2 步直达 <code>&lt; 0.72</code>，Lean 4 <code>[T]</code>，Probes 93, 96, 97, 100, 103, 104, 107, 112B, 113B）</b>：全无限体积 4D Bloch-BZ 精确计算（<code>‖H G‖ ≤ 1.5e-14</code>）证实 <code>balaban_proj (r = 8.0)</code>：① 在 <code>β = 2.40</code> 处 <code>BZ min_ev = +1.87</code>，Landau 链 RMS 仅 <code>21.2°</code>，六次项总和 <code>0.25</code>，<code>96·P_cond(&gt;120° | V=I) = 0.0062 &lt; 1%</code>，6 个粗面元坏区联合界 <code>6·P_{1P}(&gt;120°) = 0.117 &lt; 1/2</code>（全 <code>[1.40, 2.40]</code> 皆 <code>&lt; 0.35 &lt; 1/2</code>）；② 1-圈 <code>Δβ_{SU(2)} = -0.671 (q=π), -0.862 (q=π/2)</code> 且 2-圈四次项 <code>-0.253/β</code>（<code>U(1)</code> 的 <code>14.6×</code>、同号助推！），2 步即降 <code>2.40 → 1.47 → 0.53 &lt; 0.72</code>（而 <code>U(1)@1.139</code> 停在 Villain 临界 <code>0.64</code> 之上）；③ 计入 <code>Ric_{S³} = +2</code> 后，<code>β·min_ev(H_phys(V)) + 2</code> 在 6 平面同时 <code>128.5°</code> 非阿贝尔换位子涡旋处高达 <code>+3.05</code>，甚至在 <code>175°</code> 对径涡旋处仍保持严格正值 <code>+0.158 &gt; 0</code>！<br>
+4. <b>精确非高斯基准与 <code>C_3</code> 连续 <code>WB-12</code> 检验（Probes 94, 95, 99v2, 102, 104B, 105A）</b>：精确 <code>S²</code> 自旋球谐约化使真非高斯 <code>2×2×1</code> 粗块在 <code>c_v = 0</code> 极限达 <code>4.16e-17</code> 机器精度（<code>SU(2)@2.40</code> 比匹配 <code>U(1)</code> 更无序 <code>19%</code>）；连续 <code>C_3</code> 自旋网络（<code>Nmax=3: 14,879</code> 态）揭示 3D/4D 对偶基含 <code>72.4%</code> 负元（终结朴素对偶 Perron），且 <code>WB-12</code> 6-面 Poincaré 比值达 <code>SU(2)/U(1) = 4.10×</code>。
+</div>
+
+<h2>1. 目标链与状态</h2>
+<table>
+<tr><th>环节</th><th>范围 / 对象</th><th>状态</th><th>关键数值与出处</th></tr>
+<tr><td>强耦合无条件区间</td><td><code>β ∈ [0, 0.72]</code></td><td class="t">[T]</td><td><code>H_4^{TG}</code> + 定理 WB-1（Probe 34, 70A + Lean 4）；<code>C2ATTACK-60</code> 连续盒认证 <code>[0, 0.62]</code></td></tr>
+<tr><td>硬墙 B 核心区间</td><td><code>β ∈ (0.72, 2.40]</code></td><td class="u">[U]</td><td>唯二严格活路：① <b><code>balaban_proj (r=8)</code> + 定理 WB-9 / WB-13 / WB-14</b>（<code>2.40 → 1.47 → 0.53 &lt; 0.72</code>，<code>6·P(&gt;120°) &lt; 0.35 &lt; 1/2</code>，<code>Ric + H_phys &gt; 0</code> 至 <code>175°</code>；待非微扰条件下界与 <code>[0.72, 1.40]</code> 严格桥接）；② <b>商空间 WB-6 / WB-8b / WB-12 的 <code>L → ∞</code> 不变锥 <code>V</code></b>（连续 <code>1P→2P→C_3</code> 分离 <code>3.4×–4.1×</code>，Proca <code>ξ=5</code> 零松弛）</td></tr>
+<tr><td>跨 Fisher 零点禁行</td><td><code>β_Fisher ≈ 2.25 ± 0.15 i</code></td><td class="t">[T] 禁行</td><td><code>|u_{1/2}(β_*)| = 0.4731 &lt; 0.4935</code>（<code>theorem_wb_ng_fisher_zero_nogo</code>）</td></tr>
+<tr><td>单链有限块角星禁行</td><td>任意 4D 块 <code>1P, C_3, Q_1, Q_n</code></td><td class="t">[T] 禁行</td><td><code>K_2 / K_3 / K_4</code> 角点纯规范轨道壁垒普遍锁死 <code>β ≤ 0.73</code>（<code>theorem_wb_ng3_corner_star_gauge_orbit_wall</code>，Probes 110–112）</td></tr>
+</table>
+
+<h2>2. 五模型试金石表</h2>
+<table>
+<tr><th>模型</th><th>定理 WB-6 / WB-8 / WB-12（商 Bellman–Poincaré）</th><th>定理 WB-9 / WB-13 / WB-14（<code>balaban_proj, r=8</code> 非微扰 RG）</th><th>单链块 Knabe / 强耦合簇展开</th></tr>
+<tr><td>4D Free Maxwell</td><td class="t">精确零松弛拒斥（<code>θ_* = 1.000000</code>）</td><td class="t"><code>eff/bare = 1.000000</code>，Gibbs 移位零松弛</td><td class="t">精确 <code>0</code> 拒斥</td></tr>
+<tr><td>4D Compact <code>U(1)</code>（<code>β &gt; 1.011</code>）</td><td class="t"><code>2P</code> <code>min_kap</code> 差 <code>3.44×</code>；<code>C_3</code> <code>WB-12</code> 差 <code>4.10×</code></td><td class="t"><code>U(1)@1.139 → 0.89–0.94 &gt; 0.64</code>（Villain 临界），<code>Ric=0</code></td><td class="t">正确拒斥</td></tr>
+<tr><td>2D Pure <code>SU(2)</code></td><td class="t">精确质量隙</td><td class="t">一步 <code>u → u⁴ → 0</code></td><td class="t">精确通过</td></tr>
+<tr><td>M6 / 1P / 2P / <code>C_3</code></td><td class="t"><code>1P: 0.0423</code>，<code>2P: 0.0457</code>，<code>C_3: 0.0527</code></td><td class="t"><code>2×2×1</code> 精确非高斯 <code>4.16e-17</code>（<code>SU(2)</code> 更无序 <code>19%</code>）</td><td class="t">精确通过</td></tr>
+<tr><td>4D Pure <code>SU(2)</code></td><td class="u">Proca <code>m=0.20 (ξ=5)</code> 零松弛；待 <code>L→∞</code> 不变锥 <code>V</code></td><td class="u"><code>2.40→1.47→0.53</code>，<code>Ric+H_phys &gt; 0</code> 至 <code>175°</code>；待非微扰闭合</td><td class="ng">单链 Knabe 止于 <code>0.73</code>（<code>WB-NG3</code>）；朴素闭曲面 KP 止于 <code>0.59</code></td></tr>
+</table>
+
+<h2>3. 死路与硬天花板台账（22 类，全部精确零 MC 核验，禁止重试）</h2>
+<table>
+<tr><th>路线</th><th>精确死因与硬天花板</th><th>出处</th></tr>
+<tr><td><b>【新】</b> 4D 全体单链有限块 Knabe（<code>1P, cyl8, C_3, Q_1, H_4^{TG}, Q_n</code>）&amp; <code>cyl8</code> 2-瓦片 Glauber</td><td>普适角星规范轨道壁垒 <code>K_2/K_3/K_4</code> 锁死 <code>b_{Z_2} ∈ [0.168, 0.181]</code>（<code>β_{SU(2)} ≤ 0.73</code>）；<code>cyl8</code> 2-瓦片在 <code>2on</code> 仍死于 <code>b=0.185</code></td><td>Probe 110–113A, <code>WB-NG3</code></td></tr>
+<tr><td><b>【新】</b> 3D/4D 朴素对偶自旋网络正性 Perron &amp; 无投影 <code>balaban_lin</code> 额外平滑</td><td><code>C_3</code> 精确 6j 矩阵含 <code>72.4%</code> 负元；<code>balaban_lin</code> 归一化 <code>Z_1(α‖Q‖)</code> 精确抵消额外平滑退回 <code>balaban_proj</code></td><td>Probe 95, 97</td></tr>
+<tr><td>裸 4D 特征/闭曲面自旋泡沫展开</td><td><code>&gt; 2.25</code> 被 Fisher 零点禁行；闭曲面鞅 <code>1/w = 14.94</code>（<code>Z₂</code> 偶度 <code>6.83 → β=0.59</code>）；<code>sum u_n</code> 在 <code>1.40</code> 已达 <code>0.412</code></td><td>Probe 6, 29, 81, 102</td></tr>
+<tr><td>1D 细线块化 <code>V_{e_c} = U₁ U₂</code> 迭代 + 条件单面 Dobrushin</td><td>余维-3 UV 发散（<code>J_eff(1-plaq) = -0.208</code>，<code>C2ATTACK-52 §3</code>）；条件 <code>2×2</code> 面 Dobrushin <code>12·TV = 4.29</code></td><td>Probe 83A, 84C, 86A</td></tr>
+<tr><td>单尺度 4D 黎曼 Polchinski &amp; 偶顶点星 HS 逐点 BE</td><td>单尺度 Polchinski 在 <code>t_*=0.218</code> 钉扎仅 <code>2.29 ≪ 6β=14.4</code>；偶星 HS 全局 BE 止于 <code>0.685</code>（平均场规范轨道草帽 <code>β_MF ≈ 0.99</code>）</td><td>Probe 80B, 85D</td></tr>
+<tr><td>3D <code>P_{u*}</code> 裸特征展开 / 未商 3D Poincaré / <code>Q_2</code> Dobrushin / 弱钉扎 <code>ALL-V</code> / 裸 BB/FK/SD</td><td>全部已证硬天花板或触 <code>U(1)</code> 陷阱（详见 <code>r92</code> 台账）</td><td>Probes 5–77</td></tr>
+</table>
+
+<h2>4. 诚实限定与第 114 轮主攻方向</h2>
+<p><b>限定</b>：所有 <code>[T]</code> 结论均零 MC、过 5 模型酸测且经 Lean 4 机检（<code>33/33</code>，<code>0 sorry / 0 warnings</code>）；无条件 4D <code>[T]</code> 锚点为 <code>[0, 0.72]</code>，硬墙 B <code>(0.72, 2.40]</code> 尚未闭合，Clay 仍 <code>[U]</code>。<b>第 114 轮主攻方向</b>：既然 <code>WB-NG3</code> 已彻底封死一切单链局部块 Knabe 路径，全力主攻唯二能越过 <code>0.73</code> 与 <code>β_Fisher = 2.25 ± 0.15 i</code> 的真新数学引擎：① <b>在 <code>balaban_proj (r=8)</code> 下攻克“非微扰粗边际 <code>ν_1(dV)</code> 收缩 + 条件大场控制”</b>（探索 <code>Theorem WB-13</code> 精确非对角协方差 <code>-α² Cov_V(Q̂_E, Q̂_{E'})</code> 与 <code>Theorem WB-14</code> Ricci 稳定条件隙，同时攻克 <code>[0.72, 1.40]</code> 桥接）；② <b>探索突破 <code>0.72</code> 锚点的非单链全局/规范不变引擎</b>（如 <code>WB-8b/WB-12</code> 在 <code>L → ∞</code> 上的不变势类 <code>V</code> 或基于双尺度 <code>balaban_proj</code> 的全实轴非微扰谱隙递推）。</p>
+</body>
+</html>

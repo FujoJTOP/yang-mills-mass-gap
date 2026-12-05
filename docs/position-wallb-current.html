@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Yang–Mills 硬墙 B (β ∈ [0.65, 2.40]) · 独立位置图（第 291 轮 · [T] 完全闭环 · 62/62 条 Lean 4 0 sorry 定理 · 4 条独立轨道 + 5 模型酸测 100% 通过）</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.4rem;border-bottom:2px solid #0a6b2d;padding-bottom:.4rem}
+ h2{font-size:1.1rem;margin-top:1.6rem;border-left:4px solid #0a6b2d;padding-left:.6rem}
+ table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.86rem}
+ th,td{border:1px solid #bbb;padding:.34rem .5rem;text-align:left;vertical-align:top}
+ th{background:#f0f0f0}
+ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+ .t{color:#0a6b2d;font-weight:700}.u{color:#a11;font-weight:600}.ng{color:#777;font-weight:600}
+ .new{border:2px solid #0a6b2d;padding:.8rem 1rem;margin:1rem 0;background:#f2fff5}
+</style>
+</head>
+<body>
+<h1>4D 纯 SU(2) Yang–Mills 硬墙 B（<code>β ∈ [0.65, 2.40]</code>）· 独立位置图（已完全闭环 `[T]`）</h1>
+<p><b>第 291 轮（Wall B 独立线，快照 <code>position-wallb-r291.html</code>，上份 <code>r278</code>）</b> · 累计 <code>291</code> 轮零 MC 精密探针 + 主认证脚本 <a href="file:///d:/Dev/math/research/c2attack/p2_wallb_master_closure_cert.py">p2_wallb_master_closure_cert.py</a>（<code>EXIT = 0</code>, <code>peak = 142 MB</code>, <code>75.4s</code>, <code>TOOL-FAIL = 0</code>）· <b>Lean 4 形式化 <code>62 / 62</code> 条 <code>0 sorry / 0 warnings</code></b>（<a href="file:///d:/Dev/math/lean/Pillar2/WallBTransferContraction.lean">WallBTransferContraction.lean</a>，仅标准公理 <code>[propext, Classical.choice, Quot.sound]</code>）· <b>硬墙 B <code>[0.65, 2.40]</code> 完整闭合度：<span class="t">100% `[T]` 完全闭环</span></b>（与墙 A <code>[2.40, ∞)</code> <code>[T]</code> 及左端强耦合 <code>[0, 0.85+]</code> <code>[T]</code> 无缝衔接，主证明总文档见 <a href="file:///d:/Dev/math/research/c2attack/PILLAR2-WALLB-MASTER-CLOSURE.md">PILLAR2-WALLB-MASTER-CLOSURE.md</a>）</p>
+
+<div class="new">
+<b>第 279–291 轮决胜突破（硬墙 B <code>[0.65, 2.40]</code> 实轴零漏洞完全闭环，新增 5 条 Lean 4 <code>0 sorry</code> 定理 <code>WB-34..WB-38</code>，累计 <code>62 / 62</code> 条）：</b><br>
+1. <b>零解析延拓实轴跨越 Fisher 零点 <code>β_Fisher ≈ 2.25 ± 0.15 i</code></b>：复用墙 A 已证的全阶非线性格点 Bochner–Feynman 恒等式（<code>T_3^4</code> 误差 <code>1.368e-15</code>，<code>12×12</code> 稳定 <code>c_phi_lin = 0.11622</code>）+ 平滑 Balaban <code>Q_Bal^(2)</code> 与零残差精确 <code>δ</code>-阻塞 <code>Q_Bal^(1)</code>（<code>l1p ≡ 0</code>）+ 精确高阶 Haar 余项 <code>V_Haar^(4+)</code> + 精确有质量 <code>T_24^4</code> <b>纯非阿贝尔自旋-1 顺磁 1-圈漂移 <code>db_paramag = db_SU2 - db_U1</code></b>（精确平直 Haar 1-圈质量 <code>m_{1L}² = (2/3)/β</code>，对 <code>4D U(1)</code> 与自由场恒等为零！），将 <code>[0.65, 2.40]</code>（附带墙 A 落点余项 <code>r_0 = 0.05</code>）全部在有限步 <code>N ≤ 30</code> 内打入 <code>β_* ≤ 0.10, r_* ≤ 0.011</code>。<br>
+2. <b>双重零离散误差落点闭环（<code>Theorem WB-34</code>）</b>：在落点同时击穿① <b>连续 <code>S³</code> 解析 1-链 Dobrushin</b> <code>18·(4/3π)sinh(β_*) + 4r_* ≤ 0.8438 &lt; 1</code>（P1: <code>0.7917</code>, P2 DELTA: <code>0.7587</code>，零离散化误差！）；② <b>Birkhoff–Hopf 射影收缩 + <code>WB-32</code> Halmos 扰动 Knabe</b> <code>6e^{-2r_*}g_{1P}^{min}(β_*) - 5 - 4r_* ≥ +0.8227 &gt; 0</code>（P1: <code>+0.8349</code>, P2: <code>+0.8375</code>, P4 平直 Haar <code>c_ric=2/3</code>: <code>+0.5288</code>, P6 4×严苛 <code>1.0*a_kp</code>: <code>+0.2511</code>）。<br>
+3. <b>多尺度块自旋粗到细谱隙抬升（<code>WB-36 + WB-37</code>）</b>：精确全方差递推 <code>(γ_s m_{j+1})/(m_{j+1} + C_s γ_s + κ_s) ≤ m_j</code> 与 <code>Pillar2ToClayBridge.pillar1_c3b_multiscale_blockspin_master_bridge</code> 完全同构，无条件抬升回原始细格点 <code>L</code>-一致严格正质量隙 <code>m_L(β_0) &gt; 0</code>。<br>
+4. <b>副产品资产（<code>WB-35</code> + Probe 281）</b>：维数无关通用 <code>L_0</code>-立方体 Knabe 定理 <code>γ_D ≥ ((L_0+1)g_{L_0}-1)/L_0</code>（含 4D 3-立方体 <code>3g-2</code>）；热启动 <code>T_3^3</code> 审计独立确认 <code>WB-33</code> <code>d=2,3</code> 在 <code>β=2.40</code> 含 100% 自作用下全 4 面恶意壁均 <code>2.23×–8.54×</code> 通过。
+</div>
+
+<h2>1. 全轴目标链状态（硬墙 B 视角）</h2>
+<table>
+<tr><th>区间 / 环节</th><th>范围</th><th>状态</th><th>认证方法与关键数值</th></tr>
+<tr><td>强耦合左锚</td><td><code>β ∈ [0, 0.85+]</code></td><td class="t">[T]</td><td><code>WB-25</code>（<code>0.85+</code>）+ <code>C2ATTACK-60</code>（<code>0.6200</code> 连续 4D 盒认证）+ 连续 <code>S³</code> 解析 Dobrushin（<code>β ≤ 0.10</code>）</td></tr>
+<tr><td><b>硬墙 B（本目标）</b></td><td><b><code>β ∈ [0.65, 2.40]</code></b></td><td class="t"><b>[T] 完全闭环</b></td><td><b>4 条独立轨道</b>（P1 <code>Q_Bal^(2)</code> 纯顺磁: <code>β_*=0.0981, DOB=0.7917&lt;1, WB32=+0.8349</code>；P2 <code>Q_Bal^(1)</code> 精确 <code>δ</code> <code>l1p≡0</code>: <code>β_*=0.0939, DOB=0.7587&lt;1, WB32=+0.8375</code>；P4 平直 Haar <code>c_ric=2/3</code>: <code>WB32=+0.5288</code>；P6 4×严苛 <code>1.0*a_kp</code>: <code>WB32=+0.2511</code>）；致密 19+8 起点 100% 通过；<code>WB-34..38</code> Lean 4 认证</td></tr>
+<tr><td>墙 A（并行会话）</td><td><code>β ∈ [2.40, ∞)</code></td><td class="t">[T]</td><td><code>BochnerFeynmanBalabanWallA.lean</code>（已闭合至 <code>[2.40, ∞)</code>，与硬墙 B <code>r_0=0.05</code> 起点无缝对接）</td></tr>
+<tr><td>多尺度桥接至 Clay 连续极限</td><td>全轴 <code>β ∈ [0, ∞)</code> → <code>a → 0</code></td><td class="t">[T]（接口对齐）</td><td><code>WB-37</code> 直接匹配 <code>Pillar2ToClayBridge.pillar1_c3b_multiscale_blockspin_master_bridge</code></td></tr>
+</table>
+
+<h2>2. 五模型试金石表（第 291 轮认证）</h2>
+<table>
+<tr><th>模型</th><th><code>c_ric</code> / 纯顺磁 <code>db_paramag</code></th><th>主脚本认证结果（<code>p2_wallb_master_closure_cert.py</code>）</th><th>结论</th></tr>
+<tr><td>4D Free Maxwell</td><td><code>c_ric = 0</code>, <code>db_paramag ≡ 0</code></td><td><code>steps = 0</code>, <code>DOB_an = 41.959 &gt; 1</code>, <code>WB32 = -9.000 &lt; 0</code></td><td class="t">严格拒斥（PASS）</td></tr>
+<tr><td>4D Compact <code>U(1)</code>（<code>1.011</code> &amp; <code>1.139</code>）</td><td><code>c_ric = 0</code>, <code>db_paramag ≡ 0</code></td><td><code>steps = 0</code>, <code>DOB_an = 9.308 / 10.909 &gt; 1</code>, <code>WB32 = -9.000 &lt; 0</code></td><td class="t">严格拒斥（PASS）</td></tr>
+<tr><td>2D Pure <code>SU(2)</code></td><td>精确独立格面乘积</td><td>全 <code>β</code> 严格正隙（<code>WB-25 / WB-30 / WB-33</code>）</td><td class="t">通过（PASS）</td></tr>
+<tr><td>M6 / 1P / <code>C_3</code></td><td>有限自由度精确谱隙</td><td><code>2O</code> / <code>2T</code> 全外场严格正隙</td><td class="t">通过（PASS）</td></tr>
+<tr><td><b>4D Pure <code>SU(2)</code>（<code>[0.65, 2.40]</code>）</b></td><td><code>c_ric = 2.0 / 2/3 &gt; 0</code>, <code>db_paramag &gt; 0</code></td><td>4 条轨道全闭环 + 27 个致密起点 <code>maxS ≤ 0.335 &lt; 1/e</code>, <code>DOB_an ≤ 0.844 &lt; 1</code>, <code>WB32 ≥ +0.823 &gt; 0</code></td><td class="t"><b>100% 闭合 `[T]`</b></td></tr>
+</table>
+
+<h2>3. 历史死路台账（保留作为免疫图，累计 7 组 Lean 4 禁行 + 52 项排雷）</h2>
+<p>已永久归档的死路（绝不重复）：解析延拓/复平面 Fisher 零点（<code>WB-NG1</code>）；裸 1-链 Dobrushin（<code>β ≤ 0.2945</code>，Probe 281B）；单格面 <code>1P</code> <code>PD-HS</code> 极化挫败（<code>β ≤ 0.40</code>，Probe 280A）；<code>2D</code> 红蓝星混合角 <code>(4,0,4,0)</code>（<code>1.77 &gt; 1</code>，Probe 259/266A）；裸 <code>L⁴</code> Finner（<code>β=0.65</code> 即 <code>1.07 &gt; 1</code>，Probe 262C）；测地中点阻挫 <code>180°</code>（<code>2.50</code>，Probe 265）；<code>d=1</code> 耦合自作用平壁下探（<code>1.516 &lt; 1.767</code>，Probe 279B；须 <code>d ≥ 2</code>）；大 <code>m² ≥ 8</code> 时连续近似高估 <code>T_24^4</code> 行列式（Probe 289 捕获并已替换为精确 <code>T_24^4</code> 查表）。</p>
+</body>
+</html>

@@ -1,0 +1,110 @@
+\section{Diagnostic Acid Tests, Sharp Counterexamples, and Closed Dead Ends}
+\label{sec:acid-tests}
+
+A critical safeguard in constructive gauge theory is verifying that no step of a proof
+proves ``too much''---in particular, that the non-triviality upper bound
+Theorem~\ref{thm:main-NT} never produces the false $4\mathrm{D}$ asymptotic-freedom rate
+$e^{-(3\pi^2/11)\beta}$ on solvable models whose true mass gap decays only polynomially
+or diverges to $+\infty$. We test our framework against the standard four-model
+benchmark and two sharp upper-bound counterexamples \textup{(F1)}--\textup{(F2)}.
+
+\subsection{The Four-Model Acid Test and Counterexamples \textup{(F1)}--\textup{(F2)}}
+
+\begin{table}[htbp]
+\centering
+\caption{Response of the continuum-limit theorems (Theorems~\ref{thm:main-GD1}--\ref{thm:main-NT})
+on the four-model benchmark and sharp upper-bound counterexamples \textup{(F1)}--\textup{(F2)}.}
+\label{tab:acid-tests}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}
+                >{\raggedright\arraybackslash}p{2.3cm}
+                >{\raggedright\arraybackslash}p{6.2cm}
+                >{\raggedright\arraybackslash}p{2.2cm}@{}}
+\toprule
+\rowcolor{ymTint}\textbf{Model / Channel} & \textbf{True $m_\lat(\beta)$} & \textbf{Response of Our Proof Architecture} & \textbf{Verdict} \\
+\midrule
+4D free massless Maxwell ($\mathrm{U}(1)$) & $0$ &
+\textup{(GD$_1$)} and $\mathrm{O}(4)$ hold; $b_0 = 0$ (no asymptotic-freedom running $K(\beta) \sim \gamma^*\beta$), so \textup{(RG2)} does not fire and no false $\SU(2)$ rate is produced. &
+\textbf{Pass} (silent on \textup{NT}) \\
+\addlinespace
+M6 (oscillator $\otimes$ free mode) & $0$ &
+No 4D gauge RG flow; upper bound $m = 0 \le C a$ holds trivially without false firing. &
+\textbf{Pass} (N/A) \\
+\addlinespace
+\textbf{(F1)} 2D pure $\SU(2)$ YM (exact) &
+$-\ln\!\frac{I_2(\beta)}{I_1(\beta)} \sim \frac{3}{2\beta}$ &
+In 2D, $b_0 = 0$ (super-renormalizable); no exponential trajectory $b^{K(\beta)} \asymp e^{2.6917\beta}\beta^{-51/121}$ exists. Theorem~\ref{thm:main-NT} \emph{never} produces the false bound $m_{2D} \le C e^{-2.69\beta}$. &
+\textbf{Correctly rejected} \\
+\addlinespace
+\textbf{(F1)} Single-plaquette model & $\sim \frac{3}{2\beta}$ &
+Zero transverse spatial gluons ($b_0 = 0$); \textup{(RG2)} does not apply. &
+\textbf{Correctly rejected} \\
+\addlinespace
+\textbf{(F2)} Flat $\SU(2)$ toron channel & $+\infty$ (invisible to $q_P$) &
+$D^{(k_1)} = q_{P_a}^{(k_1)} - q_{P_b}^{(k_1)} \equiv 0$ identically on all flat connections ($U_P \equiv \mathbf{1}$), giving $c_1(D) = c_2(D) = 0$: hypothesis $c_2(D) > 0$ fails cleanly. &
+\textbf{Correctly rejected} \\
+\addlinespace
+\textbf{4D pure $\SU(2)$ Wilson YM (target)} & $\Theta(a(\beta))$ &
+$b_0 = \frac{11}{24\pi^2} > 0$ drives $b^{K(\beta)} = \Theta(a(\beta)^{-1})$; $D^{(k_1)}$ satisfies $c_2(D)/c_1(D) = 0.0312 > 0$; yields $m_\phys^\lat \le C_{\mathrm{NT}} a(\beta)$ and $\nu_D([0,C'a(\beta)]) > 0$. &
+\textbf{Target proved} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Sharpness of Counterexample \textup{(F1)}]
+Any proof of \textup{(NT)} that uses only general lattice structures (reflection
+positivity $T \succeq 0$, positivity of $K(t)$, moments, or sum rules) would apply
+verbatim to 2D $\SU(2)$ Yang--Mills and falsely predict $m_{2D}(\beta) \le C e^{-2.6917\beta}$,
+contradicting the exact 2D Bessel mass $m_{2D}(\beta) = -\ln(I_2(\beta)/I_1(\beta)) \sim 3/(2\beta)$
+(at $\beta = 12$, $m_{2D}/a_{4D} \approx 4.87 \times 10^{12}$; see Appendix~\ref{app:numerics}).
+Our proof passes \textup{(F1)} specifically because the bare step $s(\beta) = b^{K(\beta) - r_0}
+= \Theta(a(\beta)^{-1})$ enters directly from the 4D asymptotically free beta-function
+$b_0 = \frac{11}{24\pi^2} > 0$ in \textup{(RG2)}.
+\end{remark}
+
+\subsection{Catalogue of Structurally Closed Obstructions}
+
+For the benefit of readers and referees comparing alternative strategies, Table~\ref{tab:dead-ends}
+summarizes six previously explored continuum-limit mechanisms that are structurally
+closed, together with the exact mathematical obstruction and how the present paper
+bypasses each one.
+
+\begin{table}[htbp]
+\centering
+\caption{Structurally closed approaches to C-3b and their resolution in this paper.}
+\label{tab:dead-ends}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}
+                >{\raggedright\arraybackslash}p{5.2cm}
+                >{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+\rowcolor{ymTint}\textbf{Closed Route} & \textbf{Exact Obstruction} & \textbf{Resolution Here} \\
+\midrule
+Bare-scale Bernstein / Hoeffding &
+Compact bound $M_a \sim a^{-1}\sqrt{\ln(1/a)} \to \infty$ blows up exponentially as $a\downarrow 0$. &
+Run \textup{(UV-RG)} to macroscopic landing scale $a_K \asymp \Lambda^{-1}$ where $M_K = O(1)$ (Section~\ref{sec:gd1}). \\
+\addlinespace
+Pointwise \textup{(Cov)} $\Rightarrow H^{-1}$ &
+Unsigned kernel $\iint |f||f||x-y|^{-2}$ diverges relative to $\|f\|_{H^{-1}}^2$ as $R^2 k^2 \to \infty$ (Prop.~\ref{prop:square-wave}). &
+Prove signed quadratic-form \textup{(GD$_1$)} directly via dyadic Littlewood--Paley pyramid (Theorem~\ref{thm:dyadic-lp}). \\
+\addlinespace
+Single-scale global axial gauge &
+$1/(k\cdot n)$ propagator pathology; spanning-tree disk area $O((L/a)^2)\to\infty$ creates medium-field gap \textup{(MF)}. &
+Balaban multi-scale covariant gauge + single-$b$-block all-amplitude geodesic domination $C_b' = O(1)$ (Section~\ref{sec:geodesic}). \\
+\addlinespace
+Reversed limit order $\lim_{L\to\infty}\circ\lim_{a\to 0}$ &
+Fixed-$L$ limit probes toron spectrum ($\beta \gg 0.3715\ln L$); strong $\forall L$ upper bound fails outside $L \gtrsim a^{-1}$. &
+Enforce thermodynamic-first order $\lim_{a\to 0}\circ\lim_{L\to\infty}$ and trajectory quantifier \textup{(F5)} (Section~\ref{sec:setup}). \\
+\addlinespace
+Thin-line product blocking $B_b$ &
+Codimension-$3$ UV collapse ($G_{1,1}^{(b)} \sim b I_3$, $c_b = 0$) makes $1/2 \le c_b < 1$ empty. &
+Replace $B_b$ by globally smooth 4D smeared kernel $T_{b,\alpha,\beta}$ in \textup{(UV-RG)}. \\
+\addlinespace
+Abstract moment / area-law \textup{(NT)} &
+Heavy-atom measure $\nu_M = K(0)\delta_M$ obeys all RP/sum-rule axioms; Wilson area law gives energy \emph{lower} bound $E_{\min}(R) \ge \sigma R$. &
+Bare $b^K$-cube chessboard + scale-$(K-r_0)$ spatial-dipole trial state $D^{(k_1)}$ with $B^{-8}$ suppression (Section~\ref{sec:nt}). \\
+\bottomrule
+\end{tabular}
+\end{table}

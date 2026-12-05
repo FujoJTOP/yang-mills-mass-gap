@@ -1,0 +1,347 @@
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+\subsection{The Continuum-Limit Problem for Four-Dimensional Pure \texorpdfstring{$\SU(2)$}{SU(2)} Yang--Mills Theory}
+
+Constructing a rigorous four-dimensional continuum non-Abelian quantum Yang--Mills theory
+from Wilson's lattice regularization~\cite{Wilson1974} sits at the heart of constructive
+quantum field theory and the Clay Millennium Problem~\cite{JaffeWitten2000}. Given the
+pure $\SU(2)$ Wilson measure $\mu_{\beta,L}$ on the four-dimensional periodic hypercubic
+torus $\Lambda_0 = \T_L^4 = (\Z/L\Z)^4$ at inverse coupling $\beta = 4/g^2 > 0$, one must
+simultaneously accomplish four analytically distinct tasks as the lattice spacing
+$a = a(\beta) \downarrow 0$ along the two-loop asymptotic-freedom trajectory
+\begin{equation}
+\label{eq:intro-scaling}
+a(\beta) \;=\; \Lambda^{-1}\, e^{-\gamma^* \beta}\, \beta^q,
+\qquad
+\gamma^* = \frac{3\pi^2}{11} \approx 2.691710,
+\qquad
+q = \frac{51}{121} \approx 0.421488:
+\end{equation}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Uniform ultraviolet control and tightness:} Establish $a,L$-uniform moment
+estimates in an optimal negative Sobolev space so that subsequential continuum Schwinger
+limits exist in the mandatory thermodynamic-first order $\lim_{a\to 0}\circ\lim_{L\to\infty}$.
+\item \emph{Osterwalder--Schrader positivity, gauge independence, and two-object
+identification:} Construct the continuum limit on a reflection-positive gauge-invariant
+algebra (inheriting lattice reflection positivity~\cite{OsterwalderSeiler1978}), prove
+that physical Schwinger functions are strictly independent of gauge fixing, and identify
+the gauge-fixed potential limit with the gauge-invariant continuum theory.
+\item \emph{Restoration of full $\mathrm{O}(4)$ Euclidean rotational invariance:}
+Show that the discrete hypercubic symmetry $H_4$ of the Wilson lattice is upgraded in
+the continuum limit to full continuous $\mathrm{O}(4)$ invariance---a property that
+does \emph{not} follow abstractly from reflection positivity, translation invariance,
+and $H_4$ symmetry alone, and requires non-perturbative control of Symanzik's
+dimension-$6$ anisotropy $a^2 c_{\mathrm{dyn}}(a) \to 0$~\cite{Symanzik1983}.
+\item \emph{Non-triviality (finite physical mass upper bound):}
+Prove that the continuum theory does not collapse to a trivial ultra-local contact
+theory (infinite physical mass $m_\phys^\cont = +\infty$), i.e., prove a trajectory-form
+lattice upper bound $m_\phys^\lat(\beta,L) \le C_{\mathrm{NT}}\, a(\beta)$ together with
+a strictly positive low-energy spectral weight, without circularly invoking an infrared
+mass gap or area law.
+\end{enumerate}
+
+\subsection{Architectural Separation: Continuum Limit vs.\ Infrared Mass Gap}
+\label{subsec:arch-sep}
+
+A central methodological principle of this paper is the \emph{clean, acyclic separation}
+between the \textbf{continuum-limit bridge theorem} (the sole subject of this
+self-contained manuscript) and the separate problems of constructing an explicit
+ultraviolet multi-scale renormalization group flow and establishing an infrared mass gap
+(addressed separately in forthcoming work~\cite{CompanionPillar1C2}). Specifically:
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Self-contained axiomatic input:} Every theorem in this paper is proved
+unconditionally from a single explicit, self-contained Balaban-type multi-scale smeared
+ultraviolet RG input package \textup{(UV-RG)} (Assumptions~\textup{(RG1)}--\textup{(RG7)}
+in Section~\ref{sec:setup}), flowing from arbitrary bare coupling $\beta \ge \beta_0$ down
+to a fixed landing window $\beta_{K(\beta)} \in [\beta_0, \beta_0+\Delta]$ with
+$b^{K(\beta)} = \Theta(a(\beta)^{-1})$, together with the unconditional lattice theorems
+of reflection positivity \textup{(C-1)}~\cite{OsterwalderSeiler1978} and existence of
+infinite-volume thermodynamic limits \textup{(C-3a)}. No external unpublished manuscript is
+required for the logical validity of Theorems~\ref{thm:main-GD1}--\ref{thm:main-NT} or
+Corollary~\ref{cor:main-gap}.
+\item \emph{Inputs explicitly \emph{not} used here:} Nowhere in the proofs of
+Theorems~\ref{thm:main-GD1}--\ref{thm:main-NT} do we assume a uniform lattice mass gap
+(\textup{C-2}), exponential clustering on the landing scale $\mu_K$, a Wilson area law
+with positive string tension, or any external black-box theorem for Gaussian domination
+or abstract polymer cluster expansion. In particular, the scaling trajectory $\beta(a)$
+is defined purely by~\eqref{eq:intro-scaling} and contains no spectral-gap quantities.
+\item \emph{Exact downstream interface:} In Section~\ref{sec:gap-transfer}, we show
+that once any infrared mass-gap analysis supplies the trajectory-form lower bound
+$m_\phys^\lat(\beta,L) \ge c_2\,a(\beta)$ (Interface~\textup{(I1)}), our continuum
+theory immediately acquires a strictly positive and finite physical mass gap
+$0 < c_2 \le m_\phys^\cont \le C_{\mathrm{NT}} < \infty$.
+\end{itemize}
+
+\subsection{Why Single-Scale and Abstract Approaches Fail}
+\label{subsec:obstructions}
+
+A substantial body of constructive diagnostics reveals why naive attacks on the
+continuum limit fail. Documenting these sharp obstructions clarifies the exact role of
+each new mechanism introduced in Sections~\ref{sec:geodesic}--\ref{sec:nt}:
+
+\begin{enumerate}[label=\textup{(O\arabic*)},leftmargin=2.4em]
+\item \emph{Unnormalized field collapse:} The bare Lie-algebra potential
+$A_\ell^\lat = \frac{1}{ia}\log U_\ell$ has free variance $\sim g(a)^2 = 4/\beta(a) \to 0$,
+so unnormalized tightness converges to the identically zero field. One must normalize to
+the dimension-$1$ field $\Phi_a = A^\lat / g(a)$ targeting $H^{-1-\epsilon}_\loc$.
+\item \emph{Axial-gauge propagator pathology and zero modes:} Single-scale global axial
+gauge produces a non-elliptic $1/(k\cdot n)$ propagator whose quadratic form is not
+equivalent to $(-\Delta)^{-1}$; moreover, without zero-mean projection $\int f = 0$,
+discrete critical Sobolev inequalities fail on constant functions.
+\item \emph{Failure of bare-scale Bernstein bounds:} Pointwise compact $\SU(2)$ bounds
+yield $|\Phi_a(f)| \le M_a \int |f|$ with $M_a \sim a^{-1}\sqrt{\ln(1/a)} \to \infty$,
+so single-scale Bernstein/Hoeffding inequalities diverge exponentially as $a\downarrow 0$.
+\item \emph{Pointwise covariance does not imply $H^{-1}$ control:} Even an exact
+pointwise bound $|\Cov(\Phi(x),\Phi(y))| \le C|x-y|^{-2}$ controls only the unsigned
+kernel $\iint |f(x)|\,|f(y)|\,|x-y|^{-2}$, whose ratio to the signed $H^{-1}$ norm
+diverges as $R^2 k^2 \to \infty$ on oscillatory test functions $f(x)=\chi(x)\sin(k x_1)$
+(Proposition~\ref{prop:square-wave}). Hence exponential-moment / quadratic-form Gaussian
+domination \textup{(GD$_1$)} is the sharp minimal UV input.
+\item \emph{The single-scale medium-field gap \textup{(MF)}:} On a single global lattice
+scale, small-field bootstrap requires $|\log U_P| \le \epsilon a^2$, while large-field
+Peierls suppression requires $|\log U_P| \ge \epsilon_1 = O(1)$, leaving an uncontrolled
+medium-field band $\epsilon a^2 < |\log U_P| < \epsilon_1$ where $\beta\epsilon^2 a^4 \to 0$.
+\item \emph{Wrong limit order and finite-volume toron wall:} Taking $a\to 0$ at fixed $L$
+before $L\to\infty$ probes finite-volume toron splitting rather than continuum physics;
+similarly, a $\forall L$ upper bound $m_L(\beta) \le C a(\beta)$ fails outside the
+asymptotic volume regime $L \gtrsim a(\beta)^{-1}$, mandating the trajectory quantifier
+\textup{(F5)}: $\forall\beta\ge\beta_0\ \exists L_0(\beta)\ \forall L\ge L_0(\beta)$.
+\item \emph{Failure of abstract moment and area-law routes to non-triviality:}
+Abstract Stieltjes/moment data alone cannot yield any mass-gap upper bound (a single
+heavy atom $\nu_M = K(0)\delta_M$ with $M\to\infty$ satisfies all reflection-positivity
+and sum-rule constraints), while a Wilson area law $W(R,T)\le e^{-\sigma RT}$ yields
+an energy \emph{lower} bound $E_{\min}(R) \ge \sigma R$ rather than an upper bound.
+Likewise, thin-line product blocking $B_b$ suffers codimension-$3$ UV collapse ($c_b = 0$).
+\end{enumerate}
+
+\subsection{Statement of the Five Main Theorems}
+\label{subsec:main-theorems}
+
+Let $\Lambda > 0$ be a fixed physical scale, $a(\beta)$ be given by~\eqref{eq:intro-scaling},
+and $\beta(a)$ denote its inverse on $(0,a_0]$ (where $a_0 = a(\beta_0)$). For every
+$\beta \ge \beta_0$, let $K(\beta)\in\N$ be the multi-scale stopping time of Input
+Package~\textup{(UV-RG)} (Section~\ref{sec:setup}) and set the trajectory volume
+threshold $L_0(\beta) := L_{\min}\, b^{K(\beta)}$ ($L_{\min} \ge 4$ even).
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=7mm and 8mm,
+  input/.style={rectangle, rounded corners=2pt, draw=ymGold, fill=ymGoldTint,
+                line width=0.8pt, align=center, font=\footnotesize\bfseries,
+                inner sep=5pt, minimum width=3.3cm},
+  core/.style={rectangle, rounded corners=2pt, draw=ymNavy, fill=ymTint,
+               line width=0.8pt, align=center, font=\footnotesize,
+               inner sep=5pt, minimum width=3.5cm},
+  result/.style={rectangle, rounded corners=2pt, draw=ymGreen, fill=ymGreenTint,
+                 line width=0.9pt, align=center, font=\footnotesize\bfseries,
+                 inner sep=6pt, minimum width=4.4cm},
+  arr/.style={-{Stealth[length=2.4mm]}, thick, color=ymNavy},
+  darr/.style={-{Stealth[length=2.4mm]}, thick, dashed, color=ymGold}
+]
+  % Row 1: Inputs
+  \node[input] (uvrg) {\textbf{Input Package (UV-RG)}\\{\scriptsize (RG1)--(RG7) · Balaban-Type Axioms}};
+  \node[input, right=10mm of uvrg] (c1) {\textbf{Unconditional (C-1) \& (C-3a)}\\{\scriptsize Reflection Positivity \& $L\to\infty$}};
+
+  % Row 2: Geodesic + GD1 + Chessboard
+  \node[core, below=9mm of uvrg, xshift=-16mm] (geo) {\textbf{\S\ref{sec:geodesic}--\ref{sec:gd1}: Geodesic Block \& (GD$_1$)}\\{\scriptsize Minimal Landau $C_b^{\mathrm{Lan}}$ · LP Pyramid · Hoeffding}};
+  \node[core, right=6mm of geo] (o4) {\textbf{\S\ref{sec:o4}: Full $\mathrm{O}(4)$ Restoration}\\{\scriptsize $H_4$ uniqueness + dim-6 $b^{-2}$ · Two-scale}};
+  \node[core, right=6mm of o4] (nt) {\textbf{\S\ref{sec:nt}: Non-Triviality (NT) \& (SW)}\\{\scriptsize 16-Shift Chessboard + Dipole $D^{(k_1)}$ ($B^{-8}$)}};
+
+  % Row 3: UM + OS/I8
+  \node[core, below=9mm of geo] (um) {\textbf{\S\ref{sec:moments}: Uniform $H^{-1-\epsilon}_{\loc}$ (UM-ii)}\\{\scriptsize 4D Weyl + HS Jensen · Tightness}};
+  \node[core, below=9mm of o4] (os) {\textbf{\S\ref{sec:gi-os}: $\calA^{\GI}$, (OS0/OS2), (I8-d/e)}\\{\scriptsize Joint $\lim_{a\to 0}\circ\lim_{L\to\infty}$ · Gauge Indep.}};
+  \node[input, below=9mm of nt] (i1) {\textbf{Optional IR Interface (I1)}\\{\scriptsize C-2 Gap: $m_\phys^\lat(\beta,L)\ge c_2 a(\beta)$}};
+
+  % Row 4: Final Continuum Theory
+  \node[result, below=10mm of os] (final) {\textbf{Continuum 4D Pure $\SU(2)$ Yang--Mills (\S\ref{sec:gap-transfer})}\\
+    {\scriptsize Unconditional: \textup{(OS0), (OS2), $\mathrm{E}(4)$ (OS3), (I8-d/e)}, $\calH_\cont\neq\C\Omega$, $m_\phys^\cont\le C_{\mathrm{NT}}$}\\
+    {\scriptsize With \textup{(I1)}: $0 < c_2 \le m_\phys^\cont \le C_{\mathrm{NT}} < \infty$}};
+
+  % Arrows
+  \draw[arr] (uvrg.south) -- ++(0,-3.5mm) -| (geo.north);
+  \draw[arr] (uvrg.south) -- ++(0,-3.5mm) -| (o4.north);
+  \draw[arr] (uvrg.south) -- ++(0,-3.5mm) -| (nt.north);
+  \draw[arr] (c1.south) -- ++(0,-2mm) -| (nt.north);
+  \draw[arr] (c1.south) -- ++(0,-2mm) -| ([xshift=10mm]os.north);
+  \draw[arr] (geo.south) -- (um.north);
+  \draw[arr] (um.east) -- (os.west);
+  \draw[arr] (o4.south) -- (os.north);
+  \draw[arr] (os.south) -- (final.north);
+  \draw[arr] (nt.south) -- ++(0,-3.5mm) -| ([xshift=-26mm]nt.south) |- ([yshift=2mm]final.east);
+  \draw[darr] (i1.south) |- ([yshift=-2mm]final.east);
+\end{tikzpicture}%
+}
+\caption{Acyclic logical dependency architecture of this paper. Solid navy arrows
+indicate unconditional implications proved within Sections~\ref{sec:geodesic}--\ref{sec:nt}
+from Input Package~\textup{(UV-RG)} and unconditional lattice theorems \textup{(C-1)/(C-3a)};
+the dashed amber arrow marks the single optional infrared interface~\textup{(I1)} for
+two-sided mass-gap transfer.}
+\label{fig:architecture}
+\end{figure}
+
+\begin{mainthmbox}
+\begin{theorem}[Global Gaussian domination \textup{(GD$_1$)} — Section~\ref{sec:gd1}]
+\label{thm:main-GD1}
+Assume Input Package~\textup{(UV-RG)}. For every fixed Euclidean ball $B_R \subset \R^4$,
+there exists a finite constant $C_{\mathrm{GD}}(R) < \infty$, independent of
+$a,\beta,L,\lambda$, and $f$, such that for all $a\in(0,a_0]$, all $L \ge L_0(\beta(a))$,
+all $f \in C_c^\infty(B_R;\su(2)_{\mathrm{Herm}}^4)$ satisfying $\int_{\R^4} f = 0$,
+and \emph{all} $\lambda \in \R$,
+\begin{equation}
+\label{eq:main-GD1}
+\E_{\mu_{\beta(a),L}}\!\Big[ \exp\big(\lambda \Phi_a(f)\big) \Big]
+\;\le\;
+\exp\!\Big( C_{\mathrm{GD}}(R)\,\lambda^2\,\|f\|_{H^{-1}(\R^4)}^2 \Big).
+\end{equation}
+In particular, \textup{(GD$_1$)} holds purely from ultraviolet input with zero reliance
+on any infrared mass gap or spectral clustering.
+\end{theorem}
+\end{mainthmbox}
+
+\begin{mainthmbox}
+\begin{theorem}[All-order uniform $H^{-1-\epsilon}_{\loc}$ moments and tightness \textup{(UM-ii)} — Section~\ref{sec:moments}]
+\label{thm:main-UM}
+Under the hypotheses of Theorem~\ref{thm:main-GD1}, for every $\epsilon > 0$, every
+$r \in \N_{\ge 1}$, and every Euclidean ball $B_R \subset \R^4$, there exists a finite
+constant $Z_\epsilon(R) = \sum_{m=1}^\infty \lambda_m(B_R)^{-2-\epsilon} < \infty$
+such that
+\begin{equation}
+\label{eq:main-UM}
+\sup_{a \in (0,a_0],\; L \ge L_0(\beta(a))}
+\E_{\mu_{\beta(a),L}}\!\Big[ \|\Phi_a\|_{H^{-1-\epsilon}(B_R)}^{2r} \Big]
+\;\le\;
+\big(8\,C_{\mathrm{GD}}(R)\,Z_\epsilon(R)\,r\big)^r \;<\; \infty.
+\end{equation}
+Consequently, along the thermodynamic-first limit $\mu_a^\infty = \lim_{L\to\infty}\mu_{\beta(a),L}$,
+the family of laws of $\{\Phi_a\}_{a\le a_0}$ is uniformly tight on $H^{-1-2\epsilon}_\loc(\R^4)$
+and on $\calS'(\R^4;\su(2)^4)$, with all $n$-point Schwinger functions obeying uniform
+temperedness bounds \textup{(OS0)}.
+\end{theorem}
+\end{mainthmbox}
+
+\begin{mainthmbox}
+\begin{theorem}[Joint continuum limit, \textup{(OS0)/(OS2)}, gauge independence \textup{(I8-e)}, and identification \textup{(I8-d)} — Section~\ref{sec:gi-os}]
+\label{thm:main-OS-I8}
+Assume Input Package~\textup{(UV-RG)}, \textup{(C-1)}, and \textup{(C-3a)}.
+Let $\calA^{\GI}$ denote the algebra generated by physical-scale-$r$ ($r \in (0,c_-\Lambda^{-1})$)
+gauge-covariant smeared Wilson loops $W_r(\Gamma_r;U)$ and centered smeared energy-density
+composites $\widetilde{\calO}_r(f;U)$ defined in Section~\ref{sec:gi-os}. Then there exists
+a common subsequence $a_j \downarrow 0$ along which the joint laws of
+$(\Phi_{a_j}, \calA^{\GI}_{a_j})$ under $\mu_{a_j}^\infty$ converge to a continuum limit
+$(\Phi, \{S_n^{\GI}\})$ satisfying:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{Temperedness and reflection positivity:} $\{S_n^{\GI}\}$ obeys \textup{(OS0)},
+continuous $\R^4$-translation invariance, discrete $H_4$ symmetry, and exact
+Osterwalder--Schrader reflection positivity \textup{(OS2)} on all positive-time
+half-space observables $\supp f \subset \{x_0 > \delta\}$ with $r < \frac{b-1}{2b}\delta$.
+\item \emph{Gauge-fixing independence \textup{(I8-e)}:} For any two admissible lattice
+gauge fixings $\calG_1, \calG_2$, the continuum gauge-invariant Schwinger functions
+$S_n^{\GI}$ are identically equal.
+\item \emph{Two-object identification \textup{(I8-d)}:} For every fixed physical radius
+$r \in (0, c_-\Lambda^{-1})$ and every loop $\Gamma_r$, the gauge-invariant smeared Wilson
+loop $W_r(\Gamma_r; U)$ and the explicit analytic covariant functional
+$\calW_r^{\mathrm{cov}}(\Phi) := \frac{1}{2}\tr\prod_{\ell_r\in\Gamma_r}\exp(i r g(r)\Phi_{\ell_r}^{(r)})$
+of the limiting potential $\Phi$ satisfy the quantitative $L^2$ identification bound
+\begin{equation}
+\limsup_{j\to\infty} \E_{\mu_{a_j}^\infty}\!\Big[ \big| W_r(\Gamma_r;U)
+  - \calW_r^{\mathrm{cov}}(\Phi_{a_j}) \big|^2 \Big]
+\;\le\;
+C(\Gamma_r)\Big(\beta(r)^{-2+4\varepsilon} + e^{C_1 - c_\lfreg \beta(r)^{2\varepsilon}}\Big)
+\;\xrightarrow{r \downarrow 0}\; 0,
+\end{equation}
+and globally (including large fields) coincide identically under the exact bare-to-coarse
+pushforward $\Phi_{a_j} \mapsto U = \exp(i a_j g(a_j)\Phi_{a_j})$.
+\end{enumerate}
+\end{theorem}
+\end{mainthmbox}
+
+\begin{mainthmbox}
+\begin{theorem}[Full $\mathrm{O}(4)$ rotational invariance restoration \textup{(H-rot)} — Section~\ref{sec:o4}]
+\label{thm:main-O4}
+Under the hypotheses of Theorem~\ref{thm:main-OS-I8}, the continuum gauge-invariant
+Schwinger functions $\{S_n^{\GI}\}$ are invariant under the full orthogonal group
+$\mathrm{O}(4)$: for every $R \in \mathrm{O}(4)$ and every family of test functions
+$f_1,\dots,f_n \in C_c^\infty(\R^4)$ with pairwise disjoint supports
+$\delta := \min_{i\neq l}\dist(\supp f_i,\supp f_l) > 0$,
+\begin{equation}
+\label{eq:main-O4}
+S_n^{\GI}(f_1 \circ R, \dots, f_n \circ R) \;=\; S_n^{\GI}(f_1, \dots, f_n).
+\end{equation}
+Equivalently, the non-perturbative Symanzik anisotropy criterion
+$a^2 c_{\mathrm{dyn}}(a) \to 0$ holds as $a\downarrow 0$.
+\end{theorem}
+\end{mainthmbox}
+
+\begin{mainthmbox}
+\begin{theorem}[Unconditional non-triviality upper bound \textup{(NT)} and $0^{++}$ spectral weight \textup{(SW)} — Section~\ref{sec:nt}]
+\label{thm:main-NT}
+Assume Input Package~\textup{(UV-RG)} and unconditional lattice reflection positivity
+\textup{(C-1)}. There exist explicit constants $\beta_1 \ge \beta_0$, $r_0 \in \N_{\ge 1}$
+(setting $B := b^{r_0}$), $C_*(D) > 0$, $C_{\mathrm{NT}} > 0$, and $C' > 0$, all
+independent of $\beta$ and $L$, such that for all $\beta \ge \beta_1$ and all
+$L = L_c b^{K(\beta)}$ with even $L_c \ge L_{\min}$ (hence in the thermodynamic limit
+$L\to\infty$), the bare positive-time gauge-invariant, toron-orthogonal, zero-mean
+scale-$k_1$ ($k_1 := K(\beta) - r_0$) spatial-dipole observable
+$D^{(k_1)} = q_{P_a}^{(k_1)} - q_{P_b}^{(k_1)}$ satisfies:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{Coarse-step reflection-positive correlator ratio:} With $s(\beta) := b^{k_1(\beta)} = \Theta(a(\beta)^{-1})$,
+\begin{equation}
+\frac{G_D(s(\beta))}{G_D(0)}
+\;=\;
+\frac{\langle \psi_D,\, T^{s(\beta)} \psi_D \rangle_{\calH_\phys}}{\|\psi_D\|_{\calH_\phys}^2}
+\;\ge\;
+e^{-C_*(D)} \;>\; 0.
+\end{equation}
+\item \emph{Trajectory-form non-triviality upper bound \textup{(NT)}:}
+\begin{equation}
+\label{eq:main-NT}
+m_\phys^\lat(\beta,L) \;\le\; E_{\min}\big(D^{(k_1)}\big) \;\le\; C_{\mathrm{NT}}\, a(\beta).
+\end{equation}
+\item \emph{Low-energy $0^{++}$ spectral weight lower bound \textup{(SW)}:}
+\begin{equation}
+\label{eq:main-SW}
+\nu_{D^{(k_1)}}\!\big([0,\, C'\, a(\beta)]\big) \;\ge\; \frac{1}{2}\, e^{-C_*(D)}\, G_D(0) \;>\; 0.
+\end{equation}
+\end{enumerate}
+Consequently, the continuum theory constructed in Theorems~\ref{thm:main-OS-I8}--\ref{thm:main-O4}
+is strictly non-trivial: its Osterwalder--Schrader physical Hilbert space satisfies
+$\calH_\cont \neq \C\Omega$ and its physical mass spectrum obeys
+$m_\phys^\cont \le C_{\mathrm{NT}} < \infty$.
+\end{theorem}
+\end{mainthmbox}
+
+\begin{interfacebox}
+\begin{corollary}[Two-sided continuum mass-gap transfer via Interface~\textup{(I1)} — Section~\ref{sec:gap-transfer}]
+\label{cor:main-gap}
+Suppose in addition that an infrared mass-gap analysis supplies the
+trajectory-form lower bound \textup{(I1)}: there exist $c_2 > 0$ and $\beta_0$ such that
+$m_\phys^\lat(\beta,L) \ge c_2\, a(\beta)$ for all $\beta \ge \beta_0$ and all
+$L \ge L_0(\beta)$. Then the Osterwalder--Schrader reconstructed continuum Hamiltonian
+$H_\cont \ge 0$ on $\calH_\cont$ satisfies all Euclidean axioms \textup{(OS0)},
+\textup{(OS2)}, and full $\mathrm{E}(4) = \R^4 \rtimes \mathrm{O}(4)$ invariance
+\textup{(OS3)}, and possesses a strictly positive and finite physical mass gap:
+\begin{gather}
+\label{eq:main-two-sided}
+0 \;<\; c_2 \;\le\; m_\phys^\cont \;\le\; C_{\mathrm{NT}} \;<\; \infty, \\
+\spec(H_\cont) \subset \{0\} \cup [c_2, \infty),
+\qquad
+\spec(H_\cont) \cap [c_2, C_{\mathrm{NT}}] \neq \emptyset. \nonumber
+\end{gather}
+\end{corollary}
+\end{interfacebox}
+
+\subsection{Formal Verification and Reproducibility}
+
+To eliminate algebraic and logical slips in the core analytic bounds, all 22 foundational
+lemmas and theorems supporting Theorems~\ref{thm:main-GD1}--\ref{thm:main-NT} and
+Corollary~\ref{cor:main-gap} have been formalized and machine-checked in Lean~4
+(\texttt{leanprover/lean4:v4.33.0-rc1} + Mathlib) across four modules with zero
+\texttt{sorry}s, zero warnings, and standard axioms
+\texttt{[propext, Classical.choice, Quot.sound]} only (Appendix~\ref{app:lean}).
+Independent numerical diagnostics corroborating the geodesic block constant, dyadic
+Littlewood--Paley constant, $4\mathrm{D}$ Weyl summability, gauge invariance,
+$\mathrm{O}(a^2)$ rotational restoration, constrained-Gaussian two-gluon correlators,
+and counterexamples \textup{(F1)}--\textup{(F2)} are documented in Appendix~\ref{app:numerics}.

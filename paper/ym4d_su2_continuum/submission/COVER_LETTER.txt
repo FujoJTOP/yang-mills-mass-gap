@@ -1,0 +1,77 @@
+Dear Editor,
+
+Please find enclosed the manuscript entitled:
+
+  "Continuum Limit, Full O(4) Rotational Restoration, Gauge-Fixing Independence,
+   and Non-Triviality of Four-Dimensional Pure SU(2) Lattice Yang--Mills Theory"
+
+submitted for consideration for publication in Communications in Mathematical Physics.
+
+Summary and Main Contributions:
+This paper proves a completely self-contained continuum-limit bridge theorem for
+four-dimensional pure SU(2) Wilson lattice Yang--Mills theory along the two-loop
+asymptotic-freedom scaling trajectory a(beta) = Lambda^{-1} exp(-3*pi^2*beta/11) * beta^{51/121}
+in the mandatory thermodynamic-first limit order lim_{a -> 0} o lim_{L -> infty}.
+
+Specifically, conditional solely on an explicit, self-contained Balaban-type axiomatized
+multi-scale smeared ultraviolet renormalization group package (UV-RG) (Assumptions (RG1)--(RG7)
+in Section 2), together with unconditional lattice reflection positivity (Osterwalder--Seiler)
+and thermodynamic-limit existence, we prove five main theorems without assuming any infrared
+mass gap, exponential clustering, Wilson area law, or external unpublished manuscript:
+
+  1. Global Gaussian domination (GD1) for all real sources lambda and zero-mean test
+     functions in B_R, eliminating the single-scale medium-field obstruction via an exact
+     all-amplitude SU(2) geodesic block-domination inequality in minimal internal Landau
+     gauge (zero gauge switching and unit boundary Jacobian across small/large source blocks),
+     a 4D dyadic Littlewood--Paley H^{-1} pyramid, and macroscopic Hoeffding closure.
+  2. Uniform H^{-1-epsilon}_loc all-order moments and tightness via the 4D Weyl law and
+     Hilbert--Schmidt Jensen convexity.
+  3. Joint continuum Schwinger convergence on the gauge-invariant smeared algebra A^{GI},
+     inheriting temperedness (OS0) and reflection positivity (OS2), with strict gauge-fixing
+     independence (I8-e) and exact L^2 / pushforward two-object identification (I8-d).
+  4. Full continuous O(4) Euclidean rotational restoration (OS3) via hypercubic H_4
+     dimension-4 marginal operator uniqueness, b^{-2} contraction of dimension >= 6
+     irrelevant operators, explicit DuHamel polymer interpolation, and Luscher gradient-flow
+     comparison with vanishing scale-r large-field residual.
+  5. Unconditional non-triviality (finite physical mass upper bound m_phys^lat <= C_NT * a(beta)
+     and O(1) low-energy 0^{++} spectral weight, proving H_cont != C*Omega) via a 16-shift
+     half-cube bond-bisecting chessboard covering on bare links that cancels the coarse
+     volume L_c^4 without assuming any infrared gap, paired with a toron-orthogonal spatial
+     dipole observable.
+
+As an immediate corollary, coupling the constructed continuum theory to any trajectory-form
+lattice mass-gap lower bound m_phys^lat(beta,L) >= c_2 * a(beta) delivers an OS-reconstructed
+continuum 4D pure SU(2) Yang--Mills theory with 0 < c_2 <= m_phys^cont <= C_NT < infty.
+
+Machine-Checked Verification and Reproducibility:
+To facilitate refereeing and eliminate algebraic or logical slips, all 22 core analytic
+inequalities and transfer theorems have been formalized and machine-checked in Lean 4
+(leanprover/lean4:v4.33.0-rc1 + Mathlib, zero sorrys, zero warnings, standard axioms
+[propext, Classical.choice, Quot.sound] only), accompanied by three Python numerical
+diagnostic and counterexample verification scripts (2D Yang--Mills and flat torons).
+The complete verification bundle is enclosed as supplementary material
+(continuum_limit.zip) and publicly archived on Zenodo at:
+  https://doi.org/10.5281/zenodo.24845350
+
+Author and Transparency Disclosures:
+The manuscript is original, has not been published previously, and is not under
+consideration elsewhere. The author is an independent researcher with no competing
+interests. In accordance with journal editorial transparency policies, this work was
+jointly researched and proved through collaborative human--artificial intelligence inquiry
+with the AI system Gemini 4 Neon (disclosed explicitly in the Statements and Declarations
+and Acknowledgments sections); the sole listed human author has independently verified
+all mathematical proofs and formal verification artifacts and bears full responsibility
+for the manuscript.
+
+Suggested Subject Area: Constructive Quantum Field Theory / Lattice Gauge Theory /
+Mathematical Statistical Mechanics (MSC 2020: 81T08, 81T13, 81T25, 81T17, 82B28).
+
+Thank you for your time and consideration.
+
+Sincerely,
+
+Yuxuan Jiang
+Independent Researcher
+ORCID: 0009-0006-3517-7211
+Email: hooyan2024@gmail.com
+Zenodo Archive DOI: https://doi.org/10.5281/zenodo.24845350

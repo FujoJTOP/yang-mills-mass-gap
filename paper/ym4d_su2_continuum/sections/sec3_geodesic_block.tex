@@ -1,0 +1,289 @@
+\section{All-Amplitude \texorpdfstring{$\SU(2)$}{SU(2)} Geodesic Block Domination and Elimination of the Medium-Field Gap}
+\label{sec:geodesic}
+
+Before integrating an external source $\lambda\Phi_a(f)$ through the multi-scale
+renormalization group, we resolve the central analytic obstacle that blocked previous
+single-scale approaches to Gaussian domination: the \emph{medium-field gap}
+$\epsilon a^2 < |\log U_P| < \epsilon_1$ (Obstruction~\textup{(O5)}).
+On a single global lattice of side $L/a \to \infty$, any spanning tree produces
+holonomy disks of area $O((L/a)^2) \to \infty$, preventing a uniform comparison between
+link potentials and plaquette curvature outside a tiny $O(a^2)$ neighborhood.
+On a \emph{single RG step} of fixed blocking factor $b \ge 2$, however, each $b$-cube
+$B = \{0,1,\dots,b-1\}^4$ has $O(1)$ geometry. Exploiting the exact bi-invariance of the
+Riemannian geodesic metric on $\SU(2)$, we obtain an inequality that holds
+\emph{globally on all of $\SU(2)^{E(B)}$}, simultaneously covering small, medium, and
+large field amplitudes with zero Baker--Campbell--Hausdorff error.
+
+\subsection{Lexicographic Spanning Tree and Discrete Non-Abelian Stokes Identity}
+
+Let $B = \{0,1,\dots,b-1\}^4 \subset \Z^4$ be a single four-dimensional hypercube of side
+$b \ge 2$, with vertex set $V(B)$ ($|V(B)| = b^4$), internal directed edge set
+\begin{equation}
+E(B) := \big\{ (x,\mu) : x \in V(B),\; \mu \in \{0,1,2,3\},\; x_\mu \le b - 2 \big\},
+\qquad |E(B)| = 4 b^3 (b - 1),
+\end{equation}
+and internal elementary plaquette set
+\begin{equation}
+P(B) := \big\{ (x;\mu,\nu) : x \in V(B),\; 0 \le \mu < \nu \le 3,\;
+  x_\mu \le b - 2,\; x_\nu \le b - 2 \big\},
+\qquad |P(B)| = 6 b^2 (b - 1)^2.
+\end{equation}
+Define the \emph{lexicographic axial spanning tree} $T_B \subset E(B)$ rooted at the
+origin $0 = (0,0,0,0)$ by
+\begin{equation}
+\label{eq:lex-tree}
+T_B := \big\{ (x,\mu) \in E(B) : x_\nu = 0 \text{ for all } \nu > \mu \big\}.
+\end{equation}
+A direct count shows that $T_B$ is indeed a spanning tree of $B$: for each non-zero vertex
+$x \in V(B)\setminus\{0\}$, letting $\mu^*(x) := \max\{\nu : x_\nu > 0\}$, the unique
+tree path from $0$ to $x$ advances first along coordinate $0$ to $(x_0,0,0,0)$, then along
+coordinate $1$ to $(x_0,x_1,0,0)$, then along coordinate $2$, and finally along coordinate
+$3$. Thus $|T_B| = b^4 - 1$, and the number of non-tree edges is
+\begin{equation}
+|E_{\mathrm{nt}}(B)| := |E(B) \setminus T_B| = 4 b^3(b-1) - (b^4 - 1) = 3 b^4 - 4 b^3 + 1.
+\end{equation}
+For the minimal block $b = 2$, this yields $|V(B)| = 16$, $|E(B)| = 32$, $|T_B| = 15$,
+$|E_{\mathrm{nt}}(B)| = 17$, and $|P(B)| = 24$.
+
+\begin{lemma}[Discrete non-Abelian Stokes disk decomposition]
+\label{lem:discrete-stokes}
+Suppose a configuration $U \in \SU(2)^{E(B)}$ is in tree gauge on $T_B$, i.e.,
+$U_\ell = \mathbf{1}$ for all $\ell \in T_B$. Then for every non-tree edge
+$\ell = (x,\mu) \in E_{\mathrm{nt}}(B)$, there exists an ordered list of elementary
+plaquettes $D_\ell = (P_1, \dots, P_{m_\ell}) \subset P(B)$ of length
+\begin{equation}
+\label{eq:disk-length}
+m_\ell \;=\; \sum_{\nu = \mu + 1}^{3} x_\nu \;\le\; 3(b - 1) \;<\; b^2
+\quad\text{(for $b \ge 3$, and $m_\ell \le 3 < 4 = b^2$ for $b = 2$)},
+\end{equation}
+together with parallel-transport elements $g_1, \dots, g_{m_\ell} \in \SU(2)$ and signs
+$\sigma_1, \dots, \sigma_{m_\ell} \in \{+1,-1\}$, such that
+\begin{equation}
+\label{eq:stokes-product}
+U_\ell \;=\; \prod_{j=1}^{m_\ell} \big( g_j\, U_{P_j}^{\sigma_j}\, g_j^{-1} \big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We induct on the height $h(\ell) := \sum_{\nu = \mu+1}^3 x_\nu \ge 0$. If $h(\ell) = 0$,
+then $x_\nu = 0$ for all $\nu > \mu$, so $\ell \in T_B$ and $U_\ell = \mathbf{1}$, which
+is the empty product ($m_\ell = 0$).
+
+For $h(\ell) \ge 1$, let $\nu := \max\{\alpha > \mu : x_\alpha > 0\}$ and set
+$x' := x - \hat{\nu} \in V(B)$. Consider the elementary plaquette
+$P := (x'; \mu, \nu) \in P(B)$ whose boundary links are
+$(x',\mu)$, $(x'+\hat{\mu}, \nu)$, $(x,\mu)^{-1}$, and $(x',\nu)^{-1}$.
+By the choice of $\nu$:
+\begin{itemize}[leftmargin=1.8em]
+\item every coordinate of $x'$ strictly above $\nu$ is zero, so $(x',\nu) \in T_B$ and
+$U_{(x',\nu)} = \mathbf{1}$;
+\item every coordinate of $x'+\hat{\mu}$ strictly above $\nu$ is also zero (since
+$\mu < \nu$), so $(x'+\hat{\mu},\nu) \in T_B$ and $U_{(x'+\hat{\mu},\nu)} = \mathbf{1}$.
+\end{itemize}
+Therefore the plaquette holonomy simplifies identically to
+\begin{equation}
+U_P \;=\; U_{(x',\mu)}\, \mathbf{1}\, U_{(x,\mu)}^{-1}\, \mathbf{1}
+\;=\; U_{(x',\mu)}\, U_{(x,\mu)}^{-1},
+\end{equation}
+which rearranges to
+\begin{equation}
+\label{eq:stokes-step}
+U_{(x,\mu)} \;=\; U_P^{-1}\, U_{(x',\mu)}.
+\end{equation}
+Since $h(x',\mu) = h(x,\mu) - 1$, applying the induction hypothesis to $U_{(x',\mu)}$
+yields $U_{(x,\mu)} = U_P^{-1} \prod_{j=2}^{m_\ell} (g_j U_{P_j}^{\sigma_j} g_j^{-1})$
+with exact length $m_\ell = h(\ell) = \sum_{\nu=\mu+1}^3 x_\nu \le (3-\mu)(b-1) \le 3(b-1)$.
+Notice that for $b = 2$ we have $3(b-1) = 3 < 4 = b^2$, and for all $b \ge 3$ we have
+$3(b-1) < b^2$ as well since $b^2 - 3b + 3 = (b-\frac{3}{2})^2 + \frac{3}{4} > 0$.
+In fact, every conjugator $g_j$ in this axial gauge equals $\mathbf{1}$, and all signs
+are $\sigma_j = -1$, proving~\eqref{eq:stokes-product}.
+\end{proof}
+
+\subsection{Exact Bi-Invariant Geodesic Block Domination}
+
+Recall from~\eqref{eq:su2-geodesic} that $d_{\SU(2)}(U, V) := 2\arccos(\frac{1}{2}\tr(U^\dagger V))$
+is the bi-invariant Riemannian geodesic distance on $\SU(2) \cong S^3$ (of radius $2$).
+In particular, for all $U, V, g \in \SU(2)$:
+\begin{gather}
+\label{eq:geodesic-axioms}
+d_{\SU(2)}(g U g^{-1}, \mathbf{1}) = d_{\SU(2)}(U, \mathbf{1}),
+\qquad
+d_{\SU(2)}(U^{-1}, \mathbf{1}) = d_{\SU(2)}(U, \mathbf{1}), \\
+d_{\SU(2)}(U V, \mathbf{1}) \le d_{\SU(2)}(U, \mathbf{1}) + d_{\SU(2)}(V, \mathbf{1}). \nonumber
+\end{gather}
+
+\begin{theorem}[All-amplitude $\SU(2)$ geodesic block domination]
+\label{thm:geodesic-domination}
+Let $B = \{0,1,\dots,b-1\}^4$ ($b \ge 2$) carry the lexicographic tree gauge $U_\ell = \mathbf{1}$
+for $\ell \in T_B$, and let $\widetilde{A}_{k,\ell} := \frac{1}{i g_k}\log U_\ell$
+($g_k^2 = 4/\beta_k$) be the dimensionless link field. Then for \emph{every} gauge
+configuration $U \in \SU(2)^{E(B)}$ (without any small-field restriction whatsoever):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item For every $\ell \in E(B)$,
+\begin{equation}
+\label{eq:link-by-disk}
+d_{\SU(2)}(U_\ell, \mathbf{1})
+\;\le\;
+\sum_{P \in D_\ell} d_{\SU(2)}(U_P, \mathbf{1})
+\;\le\;
+\sqrt{m_\ell}\,\Big(\sum_{P \in P(B)} d_{\SU(2)}(U_P, \mathbf{1})^2\Big)^{1/2}.
+\end{equation}
+\item Defining the explicit block constant
+\begin{equation}
+\label{eq:Cb-def}
+C_b^{\mathrm{tight}} := \frac{\pi^2}{2}\sum_{\ell \in E_{\mathrm{nt}}(B)} m_\ell
+\;\le\;
+C_b' := \frac{\pi^2}{2}\,|E_{\mathrm{nt}}(B)|\, b^2,
+\end{equation}
+the total link energy in $B$ is globally dominated by the block Wilson action
+$S_{W,B}(U) := \sum_{P \in P(B)} (1 - q_P(U))$:
+\begin{equation}
+\label{eq:block-domination}
+\sum_{\ell \in E(B)} |\widetilde{A}_{k,\ell}|^2
+\;\le\;
+C_b^{\mathrm{tight}}\, \beta_k S_{W,B}(U)
+\;\le\;
+C_b'\, \beta_k S_{W,B}(U).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) follows immediately by applying the exact triangle, conjugation, and inversion
+invariance~\eqref{eq:geodesic-axioms} to the discrete Stokes identity~\eqref{eq:stokes-product},
+followed by Cauchy--Schwarz over the $m_\ell$ terms of $D_\ell$.
+
+For part~(ii), note that $\widetilde{A}_{k,\ell} = 0$ on $\ell \in T_B$, while for
+$\ell \in E_{\mathrm{nt}}(B)$, $|\widetilde{A}_{k,\ell}|^2 = \frac{\beta_k}{4} d_{\SU(2)}(U_\ell, \mathbf{1})^2$.
+By~\eqref{eq:sin-quad}, $d_{\SU(2)}(U_P, \mathbf{1})^2 \le 2\pi^2(1 - q_P(U))$ holds
+globally for all $U_P \in \SU(2)$. Squaring~\eqref{eq:link-by-disk} and summing over
+$\ell \in E_{\mathrm{nt}}(B)$ gives
+\begin{align}
+\sum_{\ell \in E(B)} |\widetilde{A}_{k,\ell}|^2
+&\le \frac{\beta_k}{4} \Big(\sum_{\ell \in E_{\mathrm{nt}}(B)} m_\ell\Big)
+     \sum_{P \in P(B)} d_{\SU(2)}(U_P, \mathbf{1})^2 \nonumber \\
+&\le \frac{\beta_k}{4} \Big(\sum_{\ell \in E_{\mathrm{nt}}(B)} m_\ell\Big)
+     \cdot 2\pi^2 \sum_{P \in P(B)} \big(1 - q_P(U)\big)
+\;=\; C_b^{\mathrm{tight}}\, \beta_k S_{W,B}(U).
+\end{align}
+Since $m_\ell \le 3(b-1) < b^2$ for every $\ell$, we obtain $C_b^{\mathrm{tight}} \le C_b'$.
+\end{proof}
+
+\begin{remark}[Concrete constants for $b = 2$ and numerical verification]
+For $b = 2$, $|E_{\mathrm{nt}}(B)| = 17$ and a direct summation of $m_\ell$ over the $17$
+non-tree edges gives $\sum_\ell m_\ell = 24$, hence
+$C_2^{\mathrm{tight}} = 12\pi^2 \approx 118.44$ and $C_2' = 34\pi^2 \approx 335.57$.
+In Appendix~\ref{app:numerics} (\texttt{c3b\_step1\_gd1\_cov.py}), we verify~\eqref{eq:link-by-disk}
+and~\eqref{eq:block-domination} across $2{,}000$ random configurations spanning small,
+medium, large, and uniform Haar regimes on $\SU(2)^{32}$, observing $0$ violations and
+a maximum empirical ratio of $4.2884 \ll 118.44$.
+\end{remark}
+
+\subsection{Extension to Minimal Internal Landau Gauge (Zero Boundary Jacobian)}
+
+In Section~\ref{sec:gd1}, the small-source blocks $B \in \calS_k^{\mathrm{sm}}$ are
+analyzed in Balaban's internal Landau gauge $P_{\mathrm{int}} d_\bg^\dagger \phi = 0$,
+which is the local small-field stationarity condition of the block Dirichlet link energy
+\begin{equation}
+\calD_B(g; U) := \sum_{\ell \in E(B)} \Big(1 - \frac{1}{2}\tr\big((g \cdot U)_\ell\big)\Big),
+\qquad
+g \in \calG_{\mathrm{int}}(B) := \{g : V(B) \to \SU(2) \mid g(0) = \mathbf{1}\}.
+\end{equation}
+To avoid any gauge switching or boundary Jacobian across the interface $\partial\calS_k^{\mathrm{lg}}$
+between small-source and large-source blocks, we adopt the \emph{minimal internal Landau
+gauge} $U^{\mathrm{Lan}} = g_* \cdot U$ globally on every $b$-block $B$ (choosing a
+global minimizer $g_* \in \calG_{\mathrm{int}}(B)$ of the continuous function
+$\calD_B(\cdot; U)$ on the compact group $\SU(2)^{b^4-1}$, which agrees with
+$P_{\mathrm{int}} d_\bg^\dagger \phi = 0$ on the small-field region). The next corollary
+shows that Theorem~\ref{thm:geodesic-domination} transfers directly to minimal internal
+Landau gauge at the cost of a single universal factor $\pi^2/4$.
+
+\begin{corollary}[All-amplitude geodesic domination in minimal internal Landau gauge]
+\label{cor:landau-domination}
+\textup{(Lean~4: \texttt{minimal\_landau\_geodesic\_domination}.)}
+For every $b$-block $B$ and every gauge configuration $U \in \SU(2)^{E(B)}$, let
+$U^{\mathrm{Lan}}$ be its minimal internal Landau gauge representative and
+$\widetilde{A}_{k,\ell}^{\mathrm{Lan}} := \frac{1}{i g_k}\log U_\ell^{\mathrm{Lan}}$.
+Then, with $C_b^{\mathrm{Lan}} := \frac{\pi^2}{4}\, C_b^{\mathrm{tight}}$,
+\begin{equation}
+\label{eq:landau-block-dom}
+\sum_{\ell \in E(B)} |\widetilde{A}_{k,\ell}^{\mathrm{Lan}}|^2
+\;\le\;
+\frac{\pi^2}{4} \sum_{\ell \in E(B)} |\widetilde{A}_{k,\ell}^{\mathrm{tree}}|^2
+\;\le\;
+C_b^{\mathrm{Lan}}\, \beta_k S_{W,B}(U).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Let $U^{\mathrm{tree}} = g_{\mathrm{tree}} \cdot U$ ($g_{\mathrm{tree}} \in \calG_{\mathrm{int}}(B)$)
+be the lexicographic axial tree gauge representative of $U$ inside $B$ (note that
+$g_{\mathrm{tree}}(0) = \mathbf{1}$, so $g_{\mathrm{tree}} \in \calG_{\mathrm{int}}(B)$
+leaves the coarse origin $bX$ fixed and acts strictly on the internal vertices of $B$).
+By~\eqref{eq:sin-quad} and the defining minimality of $U^{\mathrm{Lan}}$ over
+$\calG_{\mathrm{int}}(B)$,
+\begin{equation}
+\frac{1}{2\pi^2} \sum_{\ell \in E(B)} d_{\SU(2)}(U_\ell^{\mathrm{Lan}}, \mathbf{1})^2
+\;\le\;
+\calD_B(g_*; U)
+\;\le\;
+\calD_B(g_{\mathrm{tree}}; U)
+\;\le\;
+\frac{1}{8} \sum_{\ell \in E(B)} d_{\SU(2)}(U_\ell^{\mathrm{tree}}, \mathbf{1})^2.
+\end{equation}
+Multiplying by $2\pi^2 \cdot (\beta_k/4)$ and invoking Theorem~\ref{thm:geodesic-domination}
+yields~\eqref{eq:landau-block-dom}, exactly as verified in
+\texttt{minimal\_landau\_geodesic\_domination} (\texttt{lean/C3B/GD1ToMoments.lean}).
+\end{proof}
+
+\subsection{Global and Peierls-Preserving Quadratic Absorption}
+
+As an immediate algebraic corollary of Theorem~\ref{thm:geodesic-domination} and
+Corollary~\ref{cor:landau-domination}, we obtain two sharp quadratic absorption bounds
+(both machine-verified in \texttt{lean/C3B/GD1ToMoments.lean}) that govern the large-field
+and large-source regimes at every RG scale $k$ directly in minimal internal Landau gauge
+with constant $C_b := C_b^{\mathrm{Lan}}$.
+
+\begin{corollary}[All-amplitude quadratic absorption]
+\label{cor:quad-absorption}
+\textup{(Lean~4: \texttt{quadratic\_absorption\_global}, \texttt{quadratic\_absorption\_lf}.)}
+Let $J_B \in \su(2)_{\mathrm{Herm}}^{E(B)}$ be any real block source vector,
+$\lambda \in \R$ be arbitrary, and $U \in \SU(2)^{E(B)}$ be in minimal internal Landau
+gauge (or tree gauge), with $C_b := C_b^{\mathrm{Lan}}$ (resp.\ $C_b'$). Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item \emph{Global absorption (all amplitudes, all $\lambda \in \R$):}
+\begin{equation}
+\label{eq:quad-abs-global}
+\lambda \langle J_B, \widetilde{A}_{k,B} \rangle - \frac{1}{2}\beta_k S_{W,B}(U)
+\;\le\;
+\frac{C_b}{2}\,\lambda^2 \|J_B\|_{\ell^2(B)}^2.
+\end{equation}
+\item \emph{Large-field absorption preserving Peierls suppression:}
+On the scale-$k$ large-field block event
+$\calL_k(B) := \{\exists P \in P(B) : d_{\SU(2)}(U_P, \mathbf{1}) > \beta_k^{-1/2+\varepsilon}\}$,
+we have $\beta_k S_{W,B}(U) \ge \frac{1}{2\pi^2}\beta_k^{2\varepsilon} =: P_{\lfreg,k}$, and
+\begin{equation}
+\label{eq:quad-abs-lf}
+\lambda \langle J_B, \widetilde{A}_{k,B} \rangle - \frac{3}{4}\beta_k S_{W,B}(U)
+\;\le\;
+C_b\,\lambda^2 \|J_B\|_{\ell^2(B)}^2 - \frac{1}{2} P_{\lfreg,k}
+\;=\;
+C_b\,\lambda^2 \|J_B\|_{\ell^2(B)}^2 - \frac{1}{4\pi^2}\beta_k^{2\varepsilon}.
+\end{equation}
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Set $A := \|\widetilde{A}_{k,B}\|_{\ell^2(B)}$, $J := \|J_B\|_{\ell^2(B)}$, and
+$S := \beta_k S_{W,B}(U)$. By Corollary~\ref{cor:landau-domination} (resp.\ Theorem~\ref{thm:geodesic-domination}),
+$A^2 \le C_b S$.
+For~(i), Cauchy--Schwarz and $(C_b \lambda J - A)^2 \ge 0$ give
+\begin{equation}
+\lambda\langle J_B, \widetilde{A}_{k,B}\rangle \le |\lambda| J A
+\le \frac{C_b}{2}\lambda^2 J^2 + \frac{1}{2 C_b} A^2
+\le \frac{C_b}{2}\lambda^2 J^2 + \frac{1}{2} S.
+\end{equation}
+For~(ii), applying $(2 C_b \lambda J - A)^2 \ge 0$ yields
+$|\lambda| J A - \frac{1}{4} S \le C_b \lambda^2 J^2$, and subtracting
+$\frac{1}{2} S \ge \frac{1}{2} P_{\lfreg,k}$ yields~\eqref{eq:quad-abs-lf}.
+\end{proof}

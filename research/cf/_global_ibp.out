@@ -1,0 +1,17 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL_space=3 ; plaq=C(3,2)*1^3=3 ; tp=3  => TRUE 3+1D
+  GLOBAL IBP identity:  beta Var(G_v) = E[H^S_vv] - Cov(Phi'_v, G_v)
+  species: Cov(Phi'_v,G_v) <= 0  =>  beta Var = E[H^S] + |Cov|
+  G_v = d/d eps S(theta+eps v) at 0 (NOT beta-scaled);  H^S_vv = d^2/d eps^2 S at 0
+  Phi'_v = d/d eps Phi(theta+eps v) at 0,  Phi = sum_a -2 ln sin theta_a
+EST PEAK: ~0.6 GB
+  grid NP=2000
+
+beta    Var(G)        E[H^S]        Cov(Phi',G)   beta*Var      E[H]-Cov     
+0.50    2.679571e+00  -3.367636e+00 -5.697292e+00 1.339785e+00  2.329656e+00 
+1.00    2.678428e+00  -2.764841e+00 -6.591005e+00 2.678428e+00  3.826164e+00 
+2.00    2.968103e+00  -1.685346e+00 -9.352020e+00 5.936205e+00  7.666675e+00 
+2.50    3.150872e+00  -1.102695e+00 -1.116849e+01 7.877180e+00  1.006579e+01 
+4.00    3.382137e+00  7.205435e-01  -1.708589e+01 1.352855e+01  1.780643e+01 
+
+  col5 (beta*Var) should equal col6 (E[H]-Cov).  If yes the global IBP identity holds.
+  Cov(Phi',G) must be <= 0 (species).

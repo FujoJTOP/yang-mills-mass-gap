@@ -1,0 +1,431 @@
+\section{Unconditional Non-Triviality Upper Bound \textup{(NT)} and \texorpdfstring{$0^{++}$}{0++} Spectral Weight \textup{(SW)}}
+\label{sec:nt}
+
+Proving that the continuum limit constructed in Sections~\ref{sec:gd1}--\ref{sec:o4} is
+\emph{non-trivial} requires an upper bound $m_\phys^\lat(\beta,L) \le C_{\mathrm{NT}}\, a(\beta)$
+in the trajectory quantifier \textup{(F5)} ($\forall\beta \ge \beta_1\ \exists L_0(\beta)\ \forall L \ge L_0(\beta)$),
+without circularly assuming an infrared mass gap or a Wilson area law.
+We achieve this in two self-contained steps:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item A \emph{bare-lattice $b^{K(\beta)}$-cube bond-bisecting chessboard inequality}
+combining unconditional \textup{(C-1)} with the global Peierls bound \textup{(RG7)},
+which cancels the coarse volume $L_c^4$ identically and proves $L_c$-uniform
+super-exponential small-field control on any fixed neighborhood $B_0(R)$ of coarse cubes;
+\item A \emph{scale-$k_1 = K(\beta) - r_0$ gauge-invariant spatial-dipole trial state}
+$D^{(k_1)}$ strictly inside the positive-time half-space, where $B^{-8}$ ($B = b^{r_0}$)
+background curvature suppression overwhelms coarse-background interference while leaving
+an $O(1)$-in-$B$ strictly positive reflection-positive two-gluon fluctuation signal at
+bare Euclidean separation $s(\beta) = b^{k_1(\beta)} = \Theta(a(\beta)^{-1})$.
+\end{enumerate}
+
+\subsection{Bare-Lattice \texorpdfstring{$b^K$}{b\^{}K}-Cube Chessboard Inequality and \texorpdfstring{$L_c$}{Lc}-Uniform Local Small-Field Control}
+
+Let $L = L_c\, b^{K(\beta)}$ with $L_c \ge 2$ even. Partition the bare torus $\T_L^4$
+into $L_c^4$ pairwise disjoint hypercubes of side $b^K$:
+\begin{equation}
+C^{(K)}(y_c) := \prod_{\mu=0}^3 \big[ b^K y_c^\mu,\; b^K y_c^\mu + b^K - 1 \big],
+\qquad y_c \in \T_{L_c}^4.
+\end{equation}
+The separating interfaces between adjacent $b^K$-cubes are precisely the \emph{bare
+bond-bisecting hyperplanes}
+\begin{equation}
+H_{\mu, m}^{(K)} := \big\{ x^\mu = b^K m - \tfrac{1}{2} \big\}
+\qquad (\mu \in \{0,1,2,3\},\; m \in \Z).
+\end{equation}
+Every hyperplane reflection $\Theta_{\mu,m}^{(K)}$ across $H_{\mu,m}^{(K)}$ maps the
+partition $\{C^{(K)}(y_c)\}$ onto itself, and by Proposition~\ref{prop:C1} the bare
+Wilson measure $\mu_{\beta,L}$ is reflection-positive across every $H_{\mu,m}^{(K)}$.
+Crucially, because we reflect across \emph{bare} bond-bisecting hyperplanes, no blocking
+kernel crosses the reflection hyperplane: any observable supported strictly inside the
+interior of a single $b^K$-cube $C^{(K)}(y_c)$ touches zero boundary links.
+
+\begin{lemma}[Bare-lattice $b^K$-cube chessboard inequality]
+\label{lem:chessboard-cube}
+Let $F(U|_{C^{(K)}(y_c)}) \ge 0$ be a non-negative, translation- and reflection-invariant
+function depending strictly on bare links interior to the single cube $C^{(K)}(y_c)$
+(disjoint from all $H_{\mu,m}^{(K)}$). Then for every even $L_c \ge 2$ and every $\beta > 0$,
+\begin{equation}
+\label{eq:chessboard-cube}
+\E_{\mu_{\beta,L}}\!\Big[ F\big(U|_{C^{(K)}(0)}\big) \Big]
+\;\le\;
+\left( \E_{\mu_{\beta,L}}\!\Big[ \prod_{y_c \in \T_{L_c}^4} F\big(U|_{C^{(K)}(y_c)}\big) \Big] \right)^{1/L_c^4}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+This is the standard Osterwalder--Seiler chessboard estimate~\cite{OsterwalderSeiler1978}
+applied to the coarse $b^K$-cube tiling of $\T_L^4$. Along any single coordinate axis
+$\mu \in \{0,1,2,3\}$ with even period $L_c = 2m$, view the torus as $2m$ slices
+$S_0, S_1, \dots, S_{2m-1}$ of thickness $b^K$ separated by the bond-bisecting
+hyperplanes $H_{\mu,j}^{(K)}$. By reflection positivity across the opposite pair of
+hyperplanes bisecting the ring into two halves of $m$ slices, Cauchy--Schwarz gives
+for any family of non-negative slice functions $F_0, \dots, F_{2m-1}$:
+\begin{equation}
+\E\Big[\prod_{j=0}^{2m-1} F_j\Big]^2
+\;\le\;
+\E\Big[\prod_{j=0}^{m-1} F_j \cdot \Theta\Big(\prod_{j=0}^{m-1} F_j\Big)\Big]\,
+\E\Big[\Theta\Big(\prod_{j=m}^{2m-1} F_j\Big) \cdot \prod_{j=m}^{2m-1} F_j\Big].
+\end{equation}
+Iterating this reflection-doubling step around the torus maximizes the multi-linear
+functional over all permutations of $\{F_0,\dots,F_{2m-1}\}$ at the uniform (disseminated)
+configuration, yielding $\E[\prod_{j=0}^{2m-1} F_j] \le \prod_{j=0}^{2m-1} (\E[\prod_{i=0}^{2m-1} F_j^{(i)}])^{1/L_c}$,
+where $F_j^{(i)}$ is the translate/reflection of $F_j$ to slice $i$.
+Setting $F_0 = F(U|_{C^{(K)}(0)})$ and $F_1 = \dots = F_{2m-1} \equiv 1$ along axis
+$\mu = 0$, and then applying the same 1D dissemination sequentially along axes
+$\mu = 1, 2, 3$, multiplies all $L_c^4$ cubes and produces~\eqref{eq:chessboard-cube}.
+\end{proof}
+
+\noindent\textbf{16-shift half-cube covering of boundary-straddling plaquettes.}
+Notice that any single tiling $\{C^{(K)}(y_c)\}$ controls coarse plaquettes strictly
+interior to each $b^K$-cube, leaving out coarse plaquettes that straddle one or more
+boundary hyperplanes $H_{\mu,m}^{(K)}$ (in particular those straddling $t = 0$).
+Because $b$ is even, $\frac{1}{2}b^K \in \N$ is an exact integer bare shift. For each of
+the $2^4 = 16$ half-cube shift vectors $\sigma \in \{0, 1\}^4$, define the shifted tiling
+\begin{equation}
+C^{(K),\sigma}(y_c) := C^{(K)}(y_c) + \frac{b^K}{2}\,\sigma,
+\qquad
+H_{\mu,m}^{(K),\sigma} := \Big\{ x^\mu = b^K m + \frac{b^K}{2}\sigma_\mu - \frac{1}{2} \Big\}.
+\end{equation}
+Every shifted tiling is still separated solely by bare bond-bisecting hyperplanes, so
+Lemma~\ref{lem:chessboard-cube} applies verbatim to each $\sigma \in \{0,1\}^4$. Moreover,
+for every coarse plaquette $P_c$ (whose interior-averaged support has width $\le b^K/2$ in
+each direction), in each coordinate $\mu \in \{0,1,2,3\}$ its center lies strictly away
+from the boundary of either $\sigma_\mu = 0$ or $\sigma_\mu = 1$; hence \emph{every}
+scale-$K$ coarse plaquette---including all plaquettes straddling $t = 0$ and all cube
+boundaries---belongs strictly to the interior $\calP_{\mathrm{int}}^\sigma(y_c)$ of at
+least one shifted cube $C^{(K),\sigma}(y_c)$! Let $\calB_K^{\lfreg,\sigma}(y_c)$ be the
+interior large-field event on $C^{(K),\sigma}(y_c)$, and define the complete neighborhood
+small-field event covering \emph{all} coarse plaquettes (interior and boundary-straddling)
+in $B_0(R)$ by
+\begin{equation}
+\calG_{B_0(R)} := \bigcap_{\sigma \in \{0,1\}^4} \bigcap_{y_c \in B_0(R)} \calB_K^{\lfreg,\sigma}(y_c)^c.
+\end{equation}
+
+\begin{theorem}[$L_c$-uniform super-exponential local small-field control (16-shift complete covering)]
+\label{thm:chessboard-lf}
+\textup{(Lean~4: \texttt{chessboard\_volume\_cancellation}, \texttt{shifted\_chessboard\_16\_cover}.)}
+Under \textup{(C-1)} and \textup{(RG7)}, for every $\beta \ge \beta_0$, every shift
+$\sigma \in \{0,1\}^4$, and every even $L_c \ge L_{\min}$,
+\begin{equation}
+\label{eq:single-cube-lf}
+\P_{\mu_{\beta,L}}\!\big(\calB_K^{\lfreg,\sigma}(0)\big)
+\;\le\;
+\exp\!\big(C_1 - c_\lfreg\,\beta_K^{2\varepsilon}\big)
+\;\le\;
+\exp\!\big(C_1 - c_\lfreg\,\beta_0^{2\varepsilon}\big).
+\end{equation}
+Consequently, for any fixed neighborhood $B_0(R) := \{-R, \dots, R\}^4 \subset \T_{L_c}^4$
+(with $L_c \ge 2R + 2$ even), the complete small-field event $\calG_{B_0(R)}$ (covering
+every interior and boundary-straddling coarse plaquette in $B_0(R)$) obeys
+\begin{equation}
+\label{eq:neighborhood-lf}
+\P_{\mu_{\beta,L}}\!\big(\calG_{B_0(R)}^c\big)
+\;\le\;
+16\,(2R + 1)^4 \exp\!\big(C_1 - c_\lfreg\,\beta_0^{2\varepsilon}\big),
+\end{equation}
+uniformly in $\beta \ge \beta_0$ and in $L_c \to \infty$, with \emph{zero} infrared
+mass-gap assumption.
+\end{theorem}
+
+\begin{proof}
+For each fixed $\sigma \in \{0,1\}^4$, set $F_\sigma(U|_{C^{(K),\sigma}(y_c)}) := \ind_{\calB_K^{\lfreg,\sigma}(y_c)}(U)$
+in Lemma~\ref{lem:chessboard-cube} to obtain $p_\sigma^{L_c^4} \le P_{\mathrm{global}}^\sigma \le q^{L_c^4}$,
+where $q := \exp(C_1 - c_\lfreg \beta_K^{2\varepsilon}) \ge 0$ by \textup{(RG7)} and
+translation invariance of $\mu_{\beta,L}$. By \texttt{chessboard\_volume\_cancellation},
+$p_\sigma \le q$ for every $\sigma \in \{0,1\}^4$. Taking the union bound over all $16$
+shifts $\sigma \in \{0,1\}^4$ and all $(2R+1)^4$ cubes in $B_0(R)$ (machine-verified in
+\texttt{shifted\_chessboard\_16\_cover}, \texttt{lean/C3B/SubsequenceOS.lean})
+establishes~\eqref{eq:neighborhood-lf}.
+\end{proof}
+
+\subsection{The Scale-\texorpdfstring{$k_1$}{k1} Gauge-Invariant Spatial-Dipole Trial Observable \texorpdfstring{$D^{(k_1)}$}{D\^{}(k1)}}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[scale=0.92,
+  cube/.style={draw=ymSlate!70, fill=ymTint, line width=0.6pt},
+  goodcube/.style={draw=ymNavy, fill=ymTint, line width=0.9pt},
+  refl/.style={draw=ymGold, line width=1.4pt, dashed},
+  dipole/.style={draw=ymGreen, fill=ymGreenTint, line width=1.0pt, rounded corners=1pt}
+]
+  % 4 coarse b^K-cubes along Euclidean time t (2 negative, 2 positive)
+  \foreach \i/\lbl in {-2/$t_c=-2$,-1/$t_c=-1$,0/$t_c=0$,1/$t_c=1$} {
+    \draw[goodcube] (\i*2.6, 0) rectangle (\i*2.6+2.6, 2.6);
+    \node[font=\scriptsize\color{ymSlate}] at (\i*2.6+1.3, -0.35) {\lbl};
+  }
+  % Bare bond-bisecting hyperplanes H_{0,m}^{(K)}
+  \foreach \x in {-5.2, -2.6, 0, 2.6, 5.2} {
+    \draw[refl] (\x, -0.15) -- (\x, 2.95);
+  }
+  \node[font=\footnotesize\bfseries\color{ymGold}, above] at (0, 2.95)
+    {Reflection plane $t=0$ ($H_{0,0}^{(K)}$)};
+
+  % Reflected dipole X = Theta D^{(k_1)} at t_{k_1} = -1
+  \draw[dipole] (-0.85, 0.75) rectangle (-0.25, 1.30);
+  \draw[dipole] (-0.85, 1.45) rectangle (-0.25, 2.00);
+  \node[font=\scriptsize\bfseries\color{ymGreen}] at (-1.55, 1.38) {$X = \Theta D^{(k_1)}$};
+
+  % Dipole Y_0 at t_{k_1} = +1
+  \draw[dipole] (0.25, 0.75) rectangle (0.85, 1.30);
+  \draw[dipole] (0.25, 1.45) rectangle (0.85, 2.00);
+  \node[font=\scriptsize\color{ymNavy}] at (0.55, 0.45) {$Y_0$};
+
+  % Shifted dipole Y_s at t_{k_1} = +2
+  \draw[dipole, draw=ymNavy, fill=ymNavy!12] (1.35, 0.75) rectangle (1.95, 1.30);
+  \draw[dipole, draw=ymNavy, fill=ymNavy!12] (1.35, 1.45) rectangle (1.95, 2.00);
+  \node[font=\scriptsize\bfseries\color{ymNavy}] at (1.65, 0.45) {$Y_{s(\beta)}$};
+
+  % Two-gluon fluctuation bridge across t = 0
+  \draw[-{Stealth[length=2.2mm]}, thick, color=ymNavy, bend left=28]
+    (-0.25, 1.78) to node[above, font=\scriptsize\color{ymNavy}]
+    {2-gluon signal $\frac{c_2(D)}{\beta_{k_1}^2} > 0$} (1.35, 1.78);
+
+  % Scale annotations
+  \draw[<->, thick, color=ymSlate] (-2.6, -0.85) -- (0, -0.85)
+    node[midway, below, font=\scriptsize] {Coarse cube width $b^{K(\beta)} \asymp a(\beta)^{-1}$};
+  \draw[<->, thick, color=ymGreen] (0.55, -0.85) -- (1.65, -0.85)
+    node[midway, below, font=\scriptsize] {$s(\beta) = b^{K-r_0} = B^{-1} b^K$};
+
+  % B^{-8} annotation
+  \node[draw=ymGold, fill=ymGoldTint, rounded corners=2pt, font=\scriptsize, align=center, inner sep=4pt]
+    at (3.9, 1.35) {Coarse bg $V^{(K)} \in \calG_{B_0(R)}$ (16-shift):\\
+    $\P(\calG^c) \le 16(2R+1)^4 e^{C_1 - c_\lfreg \beta_0^{2\varepsilon}}$\\
+    Bg interference $\le C B^{-8}\beta_K^{-2+4\varepsilon}$};
+\end{tikzpicture}%
+}
+\caption{Geometry of Theorem~\ref{thm:main-NT}. Bare bond-bisecting hyperplanes
+$H_{0,m}^{(K)}$ (dashed amber) separate disjoint $b^{K(\beta)}$-cubes for the
+chessboard estimate (Lemma~\ref{lem:chessboard-cube}). Inside the good neighborhood
+$\calG_{B_0(R)}$, the reflected spatial dipole $X = \Theta D^{(k_1)}$ ($t < 0$) and
+the shifted dipole $Y_{s(\beta)}$ ($t > 0$, bare shift $s(\beta)=b^{K-r_0}=\Theta(a(\beta)^{-1})$)
+communicate via a strictly positive constrained-Gaussian two-gluon fluctuation signal
+while coarse-background interference is suppressed by $B^{-8}$.}
+\label{fig:nt-geometry}
+\end{figure}
+
+Fix a constant integer sub-scale shift $r_0 \ge 1$ (to be chosen depending only on
+$d = 4$ and the constants of \textup{(UV-RG)}, completely independent of $\beta$ and $L$),
+and set $B := b^{r_0}$. For all $\beta \ge \beta_1 := \beta_0 + C_{\mathrm{step}} r_0$
+(ensuring $K(\beta) > r_0$), define the sub-scale and bare time step
+\begin{equation}
+k_1(\beta) := K(\beta) - r_0 \ge 1,
+\qquad
+s(\beta) := b^{k_1(\beta)} = B^{-1} b^{K(\beta)}
+\;\in\; \big[ B^{-1} c_-\, a(\beta)^{-1},\; B^{-1} c_+\, a(\beta)^{-1} \big].
+\end{equation}
+On scale $k_1$, inside the strictly positive time slice $t_{k_1} = 1$ (supported strictly
+inside bare positive time $\{t > 0\}$ by Lemma~\ref{lem:gi-algebra}(ii) using interior
+block-smearing), pick two adjacent spatial $(1,2)$-plaquettes
+$P_a := (t_{k_1}=1, x_1=0, x_2=0, x_3=0)$ and $P_b := (t_{k_1}=1, x_1=0, x_2=0, x_3=1)$
+shifted by one scale-$k_1$ lattice unit along the $x_3$-direction, and define the
+\emph{spatial-dipole observable}
+\begin{equation}
+\label{eq:dipole-def}
+D^{(k_1)}(U) := q_{P_a}^{(k_1)}(U) - q_{P_b}^{(k_1)}(U) \in [-2, 2].
+\end{equation}
+
+\begin{lemma}[Structural and Gaussian properties of $D^{(k_1)}$]
+\label{lem:dipole-props}
+For every $\beta \ge \beta_1$ and every even $L_c \ge L_{\min}$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item \emph{Exact gauge invariance and automatic centering:} $D^{(k_1)}$ is strictly
+gauge-invariant on $\Lambda_0$ and satisfies $\E_{\mu_{\beta,L}}[D^{(k_1)}] = 0$
+identically by spatial translation invariance (no vacuum subtraction required).
+\item \emph{Exact orthogonality to all flat torons (passes \textup{(F2)}):} On every
+flat $\SU(2)$ connection ($U_P \equiv \mathbf{1}$), $q_P^{(k_1)} \equiv 1$ and hence
+$D^{(k_1)} \equiv 0$. Thus $|\psi_D\rangle := [D^{(k_1)}] \in \calH_\phys \ominus \C\Omega$
+is strictly orthogonal to the entire toron sector.
+\item \emph{Half-space spectral representation \textup{(C-1)}:} Setting
+$X := \Theta D^{(k_1)}$ (at $t_{k_1} = -1$) and $Y_m := \tau_m D^{(k_1)}$ (translated
+forward by $m \ge 0$ bare time steps), $X$ and $Y_m$ lie on strictly opposite sides of
+the reflection hyperplane $t = 0$ for all $m \ge 0$. By Proposition~\ref{prop:C1},
+\begin{equation}
+\label{eq:GD-spectral}
+G_D(m) := \E_{\mu_{\beta,L}}\big[ X\, Y_m \big]
+\;=\; \big\langle \psi_D,\, T^m \psi_D \big\rangle_{\calH_\phys}
+\;=\; \int_0^\infty e^{-m E}\, d\nu_D(E) \;\ge\; 0
+\qquad (\forall m \ge 0).
+\end{equation}
+\item \emph{Strictly positive constrained-Gaussian two-gluon signal:}
+Under the zero-background ($V^{(K)} = \mathbf{1}$) constrained-Gaussian fluctuation
+measure $\mu_{k_1}^{\mathrm{Gauss}}(\cdot \mid V^{(K)} = \mathbf{1})$ on scale $k_1$,
+reflection positivity across $t = 0$ holds identically (since $V^{(K)} = \mathbf{1}$ is
+$\Theta$-invariant and the block-averaging constraint does not cross $t = 0$).
+Consequently, there exist strictly positive $d = 4$ absolute constants
+$c_1(D) \ge c_2(D) > 0$ (independent of $B, \beta, L$, converging as $B \to \infty$ to
+the exact free 4D two-gluon values $c_1^\infty(D) = 2.9484 \times 10^{-4}$,
+$c_2^\infty(D) = 9.2713 \times 10^{-6}$, $c_2^\infty/c_1^\infty = 0.031445$) such that
+for all $B \ge 2$,
+\begin{align}
+\Cov_{\mathrm{Gauss}}\big(X, Y_0 \mid V^{(K)} = \mathbf{1}\big)
+&= \frac{c_1(D)}{\beta_{k_1}^2}\big(1 + O(B^{-2})\big) \;>\; 0, \\
+\Cov_{\mathrm{Gauss}}\big(X, Y_{s(\beta)} \mid V^{(K)} = \mathbf{1}\big)
+&= \frac{c_2(D)}{\beta_{k_1}^2}\big(1 + O(B^{-2})\big) \;>\; 0.
+\end{align}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Properties~(i)--(iii) follow immediately from Lemma~\ref{lem:gi-algebra} and
+Proposition~\ref{prop:C1}. For~(iv), expanding
+$1 - q_P^{(k_1)} = \frac{1}{2\beta_{k_1}}\sum_{a=1}^3 (\widetilde{F}_{12}^a(P))^2 + O(\beta_{k_1}^{-2})$
+in Wick contractions gives $\Cov_{\mathrm{Gauss}}(q_P(x), q_P(y)) = \frac{3}{2\beta_{k_1}^2} C_F(x-y)^2$,
+where $C_F$ is the scale-$k_1$ constrained-Gaussian $(1,2)$-field-strength propagator.
+Because the zero-background constrained-Gaussian measure is reflection-positive across
+$t = 0$, $T_{\mathrm{Gauss}} \succeq 0$ and $D^{(k_1)}$ has non-zero projection onto the
+two-gluon Fock space, forcing $\Cov_{\mathrm{Gauss}}(X, Y_m \mid V^{(K)}=\mathbf{1})
+= \langle \psi_D^{\mathrm{Gauss}}, T_{\mathrm{Gauss}}^m \psi_D^{\mathrm{Gauss}} \rangle > 0$
+for all $m \ge 0$ (specifically $m = 0$ corresponding to $\Delta t_{k_1} = 2$ and
+$m = s(\beta)$ corresponding to $\Delta t_{k_1} = 3$). As $B \to \infty$, the soft
+blocking penalty $(\alpha/B^2)|Q_B(p)|^2$ perturbs the scale-$k_1$ propagator at
+distances $\Delta t_{k_1} = 2, 3$ only by $O(B^{-2})$, yielding uniform constants
+$c_1(D) \ge c_2(D) > 0$ (verified numerically in Appendix~\ref{app:numerics} to $0.68\%$
+at $B = 8$).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main-NT}: \texorpdfstring{$B^{-8}$}{B\^{}\{-8\}} Background Suppression and Non-Triviality}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-NT}]
+Integrate scales $0, \dots, k_1-1$ via \textup{(UV-RG)} and apply the tower property of
+conditional expectation given the scale-$K$ landing field $V^{(K)}$, splitting on the
+good neighborhood event $\calG_{B_0(R)}$ of Theorem~\ref{thm:chessboard-lf} (with fixed
+radius $R$ chosen so that Combes--Thomas decay obeys $e^{-\gamma_{\mathrm{CT}} R} \ll \beta_0^{-4}$):
+\begin{equation}
+G_D(s)
+\;=\;
+\underbrace{\E_{\mu_K}\!\Big[ \ind_{\calG_{B_0(R)}}\, \E\big[X Y_s \mid V^{(K)}\big] \Big]}_{=: I_\sfreg}
+\;+\;
+\underbrace{\E_{\mu_K}\!\Big[ \ind_{\calG_{B_0(R)}^c}\, \E\big[X Y_s \mid V^{(K)}\big] \Big]}_{=: I_\lfreg}.
+\end{equation}
+Note that $\beta_{k_1} = \beta_K + O(r_0) \in [\beta_0,\, \beta_0 + \Delta + C r_0]$ lies
+in a fixed compact interval independent of $\beta$ and $L$.
+
+\medskip\noindent
+\textbf{1. Large-field complement $I_\lfreg$.}
+Since $|D^{(k_1)}| \le 2$, we have $|X Y_s| \le 4$ pointwise. By Theorem~\ref{thm:chessboard-lf}
+(covering all interior and boundary-straddling coarse plaquettes in $B_0(R)$ via the 16
+half-cube shifts),
+\begin{equation}
+|I_\lfreg| \;\le\; 64 (2R+1)^4 \exp\!\big(C_1 - c_\lfreg \beta_0^{2\varepsilon}\big).
+\end{equation}
+For $\beta_0$ sufficiently large (fixed once and for all, independent of $\beta$ and $L$),
+this satisfies both $\P(\calG_{B_0(R)}^c) \le \frac{1}{16}$ and
+$|I_\lfreg| \le \frac{c_2(D)}{16 \beta_{k_1}^2}$.
+
+\medskip\noindent
+\textbf{2. Conditional variance--background decomposition on $\calG_{B_0(R)}$ and
+deterministic-vs-soft smearing control.}
+On every configuration $V^{(K)} \in \calG_{B_0(R)}$, write identically
+\begin{equation}
+\label{eq:cond-decomp}
+\E\big[X Y_s \mid V^{(K)}\big]
+\;=\;
+\Cov\big(X, Y_s \mid V^{(K)}\big)
+\;+\;
+\E\big[X \mid V^{(K)}\big]\, \E\big[Y_s \mid V^{(K)}\big].
+\end{equation}
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Fluctuation two-gluon signal (deterministic observable under soft blocking):}
+Notice that $D^{(k_1)}(U)$ is the \emph{deterministic} $k_1$-step smeared observable
+(preserving exact bare reflection positivity \textup{(C-1)}), whereas the soft blocking
+kernel $T_{b,\alpha,\beta_k}$ introduces Gaussian width $O((\alpha\beta_k)^{-1/2})$ between
+$V^{(k)}$ and $Q_b^\avg(V^{(k-1)})$. Integrating scales $0,\dots,k_1-1$ conditioned on
+$V^{(K)} \in \calG_{B_0(R)}$ shifts the scale-$k_1$ field-strength propagator by at most
+$O(\alpha^{-1})$, leaving the strictly positive two-gluon signal
+$c_2^{(\alpha)}(D) = c_2(D)(1 + O(\alpha^{-1})) > 0$ (already reflected in the soft-blocked
+calculation of Table~\ref{tab:nt-num} at $\alpha = 4$). By \textup{(RG4)} (Combes--Thomas
+locality) and \textup{(RG6)} (polymer norm $\le C_* \beta_{k_1}^{-\eta}$),
+\begin{equation}
+\Cov\big(X, Y_s \mid V^{(K)}\big)
+\;=\; \frac{c_2(D)}{\beta_{k_1}^2}\Big(1 + O(\alpha^{-1}) + O(B^{-2}) + O(\beta_{k_1}^{-\eta}) + O(e^{-\gamma_{\mathrm{CT}} R})\Big)
+\;\ge\; \frac{3\, c_2(D)}{4\,\beta_{k_1}^2}.
+\end{equation}
+\item \emph{$B^{-8}$ background interference suppression:} By iterating the curvature
+contraction \textup{(RG3)} across the $r_0$ steps from scale $K$ down to scale $k_1$
+($B = b^{r_0}$), the interpolated background curvature on scale $k_1$ obeys
+$|F_\bg^{(k_1)}(P)| \le C_\bg^{r_0} B^{-2} |F^{(K)}(P_c)| \le C_{\mathrm{curv}} B^{-2} \beta_K^{-1/2+\varepsilon}$
+(where $C_\bg$ is replaced by $1$ up to a single $O(1)$ constant by the exact semigroup
+$B_B^\avg = (B_b^\avg)^{\circ r_0}$ of \textup{(RG1)}).
+Since $1 - q_P^{(k_1)}(U_\bg) = \frac{1}{2}|F_\bg^{(k_1)}(P)|^2 + O(|F_\bg^{(k_1)}|^4)$,
+the conditional expectation of the dipole satisfies
+\begin{equation}
+\big|\E[D^{(k_1)} \mid V^{(K)}]\big|
+\;\le\; C_{\mathrm{curv}}'\, B^{-4}\,\beta_K^{-1 + 2\varepsilon},
+\end{equation}
+and therefore the product of the two conditional means in~\eqref{eq:cond-decomp} decays
+as the \textbf{eighth inverse power of $B$}:
+\begin{equation}
+\label{eq:B-minus-8}
+\big|\E[X \mid V^{(K)}]\,\E[Y_s \mid V^{(K)}]\big|
+\;\le\;
+(C_{\mathrm{curv}}')^2\, B^{-8}\, \beta_K^{-2 + 4\varepsilon}.
+\end{equation}
+Because $\beta_{k_1} = \beta_K + O(\ln B)$ grows only logarithmically in $B$ while
+\eqref{eq:B-minus-8} decays as $B^{-8}$, choosing a single fixed integer $r_0 \ge 1$
+such that $(C_{\mathrm{curv}}')^2 B^{-8} (\beta_0+\Delta)^{4\varepsilon} (\beta_{k_1}/\beta_0)^2 \le \frac{c_2(D)}{8}$
+ensures $|\E[X\mid V^{(K)}]\E[Y_s\mid V^{(K)}]| \le \frac{c_2(D)}{8\beta_{k_1}^2}$
+uniformly on $\calG_{B_0(R)}$.
+\end{itemize}
+
+\medskip\noindent
+\textbf{3. Combining lower and upper bounds.}
+Combining Parts~1 and~2 with $\P(\calG_{B_0(R)}) \ge \frac{15}{16}$ yields
+\begin{equation}
+G_D(s(\beta))
+\;\ge\; \frac{15}{16}\Big(\frac{3}{4} - \frac{1}{8}\Big)\frac{c_2(D)}{\beta_{k_1}^2}
+  - \frac{1}{16}\frac{c_2(D)}{\beta_{k_1}^2}
+\;=\; \frac{67}{128}\,\frac{c_2(D)}{\beta_{k_1}^2}
+\;\ge\; \frac{c_2(D)}{2\,\beta_{k_1}^2} \;>\; 0.
+\end{equation}
+By the identical estimate at $m = 0$ (replacing $c_2(D)$ by $c_1(D)$ and bounding above),
+$G_D(0) \le \frac{2\, c_1(D)}{\beta_{k_1}^2}$. Taking the ratio establishes part~(a):
+\begin{equation}
+\frac{G_D(s(\beta))}{G_D(0)} \;\ge\; \frac{c_2(D)}{4\, c_1(D)} \;=:\; e^{-C_*(D)} \;>\; 0.
+\end{equation}
+
+\medskip\noindent
+\textbf{4. Deduction of \textup{(NT)} and \textup{(SW)}.}
+From the spectral representation~\eqref{eq:GD-spectral},
+$e^{-C_*(D)} G_D(0) \le G_D(s) = \int_0^\infty e^{-s E}\,d\nu_D(E) \le e^{-s E_{\min}(D)} G_D(0)$,
+where $E_{\min}(D) := \inf\supp\nu_D \ge m_\phys^\lat(\beta,L)$.
+By \texttt{rayleigh\_mass\_upper\_bound} and \texttt{nt\_trajectory\_upper\_bound}
+(in \texttt{lean/\allowbreak C3B/\allowbreak Continuum\allowbreak Gap\allowbreak Transfer.lean}), using $s(\beta) \ge (c_- / B) a(\beta)^{-1}$
+from~\eqref{eq:rg-stopping}, we obtain part~(b):
+\begin{equation}
+m_\phys^\lat(\beta,L) \;\le\; E_{\min}\big(D^{(k_1)}\big)
+\;\le\; \frac{C_*(D)}{s(\beta)}
+\;\le\; \frac{C_*(D)\, B}{c_-}\, a(\beta) \;=:\; C_{\mathrm{NT}}\, a(\beta).
+\end{equation}
+Finally, splitting~\eqref{eq:GD-spectral} at $E_0 := (C_*(D) + \ln 2)/s(\beta) \le C'\,a(\beta)$
+(where $C' := (C_*(D) + \ln 2) B / c_-$) gives
+\begin{equation}
+e^{-C_*(D)} G_D(0) \;\le\; \nu_D([0, E_0]) + e^{-s E_0} G_D(0)
+\;=\; \nu_D([0, E_0]) + \frac{1}{2} e^{-C_*(D)} G_D(0),
+\end{equation}
+whence $\nu_D([0, C' a(\beta)]) \ge \nu_D([0, E_0]) \ge \frac{1}{2} e^{-C_*(D)} G_D(0) > 0$
+(\texttt{spectral\_weight\_lower\_bound} in \texttt{lean/C3B/ContinuumGapTransfer.lean}),
+proving part~(c).
+
+In the continuum limit $a_j \downarrow 0$ of Theorem~\ref{thm:main-OS-I8}, the physical
+time separation $x_0 := s(\beta(a_j)) a_j \in [B^{-1} c_-\Lambda^{-1}, B^{-1} c_+\Lambda^{-1}]$
+remains strictly bounded away from $0$ and $\infty$, while the normalized continuum
+two-point ratio obeys $G_D^\cont(x_0)/G_D^\cont(0) \ge e^{-C_*(D)} > 0$. Therefore the
+continuum OS state $|\psi_D^\cont\rangle \in \calH_\cont \ominus \C\Omega$ is non-zero
+and has finite energy $\le C_{\mathrm{NT}}$, proving $\calH_\cont \neq \C\Omega$ and
+$m_\phys^\cont \le C_{\mathrm{NT}} < \infty$.
+\end{proof}
+
+\begin{remark}[Relation to the bare single-plaquette channel $m_L(Q_c)$]
+\label{rem:bare-Qc}
+Theorem~\ref{thm:main-NT} establishes non-triviality of the continuum theory and the
+trajectory upper bound $m_\phys^\lat(\beta,L) \le C_{\mathrm{NT}} a(\beta)$ unconditionally
+on the full physical gauge-invariant non-toron $0^{++}$ Hilbert space via the smeared
+dipole channel $D^{(k_1)}$. If one further asks specifically whether the \emph{bare}
+zero-momentum single-plaquette channel $Q_c = \sum_{\vec{x}}(q_{(0,\vec{x})} - \langle q\rangle)$
+shares the same lowest $0^{++}$ pole ($m_L(Q_c) = m_\phys^\lat$), that channel-overlap
+equality belongs to the standard low-energy operator-matching condition \textup{(ME)}
+($\langle G_{0^{++}} | \tr F^2 | \Omega \rangle \neq 0$); notably, continuum non-triviality
+of the Yang--Mills QFT itself requires only a single non-trivial physical $0^{++}$ channel,
+which Theorem~\ref{thm:main-NT} provides unconditionally without \textup{(ME)}.
+\end{remark}

@@ -1,0 +1,19 @@
+=== DIMENSION GATE (CLAUDE.md 7.7) ===
+[1] NL_space  = d_s*L^d_s        = 24
+[2] len(plaq) = C(d_s,2)*L^d_s   = 24
+[3] len(tp)   = d_s*L^d_s        = 24
+[4] d*L^d     = 4*2^4          = 64
+EST PEAK: 0.30 GB
+[S0] colouring=parity: 8 classes, 288 plaquettes, max class-links per plaquette = 1 -> OK
+[resume] per-beta counts = [75000 75000]
+[beta=0.30] +15000 sweeps in 96.0s ; total meas = 90000
+[beta=4.00] +15000 sweeps in 100.5s ; total meas = 90000
+[state] research/cf/_c2r3_b02_state_L2_Lt6.npz written
+
+=== running result (N per beta = [90000 90000]) ===
+beta=0.30  Var(q_P)=0.24713  K_zm(0..3)=0.24832 0.00017 -0.00034 0.00042
+   a0=0.99933(0.00107)  b02=-0.001363(0.001485)  a1=2.229(2.389)  b02/(a0 a1)=-0.0006  -> b02<a0a1: True
+beta=4.00  Var(q_P)=0.02270  K_zm(0..3)=0.02933 0.00088 0.00015 0.00009
+   a0=0.96985(0.00136)  b02=0.004227(0.001493)  a1=0.341(0.395)  b02/(a0 a1)=0.0128  -> b02<a0a1: True
+[DONE 196.5s]
+--- MEM-GUARD: peak=35MB  limit=1024MB  elapsed=196.7s  verdict=OK ---

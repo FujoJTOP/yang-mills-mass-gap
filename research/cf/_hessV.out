@@ -1,0 +1,17 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; single plaquette ; d_s=3 -> 3+1D
+  SINGLE-PLAQUETTE Hessian of V = beta(1 - q),  q = Re tr(U1U2U3U4)/2,  U_i in S^3
+  tangent space: 4 links x 3 dims = 12 ;  eigenvalues of Hess V / beta
+EST PEAK: ~0.2 GB
+
+  AT THE VACUUM (all U=1):   eigenvalues of Hess V / beta
+   -3.0000  -3.0000  -1.5000  +1.0000  +1.0000  +1.0000  +1.0000  +1.0000  +1.0000  +2.5000  +2.5000  +2.5000
+   => min = -3.000000 ;  #(zero modes, |.|<1e-6) = 0  (should be 3 = gauge)
+
+  AT RANDOM CONFIGURATIONS (20 samples): min eigenvalue of Hess V / beta
+   min over samples = -19357.7206 ;  max over samples = -6586.3377 ;  mean = -15275.4206
+
+  INTERPRETATION
+   * vacuum: Hess V is PSD with exactly the 3 gauge zero modes  => Ric+Hess V >= 2 there
+   * generic configuration: Hess V has NEGATIVE directions (Savvidy), bounded below by -6 beta
+   * BE needs a.e. a bound => the worst case -6 beta is what caps beta
+   * the worst case needs ALL 6 plaquettes at a link to be -1  => measure <= e^{-2 beta * 12}

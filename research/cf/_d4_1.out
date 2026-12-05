@@ -1,0 +1,19 @@
+GATE: d_s=2 (3D spacetime), reduced channel block T|A_C, L=(2,2),(3,2),(4,2)
+  mu_Q = max non-vacuum lambda ratio
+EST PEAK: 0.05 GB
+
+L            0.000     0.050     0.100     0.250     0.500     0.750     1.000     1.500     2.000     3.000     4.000     6.000
+(2, 2)   0.000e+00 7.138e-06 1.281e-04 6.233e-03 7.888e-02 8.870e-02 3.241e-02 3.215e-03 3.711e-04 6.231e-06 1.127e-07 3.775e-11
+(3, 2)   0.000e+00 6.679e-06 1.134e-04 5.204e-03 9.901e-02 1.428e-01 4.178e-02 3.432e-03 3.787e-04 6.246e-06 1.128e-07 3.775e-11
+(4, 2)   0.000e+00 6.663e-06 1.124e-04 5.107e-03 1.175e-01 1.926e-01 4.743e-02 3.539e-03 3.824e-04 6.254e-06 1.128e-07 3.775e-11
+
+endpoints / maxima:
+  L=(2, 2) : mu_Q(0)=0.000e+00 ; mu_Q(6)=3.775e-11 ; max=0.088704 at beta*=0.750 ; bump ratio max/max(ends)=2.350e+09
+  L=(3, 2) : mu_Q(0)=0.000e+00 ; mu_Q(6)=3.775e-11 ; max=0.142794 at beta*=0.750 ; bump ratio max/max(ends)=3.782e+09
+  L=(4, 2) : mu_Q(0)=0.000e+00 ; mu_Q(6)=3.775e-11 ; max=0.192613 at beta*=0.750 ; bump ratio max/max(ends)=5.102e+09
+
+SELF-CHECK: at beta=0 the reduced block should be rank one (only the vacuum)
+  L=(2, 2) : mu_Q(0)=0.000e+00 (expect 0), top eigenvalue=4.096000e+03
+  L=(3, 2) : mu_Q(0)=0.000e+00 (expect 0), top eigenvalue=2.621440e+05
+  L=(4, 2) : mu_Q(0)=0.000e+00 (expect 0), top eigenvalue=1.677722e+07
+TOTAL 0.2 s

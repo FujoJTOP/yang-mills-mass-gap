@@ -1,0 +1,148 @@
+\section{Full \texorpdfstring{$\mathrm{O}(4)$}{O(4)} Rotational Invariance Restoration \textup{(H-rot)}}
+\label{sec:o4}
+
+On the four-dimensional hypercubic lattice, the Wilson action preserves only the finite
+hyperoctahedral group $H_4 = S_4 \ltimes \{\pm 1\}^4$ of order $384$. Crucially, full
+continuous $\mathrm{O}(4)$ invariance does \emph{not} follow abstractly from
+\textup{(OS0)}--\textup{(OS2)}, $\R^4$-translation invariance, and $H_4$ symmetry alone
+(anisotropic $H_4$-invariant counterexamples exist in generalized Euclidean field theories).
+In Symanzik's effective-action framework~\cite{Symanzik1983}, lattice rotational breaking
+at spacing $a$ enters through dimension-$6$ $H_4$-invariant, $\mathrm{O}(4)$-breaking
+operators (such as $\sum_\mu \tr(D_\mu F_{\mu\nu})^2$ and $\sum_{\mu,\nu}\tr(F_{\mu\nu}^4)$)
+multiplied by a dimensionless dynamical coefficient $c_{\mathrm{dyn}}(a)$:
+\begin{equation}
+\label{eq:cdyn-decomp}
+c_{\mathrm{dyn}}(a) \;=\; 1 + O(g(a)^2) + c_{\mathrm{non\text{-}pert}}(a),
+\qquad
+a^2 c_{\mathrm{dyn}}(a) \;=\; a^2 + O\!\Big(\frac{a^2}{\ln(1/a)}\Big) + a^2 c_{\mathrm{non\text{-}pert}}(a).
+\end{equation}
+The perturbative terms vanish as $a^2 \to 0$, and every known isolated non-perturbative
+mechanism also vanishes (instantons contribute $e^{-8\pi^2/g^2} = a^b \implies a^{2+b}\to 0$;
+renormalons contribute $\Lambda^2 a^2 \implies a^4\to 0$; tadpoles are $\mathrm{O}(4)$-invariant;
+uniform twists vanish under $H_4$). Thus the \emph{unique} potential obstruction to
+$a^2 c_{\mathrm{dyn}}(a) \to 0$ is an uncontrolled non-perturbative mixing into a
+dimension-$4$ $\mathrm{O}(4)$-breaking channel (which would amplify $c_{\mathrm{non\text{-}pert}} \gtrsim a^{-2}$).
+Combining \textup{(RG5)} (exact $H_4$ uniqueness ruling out all dimension-$4$
+$\mathrm{O}(4)$-breaking operators) with \textup{(RG6)} ($b^{-2}$ contraction of all
+dimension $\ge 6$ irrelevant operators) closes this obstruction completely.
+
+\subsection{Scale-Uniform Bound on Dimension-\texorpdfstring{$\ge 6$}{>=6} \texorpdfstring{$\mathrm{O}(4)$}{O(4)}-Breaking Polymers}
+
+Decompose the scale-$k$ effective action along the \textup{(UV-RG)} flow ($0 \le k \le k_r$)
+into its $\mathrm{O}(4)$-invariant dimension-$4$ marginal part and its dimension $\ge 6$
+irrelevant part (separating the $\mathrm{O}(4)$-breaking component $\calE_k^{\mathrm{aniso}}$):
+\begin{equation}
+S_k^{\mathrm{eff}}(V_k) \;=\; \beta_k S_{\mathrm{YM}}^{\mathrm{iso}}(V_k)
+  + \calE_k^{\mathrm{aniso}}(V_k) + \calE_k^{\mathrm{iso},\ge 6}(V_k).
+\end{equation}
+Let $c_6^{(k)} := \|\calE_k^{\mathrm{aniso}}\|_{\kappa,h_k} \ge 0$ denote the dimensionless
+polymer norm of all $\mathrm{O}(4)$-breaking operators at scale $k$.
+
+\begin{lemma}[Uniform dim-$6$ anisotropy closure]
+\label{lem:dim6-recursion}
+\textup{(Lean~4: \texttt{dim6\_anisotropy\_recursion}, \texttt{dim6\_anisotropy\_uniform}.)}
+Under \textup{(RG5)} and \textup{(RG6)}, there exists a finite constant $M_6 < \infty$
+(independent of $a, k$, and $L$) such that for every $0 \le k < k_r$,
+\begin{equation}
+\label{eq:dim6-rec}
+c_6^{(k+1)} \;\le\; b^{-2}\, c_6^{(k)} + M_6.
+\end{equation}
+Consequently, for all $k \ge 0$,
+\begin{equation}
+\label{eq:dim6-bound}
+c_6^{(k)} \;\le\; b^{-2k}\, c_6^{(0)} + \frac{M_6}{1 - b^{-2}}
+\;\le\; c_6^{(0)} + \frac{b^2}{b^2 - 1}\, M_6 \;=:\; C_6 \;<\; \infty.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \textup{(RG5)}, every $H_4$-invariant, parity-even, gauge-invariant local operator of
+dimension $\le 4$ generated in the scale-$k \to k+1$ fluctuation integral is a linear
+combination of the constant vacuum energy and the unique $\mathrm{O}(4)$-invariant
+operator $\tr(F_{\mu\nu}^2)$, which is absorbed completely into $\beta_{k+1} S_{\mathrm{YM}}^{\mathrm{iso}}$.
+Hence no $\mathrm{O}(4)$-breaking dimension-$4$ operator is generated at any RG step.
+By \textup{(RG6)}, all pre-existing $\mathrm{O}(4)$-breaking operators in $\calE_k^{\mathrm{aniso}}$
+have canonical dimension $\ge 6$ and contract by at least $b^{-2}$ per RG step (with
+the dimensionless new scale-$k$ generation uniformly bounded by $M_6 = O(\beta_0^{-\eta})$).
+Inducting on~\eqref{eq:dim6-rec} with $q := b^{-2} \in (0, 1)$ gives
+$c_6^{(k)} \le q^k c_6^{(0)} + M_6 \sum_{j=0}^{k-1} q^j \le q^k c_6^{(0)} + M_6/(1-q) \le C_6$,
+precisely as formalized in \texttt{lean/C3B/O4Restoration.lean}.
+\end{proof}
+
+\subsection{Two-Scale Comparison and Proof of Theorem~\ref{thm:main-O4}}
+
+Notice a subtle point: at any fixed finite scale $k_r$ (mesh $r = b^{k_r} a$), the
+effective action $S_{k_r}^{\mathrm{eff}}$ still lives on the hypercubic lattice
+$\Lambda_{k_r}$ of mesh $r$, so its own discretization error is $O((r/\delta)^2)$, not
+$O((a/\delta)^2)$. To prove exact $\mathrm{O}(4)$ invariance of the continuum limit
+$a_j \downarrow 0$, we compare the standard lattice and the rotated lattice at an
+arbitrary intermediate physical comparison scale $r \in (0, \delta/4)$ via an
+$\mathrm{O}(4)$-invariant continuum heat-kernel / gradient-flow matching
+(detailed in Appendix~\ref{app:o4-kernel}), sending $a_j \downarrow 0$ \emph{first} and
+$r \downarrow 0$ \emph{second}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-O4}]
+Fix $R \in \mathrm{O}(4)$ and test functions $f_1,\dots,f_n \in C_c^\infty(\R^4)$ with
+pairwise separation $\delta := \min_{i\neq l}\dist(\supp f_i,\supp f_l) > 0$.
+For each $j \in \N$ along the continuum subsequence $a_j \downarrow 0$ of
+Theorem~\ref{thm:main-OS-I8}, set
+\begin{equation}
+S_{\mathrm{std}}(j) := S_n^{(a_j)}(f_1, \dots, f_n),
+\qquad
+S_{\mathrm{rot}}(j) := S_n^{(a_j)}(f_1 \circ R, \dots, f_n \circ R),
+\end{equation}
+so that $S_{\mathrm{std}}(j) \to L_{\mathrm{std}} := S_n^{\GI}(f_1,\dots,f_n)$ and
+$S_{\mathrm{rot}}(j) \to L_{\mathrm{rot}} := S_n^{\GI}(f_1\circ R,\dots,f_n\circ R)$
+as $j \to \infty$.
+
+Fix any intermediate physical comparison scale $r \in (0, \min(\delta/4,\, c_-\Lambda^{-1}))$
+and let $k_r(a_j) = \lfloor \log_b(r/a_j) \rfloor$. Observe that $S_{\mathrm{std}}(j)$
+and $S_{\mathrm{rot}}(j)$ are the expectations of the \emph{same} continuum test functions
+$f_1,\dots,f_n$ in two bare Wilson theories differing solely by the orientation of the
+bare lattice:
+\begin{itemize}[leftmargin=1.8em]
+\item Theory~(I) on the standard lattice $a_j \Z^4$;
+\item Theory~(II) on the rotated lattice $a_j R\,\Z^4$.
+\end{itemize}
+Flow both Theory~(I) and Theory~(II) from bare scale $a_j$ to the common physical scale
+$r$ via $k_r(a_j)$ steps of \textup{(UV-RG)}:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Identical marginal effective action:} By \textup{(RG2)} and \textup{(RG5)},
+both theories share the exact same $\mathrm{O}(4)$-invariant dimension-$4$ action
+$\beta_{\mathrm{eff}}(r) S_{\mathrm{YM}}^{\mathrm{iso}}$, with identical running coupling
+$\beta_{\mathrm{eff}}(r)$ depending solely on the scalar ratio $r/a_j$ (up to
+$O((a_j/r)^2)$ bare lattice artifacts).
+\item \emph{Decay of bare-lattice orientation memory:} By Lemma~\ref{lem:dim6-recursion},
+the initial bare-scale orientation anisotropy $c_6^{(0)}$ contracts over $k_r(a_j)$ steps
+by $b^{-2 k_r(a_j)} \le b^2 (a_j/r)^2$ (allowing for a logarithmic anomalous-dimension
+factor $(\ln(1/(a_j\Lambda)))^\gamma$, this still satisfies
+$e_{\mathrm{bare}}(r, j) := (a_j/r)^2 (\ln(1/(a_j\Lambda)))^\gamma \to 0$ as
+$j \to \infty$ for every fixed $r > 0$).
+\item \emph{Scale-$r$ comparison error and large-field tail:} At physical scale
+$r \ll \delta$, by Lemma~\ref{lem:dim6-recursion} and the DuHamel interpolation plus
+Yang--Mills gradient-flow comparison established in Appendix~\ref{app:o4-kernel}
+(Proposition~\ref{prop:app-o4-compare}), removing the dimension-$\ge 6$ $\mathrm{O}(4)$-breaking
+polymer $\calE_{k_r}^{\mathrm{aniso}}$ and docking onto the continuum $\mathrm{O}(4)$-invariant
+flow observable at separation $\ge \delta$ incurs an error bounded by
+$C_n(f)\big((r/\delta)^2 + \eta(r)\big)$, where $\eta(r) := \exp(C_1 - c_\lfreg \beta(r)^{2\varepsilon})$
+is the 16-shift chessboard large-field residual at scale $r$ (obeying $\eta(r) \to 0$ as
+$r \downarrow 0$ since $\beta(r) \sim \frac{11}{3\pi^2}\ln(1/(r\Lambda)) \to \infty$).
+\end{enumerate}
+Combining (1)--(3), there exists $C = C_n(f) \ge 0$ (independent of $r, j$, and $R$)
+such that for all $r \in (0, \delta/4)$ and all sufficiently large $j$,
+\begin{equation}
+\label{eq:two-scale-o4}
+\big| S_{\mathrm{rot}}(j) - S_{\mathrm{std}}(j) \big|
+\;\le\;
+C \Big( e_{\mathrm{bare}}(r, j) + \frac{r^2}{\delta^2} + \eta(r) \Big),
+\qquad
+\lim_{j \to \infty} e_{\mathrm{bare}}(r, j) = 0,
+\qquad
+\lim_{r \downarrow 0} \eta(r) = 0.
+\end{equation}
+Applying the generalized two-scale limit lemma \texttt{two\_scale\_o4\_with\_lf\_tail}
+(machine-verified in \texttt{lean/C3B/O4Restoration.lean}): first let $j \to \infty$ at
+fixed $r \in (0, \delta/4)$ to obtain $|L_{\mathrm{rot}} - L_{\mathrm{std}}| \le C ((r/\delta)^2 + \eta(r))$;
+since the left-hand side is independent of $r$, letting $r \downarrow 0$ forces
+$L_{\mathrm{rot}} = L_{\mathrm{std}}$, proving~\eqref{eq:main-O4}.
+\end{proof}

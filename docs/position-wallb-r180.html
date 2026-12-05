@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Yang–Mills 硬墙 B (β ∈ [0.65, 2.40]) · 独立位置图（第 180 轮 · 44 条 Lean 4 0 sorry 定理 · 180 探针 · WB-20/21/22 + S_D4 度-4 零立方余格 C_rem=3.48 + 3D 奇切片精确非微扰 2.40→1.525, 1.36→0.434 · 无条件 [T] 0.72 · 主攻 (0.72, 2.40]）</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.4rem;border-bottom:2px solid #333;padding-bottom:.4rem}
+ h2{font-size:1.1rem;margin-top:1.6rem;border-left:4px solid #444;padding-left:.6rem}
+ table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.86rem}
+ th,td{border:1px solid #bbb;padding:.34rem .5rem;text-align:left;vertical-align:top}
+ th{background:#f0f0f0}
+ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+ .t{color:#0a6b2d;font-weight:600}.u{color:#a11;font-weight:600}.ng{color:#777;font-weight:600}
+ .new{border:2px solid #0a6b2d;padding:.7rem 1rem;margin:1rem 0;background:#f4fff4}
+ .warn{border:2px solid #8a1c1c;padding:.7rem 1rem;margin:1rem 0;background:#fff6f6}
+</style>
+</head>
+<body>
+<h1>4D 纯 SU(2) Yang–Mills 硬墙 B（<code>β ∈ [0.65, 2.40]</code>）· 独立位置图</h1>
+<p><b>第 180 轮（Wall B 独立线，快照 <code>position-wallb-r180.html</code>，上份 <code>r161</code>）</b> · <code>180</code> 项精确探针（<code>TOOL-FAIL = 0</code>，全部 <code>&lt; 140 MB</code>）· <b>Lean 4 形式化 <code>44 / 44</code> 条 <code>0 sorry / 0 warnings</code></b>（<a href="file:///d:/Dev/math/lean/Pillar2/WallBTransferContraction.lean">WallBTransferContraction.lean</a>，仅标准公理 <code>[propext, Classical.choice, Quot.sound]</code>）· <b>硬墙 B 完整闭合度：<code>[U]</code>（无条件 <code>[T]</code> 4D SU(2) 锚点 <code>[0, 0.72]</code>，4D Z₂ 熵界 <code>C_ent ≤ 4.1888</code>，3D Z₂ 熵界 <code>C_ent^{3D} ≤ 2.7669</code>，<code>S_D4</code> 余格度-4 熵界 <code>C_rem ≤ 3.4821</code>；核心未闭区间 <code>(0.72, 2.40]</code>；Clay 整体诚实保持 <code>[U]</code>）</b></p>
+
+<div class="new">
+<b>第 162–180 轮核心新进展（新增 4 条 Lean 4 <code>0 sorry / 0 warnings</code> 定理，累计 <code>44 / 44</code> 条；19 项新探针）：</b><br>
+1. <b>定理 WB-20（2-自旋键零线性负曲率与 <code>S_BCC</code> 偏离鞍点严格凸性，Lean 4 <code>[T]</code>，Probes 163–164, 166, 174, 176）</b>：<code>(S³)²</code> 上 2-自旋键 <code>-cos α(U W V†)</code> 的精确黎曼 Hessian 谱为 <code>{0, 2 cos α, cos α - 1 (×2), cos α + 1 (×2)}</code>（<b>零线性负曲率</b>，仅二次 <code>-2 sin²(α/2)</code>），令 <code>S_BCC</code> 6-链八面体在 <code>β = 2.40</code> 好区内偏离鞍点仍满足一行解析 Bakry–Émery 下界 <code>β(2 cos α_t + 4(cos α_p - 1)) + 2 ≥ 14/25 &gt; 0</code>（而平坦 <code>S¹</code> <code>≤ -3/5 &lt; 0</code>）；精确非微扰八面体耦合跑动在 <code>β = 2.40</code> 处为 <code>-0.4949</code>（与 1-圈精确值 <code>-71/144 = -0.4931</code> 吻合至 <code>0.4%</code>！），积分出 <code>S_BCC</code> 后约化 <code>B</code>-链格林函数 <code>‖G_B‖₁ = 0.8085 &lt; 1</code> 且非阿贝尔对易比减半（<code>0.685 → 0.361</code>）。<br>
+2. <b>定理 WB-21（<code>S_D4</code> 消去余格度-4 零立方熵定理与 <code>WB-3</code> 立方链几何，Lean 4 <code>[T]</code>，Probes 175A, 178–180A）</b>：精确消去 <code>S_D4 = (2ℤ)⁴ ∪ (2ℤ+1)⁴</code>（<code>1/4</code> 链、<code>1/2</code> 面元、<code>0</code> 碰撞）后，剩余 <code>3/4</code> 链与 <code>1/2</code> 裸面元构成 <b>100% 正则度-4 格点</b>（<code>{4: 768}</code>），含 <b>精确 <code>0 / 1024</code> 个单位 3-立方</b>（最小纯裸闭 2-链面积 <code>≥ 12</code>），边栈鞅熵常数腰斩至 <b><code>C_rem ≤ 3.4821 &lt; 3.49</code></b>（完整 <code>ℤ⁴</code> 为 <code>6.85</code>），每条剩余链恰触 <code>2</code> 个同宇称 <code>S_D4</code> 星，且 <code>S_D4</code> 8-链星精确 128 态偶子图生成函数含 <code>2¹⁷ = 131072</code> 项（始于 <code>32 u³</code>），非微扰耦合降幅在 <code>β = 0.72..4.00</code> 稳居 <code>-0.494..-0.516</code>（<code>3.25×</code> 于 <code>U(1)</code>）。同时穷举证明 <code>ℤ⁴</code> 中任意共顶点单位 3-立方对恰有 <code>112 + 240 + 144 = 496</code> 对（绝无共享 2 或 3 条边而不共面）。<br>
+3. <b>定理 WB-22（弯曲 <code>S³</code> Weyl 分母 4D Migdal–Kadanoff 分离，Lean 4 <code>[T]</code>，Probe 170）</b>：精确 60-自旋全函数 4D <code>b=2</code> MK 流通过全部 5 模型酸测（Free Maxwell 精确不动点；<code>U(1)@1.139</code> 永驻无质量；<code>SU(2)@2.40</code> 6 步降至 <code>&lt; 0.2387</code>，全 <code>β &gt; 0</code> 跑向禁闭），根源为 <code>S³</code> 热核 Weyl 分母 <code>(α/sin α)³ ≈ e^{+α²/2}</code> 令 <code>(4β-1)/4 = β - 1/4</code>（平坦 <code>S¹</code> 恒为 <code>β</code>）；同时诚实标明全局 Hölder 移键在 <code>Z^{(-)}/Z^{(+)}</code> 上有 <code>O(|Λ|)</code> 体自由能差，本身不构成质量隙证明。<br>
+4. <b>精确非微扰 <code>T_4³</code> 3D 奇切片刚度验证 &amp; 定理 WB-NG5 诚实封堵（Probes 167–169, 171–173, 177, 180B）</b>：① <code>T_4³</code> 3D 奇切片精确非微扰磁化率证实：<code>SU(2)@2.40 → k_eff = 1.525</code>（<code>Δ = -0.875</code>，为同 <code>u₁</code> <code>U(1)@1.139</code> <code>Δ = -0.218</code> 的 <b><code>4.02×</code></b>，与 1-圈精确吻合！），<code>SU(2)@1.36 → k_eff = 0.434</code>（<b>直落强耦合！</b>）；② <code>WB-NG5</code> 诚实封堵：<code>S_BCC</code> 边缘 Bakry–Émery 在 <code>94°</code> 受挫角转负（<code>L_v = -1.80</code>）；各向同性 3D 奇切片单链/单八面体 <code>L^∞</code> Dobrushin 失效（<code>2.0</code>、<code>3.05 &gt; 1</code>，但 <code>K=2</code> 36-链立方 DS <code>C_V = 0.717 &lt; 1</code> 通过，Probe 172）；规范不变 <code>Star_8(v)</code> 虽在 <code>b=0.5407</code> 将隙由 <code>6.7e-5</code> 提至 <code>0.8775</code>，仍低于 Free Maxwell 的 <code>1.000</code>（Probe 177）。
+</div>
+
+<h2>1. 目标链与状态</h2>
+<table>
+<tr><th>环节</th><th>范围 / 对象</th><th>状态</th><th>关键数值与出处</th></tr>
+<tr><td>强耦合无条件区间</td><td><code>β ∈ [0, 0.72]</code>（4D Z₂ <code>u ≤ 0.2387</code>；3D Z₂ <code>u ≤ 0.3614</code>）</td><td class="t">[T]</td><td><code>H_4^{TG}</code> + WB-1（<code>[0, 0.72]</code>）；WB-15b <code>C_ent ≤ 4.1888</code>；WB-17 <code>C_ent^{3D} ≤ 2.7669</code>；WB-21 <code>S_D4</code> 余格 <code>C_rem ≤ 3.4821</code>（零立方，待测 <code>KP</code> 突破 <code>0.72</code>！）</td></tr>
+<tr><td>硬墙 B 核心区间</td><td><code>β ∈ (0.72, 2.40]</code></td><td class="u">[U]</td><td><b>38 类单尺度/微扰/逐点/全局移键路线已全数封死</b>；唯一活主干 = <b>非微扰多尺度实轴重整化</b>（WB-16 4-轴奇切片 + WB-18/20 <code>S_BCC</code> + WB-21 <code>S_D4</code> + Probe 180B 非微扰 <code>2.40→1.525, 1.36→0.434</code>）与 <b>商空间 Bellman–Poincaré</b>（WB-6/8b/12）</td></tr>
+<tr><td>跨 Fisher 零点禁行</td><td><code>β_Fisher ≈ 2.25 ± 0.15 i</code></td><td class="t">[T] 禁行</td><td><code>|u_{1/2}(β_*)| = 0.4731 &lt; 0.4935</code>（<code>theorem_wb_ng_fisher_zero_nogo</code>）</td></tr>
+<tr><td>结构禁行群（角星 / 边界共存 / 谱尖峰 / 逐点顺磁 / 边缘受挫）</td><td>全体单尺度逐点、有限矩 SDP 与 <code>L^∞</code> Dobrushin</td><td class="t">[T] 禁行</td><td><code>WB-NG2</code> + <code>WB-NG3</code> + <code>WB-NG4</code> + <code>WB-NG5</code>（Probes 42, 110–112, 147, 160–161, 169, 171）</td></tr>
+</table>
+
+<h2>2. 五模型试金石表</h2>
+<table>
+<tr><th>模型</th><th>WB-15b / WB-17 / WB-21（熵与 <code>S_D4</code> 余格）</th><th>WB-16 / WB-18 / WB-19 / WB-20（4-轴奇切片 + <code>S_BCC</code> / <code>S_D4</code>）</th><th>WB-22（4D MK） &amp; WB-6/8b/12（商 Bellman）</th></tr>
+<tr><td>4D Free Maxwell</td><td class="t">严格拒斥（高耦合发散）</td><td class="t">4 轴 <code>1.000000</code>；3D 奇切片 <code>K=2</code> DS <code>C_V = 0.717</code>，4D <code>K=1</code> 拒斥 <code>3.83</code></td><td class="t">MK 精确不动点 <code>β'=β</code>；Bellman <code>θ_* = 1.000</code></td></tr>
+<tr><td>4D Compact <code>U(1)</code>（<code>β = 1.139</code>）</td><td class="t">严格拒斥（<code>u_1 = 0.4935</code>）</td><td class="t">3D 奇切片非微扰 <code>Δ_k = -0.218</code>（仅 <code>SU(2)</code> 的 <code>1/4.02</code>）；纯 <code>W^± ≡ 0</code></td><td class="t">MK 永驻无质量 <code>u₁ → 0.6145</code>；<code>C_3</code> <code>WB-12</code> <code>4.10×</code></td></tr>
+<tr><td>2D Pure <code>SU(2)</code></td><td class="t">精确通过</td><td class="t">一步 <code>u → u⁴ → 0</code></td><td class="t">精确通过</td></tr>
+<tr><td>M6 / 1P / 2P / <code>C_3</code> / <code>Star_8</code></td><td class="t"><code>S_D4</code> <code>0</code> 碰撞、<code>0</code> 立方、<code>131072 = 2¹⁷</code> 精确</td><td class="t"><code>S_BCC</code> 非微扰 <code>-0.4949</code> 与 <code>-71/144</code> 吻合 <code>0.4%</code></td><td class="t"><code>2P</code> 类函数 <code>ρ²→1/4</code> vs <code>U(1) 1/2</code>（Probe 177B）</td></tr>
+<tr><td>4D Pure <code>SU(2)</code></td><td class="t">4D Z₂ <code>[T]</code> <code>C_ent≤4.19</code>；<code>S_D4</code> 余格 <code>C_rem≤3.48</code>（待测 <code>KP &gt; 0.72</code>）</td><td class="u">非微扰 <code>2.40→1.525</code>，<code>1.36→0.434</code>；待无 MC 严格有效作用余项围堵</td><td class="u">MK 6 步 <code>2.40→&lt;0.239</code>（但有体自由能差）；Bellman 待 <code>L→∞</code> 不变锥</td></tr>
+</table>
+
+<h2>3. 死路与硬天花板台账（38 类，全部精确核验，禁止重试）</h2>
+<table>
+<tr><th>路线</th><th>精确死因与硬天花板</th><th>出处</th></tr>
+<tr><td><b>【新 #38】</b> 全局 Hölder 移键 Migdal–Kadanoff（Tomboulis <code>Z^{(-)}/Z^{(+)}</code>）</td><td>虽过 5 酸测且 <code>SU(2)@2.40</code> 6 步禁闭，但全局移键引入 <code>e^{+Δf·|Λ|}</code> 体自由能差淹没 <code>L²</code> 涡旋信号，插值参数 <code>r_* &lt; 4</code> 失 Hölder 不等式</td><td>Probe 170, <code>WB-22</code></td></tr>
+<tr><td><b>【新 #37】</b> 规范不变 <code>Star_8(v)</code> + <code>1P</code> 混合 Knabe</td><td>虽以内部规范投影把 <code>Star_8</code> 隙提至 <code>0.8775</code>（免疫 <code>WB-NG3</code>），仍严格低于 4D Free Maxwell 的 <code>1.000</code></td><td>Probe 177A</td></tr>
+<tr><td><b>【新 #36】</b> 各向同性 3D 奇切片单链 / 单八面体 <code>L^∞</code> Dobrushin</td><td>即使在 Free Maxwell 上 <code>‖M_AB‖_∞‖M_BA‖_∞ = 3.05 &gt; 1</code>，<code>‖M_BA M_AB‖_∞ = 1.50 &gt; 1</code>（须用 <code>K ≥ 2</code> 块，<code>0.717 &lt; 1</code>）</td><td>Probes 171–172, <code>WB-NG5</code></td></tr>
+<tr><td><b>【新 #35】</b> <code>S_BCC</code> 边缘测度 <code>ν(dB)</code> 全局逐点 Bakry–Émery</td><td>在 <code>W_k ≥ 94°</code> 受挫角 <code>min L_v = -1.80</code> 压垮 <code>B</code>-链时间地板 <code>+0.759</code>；<code>1.25%</code> 罕见 <code>A</code> 尾亦致 <code>M_AA &lt; 0</code></td><td>Probes 168–169, <code>WB-NG5</code></td></tr>
+<tr><td>此前 34 类已封死路径（DeTurck 顺磁 <code>WB-NG4</code>、谱尖峰 SDP、微扰 BKAR <code>β≳13</code>、角星 <code>WB-NG3</code>、Fisher 零点 <code>WB-NG</code> 等）</td><td>全部已精确证伪（详见 <code>r161</code> / <code>r134</code> / <code>r113</code> 台账）</td><td>Probes 1–161</td></tr>
+</table>
+
+<h2>4. 诚实限定与第 181 轮主攻方向</h2>
+<p><b>限定</b>：所有 <code>[T]</code> 结论均零 MC、过 5 模型酸测且经 Lean 4 机检（<code>44/44</code>，<code>0 sorry / 0 warnings</code>）；无条件 4D <code>SU(2)</code> <code>[T]</code> 锚点为 <code>[0, 0.72]</code>；硬墙 B 核心区间 <code>(0.72, 2.40]</code> 尚未闭合，Clay 仍 <code>[U]</code>。<b>第 181 轮主攻方向</b>：① <b>立即检算 <code>S_D4</code> 消去余格（度-4 零立方 <code>C_rem = 3.4821</code> + <code>S_D4</code> 星 <code>Delta_star(0.80)=0.566</code>）的严格 4D 纯 <code>SU(2)</code> Kotecký–Preiss 簇展开上限，冲击无条件 <code>[T]</code> 锚点突破 <code>0.72</code></b>；② <b>利用 <code>S_BCC</code> 精确非微扰八面体（与 <code>-71/144</code> 吻合 <code>0.4%</code>）+ <code>K=2</code> 3D 奇切片 DS <code>C_V</code>（<code>0.717 &lt; 1</code>）攻克 <code>2.40 → 1.36 → &lt; 0.72</code> 的无 MC 严格有效作用围堵</b>。</p>
+</body>
+</html>

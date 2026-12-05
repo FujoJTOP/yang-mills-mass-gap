@@ -1,0 +1,277 @@
+\section{Dyadic Littlewood--Paley Source Pyramid and Global Gaussian Domination \texorpdfstring{\textup{(GD$_1$)}}{(GD1)}}
+\label{sec:gd1}
+
+We now couple the linear zero-mean source $\lambda \Phi_a(f)$ directly into the
+multi-scale smeared renormalization group \textup{(UV-RG)} and prove
+Theorem~\ref{thm:main-GD1}.
+
+\subsection{Multi-Scale Source Decomposition and the 4D Dyadic Littlewood--Paley Bound}
+
+Fix $a \in (0, a_0]$ with $\beta = \beta(a) \ge \beta_0$, stopping time $K = K(\beta)$,
+and physical scale mesh $a_k := b^k a$ on the scale-$k$ lattice $\Lambda_k$ of side
+$L_k = L / b^k$ ($k = 0, 1, \dots, K$). Starting from the bare dimensionless source
+$J_0(x) := a^3 f^{(a)}(x)$ ($\sum_{x\in\Lambda_0} J_0(x) = 0$), recall from
+\textup{(RG3)} that at each step $k \in \{0, \dots, K-1\}$, the scale-$k$ potential
+decomposes around the curved background minimizer $U_\bg(V_{k+1})$ as
+\begin{equation}
+\widetilde{A}_k \;=\; \calA_k \widetilde{V}_{k+1} + R_{\mathrm{nl}}(V_{k+1}) + \widetilde{A}_k^\fl,
+\end{equation}
+where $\calA_k$ is the linear harmonic interpolation operator (obeying $\calA_k Q_b^\avg \mathbf{1} = \mathbf{1}$
+on block-constant modes and exponential locality $|\calA_k(x, bY)| \le C e^{-\gamma_{\mathrm{CT}} d_1(x, bY)}$)
+and $\widetilde{A}_k^\fl$ is the constrained scale-$k$ fluctuation satisfying
+$Q_b^\avg \widetilde{A}_k^\fl = 0$ on the small-field region.
+
+Inductively push the source forward from scale $k$ to scale $k+1$ by defining the
+\emph{scale-$k$ band-pass fluctuation source} and the \emph{scale-$(k+1)$ coarse source}:
+\begin{equation}
+\label{eq:source-recursion}
+J_k^\fl := \big(I - (Q_b^\avg)^* \calA_k^*\big) J_k,
+\qquad
+J_{k+1} := \calA_k^* J_k,
+\qquad (k = 0, 1, \dots, K-1).
+\end{equation}
+In physical units, writing $J_k(y) = a_k^3 f_k(y)$ and $J_k^\fl(y) = a_k^3 f_k^\fl(y)$
+(where $f_k := \calP_k f$ is the $k$-step low-pass filtered test function at scale $a_k$
+and $f_k^\fl := f_k - \mathcal{I}_k f_{k+1}$ is the scale-$k$ zero-mean band-pass shell),
+the discrete $\ell^2(\Lambda_k)$ energy of $J_k^\fl$ scales with the canonical
+dimension-$1$ factor $a_k^2$:
+\begin{equation}
+\label{eq:jk-l2-scaling}
+\|J_k^\fl\|_{\ell^2(\Lambda_k)}^2
+\;=\;
+\sum_{y \in \Lambda_k} a_k^6 |f_k^\fl(y)|^2
+\;=\;
+a_k^2 \Big( a_k^4 \sum_{y \in \Lambda_k} |f_k^\fl(y)|^2 \Big)
+\;=\;
+a_k^2\,\|f_k^\fl\|_{L^2(\Lambda_k)}^2.
+\end{equation}
+
+\begin{theorem}[4D dyadic Littlewood--Paley $H^{-1}$ source pyramid]
+\label{thm:dyadic-lp}
+\textup{(Lean~4: \texttt{dyadic\_lp\_fine\_sum}, \texttt{dyadic\_lp\_coarse\_sum}.)}
+There exists a finite constant $C_{\mathrm{LP}} < \infty$, depending only on the blocking
+factor $b \ge 2$ and the smooth smearing filter $\calP_k$ (and completely independent of
+$a, K, L$, and $f$), such that for every zero-mean test function $f \in C_c^\infty(\R^4)$
+($\int_{\R^4} f = 0$),
+\begin{equation}
+\label{eq:dyadic-lp}
+\sum_{k=0}^{K-1} \|J_k^\fl\|_{\ell^2(\Lambda_k)}^2 \;+\; \|f_K\|_{H^{-1}}^2
+\;\le\;
+C_{\mathrm{LP}}\,\|f\|_{H^{-1}(\R^4)}^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Plancherel's theorem on $\T_{La}^4$ (and on $\R^4$ after $L\to\infty$), it suffices
+to bound the Fourier multiplier mode-by-mode for each non-zero physical momentum $p \neq 0$
+(the $p = 0$ mode vanishes identically since $\int f = 0$):
+\begin{equation}
+\label{eq:lp-mult}
+\sum_{k=0}^{K-1} a_k^2\, |\widehat{\psi_k}(p)|^2 \;+\; \frac{|\widehat{\calP_K}(p)|^2}{|p|^2}
+\;\le\;
+\frac{C_{\mathrm{LP}}}{|p|^2},
+\end{equation}
+where $\widehat{f_k^\fl}(p) = \widehat{\psi_k}(p)\,\widehat{f}(p)$.
+Split the sum over $k \in \{0, \dots, K-1\}$ at the dyadic crossover scale $a_k |p| = 1$:
+
+\emph{Case 1 (Fine scales, $a_k |p| \le 1$):}
+Because $f_k^\fl$ is orthogonal to block-constant modes on cubes of physical side $b a_k$,
+its Fourier symbol vanishes linearly at $p = 0$: there exists $C_1 = C_1(b) > 0$ such
+that $|\widehat{\psi_k}(p)| \le C_1\, a_k |p|$ whenever $a_k |p| \le 1$.
+Let $n \ge 0$ be the number of indices $k \in \{0,\dots,K-1\}$ with $a_k |p| \le 1$. If
+$n \ge 1$, then $a_0 b^{n-1} |p| \le 1$, and summing the geometric series
+(machine-verified in \texttt{dyadic\_lp\_fine\_sum}) gives
+\begin{equation}
+\sum_{k:\, a_k |p| \le 1} a_k^2 |\widehat{\psi_k}(p)|^2
+\;\le\;
+C_1^2 \sum_{k=0}^{n-1} (a_0 b^k)^4 |p|^2
+\;\le\;
+C_1^2\,\frac{b^4}{b^4 - 1}\,\frac{1}{|p|^2}.
+\end{equation}
+
+\emph{Case 2 (Coarse scales, $a_k |p| > 1$):}
+By the two-step/Gaussian smoothness of the smeared averaging filter \textup{(RG1)}
+($B_4^\avg = B_2^\avg \circ B_2^\avg$), the low-pass symbol obeys the rapid high-frequency
+decay $|\widehat{\calP_k}(p)| \le C_2 (a_k |p|)^{-2}$ for $a_k |p| \ge 1$, hence
+$|\widehat{\psi_k}(p)| \le C_2' (a_k |p|)^{-2}$. Let $a_c = a_{k_*}$ be the smallest scale
+with $a_c |p| > 1$. Summing the geometric series over $j = k - k_* \ge 0$
+(machine-verified in \texttt{dyadic\_lp\_coarse\_sum}) yields
+\begin{equation}
+\sum_{k:\, a_k |p| > 1} a_k^2 |\widehat{\psi_k}(p)|^2
+\;\le\;
+(C_2')^2 \sum_{j \ge 0} \frac{1}{(a_c b^j)^2 |p|^4}
+\;\le\;
+(C_2')^2\,\frac{b^2}{b^2 - 1}\,\frac{1}{|p|^2}.
+\end{equation}
+
+\emph{Landing term:} Since $|\widehat{\calP_K}(p)| \le 1$ pointwise,
+$|\widehat{\calP_K}(p)|^2 / |p|^2 \le 1/|p|^2$.
+
+Adding the three contributions proves~\eqref{eq:lp-mult} and hence~\eqref{eq:dyadic-lp}
+with the explicit uniform constant
+\begin{equation}
+C_{\mathrm{LP}} \;=\; 1 + C_1^2\,\frac{b^4}{b^4 - 1} + (C_2')^2\,\frac{b^2}{b^2 - 1} \;<\; \infty.
+\end{equation}
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:main-GD1}: Global Gaussian Domination \texorpdfstring{\textup{(GD$_1$)}}{(GD1)}}
+
+We now execute the multi-scale integration of $\E_{\mu_{\beta(a),L}}[e^{\lambda\Phi_a(f)}]$
+in three steps: (1)~single-step conditional fluctuation integration via the
+small-source/large-source block dichotomy; (2)~summation over all UV scales
+$k = 0, \dots, K(\beta)-1$; and (3)~macroscopic landing-scale Hoeffding closure.
+(Full explicit constants for the nonlinear background remainder $R_{\mathrm{nl}}$ and
+sourced BKAR/Koteck{\'y}--Preiss polymer expansion are detailed in Appendix~\ref{app:sourced-rg}.)
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-GD1}]
+Fix $R > 0$, $f \in C_c^\infty(B_R; \su(2)_{\mathrm{Herm}}^4)$ with $\int f = 0$,
+$a \in (0, a_0]$, $L \ge L_0(\beta(a))$, and $\lambda \in \R$.
+
+\medskip\noindent
+\textbf{Step 1: Single-step conditional fluctuation bound (small-source vs.\ large-source dichotomy).}
+At each scale $k \in \{0, 1, \dots, K(\beta)-1\}$, condition on the coarse configuration
+$V_{k+1}$ and partition the $b$-blocks $B \subset \Lambda_k$ into two disjoint sets
+according to the dimensionless local source amplitude:
+\begin{equation}
+\label{eq:block-dichotomy}
+\calS_k^{\mathrm{sm}} := \big\{ B : |\lambda|\,\|J_k^\fl\|_{\ell^2(B)} \le c_1 \beta_k^\varepsilon \big\},
+\qquad
+\calS_k^{\mathrm{lg}} := \big\{ B : |\lambda|\,\|J_k^\fl\|_{\ell^2(B)} > c_1 \beta_k^\varepsilon \big\},
+\end{equation}
+where we fix the pure constant $c_1 := (4\pi \sqrt{C_b^{\mathrm{Lan}}})^{-1} > 0$.
+Crucially, by Corollary~\ref{cor:landau-domination}, \emph{both} $\calS_k^{\mathrm{sm}}$
+and $\calS_k^{\mathrm{lg}}$ remain in the single unified minimal internal Landau gauge
+($\calG_{\mathrm{int}} = \prod_B \calG_{\mathrm{int}}(B)$), so there is \textbf{zero
+gauge switching and zero boundary Jacobian} across the interface $\partial\calS_k^{\mathrm{lg}}$.
+
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{On small-source blocks $B \in \calS_k^{\mathrm{sm}}$:}
+In the small-field region $\Omega_k^\sfreg$, every block satisfies
+$|\lambda|\,\|J_k^\fl\|_{\ell^2(B)} \beta_k^{-1/2} \le c_1 \beta_k^{\varepsilon - 1/2} \ll 1$
+(since $\varepsilon \le 1/8$). Consequently, shifting the scale-$k$ Gaussian fluctuation
+measure $\mu_{C_k(U_\bg)}$ by $\lambda C_k(U_\bg) J_k^\fl$ keeps the shifted field
+strictly inside the analyticity strip of the non-Gaussian vertices $\calR_k$.
+By \textup{(RG4)} and \textup{(RG6)} (BKAR forest expansion + self-contained
+Koteck{\'y}--Preiss polymer convergence, detailed in Appendix~\ref{app:sourced-rg}),
+the Gaussian cumulant generates $\frac{1}{2}\lambda^2 \langle J_k^\fl, C_k(U_\bg) J_k^\fl\rangle
+\le \frac{M_0}{2}\lambda^2 \|J_k^\fl\|_{\ell^2(\calS_k^{\mathrm{sm}})}^2$, while the
+cubic/quartic and polymer corrections are bounded by
+$C_{\mathrm{ng}} \beta_k^{-\eta} \lambda^2 \|J_k^\fl\|_{\ell^2(\calS_k^{\mathrm{sm}})}^2$
+(noting that the cubic term obeys
+$|\lambda|^3 \beta_k^{-1/2} \|J_k^\fl\|_3^3 \le c_1 \beta_k^{\varepsilon - 1/2} \lambda^2 \|J_k^\fl\|_2^2$).
+
+On any connected large-field polymer $\gamma \subset \calS_k^{\mathrm{sm}}$, applying
+Corollary~\ref{cor:quad-absorption}(ii) (with $C_b = C_b^{\mathrm{Lan}}$) block-by-block gives the sourced large-field
+activity bound
+\begin{equation}
+|\rho_k(\gamma; \lambda)|
+\;\le\;
+\exp\!\Big( C_b^{\mathrm{Lan}} \lambda^2 \sum_{B \in \gamma} \|J_k^\fl\|_{\ell^2(B)}^2
+  - \frac{1}{4\pi^2} \beta_k^{2\varepsilon} |\gamma| \Big).
+\end{equation}
+Because $C_b^{\mathrm{Lan}} \lambda^2 \|J_k^\fl\|_{\ell^2(B)}^2 \le C_b^{\mathrm{Lan}} c_1^2 \beta_k^{2\varepsilon}
+= \frac{1}{16\pi^2}\beta_k^{2\varepsilon}$ on every $B \in \calS_k^{\mathrm{sm}}$, the
+sourced activity remains exponentially damped by $\exp(-\frac{3}{16\pi^2}\beta_k^{2\varepsilon}|\gamma|)$,
+satisfying the Koteck{\'y}--Preiss convergence criterion uniformly in $\lambda$. By global
+$\SU(2)$ adjoint parity ($U \mapsto g U g^{-1}$), the first $\lambda$-derivative at
+$\lambda=0$ vanishes, so the large-field contribution to the log-partition function is
+bounded by $C_\lfreg' \lambda^2 \|J_k^\fl\|_{\ell^2(\calS_k^{\mathrm{sm}})}^2$.
+
+\item \emph{On large-source blocks $B \in \calS_k^{\mathrm{lg}}$:}
+Remaining in the \emph{exact same} minimal internal Landau gauge (zero gauge switching!),
+we invoke Corollary~\ref{cor:quad-absorption}(i) directly without any small/medium/large
+field splitting:
+\begin{equation}
+\lambda \langle J_{k,B}^\fl, \widetilde{A}_{k,B}^\fl \rangle - \frac{1}{2}\beta_k S_{W,B}(U)
+\;\le\;
+\frac{C_b^{\mathrm{Lan}}}{2}\,\lambda^2 \|J_k^\fl\|_{\ell^2(B)}^2.
+\end{equation}
+Halving the coupling $\beta_k \mapsto \frac{1}{2}\beta_k$ on the residual block action
+$\frac{1}{2}\beta_k S_{W,B}(U)$ changes the single-block partition function by at most
+a finite constant factor $\exp(C_2(b))$ independent of $\beta_k$ and $L$ (coming from
+the $3|E_{\mathrm{nt}}(B)|$-dimensional Gaussian rescaling $(\sqrt{2})^{3|E_{\mathrm{nt}}(B)|}$
+plus $O(1)$ Haar curvature factor). Crucially, on every large-source block
+$B \in \calS_k^{\mathrm{lg}}$ we have
+\begin{equation}
+1 \;<\; \frac{1}{c_1^2 \beta_k^{2\varepsilon}}\,\lambda^2 \|J_k^\fl\|_{\ell^2(B)}^2
+\;\le\; \frac{1}{c_1^2 \beta_0^{2\varepsilon}}\,\lambda^2 \|J_k^\fl\|_{\ell^2(B)}^2,
+\end{equation}
+so the normalization constant $C_2(b)$ is itself absorbed quadratically:
+\begin{equation}
+C_2(b) \;\le\; \frac{C_2(b)}{c_1^2 \beta_0^{2\varepsilon}}\,\lambda^2 \|J_k^\fl\|_{\ell^2(B)}^2.
+\end{equation}
+\end{itemize}
+
+Meanwhile, the nonlinear background-minimizer remainder $\lambda \langle J_k, R_{\mathrm{nl}}(V_{k+1})\rangle$
+from \textup{(RG3)} satisfies $|\lambda \langle J_k, R_{\mathrm{nl}}(V_{k+1})\rangle|
+\le C_{\mathrm{nl}} |\lambda| g_k \|J_k^\fl\|_{\ell^2} \|F(V_{k+1})\|^2$, which on
+$\calS_k^{\mathrm{sm}}$ is a harmless $O(\beta_k^{-1/2+\varepsilon})$ perturbation of
+the scale-$(k+1)$ Wilson action (summable across scales as $\sum_k \beta_k^{-3/2+\varepsilon} < \infty$,
+Appendix~\ref{app:sourced-rg}) and on $\calS_k^{\mathrm{lg}}$ is absorbed by
+Corollary~\ref{cor:quad-absorption}(i).
+
+Combining $\calS_k^{\mathrm{sm}}$ and $\calS_k^{\mathrm{lg}}$, the single-step
+conditional fluctuation integral produces the pure Gaussian upper factor
+$\exp(C_{\mathrm{UV}} \lambda^2 \|J_k^\fl\|_{\ell^2(\Lambda_k)}^2)$ with
+$C_{\mathrm{UV}} := \frac{M_0}{2} + C_{\mathrm{ng}}\beta_0^{-\eta} + C_\lfreg' + \frac{C_b^{\mathrm{Lan}}}{2} + \frac{C_2(b)}{c_1^2 \beta_0^{2\varepsilon}}$,
+strictly independent of $k, a, \beta, L, \lambda, f$, and $R$.
+
+\medskip\noindent
+\textbf{Step 2: Telescoping across all UV scales $k = 0, \dots, K(\beta)-1$.}
+Iterating Step~1 for $k = 0, 1, \dots, K(\beta)-1$ and applying Theorem~\ref{thm:dyadic-lp}
+gives
+\begin{align}
+\E_{\mu_{\beta(a),L}}\!\big[ e^{\lambda \Phi_a(f)} \big]
+&\le \exp\!\Big( C_{\mathrm{UV}} \sum_{k=0}^{K-1} \lambda^2 \|J_k^\fl\|_{\ell^2(\Lambda_k)}^2 \Big)
+     \cdot \E_{\mu_K}\!\big[ e^{\lambda \Phi_K(f_K)} \big] \nonumber \\
+&\le \exp\!\Big( C_{\mathrm{UV}} C_{\mathrm{LP}}\, \lambda^2 \|f\|_{H^{-1}}^2 \Big)
+     \cdot \E_{\mu_K}\!\big[ e^{\lambda \Phi_K(f_K)} \big].
+\label{eq:gd1-after-uv}
+\end{align}
+
+\medskip\noindent
+\textbf{Step 3: Macroscopic landing-scale Hoeffding closure at $k = K(\beta)$.}
+At the landing scale $k = K(\beta)$, Input~\textup{(RG2)} guarantees both
+$\beta_K \in [\beta_0, \beta_0 + \Delta]$ and
+$a_K = b^{K(\beta)} a(\beta) \in [c_-\Lambda^{-1}, c_+\Lambda^{-1}]$.
+Therefore:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Deterministic $a,L$-independent pointwise bound:} Because $V_{K,\ell} \in \SU(2)$
+is compact ($d_{\SU(2)}(V_{K,\ell},\mathbf{1}) \le 2\pi$),
+\begin{equation}
+|\Phi_{K,\ell}| \;=\; \frac{\sqrt{\beta_K}}{2 a_K}\, d_{\SU(2)}(V_{K,\ell}, \mathbf{1})
+\;\le\;
+\frac{\pi\sqrt{\beta_0 + \Delta}}{c_- \Lambda^{-1}} \;=:\; M_K \;<\; \infty,
+\end{equation}
+a fixed constant \emph{completely independent of $a, \beta$, and $L$} (in sharp contrast
+to the bare-scale divergence $M_a \sim a^{-1}\sqrt{\ln(1/a)} \to \infty$!).
+\item \emph{Finite-dimensional norm equivalence on $B_R$:} Since $\supp f \subset B_R$,
+the coarse filtered source $f_K = \calP_K f$ is supported in the enlarged ball
+$B_{R + 2 c_+ \Lambda^{-1}}$, which contains at most
+$N_K(R) \le C_4 (R\Lambda + 2 c_+)^4$ coarse lattice sites of $\Lambda_K$---a fixed finite
+dimension independent of $a$ and $L$. On this finite-dimensional zero-mean space, all norms
+are equivalent, so there exists $C_{\mathrm{IR}}(R,\Lambda) < \infty$ (independent of
+$a, \beta, L$) such that
+\begin{equation}
+a_K^4 \sum_{y \in \Lambda_K} |f_K(y)|
+\;\le\; C_{\mathrm{IR}}(R,\Lambda)\,\|f_K\|_{H^{-1}}
+\;\le\; C_{\mathrm{IR}}(R,\Lambda)\,\|f\|_{H^{-1}},
+\end{equation}
+hence $|\Phi_K(f_K)| \le M_K C_{\mathrm{IR}}(R,\Lambda)\,\|f\|_{H^{-1}} =: A_K(f)$
+deterministically.
+\item \emph{Zero mean and Hoeffding's lemma:} Under global $\SU(2)$ adjoint conjugation
+$V_\ell \mapsto g V_\ell g^{-1}$ ($g \in \SU(2)$), the measure $\mu_K$ is invariant while
+$\Phi_{K,\ell} \in \su(2)$ transforms in the irreducible spin-$1$ representation of $\SO(3)$
+(which has no non-zero invariant vector). Thus $\E_{\mu_K}[\Phi_K(f_K)] = 0$.
+By Hoeffding's lemma~\cite{Hoeffding1963}, for every mean-zero random variable $X$ with
+$|X| \le A_K$, $\E[e^{\lambda X}] \le \exp(\frac{1}{2}\lambda^2 A_K^2)$ for all $\lambda \in \R$:
+\begin{equation}
+\label{eq:landing-hoeffding}
+\E_{\mu_K}\!\big[ e^{\lambda \Phi_K(f_K)} \big]
+\;\le\;
+\exp\!\Big( \tfrac{1}{2} M_K^2 C_{\mathrm{IR}}(R,\Lambda)^2\, \lambda^2 \|f\|_{H^{-1}}^2 \Big).
+\end{equation}
+\end{enumerate}
+Inserting~\eqref{eq:landing-hoeffding} into~\eqref{eq:gd1-after-uv} establishes~\eqref{eq:main-GD1}
+with $C_{\mathrm{GD}}(R) := C_{\mathrm{UV}} C_{\mathrm{LP}} + \frac{1}{2} M_K^2 C_{\mathrm{IR}}(R,\Lambda)^2$.
+\end{proof}

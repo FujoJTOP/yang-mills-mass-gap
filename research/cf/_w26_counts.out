@@ -1,0 +1,10 @@
+GATE: d=4, plaquettes (x,a,b), 6 orientations, adjacency = share a link
+  integer encoding: id = pack(site)*6 + ori ; cluster = sorted int tuple
+  a_n = rooted count containing the plaquette (0,0,0,0,0,1), mod Z^4
+EST PEAK: 0.12 GB
+
+n=1 : shapes=6  a_1=1
+n=2 : shapes=60  a_2=0  (0.0s)
+n=3 : shapes=1559  a_3=0  (0.0s)
+n=4 : shapes=61814  a_4=0  (0.3s)
+n=5 : shapes=3142624  a_5=0  (20.4s)

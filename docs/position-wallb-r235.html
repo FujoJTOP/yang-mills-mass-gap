@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Yang–Mills 硬墙 B (β ∈ [0.65, 2.40]) · 独立位置图快照 r235（第 236 轮 · 52 条 Lean 4 0 sorry 定理 · 236 探针 · WB-27/28 · 定向 Bianchi Bethe-Hoeffding ∞:1 酸测分离 + 全非阿贝尔 2O T_4^3 一致压缩 ρ≤0.57 + 水填 FSS+FKG C_ent^{3D}≤2.699）</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.4rem;border-bottom:2px solid #333;padding-bottom:.4rem}
+ h2{font-size:1.1rem;margin-top:1.6rem;border-left:4px solid #444;padding-left:.6rem}
+ table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.86rem}
+ th,td{border:1px solid #bbb;padding:.34rem .5rem;text-align:left;vertical-align:top}
+ th{background:#f0f0f0}
+ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+ .t{color:#0a6b2d;font-weight:600}.u{color:#a11;font-weight:600}.ng{color:#777;font-weight:600}
+ .new{border:2px solid #0a6b2d;padding:.7rem 1rem;margin:1rem 0;background:#f4fff4}
+ .warn{border:2px solid #8a1c1c;padding:.7rem 1rem;margin:1rem 0;background:#fff6f6}
+</style>
+</head>
+<body>
+<h1>4D 纯 SU(2) Yang–Mills 硬墙 B（<code>β ∈ [0.65, 2.40]</code>）· 独立位置图</h1>
+<p><b>第 236 轮（Wall B 独立线，快照 <code>position-wallb-r235.html</code>，上份 <code>r221</code>）</b> · <code>236</code> 项精确探针（<code>TOOL-FAIL = 0</code>，全部在 <code>mem_guard.ps1</code> 护航下通过）· <b>Lean 4 形式化 <code>52 / 52</code> 条 <code>0 sorry / 0 warnings</code></b>（<a href="file:///d:/Dev/math/lean/Pillar2/WallBTransferContraction.lean">WallBTransferContraction.lean</a>，仅标准公理 <code>[propext, Classical.choice, Quot.sound]</code>）· <b>硬墙 B 完整闭合度：<code>[U]</code>（无条件 <code>[T]</code> 左钳 <code>[0, 0.85+]</code>，右钳全非阿贝尔 <code>2O</code> 非均匀 <code>T_4^3</code> Bethe–Hoeffding 在 <code>β = 2.40</code> 跨全部 <code>V</code> 一致压缩 <code>ρ ≤ 0.57</code>；核心未闭区间 <code>(0.85, 2.40]</code>；Clay 整体诚实保持 <code>[U]</code>）</b></p>
+
+<div class="new">
+<b>第 222–236 轮核心新进展（新增 2 条 Lean 4 <code>0 sorry / 0 warnings</code> 定理，累计 <code>52 / 52</code> 条；15 项新探针）：</b><br>
+1. <b>定理 WB-27（3D 奇切片精确 Bethe–Hoeffding 泛函反项与零树图定理，Lean 4 <code>[T]</code>，Probes 222–224, 228）</b>：精确 1D 泛函不动点 <code>ψ_*</code> 强制 <code>E[f_p | B_e] ≡ 0</code>（误差 <code>1e-13</code>），恒等消灭全部树图/叶图 Mayer 项；在 <code>β = 2.40, V = I</code> 处 <code>‖f_p^{(4,pure)}‖ = 0.2374</code> 已落入 <code>WB-17</code>（<code>2.767×0.2374 = 0.657 &lt; 1</code>），跨全部外场 <code>V ∈ [0°, 180°] ∪ {H=0}</code> 均有 <code>‖K_2‖_op ≤ 0.148</code>，单 3-立方回路比仅 <code>+0.8%..+13.8%</code>（<code>H=0</code> 精确 <code>+5.81%</code>）。<br>
+2. <b>定理 WB-28（定向 Bianchi Bethe–Hoeffding <code>∞:1</code> 酸测分离、4 步各向异性自稳与 <code>S_BCC</code> 坍塌，Lean 4 <code>[T]</code>，Probes 225, 227, 229, 230, 232）</b>：① <b>零余弦蝌蚪 <code>∞:1</code> 酸测分离</b>：4D <code>U(1)</code> Villain（<code>β_V = 2.5..5.0</code>）精确冻结 <code>Δ_s = Δ_t = 0, geom/b = 1.000000</code>；全谐波 Wilson <code>U(1)@1.30..1.50</code> 重塑向 Villain 并冻结（<code>geom2/k_in = 0.994..1.003</code>）；而 4D <code>SU(2)</code> Heat-Kernel（<code>β_HK = 2.0..8.0</code>）与 Wilson（<code>2.40..4.00</code>）在每个 <code>β</code> 均持续强烈渐近自由跑动（<code>Δ_s ≤ -0.84, Δ_t ≤ -0.08, geom/b = 0.811 @ 2.40</code>）；② 4 步 <code>2×1×1×1</code> 各向异性使 3-立方回路权重单调暴降 <code>11.1× → 26.8× → 75.2×</code>（第 1 步是唯一最难步）；③ 3D <code>S_BCC</code> 在 <code>H=0, β=2.40</code> 一步将刚度 <code>2.40 → 0.9683 &lt; 1</code>（降幅 <code>59.6%</code>）。<br>
+3. <b>全非阿贝尔 <code>SU(2)</code>（<code>2O</code> 48 元 7-design）非均匀 <code>T_4^3</code> Bethe–Hoeffding 全局一致压缩与超局域实空间核（Probe 235B）</b>：在 192 链/192 面元 <code>T_4^3</code> 上，跨全部 6 类非阿贝尔外场（平坦 <code>V=I</code>、局域 <code>180°</code> 涡旋、非阿贝尔 <code>[σ_1,σ_2,σ_3]</code> 对易子涡旋、均匀 <code>90°</code>、<b>完全随机 Haar <code>V,V'</code></b>、<code>H=0</code>）均强一致压缩 <b><code>ρ ≤ 0.570</code></b>（随机 Haar 更快 <code>ρ = 0.471</code>），实空间 Hessian <code>H(e_0,e_0) = -2.005</code>，超出 1 面元的全部尾巴仅占 <code>5.3%</code>（<code>r=2</code> 仅 <code>0.145%</code>，<code>(2,2,2)</code> 仅 <code>2.3e-5</code>），且 <code>90°</code> 背景下直接显出非阿贝尔 <code>W^±</code> 横模涨落为阿贝尔 <code>σ_3</code> 的 <code>1.45×</code>（<code>+0.607 vs +0.417</code>）并反转 <code>r=2</code> 符号。<br>
+4. <b>零 MC 水填 FSS + Griffiths-II + 3D Ising FKG 熵界与 4D 自对偶诊断（Probes 234, 235A, 236B/C）</b>：零 MC 解析水填 FSS + <code>3×3×∞</code> 自由边管 Griffiths-II + FKG 将 <code>C_ent^{3D}</code> 从 <code>WB-17</code> 的 <code>2.767</code> 推进至 <b><code>2.69937</code></b>（真实 3D Ising <code>M(u)</code> 天花板为 <code>2.0155 &lt; 2.026</code>）；4D 无 <code>T_2^3</code> 缠绕伪影时指数 9 即达 <code>C_ent^{4D} ≤ 3.004</code>（左钳 <code>1.11</code>）；2 周期粗化落至 <code>β_eff ≤ 0.60</code> 后左钳 <code>WB-25</code> 余量高达 <code>+0.32..+0.54</code>。
+</div>
+
+<h2>1. 目标链与三亚区间解剖</h2>
+<table>
+<tr><th>环节</th><th>范围 / 对象</th><th>状态</th><th>关键数值与出处</th></tr>
+<tr><td>强耦合无条件左钳</td><td><code>β ∈ [0, 0.85+]</code>（<code>3D C_3 + WB-1</code> 抵 <code>0.98+</code>）</td><td class="t">[T]</td><td>WB-25 <code>3D 1P Knabe + WB-1</code>（<code>2O</code> 7-design 认证 <code>g_{1P}(0.85)=0.8297 → 4g-3=0.3189 &gt; 0.2984</code>）；在 <code>β_eff ≤ 0.60</code> 对多面元尾巴余量 <code>+0.32..+0.54</code>（Probe 236C）</td></tr>
+<tr><td>硬墙 B 亚区间 B1–B2</td><td><code>β ∈ (0.85, 2.11)</code></td><td class="u">[U]</td><td>等待右钳 4–8 步 <code>2×1×1×1</code> 定向 Bianchi Bethe–Hoeffding 严控流闭合</td></tr>
+<tr><td>硬墙 B 亚区间 B3（核心硬核）</td><td><code>β ∈ [2.11, 2.40]</code>（<code>0.4508 ≤ u_{1/2} ≤ 0.493545</code>）</td><td class="u">[U]</td><td>同 <code>u₁</code> 4D <code>U(1)@1.139</code> <b>无质量</b>，Fisher 零点 <code>2.25 ± 0.15 i</code>；<b>两大剩余核心问题</b>：① <code>Z_3D(V,V') = Z_BH·exp(R)</code> 的零 MC 全 <code>V</code>（含 <code>H=0</code>）一致回路收束（正攻 2D 奇平面降维消灭 <code>H=0</code> 墙）；② 4–8 步非均匀 Banach 势范数闭合流落入左钳口</td></tr>
+<tr><td>结构禁行群（WB-NG .. WB-NG7）</td><td>Fisher 零点 / 边界共存 / 角星 / 顺磁 / 分支 <code>2^{1/3}</code> / 裸星过剩 / 粗场 Peierls</td><td class="t">[T] 禁行</td><td>全部 <code>7</code> 组禁行定理已 Lean 4 <code>0 sorry</code> 认证</td></tr>
+</table>
+
+<h2>2. 五模型试金石表</h2>
+<table>
+<tr><th>模型</th><th>WB-25（<code>1P / C_3</code> 重叠块 Knabe）</th><th>WB-27/28 定向 Bianchi Bethe–Hoeffding <code>2×1×1×1</code></th><th>全非阿贝尔 <code>2O T_4^3</code> 非均匀 BH（Probe 235B）</th></tr>
+<tr><td>4D Free Maxwell</td><td class="t">严格拒斥（<code>g_{1P} → 0</code>）</td><td class="t">精确不动点 <code>(2β, β/2)</code>，<code>b_s/2b = 1.000000</code></td><td class="t">精确线性局域核</td></tr>
+<tr><td>4D Compact <code>U(1)</code>（<code>1.139</code> / Villain）</td><td class="t">严格拒斥</td><td class="t">Villain 精确冻结 <code>geom/b = 1.000000</code>；全谐波 Wilson@1.3–1.5 冻结 <code>0.994..1.003</code></td><td class="t">阿贝尔 <code>σ_3</code> 无 <code>W^±</code> 软化</td></tr>
+<tr><td>2D Pure <code>SU(2)</code></td><td class="t">精确通过</td><td class="t">一步 <code>u → u⁴ → 0</code>，<code>R_2D(H=0) ≡ 0</code></td><td class="t">精确通过</td></tr>
+<tr><td>M6 / 1P / <code>C_3</code> / <code>S_D4</code></td><td class="t"><code>2O</code> 7-design <code>g_{1P}(0.85)=0.8297</code></td><td class="t">3D <code>S_BCC</code> 一步 <code>2.40 → 0.9683</code>；<code>H=0</code> 单 3-立方 <code>+5.81%</code></td><td class="t"><code>H=0</code> 精确 1 步不动点（<code>ρ=0</code>）</td></tr>
+<tr><td>4D Pure <code>SU(2)</code></td><td class="t">无条件 <code>[T]</code> 至 <code>0.85+</code></td><td class="u">Heat-Kernel &amp; Wilson 持续渐近自由（<code>Δ_s ≤ -0.84, geom/b=0.811@2.40</code>）；待闭合 <code>R(V)</code> 与非均匀 4–8 步流</td><td class="u">跨全部 6 类非阿贝尔 <code>V</code> 一致 <code>ρ ≤ 0.570</code>，尾巴仅 <code>5.3%</code>，<code>W^±</code> 涨落 <code>1.45×</code></td></tr>
+</table>
+
+<h2>3. 死路与硬天花板台账（43 类，全部精确核验，禁止重试）</h2>
+<table>
+<tr><th>路线</th><th>精确死因与硬天花板</th><th>出处</th></tr>
+<tr><td><b>#43</b> 粗变量 <code>V</code> 棋盘 Peierls &amp; 单余弦截断 <code>U(1)</code> RG</td><td><code>β=2.40</code> 粗场棋盘 <code>&gt; 95 ≫ 1</code>；单余弦截断人造杀 <code>U(1)@1.139</code>（必须保全部谐波/Villain 重塑）</td><td>Probes 209A, 226, <code>WB-NG7</code></td></tr>
+<tr><td><b>#42</b> 纯 3D <code>1P Knabe</code>（<code>H_max=5β</code>）与裸顶点星 <code>H_star</code></td><td>3D <code>1P</code> 止于 <code>β≈1.18</code>（<code>u=1/4</code> 墙）；连续 FreeMax <code>H_star</code> <code>-7.33 &lt; 0</code></td><td>Probes 218A, 220–221, <code>WB-NG7</code></td></tr>
+<tr><td>此前 41 类已封死路径（#1–#41）</td><td>全部已精确证伪（见 <code>r200</code> / <code>r180</code> / <code>r161</code> 台账）</td><td>Probes 1–200</td></tr>
+</table>
+
+<h2>4. 诚实限定与第 237 轮主攻方向</h2>
+<p><b>限定</b>：所有 <code>[T]</code> 结论均零 MC、过 5 模型酸测且经 Lean 4 机检（<code>52/52</code>，<code>0 sorry / 0 warnings</code>）；无条件 4D <code>SU(2)</code> <code>[T]</code> 左钳 <code>[0, 0.85+]</code>；硬墙 B 区间 <code>(0.85, 2.40]</code> 尚未闭合，Clay 仍 <code>[U]</code>。<b>第 237+ 轮主攻两大核心问题</b>：① 用 3D 内嵌 2D 奇平面 Bethe–Hoeffding（<code>R_2D(H=0) ≡ 0</code> 恒等零误差！）攻克 <code>Z_3D(V,V')</code> 全 <code>V</code>（含 <code>H=0</code>）零 MC 回路收束；② 追踪 2 周期（8 步 <code>a → 2a → 4a</code>）全谐波定向 Bianchi 流与非均匀 Banach 势范数误差上界，将 4D <code>SU(2)@2.40</code> 严格压入 <code>WB-25</code> 左钳口（<code>β_eff ≤ 0.60</code>），同时确保 <code>U(1)@1.139..1.50</code> 留驻无质量相。</p>
+</body>
+</html>

@@ -1,0 +1,109 @@
+\section{Conditional Mass-Gap Transfer Corollary, Osterwalder--Schrader Reconstruction, and Modular Roadmap}
+\label{sec:gap-transfer}
+
+We now combine Theorems~\ref{thm:main-GD1}--\ref{thm:main-NT} with the explicit
+mass-gap lower-bound interface \textup{(I1)} to prove Corollary~\ref{cor:main-gap}.
+
+\subsection{Why Only Full Two-Loop Scaling \texorpdfstring{$m_\lat \ge c_2 a(\beta)$}{m\_lat >= c2 a(beta)} Works}
+
+Recall the sharp trichotomy for pure exponential lattice mass bounds
+$m_\lat(\beta) \ge c\, e^{-\gamma\beta}$ along the two-loop trajectory
+$a(\beta) = \Lambda^{-1} e^{-\gamma^*\beta} \beta^q$ ($\gamma^* = 3\pi^2/11$,
+$q = 51/121$):
+\begin{itemize}[leftmargin=1.8em]
+\item If $\gamma > \gamma^*$, then $m_\lat / a(\beta) \gtrsim c\Lambda e^{-(\gamma-\gamma^*)\beta}\beta^{-q} \to 0$, giving no positive continuum mass gap;
+\item If $\gamma = \gamma^*$ without the two-loop power $\beta^q$, then $m_\lat / a(\beta) \gtrsim c\Lambda \beta^{-51/121} \to 0$, still yielding zero lower bound;
+\item If $\gamma < \gamma^*$, then $m_\lat / a(\beta) \to +\infty$, forcing every continuum connected two-point function $K_\cont(x_0)$ to vanish identically for $x_0 \neq 0$ (contradicting Theorem~\ref{thm:main-NT}!).
+\end{itemize}
+Thus the \emph{unique} scaling form compatible with a positive, finite continuum mass gap
+is the exact two-loop trajectory lower bound
+\begin{equation}
+\label{eq:I1-interface}
+\mathbf{(I1)}\qquad
+\exists c_2 > 0,\; \exists \beta_0,\; \forall \beta \ge \beta_0,\; \forall L \ge L_0(\beta):\qquad
+m_\phys^\lat(\beta, L) \;\ge\; c_2\, a(\beta).
+\end{equation}
+
+\subsection{Proof of Corollary~\ref{cor:main-gap} and OS Reconstruction}
+
+\begin{proof}[Proof of Corollary~\ref{cor:main-gap}]
+By Theorems~\ref{thm:main-GD1}--\ref{thm:main-NT}, along the common subsequence
+$a_j \downarrow 0$ in the thermodynamic-first order $\lim_{a\to 0}\circ\lim_{L\to\infty}$,
+the continuum gauge-invariant Schwinger functions $\{S_n^{\GI}\}$ satisfy:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Temperedness \textup{(OS0)}:} Uniform distributional bounds on all $S_n^{\GI}$
+(Theorem~\ref{thm:main-OS-I8}(a));
+\item \emph{Reflection positivity \textup{(OS2)}:} $\langle(\Theta F) F\rangle \ge 0$ for
+all positive-time half-space gauge-invariant polynomials $F \in \calA_+^{\GI}$
+(Theorem~\ref{thm:main-OS-I8}(a));
+\item \emph{Full Euclidean invariance \textup{(OS3)}:} Invariance under $\R^4$-translations
+(Theorem~\ref{thm:main-OS-I8}(a)) and full orthogonal rotations $\mathrm{O}(4)$
+(Theorem~\ref{thm:main-O4}), hence under the full Euclidean group
+$\mathrm{E}(4) = \R^4 \rtimes \mathrm{O}(4)$;
+\item \emph{Gauge independence and potential identification:} Strict independence of
+gauge fixing \textup{(I8-e)} and exact $L^2$-identification \textup{(I8-d)} with the
+limiting potential $\Phi \in H^{-1-2\epsilon}_\loc$ (Theorem~\ref{thm:main-OS-I8}(b)--(c));
+\item \emph{Non-triviality upper bound:} For every $j$,
+$m_\phys^\lat(\beta(a_j)) := \liminf_{L\to\infty} m_\phys^\lat(\beta(a_j), L) \le C_{\mathrm{NT}}\, a_j$
+(Theorem~\ref{thm:main-NT}(b)).
+\end{enumerate}
+
+Assume in addition Interface~\textup{(I1)}~\eqref{eq:I1-interface}. Then for every
+sufficiently large $j$,
+\begin{equation}
+c_2 \;\le\; \frac{m_\phys^\lat(\beta(a_j))}{a_j} \;\le\; C_{\mathrm{NT}}.
+\end{equation}
+Passing to a further subsequence (if necessary) along which the bounded ratio
+$m_\phys^\lat(\beta(a_j)) / a_j$ converges to $m_\phys^\cont \in [c_2, C_{\mathrm{NT}}]$,
+the two-sided transfer theorem \texttt{continuum\_gap\_two\_sided\_transfer}
+(machine-verified in \texttt{lean/C3B/ContinuumGapTransfer.lean}) establishes
+\begin{equation}
+0 \;<\; c_2 \;\le\; m_\phys^\cont \;\le\; C_{\mathrm{NT}} \;<\; \infty.
+\end{equation}
+For every centered gauge-invariant half-space observable $A \in \calA_+^{\GI}$ and every
+fixed physical Euclidean time separation $x_0 > 0$, taking $t_j = \lfloor x_0 / a_j \rfloor$
+gives $|K_A^{(a_j)}(t_j)| \le C_A \exp(-(m_\phys^\lat(\beta(a_j))/a_j) x_0)$, so in the
+limit $j \to \infty$,
+\begin{equation}
+|K_A^\cont(x_0)| \;\le\; C_A\, e^{-c_2\, x_0} \qquad (\forall x_0 > 0).
+\end{equation}
+Applying the Osterwalder--Schrader reconstruction
+theorem~\cite{OsterwalderSchrader1973,OsterwalderSchrader1975} to the reflection-positive,
+$\mathrm{E}(4)$-invariant Schwinger functions $\{S_n^{\GI}\}$ yields a separable physical
+Hilbert space $\calH_\cont$ carrying a strongly continuous unitary representation of the
+Poincar{\'e} group, a unique translation-invariant vacuum $\Omega \in \calH_\cont$
+(by cluster decomposition implied by exponential decay with rate $c_2 > 0$), and a
+positive self-adjoint Hamiltonian $H_\cont \ge 0$ satisfying
+\begin{equation}
+\spec(H_\cont) \subset \{0\} \cup [c_2, \infty),
+\qquad
+\spec(H_\cont) \cap [c_2, C_{\mathrm{NT}}] \neq \emptyset,
+\end{equation}
+where the non-emptiness of $\spec(H_\cont) \cap [c_2, C_{\mathrm{NT}}]$ is certified by
+the non-zero continuum state $|\psi_D^\cont\rangle \in \calH_\cont \ominus \C\Omega$ of
+Theorem~\ref{thm:main-NT}.
+\end{proof}
+
+\subsection{Modular Division of Labor and Remaining Frontier}
+
+With the completion of the present continuum-limit bridge theorem, the constructive
+program for four-dimensional pure $\SU(2)$ Yang--Mills theory separates cleanly into
+two decoupled modules:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{This paper (Continuum-Limit Bridge — Self-Contained):} Given any ultraviolet
+RG flow satisfying Input Package~\textup{(UV-RG)} (\textup{(RG1)}--\textup{(RG7)}),
+unconditionally establishes \textup{(GD$_1$)}, \textup{(UM-ii)}, joint tightness,
+\textup{(OS0)/(OS2)}, \textup{(I8-d/e)}, full $\mathrm{O}(4)$ restoration
+\textup{(H-rot)}, non-triviality \textup{(NT)}/\textup{(SW)}, and the exact two-sided
+mass-gap transfer Corollary~\ref{cor:main-gap}.
+\item \emph{Ultraviolet realization and infrared mass gap (forthcoming
+work~\cite{CompanionPillar1C2}):} Provides an explicit self-contained realization of
+Input Package~\textup{(UV-RG)} on $[\beta_0,\infty)$ together with the infrared mass-gap
+analysis bridging the strong-coupling cluster-expansion regime $\beta \le \beta_{\mathrm{sc}}$
+across the compact intermediate-coupling window $\beta \in [\beta_{\mathrm{sc}}, \beta_0]$
+to obtain Interface~\textup{(I1)}.
+\end{enumerate}
+Once any proof supplies the trajectory-form lower bound \textup{(I1)} alongside a
+realization of \textup{(UV-RG)}, Corollary~\ref{cor:main-gap} immediately delivers a
+four-dimensional continuum pure $\SU(2)$ Yang--Mills theory satisfying the
+Osterwalder--Schrader axioms with a strictly positive and finite physical mass gap.

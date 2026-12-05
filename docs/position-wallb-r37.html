@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Yang–Mills 硬墙 B (β ∈ [0.65, 2.40]) · 独立位置图（第 37 轮 · 15 条 Lean 4 0 sorry 定理 · 无条件 [T] 推至 0.72 · 仍攻 [0.72, 2.40]）</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.4rem;border-bottom:2px solid #333;padding-bottom:.4rem}
+ h2{font-size:1.1rem;margin-top:1.6rem;border-left:4px solid #444;padding-left:.6rem}
+ table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.86rem}
+ th,td{border:1px solid #bbb;padding:.34rem .5rem;text-align:left;vertical-align:top}
+ th{background:#f0f0f0}
+ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+ .t{color:#0a6b2d;font-weight:600}.u{color:#a11;font-weight:600}.ng{color:#777;font-weight:600}
+ .new{border:2px solid #0a6b2d;padding:.7rem 1rem;margin:1rem 0;background:#f4fff4}
+ .warn{border:2px solid #8a1c1c;padding:.7rem 1rem;margin:1rem 0;background:#fff6f6}
+</style>
+</head>
+<body>
+<h1>4D 纯 SU(2) Yang–Mills 硬墙 B（<code>β ∈ [0.65, 2.40]</code>）· 独立位置图</h1>
+<p><b>第 37 轮（Wall B 独立线）</b> · <code>37</code> 项零 MC 精确探针（<code>TOOL-FAIL = 0</code>，全部 <code>&lt; 125 MB</code>）· <b>Lean 4 形式化 <code>15 / 15</code> 条 <code>0 sorry / 0 warnings</code></b>（[WallBTransferContraction.lean](file:///d:/Dev/math/lean/Pillar2/WallBTransferContraction.lean)，仅标准公理 <code>[propext, Classical.choice, Quot.sound]</code>）· <b>Clay 完整硬墙 B 诚实度：<code>[U]</code>（无条件 <code>[T]</code> 下界已推过 <code>0.65</code> 至 <code>0.72</code>；核心未闭区间 <code>[0.72, 2.40]</code>）</b></p>
+
+<div class="new">
+<b>已证并 Lean 4 形式化的六组全新定理（全部 <code>[T]</code>，<code>0 sorry / 0 warnings</code>）：</b><br>
+1. <b>引理 WB-0（非高斯对偶 Efron–Stein）</b>：任意实内积空间 Glauber 算子通用上界 <code>D ≤ ‖u‖² / γX</code>。<br>
+2. <b>定理 WB-1 &amp; WB-1+（精确非高斯逐键转移收缩 + 1-体加性谱隙增强）</b>：<code>C_deg = 1</code>，零 <code>(1-ρ²)</code> 损失、零 <code>RN_MF</code>、零 <code>λ_{12}</code>，<code>ρ ≤ ρ₁ / √((1-ρ₁²) γX^{add} γY)</code>（4096 态 <code>Z₂</code> <code>0/20</code> 违例；<code>SU(2) H_4^{TG}</code> 无条件 <code>[T]</code> 推过 <code>0.65 → 0.72</code>）。<br>
+3. <b>定理 WB-2（<code>4D → 3D</code> 双片平板降维质量隙定理）</b>：<code>γ_{2sl}^{3D} &gt; ρ₁/√(1-ρ₁²) ⇒ m_{4D} &gt; 0</code>；精确 Schur 补在 4D Proca 下通至 <code>m = 0.60</code>（在 <code>SU(2)@2.40</code> 物理质量 <code>m=0.95</code> 处仅 <code>0.649 &lt; 1</code>，<code>35%</code> 余量），严格拒斥 Free Maxwell（<code>1.423 &gt; 1</code>）与 <code>4D U(1)</code>。<br>
+4. <b>定理 WB-3（非阿贝尔无公共面单位立方精确解耦）</b>：对任意群 <code>G</code>，仅共享 1 链的立方 <code>Z(C₁∪C₂) ≡ Z(C₁)Z(C₂)</code>，4D 立方不相容度 <code>96 → 18</code>（精确独立多项式 <code>I₄(μ) &lt; (1+3μ)⁶</code>），3D <code>18 → 6</code>（3D 仅立方 <code>FP07</code> 达 <code>2.446 &gt; 2.40</code>）。<br>
+5. <b>定理 WB-4（<code>k = 2</code> 零松弛规范不变 1D 切片 Knabe）</b>：<code>sup ρ_inv(U₀, U₁ | U_{-1}, U₂) &lt; 1/2 ⇒ m_{4D} &gt; 0</code>（Free Maxwell 精确 <code>= 1/2</code> 零松弛；4D Proca 对一切 <code>m &gt; 0</code> 全通过；<code>SU(2)@2.40</code> <code>1P</code> 管仅 <code>0.035 ≪ 0.5</code>，<code>Z₂</code> <code>C₃</code> 管全 <code>32×32</code> 边界最大 <code>0.095 ≪ 0.5</code>）。<br>
+6. <b>定理 WB-NG（Fisher 零点特征支配禁行）</b>：复零点 <code>β_* ≈ 2.25 + 0.15 i</code> 处对一切 <code>j ≥ 1/2</code> 有 <code>|u_j(β_*)| &lt; u_j(2.30) &lt; u_j(2.40)</code>，彻底证伪所有以 <code>β = 0</code> 为中心的裸绝对值特征展开在 <code>β = 2.40</code> 收敛。
+</div>
+
+<h2>1. 目标链与五环状态</h2>
+<table>
+<tr><th>环节</th><th>范围 / 对象</th><th>状态</th><th>关键数值与出处</th></tr>
+<tr><td>强耦合无条件区间</td><td><code>β ∈ [0, 0.72]</code></td><td class="t">[T]</td><td><code>H_4^{TG}</code> + 定理 WB-1：<code>β = 0.70</code> 处 <code>0.8551 &gt; 0.8462</code>（Probe 34 + Lean 4）</td></tr>
+<tr><td>硬墙 B 核心区间</td><td><code>β ∈ [0.72, 2.40]</code></td><td class="u">[U]</td><td>唯一待闭靶：证明 3D 双片平板 <code>sup ρ_inv(U₀, U₁ | U_{-1}, U₂) &lt; 1/2</code> 对 <code>L</code> 一致（定理 WB-4）</td></tr>
+<tr><td>跨 Fisher 零点障碍</td><td><code>β_Fisher ≈ 2.25 ± 0.15 i</code></td><td class="t">[T] 禁行</td><td><code>|u_{1/2}(β_*)| = 0.4731 &lt; 0.4935 = u_{1/2}(2.40)</code>（Probe 6 + Lean 4 <code>theorem_wb_ng_fisher_zero_nogo</code>）</td></tr>
+</table>
+
+<h2>2. 五模型试金石表</h2>
+<table>
+<tr><th>模型</th><th>定理 WB-2（双片降维）</th><th>定理 WB-4（<code>k=2</code> 规范不变切片 Knabe）</th><th>说明</th></tr>
+<tr><td>4D Free Maxwell</td><td class="t">严格拒斥（<code>1.423 &gt; 1</code>，Lean 4）</td><td class="t">精确零松弛拒斥（<code>ρ = 1/2</code>）</td><td>零假阳性</td></tr>
+<tr><td>4D Compact <code>U(1)</code>（<code>β &gt; 1.011</code>）</td><td class="t">严格拒斥</td><td class="t">严格拒斥（<code>ρ_inv → 1</code>）</td><td>且同 <code>u</code> 下 <code>T_{1P}/T_{2P}</code> 弱于 <code>SU(2)</code> <code>1.66×–1.68×</code></td></tr>
+<tr><td>2D Pure <code>SU(2)</code></td><td class="t">精确质量隙</td><td class="t">精确通过（<code>ρ_inv &lt; u^2 &lt; 1/2</code>）</td><td>无异常</td></tr>
+<tr><td>M6 / 1P</td><td class="t">自由模精确拒斥</td><td class="t"><code>1P</code> 管 <code>0.035 ≪ 0.5</code></td><td>精确通过</td></tr>
+<tr><td>4D Pure <code>SU(2)</code></td><td class="t">Proca <code>m=0.95</code> 处 <code>0.649 &lt; 1</code>（Lean 4）</td><td class="u">待将 <code>ρ_inv &lt; 1/2</code> 从 <code>C₃</code> 升至 <code>T_L³</code></td><td>核心主攻方向</td></tr>
+</table>
+
+<h2>3. 死路台账（全部精确零 MC 数值证伪）</h2>
+<table>
+<tr><th>路线</th><th>精确死因与上限</th><th>出处</th></tr>
+<tr><td>裸 4D 特征/自旋泡沫展开</td><td><code>&gt; 2.25</code> 被 Fisher 零点禁行；<code>&gt; 1.889</code> 被 4D <code>Z₂</code> 曲面熵 <code>u_c = 0.4142</code> 发散；带全尾 <code>FP07 ≤ 1.41</code></td><td>Probe 6, 12, 29, 31, 32</td></tr>
+<tr><td>1-链 <code>Q_2 / Q_3</code> 规范不变 Knabe</td><td>Free Maxwell <code>0.137 &lt; 1/3</code>（<code>1/L_0²</code> 扩散）</td><td>Probe 9</td></tr>
+<tr><td>链变量 Dobrushin–Shlosman <code>C_V</code></td><td><code>SU(2) ≤ 0.20</code>；4D <code>Z₂ ≤ 0.08</code></td><td>Probe 10, 25</td></tr>
+<tr><td>纯时间 Bauerschmidt–Bodineau</td><td>谱直径 <code>4β</code> vs <code>‖Cov‖_{h=0} = 1/4 ⇒ β &lt; 1.00</code></td><td>Probe 27, 28</td></tr>
+<tr><td>逐点 <code>S³</code> Bakry–Émery</td><td>受挫面 <code>-β</code> + 顺磁 <code>[A, B] ⇒ β ≤ 1/3</code></td><td>Probe 24</td></tr>
+<tr><td><code>1P</code> 双区 Knabe（<code>h = 5β</code>）</td><td><code>β = 2.40</code> 处典型 <code>|H_e| ≈ 3.15β &lt; 5β ⇒ g_{1P}(3β) = 0.814 &lt; 5/6</code></td><td>Probe 5, 13</td></tr>
+<tr><td>不相交 <code>2×2×2</code> 块 WB-2</td><td>4D Proca <code>m = 0.95</code> 为 <code>1.32 &gt; 1</code>（弱于 1-链 <code>0.65</code>）</td><td>Probe 32</td></tr>
+<tr><td>裸 1-链 Schwinger–Dyson</td><td><code>12(β/8)/(3/4) = 2β &lt; 1 ⇒ β &lt; 0.50</code></td><td>第 31 轮</td></tr>
+</table>
+</body>
+</html>

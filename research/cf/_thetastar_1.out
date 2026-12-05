@@ -1,0 +1,155 @@
+
+EST PEAK: 0.67 GB  (F + Fh + dense T + eigh workspace, N=4096)
+
+============================================================================
+L=(2, 1, 1)  NL=6  plaq=6  tp=6  N=2^6=64   beta=1.00
+  eigendecomposition: 0.0 s   lam0=2.1626320338e+03
+  top-8 r_i      : 1.000000000000 0.962760209585 0.962760209585 0.926907221160 0.580025658386 0.558425624432 0.558425624432 0.537629971216
+  top-8 1-r_i    : 0.000e+00 3.724e-02 3.724e-02 7.309e-02 4.200e-01 4.416e-01 4.416e-01 4.624e-01
+  #eig within 1e-9 of r0 (degeneracy q) = 1
+  first NON-degenerate level: index 1, r=0.962760209585, t_phys=-log r=0.0379509017
+  literal  lambda_2(P)=0.962760209585 -> theta*_lit=1-lam2^2=7.309e-02  (C-2 literal gap=0 if q>=2)
+  sector   lambda_phys=0.962760209585 -> theta*_phys=1-lam^2=0.0730927788
+  PF check: fraction(Omega>0)=1.000000  min=3.343e-04  max=2.497e-01  (T>0 => PF: 1.000000)
+  --- f = zero-momentum centred plaquette Q-<Q> ---
+    |<h,Omega>|/|h| = 3.191e-15   |<h,v1>|/|h| = 2.006e-17
+    R_f route1 (direct Gamma) = 0.999711784936
+    R_f route2 (h-route)      = 0.999711784936
+    R_f route3 (spectral sum) = 0.999711784936
+    residual |r1-r2| = 0.00e+00   |r1-r3| = 0.00e+00
+    t_1 upper bound  -0.5*log(1-R_f) = 4.0759018035
+  --- f = 1 (must give R=0) ---
+    |<h,Omega>|/|h| = 1.000e+00   |<h,v1>|/|h| = 4.039e-18
+    R_f route1 (direct Gamma) = 0.000000000000
+    R_f route2 (h-route)      = 0.000000000000
+    R_f route3 (spectral sum) = 0.000000000000
+    residual |r1-r2| = 2.22e-16   |r1-r3| = 2.22e-16
+    t_1 upper bound  -0.5*log(1-R_f) = 0.0000000000
+  --- f = phi_phys/Omega (optimal: h = phi_phys) ---
+    |<h,Omega>|/|h| = 4.039e-18   |<h,v1>|/|h| = 1.000e+00
+    R_f route1 (direct Gamma) = 0.073092778840
+    R_f route2 (h-route)      = 0.073092778840
+    R_f route3 (spectral sum) = 0.073092778840
+    residual |r1-r2| = 1.11e-16   |r1-r3| = 3.33e-16
+    t_1 upper bound  -0.5*log(1-R_f) = 0.0379509017
+    CHECK 1-r_phys^2 = 0.073092778840  vs R_f = 0.073092778840  (residual 3.33e-16)
+  CHECK Gamma_P>=0: E[(Pg)^2]/E[g^2] = 0.154544629733  (must be <= 1)
+
+============================================================================
+L=(2, 2, 1)  NL=12  plaq=12  tp=12  N=2^12=4096   beta=0.80
+  eigendecomposition: 4.0 s   lam0=2.9571947795e+05
+  top-8 r_i      : 1.000000000000 0.996617880843 0.807946302670 0.807946302670 0.805213732002 0.805213732002 0.677688458223 0.675396435106
+  top-8 1-r_i    : 0.000e+00 3.382e-03 1.921e-01 1.921e-01 1.948e-01 1.948e-01 3.223e-01 3.246e-01
+  #eig within 1e-9 of r0 (degeneracy q) = 1
+  first NON-degenerate level: index 1, r=0.996617880843, t_phys=-log r=0.0033878515
+  literal  lambda_2(P)=0.996617880843 -> theta*_lit=1-lam2^2=6.753e-03  (C-2 literal gap=0 if q>=2)
+  sector   lambda_phys=0.996617880843 -> theta*_phys=1-lam^2=0.0067527996
+  PF check: fraction(Omega>0)=1.000000  min=2.183e-07  max=1.223e-01  (T>0 => PF: 1.000000)
+  --- f = zero-momentum centred plaquette Q-<Q> ---
+    |<h,Omega>|/|h| = 4.686e-15   |<h,v1>|/|h| = 7.000e-16
+    R_f route1 (direct Gamma) = 0.995029824790
+    R_f route2 (h-route)      = 0.995029824790
+    R_f route3 (spectral sum) = 0.995029824790
+    residual |r1-r2| = 0.00e+00   |r1-r3| = 0.00e+00
+    t_1 upper bound  -0.5*log(1-R_f) = 2.6521500930
+  --- f = 1 (must give R=0) ---
+    |<h,Omega>|/|h| = 1.000e+00   |<h,v1>|/|h| = 2.198e-16
+    R_f route1 (direct Gamma) = 0.000000000000
+    R_f route2 (h-route)      = 0.000000000000
+    R_f route3 (spectral sum) = 0.000000000000
+    residual |r1-r2| = 0.00e+00   |r1-r3| = 6.66e-16
+    t_1 upper bound  -0.5*log(1-R_f) = 0.0000000000
+  --- f = phi_phys/Omega (optimal: h = phi_phys) ---
+    |<h,Omega>|/|h| = 2.198e-16   |<h,v1>|/|h| = 1.000e+00
+    R_f route1 (direct Gamma) = 0.006752799583
+    R_f route2 (h-route)      = 0.006752799583
+    R_f route3 (spectral sum) = 0.006752799583
+    residual |r1-r2| = 0.00e+00   |r1-r3| = 2.00e-15
+    t_1 upper bound  -0.5*log(1-R_f) = 0.0033878515
+    CHECK 1-r_phys^2 = 0.006752799583  vs R_f = 0.006752799583  (residual 2.00e-15)
+  CHECK Gamma_P>=0: E[(Pg)^2]/E[g^2] = 0.180716194676  (must be <= 1)
+
+============================================================================
+L=(2, 2, 1)  NL=12  plaq=12  tp=12  N=2^12=4096   beta=1.00
+  eigendecomposition: 4.1 s   lam0=2.8342897814e+06
+  top-8 r_i      : 1.000000000000 0.999326631233 0.920911422386 0.920911422386 0.920291309398 0.920291309398 0.853599447458 0.853024660251
+  top-8 1-r_i    : 0.000e+00 6.734e-04 7.909e-02 7.909e-02 7.971e-02 7.971e-02 1.464e-01 1.470e-01
+  #eig within 1e-9 of r0 (degeneracy q) = 1
+  first NON-degenerate level: index 1, r=0.999326631233, t_phys=-log r=0.0006735956
+  literal  lambda_2(P)=0.999326631233 -> theta*_lit=1-lam2^2=1.346e-03  (C-2 literal gap=0 if q>=2)
+  sector   lambda_phys=0.999326631233 -> theta*_phys=1-lam^2=0.0013462841
+  PF check: fraction(Omega>0)=1.000000  min=4.107e-09  max=1.246e-01  (T>0 => PF: 1.000000)
+  --- f = zero-momentum centred plaquette Q-<Q> ---
+    |<h,Omega>|/|h| = 5.872e-15   |<h,v1>|/|h| = 2.613e-16
+    R_f route1 (direct Gamma) = 0.999142426568
+    R_f route2 (h-route)      = 0.999142426568
+    R_f route3 (spectral sum) = 0.999142426568
+    residual |r1-r2| = 0.00e+00   |r1-r3| = 1.11e-16
+    t_1 upper bound  -0.5*log(1-R_f) = 3.5307018738
+  --- f = 1 (must give R=0) ---
+    |<h,Omega>|/|h| = 1.000e+00   |<h,v1>|/|h| = 3.423e-15
+    R_f route1 (direct Gamma) = 0.000000000000
+    R_f route2 (h-route)      = 0.000000000000
+    R_f route3 (spectral sum) = 0.000000000000
+    residual |r1-r2| = 0.00e+00   |r1-r3| = 7.77e-15
+    t_1 upper bound  -0.5*log(1-R_f) = 0.0000000000
+  --- f = phi_phys/Omega (optimal: h = phi_phys) ---
+    |<h,Omega>|/|h| = 3.423e-15   |<h,v1>|/|h| = 1.000e+00
+    R_f route1 (direct Gamma) = 0.001346284108
+    R_f route2 (h-route)      = 0.001346284108
+    R_f route3 (spectral sum) = 0.001346284108
+    residual |r1-r2| = 2.22e-16   |r1-r3| = 7.11e-15
+    t_1 upper bound  -0.5*log(1-R_f) = 0.0006735956
+    CHECK 1-r_phys^2 = 0.001346284108  vs R_f = 0.001346284108  (residual 7.11e-15)
+  CHECK Gamma_P>=0: E[(Pg)^2]/E[g^2] = 0.212274569995  (must be <= 1)
+
+============================================================================
+L=(2, 2, 1)  NL=12  plaq=12  tp=12  N=2^12=4096   beta=1.20
+  eigendecomposition: 4.2 s   lam0=2.9731162922e+07
+  top-8 r_i      : 1.000000000000 0.999864442207 0.965947499214 0.965947499214 0.965816557502 0.965816557502 0.934164481222 0.934037847946
+  top-8 1-r_i    : 0.000e+00 1.356e-04 3.405e-02 3.405e-02 3.418e-02 3.418e-02 6.584e-02 6.596e-02
+  #eig within 1e-9 of r0 (degeneracy q) = 1
+  first NON-degenerate level: index 1, r=0.999864442207, t_phys=-log r=0.0001355670
+  literal  lambda_2(P)=0.999864442207 -> theta*_lit=1-lam2^2=2.711e-04  (C-2 literal gap=0 if q>=2)
+  sector   lambda_phys=0.999864442207 -> theta*_phys=1-lam^2=0.0002710972
+  PF check: fraction(Omega>0)=1.000000  min=7.546e-11  max=1.249e-01  (T>0 => PF: 1.000000)
+  --- f = zero-momentum centred plaquette Q-<Q> ---
+    |<h,Omega>|/|h| = 3.806e-15   |<h,v1>|/|h| = 6.855e-16
+    R_f route1 (direct Gamma) = 0.999876395206
+    R_f route2 (h-route)      = 0.999876395206
+    R_f route3 (spectral sum) = 0.999876395206
+    residual |r1-r2| = 0.00e+00   |r1-r3| = 1.11e-16
+    t_1 upper bound  -0.5*log(1-R_f) = 4.4992106141
+  --- f = 1 (must give R=0) ---
+    |<h,Omega>|/|h| = 1.000e+00   |<h,v1>|/|h| = 1.144e-16
+    R_f route1 (direct Gamma) = 0.000000000000
+    R_f route2 (h-route)      = 0.000000000000
+    R_f route3 (spectral sum) = 0.000000000000
+    residual |r1-r2| = 2.22e-16   |r1-r3| = 1.11e-15
+    t_1 upper bound  -0.5*log(1-R_f) = 0.0000000000
+  --- f = phi_phys/Omega (optimal: h = phi_phys) ---
+    |<h,Omega>|/|h| = 1.144e-16   |<h,v1>|/|h| = 1.000e+00
+    R_f route1 (direct Gamma) = 0.000271097211
+    R_f route2 (h-route)      = 0.000271097211
+    R_f route3 (spectral sum) = 0.000271097211
+    residual |r1-r2| = 2.22e-16   |r1-r3| = 1.44e-15
+    t_1 upper bound  -0.5*log(1-R_f) = 0.0001355670
+    CHECK 1-r_phys^2 = 0.000271097211  vs R_f = 0.000271097211  (residual 1.44e-15)
+  CHECK Gamma_P>=0: E[(Pg)^2]/E[g^2] = 0.224748547991  (must be <= 1)
+
+============================================================================
+FEASIBILITY for L=(2,2,2):  N = 2^24 = 16777216
+  one float64 vector of length 2^24 = 134.2 MB
+  working set: Fh, Mf, Omega, h, Th, T2h, scratch  = 7 vectors = 0.94 GB
+  build phase: F + recursive arr + Fh          = 3 vectors = 0.40 GB
+  => projected peak ~1.0-1.2 GB  (< 3 GB, max -MaxMB 2048)
+  CALIBRATION: WHT on 2^22 (33.6 MB array): 0.205 s / transform
+  extrapolated WHT on 2^24 (N log N): 0.90 s
+  one matvec T v = 2 WHT + 2 elementwise + 1 scale ~= 2.24 s (2-3x WHT)
+     50 matvecs (power iteration for Omega + 2 for R_f) ~= 112 s
+    100 matvecs (power iteration for Omega + 2 for R_f) ~= 224 s
+    200 matvecs (power iteration for Omega + 2 for R_f) ~= 448 s
+  verdict: MEMORY feasible; TIME feasible at n_it<=100 under -TimeoutSec 280,
+           n_it>=200 needs -TimeoutSec 600 / background.
+
+TOTAL elapsed 13.5 s

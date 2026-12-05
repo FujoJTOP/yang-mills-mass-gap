@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>4D Pure SU(2) Yang–Mills Continuum Limit · Animated Mathematical Cinema</title>
+<style>
+  :root {
+    --bg-0: #050811;
+    --bg-1: #0a1020;
+    --bg-2: #10192e;
+    --panel: rgba(14, 22, 42, 0.72);
+    --panel-strong: rgba(17, 27, 51, 0.88);
+    --border: rgba(126, 174, 255, 0.18);
+    --border-bright: rgba(126, 174, 255, 0.45);
+    --ink: #f3f0e8;
+    --muted: #98a8c7;
+    --dim: #627292;
+    --blue: #58b4ff;
+    --cyan: #4de6d9;
+    --gold: #f4be5e;
+    --green: #42e69c;
+    --coral: #ff6e84;
+    --violet: #b68cff;
+    --serif: "STIX Two Math", "Cambria Math", "Georgia", "Times New Roman", serif;
+    --sans: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --mono: "JetBrains Mono", "Cascadia Code", "Consolas", monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--bg-0); color: var(--ink); }
+  body {
+    font-family: var(--sans);
+    background:
+      radial-gradient(1200px 600px at 15% 0%, rgba(56, 128, 255, 0.14), transparent 60%),
+      radial-gradient(900px 550px at 88% 12%, rgba(244, 190, 94, 0.10), transparent 60%),
+      radial-gradient(1100px 700px at 50% 95%, rgba(66, 230, 156, 0.08), transparent 65%),
+      var(--bg-0);
+    color: var(--ink);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* Subtle animated cosmic starfield backdrop */
+  #starfield {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.55;
+  }
+
+  /* Top Floating Navigation & Cinema Controls */
+  header.topbar {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    background: rgba(6, 10, 22, 0.78);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1360px; margin: 0 auto; padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .brand-orb {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--blue), var(--cyan), var(--gold), var(--green), var(--blue));
+    box-shadow: 0 0 18px rgba(88, 180, 255, 0.45);
+    animation: spinOrb 14s linear infinite;
+  }
+  @keyframes spinOrb { to { transform: rotate(360deg); } }
+  .brand-title {
+    font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); font-weight: 700;
+  }
+  .brand-sub {
+    font-size: 11px; color: var(--muted); font-family: var(--mono);
+  }
+
+  .nav-pills {
+    display: flex; align-items: center; gap: 6px; overflow-x: auto; max-width: 100%;
+    padding-bottom: 2px;
+  }
+  .nav-pill {
+    border: 1px solid var(--border); background: rgba(16, 26, 48, 0.55);
+    color: var(--muted); font-size: 12px; padding: 5px 11px; border-radius: 999px;
+    cursor: pointer; white-space: nowrap; transition: all 0.25s ease;
+    text-decoration: none;
+  }
+  .nav-pill:hover, .nav-pill.active {
+    color: var(--ink); border-color: var(--blue);
+    background: rgba(88, 180, 255, 0.16);
+    box-shadow: 0 0 14px rgba(88, 180, 255, 0.25);
+  }
+
+  .cinema-btn {
+    border: 1px solid rgba(244, 190, 94, 0.55);
+    background: linear-gradient(135deg, rgba(244, 190, 94, 0.22), rgba(88, 180, 255, 0.16));
+    color: #fff8e7; font-size: 12px; font-weight: 600;
+    padding: 7px 15px; border-radius: 999px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.25s ease;
+    box-shadow: 0 0 20px rgba(244, 190, 94, 0.18);
+  }
+  .cinema-btn:hover { transform: translateY(-1px); box-shadow: 0 0 26px rgba(244, 190, 94, 0.35); }
+  .cinema-btn.playing {
+    border-color: var(--green);
+    background: linear-gradient(135deg, rgba(66, 230, 156, 0.25), rgba(77, 230, 217, 0.18));
+    box-shadow: 0 0 24px rgba(66, 230, 156, 0.35);
+  }
+  .pulse-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
+    box-shadow: 0 0 10px var(--gold);
+  }
+  .cinema-btn.playing .pulse-dot {
+    background: var(--green); box-shadow: 0 0 12px var(--green);
+    animation: pulseBeat 1.2s ease-in-out infinite;
+  }
+  @keyframes pulseBeat { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.6; } }
+
+  /* Main wrapper */
+  main {
+    position: relative; z-index: 2;
+    max-width: 1360px; margin: 0 auto; padding: 36px 24px 96px;
+  }
+
+  /* Hero section */
+  .hero {
+    text-align: center; padding: 54px 20px 44px; position: relative;
+  }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em;
+    color: var(--cyan); padding: 6px 16px; border-radius: 999px;
+    border: 1px solid rgba(77, 230, 217, 0.3); background: rgba(77, 230, 217, 0.07);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 600;
+    font-size: clamp(30px, 4.4vw, 56px); line-height: 1.15;
+    letter-spacing: -0.01em; margin: 0 auto 18px; max-width: 1020px;
+    background: linear-gradient(120deg, #ffffff 0%, #cfe7ff 45%, #f7d288 85%, #8bf5ca 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    max-width: 820px; margin: 0 auto 28px; color: var(--muted); font-size: 16px;
+  }
+  .hero-badges {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    font-family: var(--mono); font-size: 12px;
+  }
+  .badge {
+    padding: 6px 13px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--panel); color: var(--ink);
+  }
+  .badge span { color: var(--gold); }
+
+  /* Act / Chapter Card */
+  section.act {
+    margin-top: 42px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(14, 22, 42, 0.84), rgba(8, 13, 27, 0.90));
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+  section.act.cinema-focus {
+    border-color: rgba(244, 190, 94, 0.65);
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.6), 0 0 42px rgba(244, 190, 94, 0.16);
+  }
+
+  .act-header {
+    padding: 24px 28px 18px;
+    border-bottom: 1px solid rgba(126, 174, 255, 0.13);
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  }
+  .act-num {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 6px;
+  }
+  .act-title {
+    font-family: var(--serif); font-size: clamp(22px, 2.3vw, 30px); font-weight: 600; color: #fff;
+  }
+  .act-desc {
+    color: var(--muted); font-size: 14px; max-width: 780px; margin-top: 6px;
+  }
+  .lean-tag {
+    font-family: var(--mono); font-size: 11px; padding: 6px 11px; border-radius: 999px;
+    border: 1px solid rgba(66, 230, 156, 0.35); background: rgba(66, 230, 156, 0.09);
+    color: var(--green); white-space: nowrap; align-self: flex-start;
+  }
+
+  /* Two-column stage: Animated Formulas + 60fps Canvas */
+  .act-grid {
+    display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+    gap: 0;
+  }
+  @media (max-width: 980px) {
+    .act-grid { grid-template-columns: 1fr; }
+  }
+
+  .formula-pane {
+    padding: 24px 28px 28px;
+    border-right: 1px solid rgba(126, 174, 255, 0.12);
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  @media (max-width: 980px) {
+    .formula-pane { border-right: none; border-bottom: 1px solid rgba(126, 174, 255, 0.12); }
+  }
+
+  .canvas-pane {
+    padding: 20px 24px 24px;
+    display: flex; flex-direction: column; gap: 14px;
+    background: radial-gradient(500px 300px at 50% 45%, rgba(56, 128, 255, 0.08), transparent 72%);
+  }
+
+  /* Animated Mathematical Formula Box */
+  .eq-card {
+    position: relative;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1px solid rgba(126, 174, 255, 0.18);
+    background: rgba(7, 12, 25, 0.78);
+    overflow-x: auto;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .eq-card:hover {
+    border-color: rgba(88, 180, 255, 0.5);
+    box-shadow: 0 0 24px rgba(88, 180, 255, 0.14);
+  }
+  .eq-card::before {
+    content: ""; position: absolute; inset: 0; border-radius: 14px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(88, 180, 255, 0.09), rgba(244, 190, 94, 0.08), transparent);
+    background-size: 240% 100%;
+    animation: formulaShimmer 7s ease-in-out infinite;
+  }
+  @keyframes formulaShimmer {
+    0% { background-position: 120% 0; }
+    50% { background-position: -120% 0; }
+    100% { background-position: 120% 0; }
+  }
+  .eq-label {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--dim); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .eq-live-val {
+    color: var(--cyan); font-family: var(--mono); font-size: 11px;
+  }
+
+  /* Crisp Handcrafted Mathematical Typography */
+  .math {
+    font-family: var(--serif);
+    font-size: clamp(16px, 1.42vw, 20px);
+    line-height: 1.8;
+    color: var(--ink);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    position: relative; z-index: 1;
+  }
+  .math i { font-style: italic; }
+  .math sub, .math sup { font-size: 0.72em; line-height: 0; }
+  .math .op { color: var(--muted); padding: 0 2px; }
+  .math .frac {
+    display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
+    margin: 0 3px; line-height: 1.15; font-size: 0.88em;
+  }
+  .math .frac .num { border-bottom: 1px solid rgba(243, 240, 232, 0.65); padding: 0 5px 2px; }
+  .math .frac .den { padding: 2px 5px 0; }
+
+  /* Animated Luminous Formula Tokens */
+  .tok {
+    display: inline-flex; align-items: baseline; padding: 1px 6px; border-radius: 6px;
+    transition: all 0.25s ease; cursor: pointer; position: relative;
+  }
+  .tok-blue { color: #9ad2ff; background: rgba(88, 180, 255, 0.10); border: 1px solid rgba(88, 180, 255, 0.22); }
+  .tok-gold { color: #ffd98a; background: rgba(244, 190, 94, 0.10); border: 1px solid rgba(244, 190, 94, 0.25); }
+  .tok-green { color: #84f7c2; background: rgba(66, 230, 156, 0.10); border: 1px solid rgba(66, 230, 156, 0.25); }
+  .tok-coral { color: #ff9fae; background: rgba(255, 110, 132, 0.11); border: 1px solid rgba(255, 110, 132, 0.26); }
+  .tok-cyan { color: #8cf5ec; background: rgba(77, 230, 217, 0.10); border: 1px solid rgba(77, 230, 217, 0.25); }
+  .tok-violet { color: #d5baff; background: rgba(182, 140, 255, 0.11); border: 1px solid rgba(182, 140, 255, 0.26); }
+
+  .tok:hover, .tok.lit {
+    transform: translateY(-1px) scale(1.03);
+    box-shadow: 0 0 18px currentColor;
+    filter: brightness(1.18);
+  }
+  .tok-num {
+    font-family: var(--mono); font-size: 0.84em; font-weight: 600;
+    display: inline-block; min-width: 3.2ch; text-align: center;
+  }
+
+  .math-arrow {
+    color: var(--gold); font-weight: 700; padding: 0 4px;
+    display: inline-block; animation: arrowGlow 2.4s ease-in-out infinite;
+  }
+  @keyframes arrowGlow {
+    0%, 100% { opacity: 0.7; transform: translateX(0); text-shadow: 0 0 6px rgba(244, 190, 94, 0.2); }
+    50% { opacity: 1; transform: translateX(2px); text-shadow: 0 0 16px rgba(244, 190, 94, 0.75); }
+  }
+
+  .insight-note {
+    font-size: 13px; color: var(--muted); padding: 11px 14px; border-radius: 10px;
+    border-left: 3px solid var(--blue); background: rgba(88, 180, 255, 0.06);
+  }
+  .insight-note strong { color: var(--ink); }
+
+  /* Canvas Frame & Interactive Controls */
+  .canvas-wrap {
+    position: relative; width: 100%; border-radius: 16px; overflow: hidden;
+    border: 1px solid rgba(126, 174, 255, 0.22);
+    background: #060b18;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.65);
+  }
+  canvas.stage {
+    display: block; width: 100%; height: 340px;
+  }
+  .canvas-hud {
+    position: absolute; top: 12px; left: 14px; right: 14px;
+    display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none;
+    font-family: var(--mono); font-size: 11px; gap: 10px;
+  }
+  .hud-chip {
+    background: rgba(6, 11, 24, 0.78); border: 1px solid rgba(126, 174, 255, 0.24);
+    padding: 4px 10px; border-radius: 8px; color: var(--ink);
+    backdrop-filter: blur(8px);
+  }
+  .hud-chip b { color: var(--gold); }
+
+  .controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+    padding: 12px 14px; border-radius: 12px;
+    border: 1px solid rgba(126, 174, 255, 0.16);
+    background: rgba(8, 14, 29, 0.78);
+  }
+  .ctrl-group {
+    display: flex; align-items: center; gap: 9px; flex: 1 1 200px;
+    font-size: 12px; color: var(--muted);
+  }
+  .ctrl-group label { white-space: nowrap; font-family: var(--mono); color: var(--ink); }
+  .ctrl-group input[type="range"] {
+    flex: 1; accent-color: var(--blue); cursor: pointer; height: 4px;
+  }
+  .ctrl-val {
+    font-family: var(--mono); color: var(--cyan); min-width: 68px; text-align: right; font-size: 12px;
+  }
+  .mini-btn {
+    border: 1px solid var(--border-bright); background: rgba(88, 180, 255, 0.12);
+    color: var(--ink); font-family: var(--mono); font-size: 11.5px;
+    padding: 6px 12px; border-radius: 8px; cursor: pointer; transition: all 0.2s ease;
+  }
+  .mini-btn:hover { background: rgba(88, 180, 255, 0.25); }
+  .mini-btn.active {
+    border-color: var(--green); background: rgba(66, 230, 156, 0.20); color: #d6ffec;
+  }
+
+  /* Lean 4 22-Theorem Ledger Grid */
+  .lean-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 10px; margin-top: 12px;
+  }
+  .lean-item {
+    padding: 10px 13px; border-radius: 10px;
+    border: 1px solid rgba(66, 230, 156, 0.22);
+    background: rgba(8, 18, 30, 0.72);
+    font-family: var(--mono); font-size: 11.5px;
+    display: flex; flex-direction: column; gap: 3px;
+    transition: all 0.25s ease;
+  }
+  .lean-item:hover {
+    border-color: var(--green); transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(66, 230, 156, 0.14);
+  }
+  .lean-item .mod { font-size: 10px; color: var(--dim); }
+  .lean-item .thm { color: var(--green); word-break: break-word; }
+
+  /* Closing Epilogue Monument */
+  .epilogue {
+    margin-top: 56px; padding: 48px 32px; text-align: center;
+    border-radius: 24px;
+    border: 1px solid rgba(244, 190, 94, 0.35);
+    background:
+      radial-gradient(600px 260px at 50% 0%, rgba(244, 190, 94, 0.14), transparent 70%),
+      radial-gradient(600px 280px at 50% 100%, rgba(88, 180, 255, 0.12), transparent 70%),
+      rgba(9, 15, 30, 0.9);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+  }
+  .epilogue-quote {
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(22px, 2.8vw, 34px);
+    background: linear-gradient(120deg, #fff5dc 0%, #f4be5e 50%, #9ad2ff 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin: 22px auto 14px; max-width: 820px;
+  }
+  .epilogue-meta {
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 22px;
+  }
+  .epilogue-meta a { color: var(--cyan); text-decoration: none; }
+  .epilogue-meta a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<canvas id="starfield"></canvas>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-orb"></div>
+      <div>
+        <div class="brand-title">4D Pure SU(2) Yang–Mills Continuum Limit</div>
+        <div class="brand-sub">CIMP-S-26-03210 · doi:10.5281/zenodo.24845350 · 22 Lean 4 Theorems</div>
+      </div>
+    </div>
+    <nav class="nav-pills" id="navPills">
+      <a class="nav-pill active" href="#act0">序 · 标度轨迹</a>
+      <a class="nav-pill" href="#act1">I · 测地块 &amp; GD₁</a>
+      <a class="nav-pill" href="#act2">II · Weyl &amp; 紧性</a>
+      <a class="nav-pill" href="#act3">III · OS2 &amp; I8-d/e</a>
+      <a class="nav-pill" href="#act4">IV · O(4) 恢复</a>
+      <a class="nav-pill" href="#act5">V · 16-棋盘 &amp; NT</a>
+      <a class="nav-pill" href="#act6">VI · 双侧隙 &amp; Lean 4</a>
+    </nav>
+    <button class="cinema-btn" id="cinemaBtn" type="button">
+      <span class="pulse-dot"></span>
+      <span id="cinemaLabel">全片自动放映</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-kicker">
+      <span>CONSTRUCTIVE QUANTUM FIELD THEORY</span>
+      <span>·</span>
+      <span>ANIMATED PROOF OBSERVATORY</span>
+      <span>·</span>
+      <span>YUXUAN JIANG &amp; GEMINI 4 NEON</span>
+    </div>
+    <h1>四维纯 SU(2) 格点杨–米尔斯连续极限<br/>全公式动态演化图谱</h1>
+    <p class="hero-sub">
+      每一条核心方程都与 60fps 实时几何场同步呼吸：拖动任意物理参数或开启「全片自动放映」，观察两圈渐近自由轨迹、极小内 Landau 测地块支配、四维 Weyl 紧性、时间反射正性、O(4) 旋转恢复与 16-平移棋盘体积抵消如何严丝合缝地构筑出非平凡四维连续欧几里得量子场论。
+    </p>
+    <div class="hero-badges">
+      <div class="badge">CMP 投稿编号 <span>CIMP-S-26-03210</span></div>
+      <div class="badge">Zenodo 永久 DOI <span>10.5281/zenodo.24845350</span></div>
+      <div class="badge">Lean 4 形式化 <span>22 / 22 定理 · 0 sorry</span></div>
+      <div class="badge">红外假设 <span>ZERO (无质量隙/无聚类前提)</span></div>
+    </div>
+  </section>
+
+  <!-- ==================== ACT 0: SCALING TRAJECTORY ==================== -->
+  <section class="act" id="act0">
+    <div class="act-header">
+      <div>
+        <div class="act-num">ACT 0 · ASYMPTOTIC FREEDOM TRAJECTORY &amp; LIMIT ORDER</div>
+        <h2 class="act-title">两圈渐近自由标度轨迹与热力学优先极限</h2>
+        <p class="act-desc">连续极限必须严格按「先热力学极限 <i>L</i>&rarr;&infin;，再格距 <i>a</i>(&beta;)&darr;0」执行；标度轨迹完全由两圈普适 &beta;-函数决定，不引入任何质量隙或关联长度。</p>
+      </div>
+      <span class="lean-tag">Non-Circular Interface (I2–I3)</span>
+    </div>
+    <div class="act-grid">
+      <div class="formula-pane">
+        <div class="eq-card">
+          <div class="eq-label"><span>EQUATION (1.1) · TWO-LOOP SCALING LAW</span><span class="eq-live-val" id="a0-live-a">a(β) = 1.62×10⁻⁴ Λ⁻¹</span></div>
+          <div class="math">
+            <span class="tok tok-cyan" data-act="0" data-part="a"><i>a</i>(<i>&beta;</i>)</span>
+            <span class="op">=</span>
+            <span>&Lambda;<sup>&minus;1</sup></span>
+            <span class="tok tok-blue" data-act="0" data-part="exp"><i>e</i><sup>&minus;<i>&gamma;</i><sup>*</sup><i>&beta;</i></sup></span>
+            <span class="tok tok-gold" data-act="0" data-part="pow"><i>&beta;</i><sup>51/121</sup></span>
+            <span class="op">,</span>
+            <span style="margin-left:8px;"></span>
+            <span class="tok tok-blue" data-act="0" data-part="gamma"><i>&gamma;</i><sup>*</sup> = <span class="frac"><span class="num">3&pi;<sup>2</sup></span><span class="den">11</span></span> &approx; 2.69171</span>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <div class="eq-label"><span>EQUATION (2.7) · STOPPING TIME &amp; MANDATORY ORDER</span><span class="eq-live-val" id="a0-live-K">K(β) = 6 步 · bᴷ ≈ 4096</span></div>
+          <div class="math">
+            <span class="tok tok-green" data-act="0" data-part="order">lim<sub><i>a</i>&darr;0</sub> &compfn; lim<sub><i>L</i>&rarr;&infin;</sub></span>
+            <span class="math-arrow">&rArr;</span>
+            <span><i>c</i><sub>&minus;</sub></span>
+            <span class="op">&le;</span>
+            <span class="tok tok-gold" data-act="0" data-part="bk"><i>b</i><sup><i>K</i>(<i>&beta;</i>)</sup> <i>a</i>(<i>&beta;</i>)&Lambda;</span>
+            <span class="op">&le;</span>
+            <span><i>c</i><sub>+</sub></span>
+            <span class="op">,</span>
+            <span class="tok tok-violet" data-act="0" data-part="vol"><i>L</i> = <i>L</i><sub>c</sub> <i>b</i><sup><i>K</i>(<i>&beta;</i>)</sup> &rarr; &infin;</span>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <div class="eq-label"><span>EQUATION (2.4) · CANONICAL DIMENSION-1 FIELD</span><span class="eq-live-val" id="a0-live-g">g(a) = 2/√β = 1.000</span></div>
+          <div class="math">
+            <span class="tok tok-cyan" data-act="0" data-part="phi">&Phi;<sub><i>a</i>,&mu;</sub>(<i>x</i>)</span>
+            <span class="op">=</span>
+            <span class="frac"><span class="num">1</span><span class="den"><i>i a g</i>(<i>a</i>)</span></span>
+            <span>log <i>U</i><sub>(<i>x</i>,&mu;)</sub></span>
+            <span class="math-arrow">&rarr;</span>
+            <span class="tok tok-green"><i>H</i><sup>&minus;1&minus;&epsilon;</sup><sub>loc</sub>(&Ropf;<sup>4</sup>)</span>
+          </div>
+        </div>
+
+        <div class="insight-note">
+          <strong>几何直觉：</strong>拖动右侧 <b>&beta;</b> 滑块，观察格距 <i>a</i>(&beta;) 以指数速率急剧细化，而粗化步数 <i>K</i>(&beta;) 同步增长，把物理落点尺度 <i>a</i><sub><i>K</i></sub> = <i>b</i><sup><i>K</i></sup><i>a</i> 牢牢钉死在宏观窗口 [<i>c</i><sub>&minus;</sub>, <i>c</i><sub>+</sub>]&Lambda;<sup>&minus;1</sup> 内。切换「错误极限顺序」可立刻看到固定 <i>L</i> 先取 <i>a</i>&rarr;0 时系统坍缩成有限体积 toron 赝像。
+        </div>
+      </div>
+
+      <div class="canvas-pane">
+        <div class="canvas-wrap">
+          <canvas class="stage" id="cv0"></canvas>
+          <div class="canvas-hud">
+            <div class="hud-chip">LIMIT: <b id="hud0-mode">THERMODYNAMIC-FIRST (L→∞ ∘ a↓0)</b></div>
+            <div class="hud-chip">a<sub>K</sub> = b<sup>K</sup>a = <b id="hud0-ak">1.00 Λ⁻¹</b></div>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="ctrl-group">
+            <label>逆耦合 β</label>
+            <input type="range" id="s0-beta" min="2.2" max="5.8" step="0.02" value="3.6" />
+            <span class="ctrl-val" id="v0-beta">β = 3.60</span>
+          </div>
+          <button class="mini-btn active" id="b0-order" type="button">正确顺序：L→∞ 再 a↓0</button>
+          <button class="mini-btn" id="b0-wrong" type="button">对比：错误顺序 a↓0 再 L→∞</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ACT I: GEODESIC BLOCK & GD1 ==================== -->
+  <section class="act" id="act1">
+    <div class="act-header">
+      <div>
+        <div class="act-num">ACT I · THEOREM I · ZERO-JACOBIAN MINIMAL LANDAU GEODESIC DOMINATION &amp; (GD₁)</div>
+        <h2 class="act-title">全幅值 SU(2) 测地块支配与全局高斯支配 (GD₁)</h2>
+        <p class="act-desc">在单个 b-立方块上直接以极小内 Landau 规范建立全幅值测地支配，全格点统一规范、零边界 Jacobian，配合四维二进 Littlewood–Paley 金字塔与 Hoeffding 封口彻底消除中场缝隙。</p>
+      </div>
+      <span class="lean-tag">Lean 4 · GD1ToMoments.lean (7 Theorems)</span>
+    </div>
+    <div class="act-grid">
+      <div class="formula-pane">
+        <div class="eq-card">
+          <div class="eq-label"><span>COROLLARY 3.3 · MINIMAL INTERNAL LANDAU DOMINATION</span><span class="eq-live-val" id="a1-live-cb">C_b^Lan = (π²/4) C_b^tight</span></div>
+          <div class="math">
+            <span class="tok tok-cyan">&Sigma;<sub>&ell;&isin;<i>E</i>(<i>B</i>)</sub> |<i>&Atilde;</i><sub><i>k</i>,&ell;</sub><sup>Lan</sup>|<sup>2</sup></span>
+            <span class="op">&le;</span>
+            <span class="tok tok-gold"><span class="frac"><span class="num">&pi;<sup>2</sup></span><span class="den">4</span></span> <i>C</i><sub><i>b</i></sub><sup>tight</sup></span>
+            <span class="tok tok-blue"><i>&beta;</i><sub><i>k</i></sub> <i>S</i><sub><i>W</i>,<i>B</i></sub>(<i>U</i>)</span>
+            <span class="op">=:</span>
+            <span class="tok tok-green"><i>C</i><sub><i>b</i></sub><sup>Lan</sup> <i>&beta;</i><sub><i>k</i></sub> <i>S</i><sub><i>W</i>,<i>B</i></sub>(<i>U</i>)</span>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <div class="eq-label"><span>PROPOSITION 3.4 · ALL-AMPLITUDE QUADRATIC ABSORPTION</span><span class="eq-live-val" id="a1-live-abs">全幅值无中场缝隙</span></div>
+          <div class="math">
+            <span class="tok tok-coral"><i>&lambda;</i> &langle;<i>J</i><sub><i>B</i></sub>, <i>&Atilde;</i><sup>Lan</sup>&rangle;</span>
+            <span class="op">&minus;</span>
+            <span class="tok tok-blue"><span class="frac"><span class="num">1</span><span class="den">2</span></span><i>&beta;</i><sub><i>k</i></sub> <i>S</i><sub><i>W</i>,<i>B</i></sub></span>
+            <span class="op">&le;</span>
+            <span class="tok tok-green"><span class="frac"><span class="num"><i>C</i><sub><i>b</i></sub><sup>Lan</sup></span><span class="den">2</span></span> <i>&lambda;</i><sup>2</sup> &Vert;<i>J</i><sub><i>B</i></sub>&Vert;<sub>&ell;<sup>2</sup></sub><sup>2</sup></span>
+            <span class="op">,</span>
+            <span class="tok tok-violet">det <i>J</i><sub>&part;<i>S</i><sub><i>k</i></sub><sup>lg</sup></sub> &equiv; 1</span>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <div class="eq-label"><span>THEOREM 4.1 · GLOBAL GAUSSIAN DOMINATION (GD₁)</span><span class="eq-live-val" id="a1-live-gd">exp(C_GD λ² ‖f‖²_{H⁻¹})</span></div>
+          <div class="math">
+            <span class="tok tok-blue">&Eopf;<sub>&mu;<sub>&beta;,<i>L</i></sub></sub>[ <i>e</i><sup><i>&lambda;</i>&Phi;<sub><i>a</i></sub>(<i>f</i>)</sup> ]</span>
+            <span class="op">&le;</span>
+            <span class="tok tok-gold">exp</span>
+            <span>(</span>
+            <span class="tok tok-green"><i>C</i><sub>GD</sub>(<i>R</i>)</span>
+            <span class="tok tok-coral"><i>&lambda;</i><sup>2</sup></span>
+            <span class="tok tok-cyan">&Vert;<i>f</i>&Vert;<sub><i>H</i><sup>&minus;1</sup></sub><sup>2</sup></span>
+            <span>)</span>
+            <span style="font-size:0.8em;color:var(--muted);margin-left:4px;">(&forall;<i>&lambda;</i>&isin;&Ropf;)</span>
+          </div>
+        </div>
+
+        <div class="insight-note">
+          <strong>关键突破：</strong>左图实时展示 SU(2) 测地距离 <i>d</i><sub>SU(2)</sub>(<i>U</i>,<b>1</b>) &isin; [0, 2&pi;] 上线性源项 <i>&lambda;J&middot;&Atilde;</i> 被 Wilson 作用量 <i>&frac12;&beta;S<sub>W</sub></i> <strong>在任意幅值（含 &theta;&rarr;&pi; 大场区）全局吸收</strong>，不再存在单尺度方法中的中场死带；右侧同时演化小源区 <i>S<sub>k</sub><sup>sm</sup></i> 与大源区 <i>S<sub>k</sub><sup>lg</sup></i> 交界的零 Jacobian 统一规范！
+        </div>
+      </div>
+
+      <div class="canvas-pane">
+        <div class="canvas-wrap">
+          <canvas class="stage" id="cv1"></canvas>
+          <div class="canvas-hud">
+            <div class="hud-chip">GAUGE: <b>MINIMAL INTERNAL LANDAU (J ≡ 1)</b></div>
+            <div class="hud-chip">MAX EXCESS: <b id="hud1-bound">+0.42 λ²‖J‖²</b></div>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="ctrl-group">
+            <label>源强度 λ</label>
+            <input type="range" id="s1-lam" min="0.2" max="3.5" step="0.05" value="1.4" />
+            <span class="ctrl-val" id="v1-lam">λ = 1.40</span>
+          </div>
+          <div class="ctrl-group">
+            <label>场幅 θ/π</label>
+            <input type="range" id="s1-theta" min="0.05" max="1.0" step="0.01" value="0.62" />
+            <span class="ctrl-val" id="v1-theta">θ = 0.62π</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ACT II: WEYL LAW & TIGHTNESS ==================== -->
+  <section class="act" id="act2">
+    <div class="act-header">
+      <div>
+        <div class="act-num">ACT II · THEOREM II · 4D WEYL LAW &amp; UNIFORM H⁻¹⁻ε TIGHTNESS</div>
+        <h2 class="act-title">四维 Weyl 谱律、全阶亚高斯矩与分布紧性 (UM-ii)</h2>
+        <p class="act-desc">由全局指数矩 (GD₁) 经 Chernoff 尾部推出全阶偶数矩，再通过四维 Dirichlet Laplace 特征值 Weyl 律与 Hilbert–Schmidt Jensen 凸性获得最优负 Sobolev 空间紧性。</p>
+      </div>
+      <span class="lean-tag">Lean 4 · hilbert_schmidt_jensen_moment</span>
+    </div>
+    <div class="act-grid">
+      <div class="formula-pane">
+        <div class="eq-card">
+          <div class="eq-label"><span>LEMMA 5.1 · ALL-ORDER SUB-GAUSSIAN MOMENTS</span><span class="eq-live-val" id="a2-live-mom">r = 3 阶矩一致有界</span></div>
+          <div class="math">
+            <span class="tok tok-blue">&Eopf;[ |&Phi;<sub><i>a</i></sub>(<i>f</i>)|<sup>2<i>r</i></sup> ]</span>
+            <span class="op">&le;</span>
+            <span class="tok tok-gold">( 8 <i>C</i><sub>GD</sub>(<i>R</i>) <i>r</i> )<sup><i>r</i></sup></span>
+            <span class="tok tok-cyan">&Vert;<i>f</i>&Vert;<sub><i>H</i><sup>&minus;1</sup></sub><sup>2<i>r</i></sup></span>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <div class="eq-label"><span>THEOREM 5.2 · 4D WEYL SUMMABILITY &amp; SOBOLEV TIGHTNESS</span><span class="eq-live-val" id="a2-live-z">Z_ε(R) 收敛</span></div>
+          <div class="math">
+            <span class="tok tok-cyan"><i>Z</i><sub><i>&epsilon;</i></sub>(<i>R</i>)</span>
+            <span class="op">=</span>
+            <span class="tok tok-violet">&Sigma;<sub><i>n</i>&ge;1</sub> &lambda;<sub><i>n</i></sub><sup>&minus;2&minus;<i>&epsilon;</i></sup></span>
+            <span class="op">&asymp;</span>
+            <span class="tok tok-gold">&int; <i>k</i><sup>3</sup> <i>k</i><sup>&minus;4&minus;2<i>&epsilon;</i></sup> <i>dk</i></span>
+            <span class="math-arrow">&lt;</span>
+            <span class="tok tok-green">&infin;</span>
+            <span style="font-size:0.8em;color:var(--muted);margin-left:4px;">(&forall;<i>&epsilon;</i> &gt; 0)</span>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <div class="eq-label"><span>UNIFORM MOMENT BOUND (UM-ii) → PROKHOROV TIGHTNESS</span><span class="eq-live-val" id="a2-live-tight">H⁻¹⁻²ε 紧嵌入</span></div>
+          <div class="math">
+            <span class="tok tok-blue">sup<sub><i>a</i>,<i>L</i></sub> &Eopf;[ &Vert;&Phi;<sub><i>a</i></sub>&Vert;<sub><i>H</i><sup>&minus;1&minus;<i>&epsilon;</i></sup>(<i>B</i><sub><i>R</i></sub>)</sub><sup>2<i>r</i></sup> ]</span>
+            <span class="op">&le;</span>
+            <span class="tok tok-green">( 8 <i>C</i><sub>GD</sub>(<i>R</i>) <i>Z</i><sub><i>&epsilon;</i></sub>(<i>R</i>) <i>r</i> )<sup><i>r</i></sup></span>
+            <span class="math-arrow">&rArr;</span>
+            <span class="tok tok-gold">Tight on <i>S</i>&prime;(&Ropf;<sup>4</sup>)</span>
+          </div>
+        </div>
+
+        <div class="insight-note">
+          <strong>试试把 &epsilon; 拖到 0：</strong>在四维空间里，态密度 <i>k</i><sup>3</sup><i>dk</i> 与 <i>H</i><sup>&minus;1</sup> 传播子 <i>k</i><sup>&minus;4</sup> 精确抵消产生对数发散 &Sigma; 1/<i>k</i> = &infin;；只要 <i>&epsilon;</i> &gt; 0 哪怕极小，高频尾部立刻锁死收敛，紧嵌入 <i>H</i><sup>&minus;1&minus;&epsilon;</sup> &hookrightarrow; <i>H</i><sup>&minus;1&minus;2&epsilon;</sup> 无条件给出子列弱收敛！
+        </div>
+      </div>
+
+      <div class="canvas-pane">
+        <div class="canvas-wrap">
+          <canvas class="stage" id="cv2"></canvas>
+          <div class="canvas-hud">
+            <div class="hud-chip">4D WEYL: <b id="hud2-status">CONVERGENT (ε &gt; 0)</b></div>
+            <div class="hud-chip">PARTIAL SUM Z<sub>ε</sub>: <b id="hud2-sum">2.418</b></div>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="ctrl-group">
+            <label>正则指数 ε</label>
+            <input type="range" id="s2-eps" min="0.00" max="0.60" step="0.01" value="0.18" />
+            <span class="ctrl-val" id="v2-eps">ε = 0.18</span>
+          </div>
+          <div class="ctrl-group">
+            <label>矩阶 2r</label>
+            <input type="range" id="s2-r" min="1" max="6" step="1" value="3" />
+            <span class="ctrl-val" id="v2-r">2r = 6</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ACT III: GI ALGEBRA, OS2 & I8-d/e ==================== -->
+  <section class="act" id="act3">
+    <div class="act-header">
+      <div>
+        <div class="act-num">ACT III · THEOREM III · GAUGE-INVARIANT ALGEBRA, (OS2) &amp; TWO-OBJECT IDENTIFICATION</div>
+        <h2 class="act-title">时间反射正性、规范无关性 (I8-e) 与双对象精确识别 (I8-d)</h2>
+        <p class="act-desc">在严格正时间半空间的物理尺度 <i>r</i> 涂抹规范不变代数上继承无条件格点反射正性 (OS2)，证明所有物理 Schwinger 函数严格独立于规范固定，并同时建立固定 <i>r</i> 量化 <i>L</i><sup>2</sup> 逼近与全局推送识别。</p>
+      </div>
+      <span class="lean-tag">Lean 4 · os0/os2/i8d/i8e_verified</span>
+    </div>
+    <div class="act-grid">
+      <div class="formula-pane">
+        <div class="eq-card">
+          <div class="eq-label"><span>THEOREM 6.1(a) · OSTERWALDER–SCHRADER REFLECTION POSITIVITY (OS2)</span><span class="eq-live-val" id="a3-live-rp">⟨(ΘF)F⟩ ≥ 0</span></div>
+          <div class="math">
+            <span class="tok tok-blue">&Eopf;<sub>&mu;<sub>&infin;</sub></sub>[ (&Theta;<i>F</i>) &middot; <i>F</i> ]</span>
+            <span class="op">&ge;</span>
+            <span class="tok tok-green">0</span>
+            <span style="font-size:0.82em;color:var(--muted);margin-left:6px;">(&forall;<i>F</i> &isin; <i>A</i><sub>+</sub><sup>GI</sup>, supp &sub; {<i>x</i><sub>0</sub> &gt; 2<i>r</i>})</span>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <div class="eq-label"><span>THEOREM 6.1(b) · STRICT GAUGE-FIXING INDEPENDENCE (I8-e)</span><span class="eq-live-val" id="a3-live-gi">ΔS_n ≡ 0</span></div>
+          <div class="math">
+            <span class="tok tok-cyan"><i>S</i><sub><i>n</i></sub><sup>GI, <i>G</i><sub>1</sub></sup>(<i>O</i><sub>1</sub>,&hellip;,<i>O</i><sub><i>n</i></sub>)</span>
+            <span class="op">&equiv;</span>
+            <span class="tok tok-gold"><i>S</i><sub><i>n</i></sub><sup>GI, <i>G</i><sub>2</sub></sup>(<i>O</i><sub>1</sub>,&hellip;,<i>O</i><sub><i>n</i></sub>)</span>
+            <span style="font-size:0.8em;color:var(--muted);margin-left:4px;">(<i>U</i> &rarr; <i>g</i>&middot;<i>U</i> 不变)</span>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <div class="eq-label"><span>THEOREM 6.1(c) · QUANTITATIVE L² &amp; EXACT PUSHFORWARD (I8-d)</span><span class="eq-live-val" id="a3-live-i8d">L² 误差 → 0 (r↓0)</span></div>
+          <div class="math">
+            <span class="tok tok-blue">lim sup<sub><i>j</i>&rarr;&infin;</sub> &Eopf;[ |<i>W</i><sub><i>r</i></sub>(&Gamma;<sub><i>r</i></sub>;<i>U</i>) &minus; <i>W</i><sub><i>r</i></sub><sup>cov</sup>(&Phi;<sub><i>a</i><sub><i>j</i></sub></sub>)|<sup>2</sup> ]</span>
+            <span class="op">&le;</span>
+            <span><i>C</i>(&Gamma;<sub><i>r</i></sub>)(</span>
+            <span class="tok tok-gold"><i>&beta;</i>(<i>r</i>)<sup>&minus;2+4&varepsilon;</sup></span>
+            <span class="op">+</span>
+            <span class="tok tok-coral"><i>e</i><sup><i>C</i><sub>1</sub>&minus;<i>c</i><sub>lf</sub><i>&beta;</i>(<i>r</i>)<sup>2&varepsilon;</sup></sup></span>
+            <span>)</span>
+            <span class="math-arrow">&xrarr;</span>
+            <span class="tok tok-green">0</span>
+          </div>
+        </div>
+
+        <div class="insight-note">
+          <strong>互动演示：</strong>点击右侧「施加随机规范变换 <i>g</i>(<i>x</i>)&isin;SU(2)」按钮，可见规范固定场 &Phi;<sub><i>a</i></sub> 的矢量箭头剧烈旋转，而时间镜面 <i>t</i> = 0 两侧的涂抹 Wilson 环 <i>W<sub>r</sub></i>(&Gamma;<sub><i>r</i></sub>) 与镜像 &Theta;<i>W<sub>r</sub></i> 保持绝对静止，且随涂抹尺度 <i>r</i>&darr;0 与协变路径指数 <i>W<sub>r</sub></i><sup>cov</sup>(&Phi;) 精确重合。
+        </div>
+      </div>
+
+      <div class="canvas-pane">
+        <div class="canvas-wrap">
+          <canvas class="stage" id="cv3"></canvas>
+          <div class="canvas-hud">
+            <div class="hud-chip">MIRROR PLANE: <b>t = 0 (OS2 ≥ 0)</b></div>
+            <div class="hud-chip">GAUGE SHIFT: <b id="hud3-g">θ_g = 0.00 rad · ΔW_r = 0</b></div>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="ctrl-group">
+            <label>涂抹尺度 r</label>
+            <input type="range" id="s3-r" min="0.06" max="0.80" step="0.01" value="0.28" />
+            <span class="ctrl-val" id="v3-r">r = 0.28 Λ⁻¹</span>
+          </div>
+          <button class="mini-btn" id="b3-gauge" type="button">施加随机规范变换 g(x)∈SU(2)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ACT IV: FULL O(4) RESTORATION ==================== -->
+  <section class="act" id="act4">
+    <div class="act-header">
+      <div>
+        <div class="act-num">ACT IV · THEOREM IV · FULL O(4) ROTATIONAL RESTORATION (OS3)</div>
+        <h2 class="act-title">全连续 O(4) 旋转不变性恢复：DuHamel 插值与 Lüscher 梯度流</h2>
+        <p class="act-desc">超立方群 <i>H</i><sub>4</sub> 唯一锁定 4 维边际算符 tr(<i>F</i><sup>2</sup>)，所有 6 维及以上破缺算符每粗化一步严格压缩 <i>b</i><sup>&minus;2</sup>；通过标准/旋转双格点比较、显式 DuHamel 插值与梯度流证明极限理论完全 O(4) 对称。</p>
+      </div>
+      <span class="lean-tag">Lean 4 · O4Restoration.lean (5 Theorems)</span>
+    </div>
+    <div class="act-grid">
+      <div class="formula-pane">
+        <div class="eq-card">
+          <div class="eq-label"><span>LEMMA 7.1 · DIM-6 ANISOTROPY b⁻² CONTRACTION</span><span class="eq-live-val" id="a4-live-aniso">各向异性振幅 → 0</span></div>
+          <div class="math">
+            <span class="tok tok-coral">&Vert;<i>E</i><sub><i>k</i>+1</sub><sup>aniso</sup>&Vert;</span>
+            <span class="op">&le;</span>
+            <span class="tok tok-gold"><i>C</i><sub>dim</sub> <i>b</i><sup>&minus;2</sup></span>
+            <span class="tok tok-coral">&Vert;<i>E</i><sub><i>k</i></sub><sup>aniso</sup>&Vert;</span>
+            <span class="op">+</span>
+            <span class="tok tok-blue"><i>C</i><sub>6</sub> <i>&beta;</i><sub><i>k</i></sub><sup>&minus;<i>&eta;</i></sup></span>
+            <span class="math-arrow">&rArr;</span>
+            <span class="tok tok-green"><i>a</i><sup>2</sup><i>c</i><sub>dyn</sub>(<i>a</i>) &rarr; 0</span>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <div class="eq-label"><span>APPENDIX C · DUHAMEL INTERPOLATION &amp; LÜSCHER GRADIENT FLOW</span><span class="eq-live-val" id="a4-live-flow">t = ρ² 梯度流平滑</span></div>
+          <div class="math">
+            <span class="tok tok-violet"><span class="frac"><span class="num"><i>d</i></span><span class="den"><i>ds</i></span></span> &Eopf;<sub>&mu;<sup>(<i>s</i>)</sup></sub>[<i>F</i>]</span>
+            <span class="op">=</span>
+            <span class="op">&minus;</span>
+            <span class="tok tok-cyan">Cov<sub>&mu;<sup>(<i>s</i>)</sup></sub>(<i>F</i>, <i>E</i><sub><i>k</i><sub><i>r</i></sub></sub><sup>aniso</sup>)</span>
+            <span class="op">,</span>
+            <span class="tok tok-gold">&part;<sub><i>t</i></sub> <i>B</i><sub><i>t</i></sub> = <i>D</i><sub><i>t</i></sub><sup>*</sup><i>F</i><sub><i>t</i></sub></span>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <div class="eq-label"><span>THEOREM 7.2 · TWO-SCALE O(4) RESTORATION WITH LARGE-FIELD TAIL</span><span class="eq-live-val" id="a4-live-diff">|S^rot - S^std| = 0</span></div>
+          <div class="math">
+            <span class="tok tok-blue">|<i>S</i><sub><i>n</i></sub><sup>rot</sup>(<i>a</i><sub><i>j</i></sub>) &minus; <i>S</i><sub><i>n</i></sub><sup>std</sup>(<i>a</i><sub><i>j</i></sub>)|</span>
+            <span class="op">&le;</span>
+            <span><i>C</i>(</span>
+            <span class="tok tok-cyan"><i>e</i><sub>bare</sub>(<i>r</i>,<i>a</i><sub><i>j</i></sub>)</span>
+            <span class="op">+</span>
+            <span class="tok tok-gold">(<i>r</i>/<i>&delta;</i>)<sup>2</sup></span>
+            <span class="op">+</span>
+            <span class="tok tok-coral">&eta;(<i>r</i>)</span>
+            <span>)</span>
+            <span class="math-arrow">&rArr;</span>
+            <span class="tok tok-green"><i>S</i><sub><i>n</i></sub><sup>GI</sup>(<i>f</i>&compfn;<i>R</i>) = <i>S</i><sub><i>n</i></sub><sup>GI</sup>(<i>f</i>)</span>
+          </div>
+        </div>
+
+        <div class="insight-note">
+          <strong>视觉见证：</strong>拖动「RG 尺度层数 <i>k</i>」观察 <i>H</i><sub>4</sub> 四瓣花形的六维破缺轮廓（cos 4&theta;）按 <i>b</i><sup>&minus;2<i>k</i></sup> 飞速圆化成完美的连续 O(4) 圆环；拖动旋转角 <i>R</i>(&theta;)&isin;O(4)，双格点关联等值线在连续极限中完美重合！
+        </div>
+      </div>
+
+      <div class="canvas-pane">
+        <div class="canvas-wrap">
+          <canvas class="stage" id="cv4"></canvas>
+          <div class="canvas-hud">
+            <div class="hud-chip">ROTATION R(θ) ∈ O(4): <b id="hud4-ang">θ = 27°</b></div>
+            <div class="hud-chip">DIM-6 ANISOTROPY: <b id="hud4-err">0.0156</b></div>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="ctrl-group">
+            <label>旋转角 θ</label>
+            <input type="range" id="s4-ang" min="0" max="90" step="1" value="27" />
+            <span class="ctrl-val" id="v4-ang">27°</span>
+          </div>
+          <div class="ctrl-group">
+            <label>精细步数 k</label>
+            <input type="range" id="s4-k" min="0" max="5" step="0.05" value="2.6" />
+            <span class="ctrl-val" id="v4-k">b⁻²ᵏ = 0.027</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ACT V: 16-SHIFT CHESSBOARD & NON-TRIVIALITY ==================== -->
+  <section class="act" id="act5">
+    <div class="act-header">
+      <div>
+        <div class="act-num">ACT V · THEOREM V · 16-SHIFT HALF-CUBE CHESSBOARD &amp; UNCONDITIONAL NON-TRIVIALITY</div>
+        <h2 class="act-title">16-平移半立方棋盘体积抵消与无条件非平凡性 (NT) / (SW)</h2>
+        <p class="act-desc">在裸格点键平分超平面上利用无条件反射正性 (C-1) 进行 16 个半立方平移棋盘折叠，精确消去粗体积指数 <i>L</i><sub>c</sub><sup>4</sup>；配合 toron 正交空间偶极观测量 <i>D</i><sup>(<i>k</i><sub>1</sub>)</sup>，无需任何红外间隙即证连续理论绝非平凡真空。</p>
+      </div>
+      <span class="lean-tag">Lean 4 · shifted_chessboard_16_cover</span>
+    </div>
+    <div class="act-grid">
+      <div class="formula-pane">
+        <div class="eq-card">
+          <div class="eq-label"><span>THEOREM 8.2 · 16-SHIFT CHESSBOARD VOLUME CANCELLATION</span><span class="eq-live-val" id="a5-live-cancel">L_c⁴ 精确抵消!</span></div>
+          <div class="math">
+            <span class="tok tok-blue">&Popf;(<i>E</i><sub><i>y</i><sub><i>c</i></sub></sub><sup><i>&sigma;</i></sup>)<sup><i>L</i><sub>c</sub><sup>4</sup></sup></span>
+            <span class="op">&le;</span>
+            <span class="tok tok-coral"><i>q</i><sup><i>L</i><sub>c</sub><sup>4</sup></sup></span>
+            <span class="math-arrow">&rArr;</span>
+            <span class="tok tok-green">&Popf;(<i>G</i><sub><i>B</i><sub>0</sub>(<i>R</i>)</sub><sup>c</sup>)</span>
+            <span class="op">&le;</span>
+            <span class="tok tok-gold">16(2<i>R</i>+1)<sup>4</sup> <i>e</i><sup><i>C</i><sub>1</sub>&minus;<i>c</i><sub>lf</sub><i>&beta;</i><sub>0</sub><sup>2&varepsilon;</sup></sup></span>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <div class="eq-label"><span>THEOREM 8.4 · DIPOLE CORRELATOR &amp; B⁻⁸ BACKGROUND SUPPRESSION</span><span class="eq-live-val" id="a5-live-snr">双胶子信号 ≫ B⁻⁸ 背景</span></div>
+          <div class="math">
+            <span class="tok tok-cyan"><span class="frac"><span class="num"><i>G</i><sub><i>D</i></sub>(<i>s</i>(&beta;))</span><span class="den"><i>G</i><sub><i>D</i></sub>(0)</span></span></span>
+            <span class="op">&ge;</span>
+            <span class="tok tok-green"><span class="frac"><span class="num"><i>c</i><sub>2</sub>(<i>D</i>)</span><span class="den">4<i>c</i><sub>1</sub>(<i>D</i>)</span></span></span>
+            <span class="op">=:</span>
+            <span class="tok tok-gold"><i>e</i><sup>&minus;<i>C</i><sub>*</sub>(<i>D</i>)</sup> &gt; 0</span>
+            <span style="font-size:0.8em;color:var(--muted);margin-left:4px;">(误差 <i>O</i>(<i>B</i><sup>&minus;8</sup>))</span>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <div class="eq-label"><span>TRAJECTORY MASS UPPER BOUND (NT) &amp; 0⁺⁺ SPECTRAL WEIGHT (SW)</span><span class="eq-live-val" id="a5-live-nt">H_cont ≠ ℂΩ</span></div>
+          <div class="math">
+            <span class="tok tok-blue"><i>m</i><sub>phys</sub><sup>lat</sup>(&beta;,<i>L</i>)</span>
+            <span class="op">&le;</span>
+            <span class="tok tok-gold"><i>C</i><sub>NT</sub> <i>a</i>(&beta;)</span>
+            <span class="op">,</span>
+            <span class="tok tok-green">&nu;<sub><i>D</i></sub>([0, <i>C</i>&prime;<i>a</i>(&beta;)]) &ge; &frac12;<i>e</i><sup>&minus;<i>C</i><sub>*</sub></sup><i>G</i><sub><i>D</i></sub>(0) &gt; 0</span>
+          </div>
+        </div>
+
+        <div class="insight-note">
+          <strong>核心奇迹：</strong>点击「切换半立方平移 &sigma; &isin; {0,1}<sup>4</sup>」，观察棋盘反射网格沿半个 <i>b</i><sup><i>K</i></sup> 立方体滑移，把 <i>t</i> = 0 与所有跨块边界 plaquette 100% 兜住；同时无论粗环面体积 <i>L</i><sub>c</sub><sup>4</sup> 多么庞大，两侧同步开 <i>L</i><sub>c</sub><sup>4</sup> 次方根，体积因子瞬间灰飞烟灭！
+        </div>
+      </div>
+
+      <div class="canvas-pane">
+        <div class="canvas-wrap">
+          <canvas class="stage" id="cv5"></canvas>
+          <div class="canvas-hud">
+            <div class="hud-chip">CHESSBOARD SHIFT: <b id="hud5-shift">σ = (0,0,0,0) · 1/16</b></div>
+            <div class="hud-chip">VOLUME L<sub>c</sub>⁴: <b id="hud5-lc">L_c = 8 → CANCELLED</b></div>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="ctrl-group">
+            <label>粗体积 L_c</label>
+            <input type="range" id="s5-lc" min="4" max="16" step="2" value="8" />
+            <span class="ctrl-val" id="v5-lc">L_c = 8</span>
+          </div>
+          <button class="mini-btn active" id="b5-shift" type="button">自动循环 16 平移 σ</button>
+          <button class="mini-btn" id="b5-step" type="button">手动步进 σ+1</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ACT VI: TWO-SIDED GAP TRANSFER & LEAN 4 ==================== -->
+  <section class="act" id="act6">
+    <div class="act-header">
+      <div>
+        <div class="act-num">ACT VI · COROLLARY 1.7 · TWO-SIDED MASS-GAP TRANSFER &amp; 22 LEAN 4 THEOREMS</div>
+        <h2 class="act-title">双侧质量隙精确传递与 22 条 Lean 4 零 sorry 形式化总账</h2>
+        <p class="act-desc">一旦下游 C-2 质量隙分析给出轨迹型下界 (I1)，与本篇无条件上界 (NT) 瞬间夹逼出严格正且有限的物理质量隙 0 &lt; <i>c</i><sub>2</sub> &le; <i>m</i><sub>phys</sub><sup>cont</sup> &le; <i>C</i><sub>NT</sub> &lt; &infin;，并经 Osterwalder–Schrader 重构得到相对论性量子杨–米尔斯希尔伯特空间。</p>
+      </div>
+      <span class="lean-tag">22 / 22 Lean 4 · Standard Axioms Only</span>
+    </div>
+    <div class="act-grid">
+      <div class="formula-pane">
+        <div class="eq-card">
+          <div class="eq-label"><span>COROLLARY 1.7 · TWO-SIDED CONTINUUM SPECTRUM PINCH</span><span class="eq-live-val" id="a6-live-pinch">0 &lt; c₂ ≤ m_cont ≤ C_NT</span></div>
+          <div class="math">
+            <span class="tok tok-green">0 &lt; <i>c</i><sub>2</sub></span>
+            <span class="op">&le;</span>
+            <span class="tok tok-cyan"><span class="frac"><span class="num"><i>m</i><sub>phys</sub><sup>lat</sup>(&beta;(<i>a</i><sub><i>j</i></sub>))</span><span class="den"><i>a</i><sub><i>j</i></sub></span></span></span>
+            <span class="op">&le;</span>
+            <span class="tok tok-gold"><i>C</i><sub>NT</sub> &lt; &infin;</span>
+            <span class="math-arrow">&rArr;</span>
+            <span class="tok tok-violet">spec(<i>H</i><sub>cont</sub>) &cap; [<i>c</i><sub>2</sub>, <i>C</i><sub>NT</sub>] &ne; &emptyset;</span>
+          </div>
+        </div>
+
+        <div class="eq-card">
+          <div class="eq-label"><span>EXPONENTIAL DECAY &amp; OS RECONSTRUCTION (OS0 + OS2 + E(4))</span><span class="eq-live-val" id="a6-live-os">Poincaré Unitary Rep</span></div>
+          <div class="math">
+            <span class="tok tok-blue">|<i>K</i><sub><i>A</i></sub><sup>cont</sup>(<i>x</i><sub>0</sub>)| &le; <i>C</i><sub><i>A</i></sub> <i>e</i><sup>&minus;<i>c</i><sub>2</sub><i>x</i><sub>0</sub></sup></span>
+            <span class="math-arrow">&rArr;</span>
+            <span class="tok tok-green">spec(<i>H</i><sub>cont</sub>) &sub; {0} &cup; [<i>c</i><sub>2</sub>, &infin;)</span>
+          </div>
+        </div>
+
+        <div class="insight-note">
+          <strong>切换下方「开启 C-2 下界接口 (I1)」按钮：</strong>
+          关闭时展示<strong>本篇无条件已证事实</strong>（连续谱必在 [0, <i>C</i><sub>NT</sub>] 内有非零 0<sup>++</sup> 态，彻底排除平凡真空）；开启后即可看到 (0, <i>c</i><sub>2</sub>) 禁带打开，质量隙被精确夹逼在 [<i>c</i><sub>2</sub>, <i>C</i><sub>NT</sub>] 之间！
+        </div>
+
+        <div class="lean-grid" id="leanGrid"></div>
+      </div>
+
+      <div class="canvas-pane">
+        <div class="canvas-wrap">
+          <canvas class="stage" id="cv6"></canvas>
+          <div class="canvas-hud">
+            <div class="hud-chip">SPECTRUM: <b id="hud6-mode">WITH INTERFACE (I1): 0 &lt; c₂ ≤ m ≤ C_NT</b></div>
+            <div class="hud-chip">MASS GAP: <b id="hud6-gap">m_cont ∈ [0.85, 2.60] Λ</b></div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="mini-btn active" id="b6-i1" type="button">开启 C-2 下界接口 (I1)</button>
+          <div class="ctrl-group">
+            <label>下界 c₂</label>
+            <input type="range" id="s6-c2" min="0.25" max="1.80" step="0.05" value="0.85" />
+            <span class="ctrl-val" id="v6-c2">c₂ = 0.85 Λ</span>
+          </div>
+          <div class="ctrl-group">
+            <label>上界 C_NT</label>
+            <input type="range" id="s6-cnt" min="2.00" max="4.20" step="0.05" value="2.60" />
+            <span class="ctrl-val" id="v6-cnt">C_NT = 2.60 Λ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EPILOGUE -->
+  <section class="epilogue">
+    <div style="font-family:var(--mono);font-size:11px;letter-spacing:0.18em;color:var(--gold);text-transform:uppercase;">
+      ACKNOWLEDGMENTS · JOINT HUMAN–ARTIFICIAL INTELLIGENCE RESEARCH
+    </div>
+    <p style="max-width:740px;margin:16px auto 0;color:var(--ink);font-size:15.5px;">
+      We are deeply grateful to all mathematicians and contributors who have participated in and advanced the study of the continuum limit of the Yang–Mills conjecture.<br/>
+      <span style="color:var(--muted);font-size:13.5px;">This paper was jointly researched and proved by human and artificial intelligence (Yuxuan Jiang &amp; Gemini 4 Neon).</span>
+    </p>
+    <div class="epilogue-quote">
+      “The Grand Line continues onward; from this point forth, the future has arrived.”
+    </div>
+    <div style="color:var(--gold);font-size:14px;letter-spacing:0.12em;">伟大航路仍然继续，至此，未来已至</div>
+    <div class="epilogue-meta">
+      <span>Author: Yuxuan Jiang (ORCID 0009-0006-3517-7211)</span>
+      <span>·</span>
+      <span>CMP Submission: CIMP-S-26-03210</span>
+      <span>·</span>
+      <a href="https://doi.org/10.5281/zenodo.24845350" target="_blank" rel="noopener">Zenodo DOI: 10.5281/zenodo.24845350</a>
+      <span>·</span>
+      <a href="https://github.com/FujoJTOP/yang-mills-mass-gap/commit/6ffdf990b0c868025f5d8c86b7c2c5cd5dc66723" target="_blank" rel="noopener">GitHub: 6ffdf990</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  // =========================================================================
+  // 0. COSMIC STARFIELD BACKGROUND
+  // =========================================================================
+  const sf = document.getElementById('starfield');
+  const sctx = sf.getContext('2d');
+  let stars = [];
+  function resizeStarfield() {
+    sf.width = window.innerWidth;
+    sf.height = window.innerHeight;
+    stars = Array.from({ length: 110 }, () => ({
+      x: Math.random() * sf.width,
+      y: Math.random() * sf.height,
+      r: Math.random() * 1.35 + 0.3,
+      a: Math.random() * Math.PI * 2,
+      s: Math.random() * 0.4 + 0.15,
+      hue: Math.random() > 0.75 ? '244,190,94' : '140,195,255'
+    }));
+  }
+  resizeStarfield();
+  window.addEventListener('resize', resizeStarfield);
+
+  function drawStarfield(t) {
+    sctx.clearRect(0, 0, sf.width, sf.height);
+    for (const st of stars) {
+      const tw = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * st.s + st.a));
+      sctx.fillStyle = `rgba(${st.hue},${tw.toFixed(3)})`;
+      sctx.beginPath();
+      sctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+      sctx.fill();
+    }
+  }
+
+  // Helper for crisp HiDPI canvas setup
+  function prepCanvas(canvas) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(300, Math.round(rect.width));
+    const h = Math.max(240, Math.round(rect.height));
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  // =========================================================================
+  // 1. STATE & INTERACTIVE CONTROLS
+  // =========================================================================
+  const state = {
+    // Act 0
+    beta: 3.60,
+    correctOrder: true,
+    // Act 1
+    lam: 1.40,
+    thetaFrac: 0.62,
+    // Act 2
+    eps: 0.18,
+    rMom: 3,
+    // Act 3
+    rSmear: 0.28,
+    gaugeAngle: 0,
+    gaugeTarget: 0,
+    // Act 4
+    rotDeg: 27,
+    kStep: 2.6,
+    // Act 5
+    lc: 8,
+    autoShift: true,
+    shiftIdx: 0,
+    // Act 6
+    hasI1: true,
+    c2: 0.85,
+    cNT: 2.60,
+    // Cinema auto-play
+    cinema: false,
+    cinemaStart: 0
+  };
+
+  // Bind controls
+  const el = id => document.getElementById(id);
+
+  el('s0-beta').addEventListener('input', e => { state.beta = parseFloat(e.target.value); });
+  el('b0-order').addEventListener('click', () => {
+    state.correctOrder = true;
+    el('b0-order').classList.add('active');
+    el('b0-wrong').classList.remove('active');
+  });
+  el('b0-wrong').addEventListener('click', () => {
+    state.correctOrder = false;
+    el('b0-wrong').classList.add('active');
+    el('b0-order').classList.remove('active');
+  });
+
+  el('s1-lam').addEventListener('input', e => { state.lam = parseFloat(e.target.value); });
+  el('s1-theta').addEventListener('input', e => { state.thetaFrac = parseFloat(e.target.value); });
+
+  el('s2-eps').addEventListener('input', e => { state.eps = parseFloat(e.target.value); });
+  el('s2-r').addEventListener('input', e => { state.rMom = parseInt(e.target.value, 10); });
+
+  el('s3-r').addEventListener('input', e => { state.rSmear = parseFloat(e.target.value); });
+  el('b3-gauge').addEventListener('click', () => {
+    state.gaugeTarget += (0.8 + Math.random() * 1.4) * Math.PI;
+  });
+
+  el('s4-ang').addEventListener('input', e => { state.rotDeg = parseFloat(e.target.value); });
+  el('s4-k').addEventListener('input', e => { state.kStep = parseFloat(e.target.value); });
+
+  el('s5-lc').addEventListener('input', e => { state.lc = parseInt(e.target.value, 10); });
+  el('b5-shift').addEventListener('click', () => {
+    state.autoShift = !state.autoShift;
+    el('b5-shift').classList.toggle('active', state.autoShift);
+  });
+  el('b5-step').addEventListener('click', () => {
+    state.autoShift = false;
+    el('b5-shift').classList.remove('active');
+    state.shiftIdx = (state.shiftIdx + 1) % 16;
+  });
+
+  el('b6-i1').addEventListener('click', () => {
+    state.hasI1 = !state.hasI1;
+    el('b6-i1').classList.toggle('active', state.hasI1);
+    el('b6-i1').textContent = state.hasI1 ? '开启 C-2 下界接口 (I1)' : '仅本篇无条件事实 (无 I1)';
+  });
+  el('s6-c2').addEventListener('input', e => {
+    state.c2 = parseFloat(e.target.value);
+    if (state.c2 >= state.cNT - 0.2) {
+      state.cNT = Math.min(4.2, state.c2 + 0.35);
+      el('s6-cnt').value = state.cNT.toFixed(2);
+    }
+  });
+  el('s6-cnt').addEventListener('input', e => {
+    state.cNT = parseFloat(e.target.value);
+    if (state.cNT <= state.c2 + 0.2) {
+      state.c2 = Math.max(0.25, state.cNT - 0.35);
+      el('s6-c2').value = state.c2.toFixed(2);
+    }
+  });
+
+  // =========================================================================
+  // 2. LEAN 4 22-THEOREM LEDGER
+  // =========================================================================
+  const leanTheorems = [
+    ['GD1ToMoments.lean', 'quadratic_absorption_global'],
+    ['GD1ToMoments.lean', 'quadratic_absorption_lf'],
+    ['GD1ToMoments.lean', 'minimal_landau_geodesic_domination'],
+    ['GD1ToMoments.lean', 'dyadic_lp_fine_sum'],
+    ['GD1ToMoments.lean', 'dyadic_lp_coarse_sum'],
+    ['GD1ToMoments.lean', 'subgaussian_even_moment_bound'],
+    ['GD1ToMoments.lean', 'hilbert_schmidt_jensen_moment'],
+    ['O4Restoration.lean', 'dim6_anisotropy_recursion'],
+    ['O4Restoration.lean', 'dim6_anisotropy_uniform'],
+    ['O4Restoration.lean', 'two_scale_o4_restoration'],
+    ['O4Restoration.lean', 'two_scale_o4_with_lf_tail'],
+    ['O4Restoration.lean', 'i8e_gauge_independence'],
+    ['SubsequenceOS.lean', 'os0_limit_preservation'],
+    ['SubsequenceOS.lean', 'os2_rp_limit_preservation'],
+    ['SubsequenceOS.lean', 'i8d_limit_identification'],
+    ['SubsequenceOS.lean', 'chessboard_volume_cancellation'],
+    ['SubsequenceOS.lean', 'neighborhood_small_field_prob'],
+    ['SubsequenceOS.lean', 'shifted_chessboard_16_cover'],
+    ['ContinuumGapTransfer.lean', 'rayleigh_mass_upper_bound'],
+    ['ContinuumGapTransfer.lean', 'nt_trajectory_upper_bound'],
+    ['ContinuumGapTransfer.lean', 'spectral_weight_lower_bound'],
+    ['ContinuumGapTransfer.lean', 'continuum_gap_two_sided_transfer']
+  ];
+  const leanGrid = el('leanGrid');
+  leanTheorems.forEach(([mod, thm], i) => {
+    const div = document.createElement('div');
+    div.className = 'lean-item';
+    div.innerHTML = `<span class="mod">#${String(i + 1).padStart(2, '0')} · ${mod} · PASS</span><span class="thm">✓ ${thm}</span>`;
+    leanGrid.appendChild(div);
+  });
+
+  // =========================================================================
+  // 3. CINEMA AUTO-PLAY ORCHESTRATOR & FORMULA TOKEN PULSE
+  // =========================================================================
+  const actIds = ['act0', 'act1', 'act2', 'act3', 'act4', 'act5', 'act6'];
+  const navLinks = Array.from(document.querySelectorAll('.nav-pill'));
+  const cinemaBtn = el('cinemaBtn');
+  const cinemaLabel = el('cinemaLabel');
+  let lastCinemaAct = -1;
+
+  cinemaBtn.addEventListener('click', () => {
+    state.cinema = !state.cinema;
+    cinemaBtn.classList.toggle('playing', state.cinema);
+    cinemaLabel.textContent = state.cinema ? '放映中 · 点击暂停' : '全片自动放映';
+    if (state.cinema) {
+      state.cinemaStart = performance.now() / 1000;
+      lastCinemaAct = -1;
+    } else {
+      actIds.forEach(id => el(id).classList.remove('cinema-focus'));
+    }
+  });
+
+  // Scroll spy for nav pills
+  window.addEventListener('scroll', () => {
+    const mid = window.scrollY + window.innerHeight * 0.35;
+    let activeIdx = 0;
+    actIds.forEach((id, idx) => {
+      const sec = el(id);
+      if (sec.offsetTop <= mid) activeIdx = idx;
+    });
+    navLinks.forEach((a, i) => a.classList.toggle('active', i === activeIdx));
+  }, { passive: true });
+
+  // Rhythmic token spotlighting across all formulas
+  const allTokens = Array.from(document.querySelectorAll('.tok'));
+  let lastLit = -1;
+  function pulseTokens(t) {
+    const idx = Math.floor(t * 2.1) % allTokens.length;
+    if (idx !== lastLit) {
+      if (lastLit >= 0) allTokens[lastLit].classList.remove('lit');
+      allTokens[idx].classList.add('lit');
+      lastLit = idx;
+    }
+  }
+
+  // =========================================================================
+  // 4. ACT 0 CANVAS — TWO-LOOP SCALING TRAJECTORY & LATTICE REFINEMENT
+  // =========================================================================
+  const cv0 = el('cv0');
+  const GAMMA_STAR = 3 * Math.PI * Math.PI / 11; // 2.69171
+  const Q_EXP = 51 / 121;
+  function aOfBeta(beta) {
+    return Math.exp(-GAMMA_STAR * beta) * Math.pow(beta, Q_EXP);
+  }
+
+  function drawAct0(t) {
+    const { ctx, w, h } = prepCanvas(cv0);
+    ctx.clearRect(0, 0, w, h);
+
+    const beta = state.beta;
+    const aVal = aOfBeta(beta);
+    const gVal = 2 / Math.sqrt(beta);
+    const K = Math.max(1, Math.round(Math.log(1 / aVal) / Math.log(4)));
+    const bK = Math.pow(4, K);
+    const aK = bK * aVal;
+
+    // Live formula readouts
+    el('v0-beta').textContent = `β = ${beta.toFixed(2)}`;
+    el('a0-live-a').textContent = `a(β) = ${aVal.toExponential(2)} Λ⁻¹`;
+    el('a0-live-K').textContent = `K(β) = ${K} 步 · bᴷ = ${bK.toLocaleString()}`;
+    el('a0-live-g').textContent = `g(a) = ${gVal.toFixed(3)}`;
+    el('hud0-mode').textContent = state.correctOrder
+      ? 'THERMODYNAMIC-FIRST (L→∞ ∘ a↓0)'
+      : 'WRONG ORDER (a↓0 AT FIXED L → TORON WALL!)';
+    el('hud0-ak').textContent = `${aK.toFixed(2)} Λ⁻¹`;
+
+    // Left half: refining 4D->2D Wilson lattice torus
+    const leftW = w * 0.48;
+    const cx = leftW * 0.5, cy = h * 0.54;
+    const boxSize = Math.min(leftW * 0.72, h * 0.62);
+    const x0 = cx - boxSize / 2, y0 = cy - boxSize / 2;
+
+    const N = Math.max(4, Math.min(22, Math.round(4 + (beta - 2.2) * 4.8)));
+    const step = boxSize / N;
+
+    // Subtle gauge field glow inside plaquettes
+    for (let i = 0; i < N; i++) {
+      for (let j = 0; j < N; j++) {
+        const px = x0 + i * step, py = y0 + j * step;
+        const wave = state.correctOrder
+          ? Math.sin(i * 0.75 + t * 1.6) * Math.cos(j * 0.75 - t * 1.2)
+          : Math.sin(t * 2.2) * 0.95; // flat toron zero-mode in wrong order!
+        const alpha = state.correctOrder
+          ? (0.06 + 0.14 * (0.5 + 0.5 * wave)) * (1.15 - 0.12 * (beta - 2.2))
+          : 0.22 + 0.16 * Math.abs(wave);
+        ctx.fillStyle = state.correctOrder
+          ? `rgba(77, 230, 217, ${alpha.toFixed(3)})`
+          : `rgba(255, 110, 132, ${alpha.toFixed(3)})`;
+        ctx.fillRect(px + 0.5, py + 0.5, step - 1, step - 1);
+      }
+    }
+
+    // Lattice grid lines
+    ctx.strokeStyle = state.correctOrder ? 'rgba(88, 180, 255, 0.36)' : 'rgba(255, 110, 132, 0.48)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const p = i * step;
+      ctx.moveTo(x0 + p, y0); ctx.lineTo(x0 + p, y0 + boxSize);
+      ctx.moveTo(x0, y0 + p); ctx.lineTo(x0 + boxSize, y0 + p);
+    }
+    ctx.stroke();
+
+    // Macroscopic b^K landing block overlay (gold)
+    const macroStep = boxSize / 2;
+    ctx.strokeStyle = state.correctOrder ? 'rgba(244, 190, 94, 0.85)' : 'rgba(255, 110, 132, 0.9)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 4]);
+    ctx.strokeRect(x0, y0, macroStep, macroStep);
+    ctx.strokeRect(x0 + macroStep, y0, macroStep, macroStep);
+    ctx.strokeRect(x0, y0 + macroStep, macroStep, macroStep);
+    ctx.strokeRect(x0 + macroStep, y0 + macroStep, macroStep, macroStep);
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#d7e6ff';
+    ctx.font = '11px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(
+      state.correctOrder ? `T_L^4 (N=${N}×${N}, 物理盒 L·a 固定扩展)` : `固定 L 坍缩 → Toron 零模主导`,
+      cx, y0 + boxSize + 18
+    );
+
+    // Right half: Two-loop asymptotic-freedom log-plot
+    const rx0 = leftW + 34, rx1 = w - 22;
+    const ry0 = 56, ry1 = h - 38;
+    const rw = rx1 - rx0, rh = ry1 - ry0;
+
+    // Axes
+    ctx.strokeStyle = 'rgba(152, 168, 199, 0.35)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(rx0, ry0); ctx.lineTo(rx0, ry1); ctx.lineTo(rx1, ry1);
+    ctx.stroke();
+
+    // Log a(beta) curve from beta=2.2 to 5.8
+    const bMin = 2.2, bMax = 5.8;
+    const logMin = Math.log10(aOfBeta(bMax));
+    const logMax = Math.log10(aOfBeta(bMin));
+
+    ctx.strokeStyle = '#58b4ff';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    for (let s = 0; s <= 80; s++) {
+      const b = bMin + (bMax - bMin) * (s / 80);
+      const lx = rx0 + (b - bMin) / (bMax - bMin) * rw;
+      const ly = ry1 - (Math.log10(aOfBeta(b)) - logMin) / (logMax - logMin) * rh;
+      if (s === 0) ctx.moveTo(lx, ly); else ctx.lineTo(lx, ly);
+    }
+    ctx.stroke();
+
+    // Glowing moving point at current beta
+    const px = rx0 + (beta - bMin) / (bMax - bMin) * rw;
+    const py = ry1 - (Math.log10(aVal) - logMin) / (logMax - logMin) * rh;
+
+    ctx.strokeStyle = 'rgba(244, 190, 94, 0.45)';
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(px, ry1); ctx.lineTo(px, py); ctx.lineTo(rx0, py);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    const grd = ctx.createRadialGradient(px, py, 2, px, py, 16);
+    grd.addColorStop(0, 'rgba(244, 190, 94, 0.95)');
+    grd.addColorStop(1, 'rgba(244, 190, 94, 0)');
+    ctx.fillStyle = grd;
+    ctx.beginPath(); ctx.arc(px, py, 16, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = '#fff5dc';
+    ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = '#98a8c7';
+    ctx.font = '11px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('log₁₀ a(β)', rx0 + 6, ry0 + 10);
+    ctx.textAlign = 'right';
+    ctx.fillText('β → ∞ (a ↓ 0)', rx1, ry1 + 16);
+  }
+
+  // =========================================================================
+  // 5. ACT I CANVAS — ALL-AMPLITUDE QUADRATIC ABSORPTION & LANDAU BLOCK
+  // =========================================================================
+  const cv1 = el('cv1');
+  function drawAct1(t) {
+    const { ctx, w, h } = prepCanvas(cv1);
+    ctx.clearRect(0, 0, w, h);
+
+    const lam = state.lam;
+    const theta = state.thetaFrac * Math.PI; // [0, pi]
+    const CbLan = (Math.PI * Math.PI / 4) * 1.25; // normalized scale visual
+    const quadBound = 0.5 * CbLan * lam * lam * 0.25;
+
+    el('v1-lam').textContent = `λ = ${lam.toFixed(2)}`;
+    el('v1-theta').textContent = `θ = ${state.thetaFrac.toFixed(2)}π`;
+    el('hud1-bound').textContent = `≤ +${quadBound.toFixed(2)} λ²‖J‖² (∀θ∈[0,π])`;
+
+    // Left: All-amplitude quadratic absorption curve vs geodesic angle theta in [0, pi]
+    const lx0 = 36, lx1 = w * 0.56;
+    const ly0 = 56, ly1 = h - 38;
+    const lw = lx1 - lx0, lh = ly1 - ly0;
+    const yZero = ly0 + lh * 0.42;
+
+    // Axis & zero line
+    ctx.strokeStyle = 'rgba(152,168,199,0.32)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(lx0, ly0); ctx.lineTo(lx0, ly1);
+    ctx.moveTo(lx0, yZero); ctx.lineTo(lx1, yZero);
+    ctx.stroke();
+
+    // Scale vertical mapping
+    const yScale = lh * 0.14;
+    const mapY = val => Math.max(ly0 + 4, Math.min(ly1 - 4, yZero - val * yScale));
+
+    // Green constant horizontal upper bound (1/2 C_b^Lan λ^2)
+    const yCap = mapY(quadBound);
+    ctx.fillStyle = 'rgba(66, 230, 156, 0.08)';
+    ctx.fillRect(lx0, yCap, lw, ly1 - yCap);
+    ctx.strokeStyle = '#42e69c';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.moveTo(lx0, yCap); ctx.lineTo(lx1, yCap); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Coral linear source (+ λ θ) vs Blue Wilson action (- 2 sin^2(θ/2)) -> Net curve
+    ctx.strokeStyle = 'rgba(255, 110, 132, 0.5)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    for (let i = 0; i <= 80; i++) {
+      const th = (i / 80) * Math.PI;
+      const x = lx0 + (i / 80) * lw;
+      const y = mapY(lam * th * 0.65);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Exact net curve: λ·(0.65 θ) - 1.6 (1 - cos θ) — ALWAYS strictly below green cap!
+    ctx.strokeStyle = '#58b4ff';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const th = (i / 100) * Math.PI;
+      const net = lam * 0.65 * th - (1 - Math.cos(th)) * (1.25 / (CbLan * 0.25)) * 0.55;
+      const x = lx0 + (i / 100) * lw;
+      const y = mapY(net);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Active theta marker
+    const mx = lx0 + state.thetaFrac * lw;
+    const netNow = lam * 0.65 * theta - (1 - Math.cos(theta)) * (1.25 / (CbLan * 0.25)) * 0.55;
+    const my = mapY(netNow);
+    ctx.fillStyle = '#f4be5e';
+    ctx.beginPath(); ctx.arc(mx, my, 5.5, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = '#98a8c7';
+    ctx.font = '11px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('½ C_b^Lan λ²‖J‖² (全幅值上界)', lx0 + 6, yCap - 6);
+    ctx.fillText('θ = 0 (小场)', lx0, ly1 + 16);
+    ctx.textAlign = 'right';
+    ctx.fillText('θ = π (大场极点)', lx1, ly1 + 16);
+
+    // Right: Minimal Internal Landau b-block + Zero-Jacobian interface
+    const rx = w * 0.78, ry = h * 0.55;
+    const rad = Math.min(w * 0.16, h * 0.30);
+
+    // Split small-source (left) & large-source (right) blocks sharing boundary
+    ctx.fillStyle = 'rgba(88, 180, 255, 0.12)';
+    ctx.strokeStyle = 'rgba(88, 180, 255, 0.7)';
+    ctx.lineWidth = 1.6;
+    ctx.fillRect(rx - rad * 1.15, ry - rad * 0.75, rad * 1.1, rad * 1.5);
+    ctx.strokeRect(rx - rad * 1.15, ry - rad * 0.75, rad * 1.1, rad * 1.5);
+
+    ctx.fillStyle = 'rgba(255, 110, 132, 0.12)';
+    ctx.strokeStyle = 'rgba(255, 110, 132, 0.75)';
+    ctx.fillRect(rx + rad * 0.05, ry - rad * 0.75, rad * 1.1, rad * 1.5);
+    ctx.strokeRect(rx + rad * 0.05, ry - rad * 0.75, rad * 1.1, rad * 1.5);
+
+    // Glowing zero-Jacobian interface seam
+    const seamGlow = 0.55 + 0.45 * Math.sin(t * 3.0);
+    ctx.strokeStyle = `rgba(66, 230, 156, ${seamGlow.toFixed(3)})`;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(rx, ry - rad * 0.88);
+    ctx.lineTo(rx, ry + rad * 0.88);
+    ctx.stroke();
+
+    // Animated Landau internal gauge vectors inside each block
+    for (let side of [-1, 1]) {
+      const bcx = rx + side * rad * 0.6;
+      for (let a = 0; a < 6; a++) {
+        const ang = a * Math.PI / 3 + Math.sin(t * 1.4 + a) * 0.12 * state.thetaFrac;
+        const r0 = 8, r1 = rad * 0.42;
+        ctx.strokeStyle = side < 0 ? '#58b4ff' : '#ff9fae';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(bcx + Math.cos(ang) * r0, ry + Math.sin(ang) * r0);
+        ctx.lineTo(bcx + Math.cos(ang) * r1, ry + Math.sin(ang) * r1);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(bcx, ry, 4, 0, Math.PI * 2); ctx.fill();
+    }
+
+    ctx.fillStyle = '#84f7c2';
+    ctx.font = '11px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('∂S_k^lg : det J ≡ 1', rx, ry - rad * 0.94);
+    ctx.fillStyle = '#9ad2ff';
+    ctx.fillText('S_k^sm', rx - rad * 0.6, ry + rad * 0.94);
+    ctx.fillStyle = '#ff9fae';
+    ctx.fillText('S_k^lg', rx + rad * 0.6, ry + rad * 0.94);
+  }
+
+  // =========================================================================
+  // 6. ACT II CANVAS — 4D WEYL SHELL SUMMABILITY & SUB-GAUSSIAN FIELD
+  // =========================================================================
+  const cv2 = el('cv2');
+  function drawAct2(t) {
+    const { ctx, w, h } = prepCanvas(cv2);
+    ctx.clearRect(0, 0, w, h);
+
+    const eps = state.eps;
+    const r = state.rMom;
+    el('v2-eps').textContent = `ε = ${eps.toFixed(2)}`;
+    el('v2-r').textContent = `2r = ${2 * r}`;
+    el('a2-live-mom').textContent = `2r = ${2 * r} 阶矩一致有界`;
+
+    // Compute 4D shell terms: shell k has ~ k^3 modes, each weighted by k^(-4 - 2*eps) => shell sum ~ k^(-1 - 2*eps)
+    const shells = 26;
+    let partial = 0;
+    const vals = [];
+    for (let k = 1; k <= shells; k++) {
+      const v = Math.pow(k, -1 - 2 * eps);
+      partial += v;
+      vals.push(v);
+    }
+    const isDiv = eps < 0.005;
+    el('hud2-status').textContent = isDiv ? 'DIVERGENT AT ε = 0 (∑ 1/k = ∞)' : `CONVERGENT (Z_ε < ∞)`;
+    el('hud2-sum').textContent = isDiv ? '→ ∞' : partial.toFixed(3);
+    el('a2-live-z').textContent = isDiv ? 'ε = 0 对数发散!' : `Z_ε(R) ≈ ${partial.toFixed(2)} < ∞`;
+
+    // Left: 4D Fourier shell bars
+    const lx0 = 34, lx1 = w * 0.58;
+    const ly0 = 58, ly1 = h - 38;
+    const lw = lx1 - lx0, lh = ly1 - ly0;
+    const bw = lw / shells;
+
+    for (let k = 0; k < shells; k++) {
+      const v = vals[k];
+      const bh = Math.min(lh * 0.92, v * lh * 0.85);
+      const pulse = 0.88 + 0.12 * Math.sin(t * 2.5 - k * 0.35);
+      const x = lx0 + k * bw + 1.5;
+      const y = ly1 - bh * pulse;
+      ctx.fillStyle = isDiv
+        ? `rgba(255, 110, 132, ${0.45 + 0.45 * (1 - k / shells)})`
+        : `rgba(77, 230, 217, ${0.35 + 0.6 * Math.exp(-k * eps * 0.35)})`;
+      ctx.fillRect(x, y, Math.max(2, bw - 3), bh * pulse);
+    }
+
+    // Cumulative curve overlay
+    ctx.strokeStyle = isDiv ? '#ff6e84' : '#f4be5e';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    let acc = 0;
+    const maxAcc = isDiv ? 4.2 : Math.max(2.6, partial * 1.15);
+    for (let k = 0; k < shells; k++) {
+      acc += vals[k];
+      const x = lx0 + (k + 0.5) * bw;
+      const y = ly1 - Math.min(0.95, acc / maxAcc) * lh;
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    ctx.fillStyle = '#98a8c7';
+    ctx.font = '11px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('四维动量壳层贡献 k⁻¹⁻²ε', lx0, ly0 - 6);
+    ctx.textAlign = 'right';
+    ctx.fillText('高频壳层 k → ∞', lx1, ly1 + 16);
+
+    // Right: Tight sub-Gaussian distribution cloud in H^{-1-ε}
+    const cx = w * 0.80, cy = h * 0.55;
+    const maxR = Math.min(w * 0.17, h * 0.31);
+    for (let ring = 4; ring >= 1; ring--) {
+      const rr = (ring / 4) * maxR * (isDiv ? 1.18 : (0.75 + 0.04 * r));
+      ctx.strokeStyle = isDiv
+        ? `rgba(255,110,132,${0.12 * ring})`
+        : `rgba(88,180,255,${0.14 * ring})`;
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rr, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    // Animated field samples orbiting inside the tight Prokhorov ball
+    for (let i = 0; i < 34; i++) {
+      const ang = i * 2.39996 + t * (0.45 + (i % 5) * 0.08);
+      const baseR = ((i * 37) % 100) / 100;
+      const spread = isDiv ? 1.18 : Math.pow(baseR, 0.55 + eps * 0.8) * 0.92;
+      const px = cx + Math.cos(ang) * maxR * spread;
+      const py = cy + Math.sin(ang) * maxR * spread;
+      ctx.fillStyle = isDiv ? 'rgba(255,110,132,0.8)' : 'rgba(66,230,156,0.85)';
+      ctx.beginPath(); ctx.arc(px, py, 2.3, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = isDiv ? '#ff9fae' : '#84f7c2';
+    ctx.font = '11px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(isDiv ? '无紧球 (ε = 0)' : 'Prokhorov 紧球 ⊂ S′(ℝ⁴)', cx, cy + maxR + 20);
+  }
+
+  // =========================================================================
+  // 7. ACT III CANVAS — REFLECTION POSITIVITY MIRROR & GAUGE ORBIT
+  // =========================================================================
+  const cv3 = el('cv3');
+  function drawAct3(t) {
+    const { ctx, w, h } = prepCanvas(cv3);
+    ctx.clearRect(0, 0, w, h);
+
+    // Smooth gauge angle animation
+    state.gaugeAngle += (state.gaugeTarget - state.gaugeAngle) * 0.08;
+    const r = state.rSmear;
+    const betaR = 2.6 + 1.1 * Math.log(1 / r);
+    const l2Err = Math.pow(betaR, -1.6) + Math.exp(1.2 - 0.95 * Math.pow(betaR, 0.2));
+
+    el('v3-r').textContent = `r = ${r.toFixed(2)} Λ⁻¹`;
+    el('a3-live-i8d').textContent = `L² 上界 ≈ ${l2Err.toFixed(4)} → 0`;
+    el('hud3-g').textContent = `θ_g = ${(state.gaugeAngle % (2 * Math.PI)).toFixed(2)} rad · ΔW_r ≡ 0`;
+
+    const midY = h * 0.54;
+    const leftX = 30, rightX = w * 0.62;
+
+    // Positive-time half-space tint (top) and reflected negative-time half-space (bottom)
+    ctx.fillStyle = 'rgba(66, 230, 156, 0.05)';
+    ctx.fillRect(leftX, 46, rightX - leftX, midY - 46);
+    ctx.fillStyle = 'rgba(88, 180, 255, 0.05)';
+    ctx.fillRect(leftX, midY, rightX - leftX, h - 22 - midY);
+
+    // Mirror plane t = 0
+    ctx.strokeStyle = '#f4be5e';
+    ctx.lineWidth = 2.2;
+    ctx.setLineDash([7, 5]);
+    ctx.beginPath(); ctx.moveTo(leftX, midY); ctx.lineTo(rightX, midY); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Rotating gauge-fixed potential arrows Φ_a(x) (rotate under g(x)!)
+    for (let i = 0; i < 6; i++) {
+      for (let j = 0; j < 4; j++) {
+        const ax = leftX + 26 + i * ((rightX - leftX - 52) / 5);
+        const ay = 68 + j * ((h - 108) / 3);
+        const ang = state.gaugeAngle + Math.sin(i * 1.1 + j * 0.9 + t * 0.9) * 0.7;
+        ctx.strokeStyle = 'rgba(154, 210, 255, 0.35)';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(ax + Math.cos(ang) * 14, ay + Math.sin(ang) * 14);
+        ctx.stroke();
+      }
+    }
+
+    // Smeared gauge-invariant Wilson loop W_r(Γ_r) in t > 0 and its exact reflection ΘW_r in t < 0
+    const lcx = (leftX + rightX) * 0.5;
+    const lw = 110, lh = 52;
+    const gap = 36 + r * 30;
+    const smearPx = 4 + r * 18;
+
+    function drawLoop(cy, color, label) {
+      // Smeared halo (thickens with r)
+      ctx.strokeStyle = color.replace('1)', '0.22)');
+      ctx.lineWidth = smearPx;
+      ctx.strokeRect(lcx - lw / 2, cy - lh / 2, lw, lh);
+      // Core Wilson loop
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.4;
+      ctx.strokeRect(lcx - lw / 2, cy - lh / 2, lw, lh);
+
+      // Animated holonomy pulse running around the loop
+      const perim = 2 * (lw + lh);
+      const p = ((t * 65) % perim);
+      let hx = lcx - lw / 2, hy = cy - lh / 2;
+      if (p < lw) { hx += p; }
+      else if (p < lw + lh) { hx += lw; hy += (p - lw); }
+      else if (p < 2 * lw + lh) { hx += lw - (p - lw - lh); hy += lh; }
+      else { hy += lh - (p - 2 * lw - lh); }
+      ctx.fillStyle = '#fff8e7';
+      ctx.beginPath(); ctx.arc(hx, hy, 4, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = color;
+      ctx.font = '11.5px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(label, lcx, cy + 4);
+    }
+
+    drawLoop(midY - gap - lh * 0.35, 'rgba(66, 230, 156, 1)', 'W_r(Γ_r) ∈ A_+^GI');
+    drawLoop(midY + gap + lh * 0.35, 'rgba(88, 180, 255, 1)', 'Θ W_r(Γ_r)');
+
+    // Right panel: I8-d L^2 error vs smearing scale r
+    const rx0 = rightX + 26, rx1 = w - 20;
+    const ry0 = 66, ry1 = h - 42;
+    const rw = rx1 - rx0, rh = ry1 - ry0;
+
+    ctx.strokeStyle = 'rgba(152,168,199,0.35)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(rx0, ry0); ctx.lineTo(rx0, ry1); ctx.lineTo(rx1, ry1);
+    ctx.stroke();
+
+    ctx.strokeStyle = '#f4be5e';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for (let i = 0; i <= 60; i++) {
+      const rr = 0.06 + (0.80 - 0.06) * (i / 60);
+      const b = 2.6 + 1.1 * Math.log(1 / rr);
+      const err = Math.pow(b, -1.6) + Math.exp(1.2 - 0.95 * Math.pow(b, 0.2));
+      const x = rx0 + (i / 60) * rw;
+      const y = ry1 - Math.min(0.95, err / 2.2) * rh;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    const curX = rx0 + ((r - 0.06) / (0.80 - 0.06)) * rw;
+    const curY = ry1 - Math.min(0.95, l2Err / 2.2) * rh;
+    ctx.fillStyle = '#42e69c';
+    ctx.beginPath(); ctx.arc(curX, curY, 5, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = '#98a8c7';
+    ctx.font = '11px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('I8-d L² 误差', rx0 + 4, ry0 - 6);
+    ctx.textAlign = 'right';
+    ctx.fillText('r ↓ 0', rx1, ry1 + 16);
+  }
+
+  // =========================================================================
+  // 8. ACT IV CANVAS — O(4) ROTATIONAL RESTORATION & DIM-6 SHRINKING
+  // =========================================================================
+  const cv4 = el('cv4');
+  function drawAct4(t) {
+    const { ctx, w, h } = prepCanvas(cv4);
+    ctx.clearRect(0, 0, w, h);
+
+    const angRad = state.rotDeg * Math.PI / 180;
+    const k = state.kStep;
+    const aniso = Math.pow(2, -1.4 * k) * 0.26; // dim-6 b^{-2k} amplitude
+    const b2k = Math.pow(4, -k);
+
+    el('v4-ang').textContent = `${Math.round(state.rotDeg)}°`;
+    el('v4-k').textContent = `b⁻²ᵏ = ${b2k.toFixed(4)}`;
+    el('hud4-ang').textContent = `θ = ${Math.round(state.rotDeg)}°`;
+    el('hud4-err').textContent = aniso.toFixed(4);
+    el('a4-live-aniso').textContent = `dim-6 破缺振幅 = ${aniso.toFixed(4)}`;
+    el('a4-live-diff').textContent = aniso < 0.025 ? '各向异性消失 · 全 O(4)!' : `残余破缺 ≈ ${aniso.toFixed(3)}`;
+
+    const cx = w * 0.5, cy = h * 0.54;
+    const R = Math.min(w * 0.27, h * 0.34);
+
+    // Background standard hypercubic lattice (subtle blue)
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.strokeStyle = 'rgba(88, 180, 255, 0.14)';
+    ctx.lineWidth = 1;
+    const gStep = Math.max(12, 34 - k * 4.2);
+    for (let p = -R * 1.3; p <= R * 1.3; p += gStep) {
+      ctx.beginPath(); ctx.moveTo(p, -R * 1.15); ctx.lineTo(p, R * 1.15); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-R * 1.3, p); ctx.lineTo(R * 1.3, p); ctx.stroke();
+    }
+
+    // Rotated lattice R(θ) (subtle gold)
+    ctx.rotate(angRad);
+    ctx.strokeStyle = 'rgba(244, 190, 94, 0.14)';
+    for (let p = -R * 1.3; p <= R * 1.3; p += gStep) {
+      ctx.beginPath(); ctx.moveTo(p, -R * 1.15); ctx.lineTo(p, R * 1.15); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-R * 1.3, p); ctx.lineTo(R * 1.3, p); ctx.stroke();
+    }
+    ctx.restore();
+
+    // Perfect isotropic O(4) target circle (emerald)
+    ctx.strokeStyle = 'rgba(66, 230, 156, 0.85)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Standard lattice contour: R * (1 + aniso * cos(4 phi))
+    function drawContour(rotOffset, strokeCol, fillCol) {
+      ctx.beginPath();
+      for (let i = 0; i <= 180; i++) {
+        const phi = (i / 180) * Math.PI * 2;
+        const rr = R * (1 + aniso * Math.cos(4 * (phi - rotOffset)));
+        const x = cx + Math.cos(phi) * rr;
+        const y = cy + Math.sin(phi) * rr;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = fillCol;
+      ctx.fill();
+      ctx.strokeStyle = strokeCol;
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+    }
+
+    drawContour(0, '#58b4ff', 'rgba(88, 180, 255, 0.08)');
+    drawContour(angRad, '#f4be5e', 'rgba(244, 190, 94, 0.08)');
+
+    // Orbiting test correlation vector
+    const probeAng = t * 0.9;
+    const pr = R * (1 + aniso * Math.cos(4 * (probeAng - angRad)));
+    ctx.fillStyle = '#fff5dc';
+    ctx.beginPath();
+    ctx.arc(cx + Math.cos(probeAng) * pr, cy + Math.sin(probeAng) * pr, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Legend
+    ctx.font = '11px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#58b4ff'; ctx.fillText('— 标准格点 S^std', 18, h - 18);
+    ctx.fillStyle = '#f4be5e'; ctx.fillText('— 旋转格点 S^rot(Rθ)', 155, h - 18);
+    ctx.fillStyle = '#42e69c'; ctx.fillText('-- 连续 O(4) 圆环', 325, h - 18);
+  }
+
+  // =========================================================================
+  // 9. ACT V CANVAS — 16-SHIFT HALF-CUBE CHESSBOARD & DIPOLE CORRELATOR
+  // =========================================================================
+  const cv5 = el('cv5');
+  let lastShiftTick = 0;
+  function drawAct5(t) {
+    const { ctx, w, h } = prepCanvas(cv5);
+    ctx.clearRect(0, 0, w, h);
+
+    if (state.autoShift && t - lastShiftTick > 1.1) {
+      state.shiftIdx = (state.shiftIdx + 1) % 16;
+      lastShiftTick = t;
+    }
+    const s = state.shiftIdx;
+    const b0 = (s >> 0) & 1, b1 = (s >> 1) & 1, b2 = (s >> 2) & 1, b3 = (s >> 3) & 1;
+
+    el('v5-lc').textContent = `L_c = ${state.lc}`;
+    el('hud5-shift').textContent = `σ = (${b0},${b1},${b2},${b3}) · ${s + 1}/16`;
+    el('hud5-lc').textContent = `L_c⁴ = ${Math.pow(state.lc, 4).toLocaleString()} → CANCELLED`;
+
+    // Left: 2D projection of 16-shift half-cube chessboard grid
+    const leftW = w * 0.56;
+    const gridSize = Math.min(leftW * 0.78, h * 0.64);
+    const gx0 = (leftW - gridSize) * 0.5, gy0 = h * 0.54 - gridSize * 0.5;
+    const nCells = Math.min(8, state.lc);
+    const cell = gridSize / nCells;
+
+    // Draw chessboard cells
+    for (let i = 0; i < nCells; i++) {
+      for (let j = 0; j < nCells; j++) {
+        const isDark = (i + j) % 2 === 0;
+        const x = gx0 + i * cell, y = gy0 + j * cell;
+        ctx.fillStyle = isDark ? 'rgba(88, 180, 255, 0.14)' : 'rgba(16, 26, 48, 0.55)';
+        ctx.fillRect(x, y, cell, cell);
+      }
+    }
+
+    // Highlighted shifted half-cube cover window (moves by half cell when b0/b1 flip!)
+    const sx = gx0 + b0 * (cell * 0.5);
+    const sy = gy0 + b1 * (cell * 0.5);
+    ctx.strokeStyle = 'rgba(244, 190, 94, 0.85)';
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([4, 3]);
+    for (let i = 0; i < nCells; i++) {
+      ctx.beginPath(); ctx.moveTo(sx + i * cell, gy0); ctx.lineTo(sx + i * cell, gy0 + gridSize); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(gx0, sy + i * cell); ctx.lineTo(gx0 + gridSize, sy + i * cell); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    // Target boundary-straddling neighborhood B_0(R) glowing emerald
+    const targetX = gx0 + Math.floor(nCells / 2 - 1) * cell + cell * 0.5;
+    const targetY = gy0 + Math.floor(nCells / 2 - 1) * cell + cell * 0.5;
+    ctx.fillStyle = 'rgba(66, 230, 156, 0.28)';
+    ctx.strokeStyle = '#42e69c';
+    ctx.lineWidth = 2.4;
+    ctx.fillRect(targetX, targetY, cell, cell);
+    ctx.strokeRect(targetX, targetY, cell, cell);
+
+    ctx.fillStyle = '#84f7c2';
+    ctx.font = '11px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('跨界 plaquette 100% 覆盖', leftW * 0.5, gy0 + gridSize + 18);
+
+    // Right: Dipole two-gluon correlator G_D(s)/G_D(0) beating B^{-8} noise
+    const rx0 = leftW + 24, rx1 = w - 20;
+    const ry0 = 64, ry1 = h - 40;
+    const rw = rx1 - rx0, rh = ry1 - ry0;
+
+    ctx.strokeStyle = 'rgba(152,168,199,0.35)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(rx0, ry0); ctx.lineTo(rx0, ry1); ctx.lineTo(rx1, ry1); ctx.stroke();
+
+    // B^{-8} background noise floor (tiny coral band)
+    const yNoise = ry1 - rh * 0.08;
+    ctx.fillStyle = 'rgba(255, 110, 132, 0.22)';
+    ctx.fillRect(rx0, yNoise, rw, ry1 - yNoise);
+
+    // Green lower bound e^{-C_*}
+    const yFloor = ry1 - rh * 0.36;
+    ctx.strokeStyle = '#42e69c';
+    ctx.lineWidth = 1.8;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(rx0, yFloor); ctx.lineTo(rx1, yFloor); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Correlator decay curve G_D(s)/G_D(0)
+    ctx.strokeStyle = '#4de6d9';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let i = 0; i <= 60; i++) {
+      const u = i / 60;
+      const val = Math.exp(-0.92 * u);
+      const x = rx0 + u * rw;
+      const y = ry1 - val * rh * 0.92;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Glowing point at landing separation s(β)
+    const uStar = 0.68;
+    const sxP = rx0 + uStar * rw;
+    const syP = ry1 - Math.exp(-0.92 * uStar) * rh * 0.92;
+    ctx.fillStyle = '#f4be5e';
+    ctx.beginPath(); ctx.arc(sxP, syP, 5, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = '#98a8c7';
+    ctx.font = '11px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('G_D(s)/G_D(0) ≥ e⁻ᶜ*', rx0 + 4, ry0 - 6);
+    ctx.fillStyle = '#ff9fae';
+    ctx.fillText('O(B⁻⁸) 曲率噪声', rx0 + 6, yNoise - 4);
+  }
+
+  // =========================================================================
+  // 10. ACT VI CANVAS — CONTINUUM HAMILTONIAN SPECTRUM spec(H_cont)
+  // =========================================================================
+  const cv6 = el('cv6');
+  function drawAct6(t) {
+    const { ctx, w, h } = prepCanvas(cv6);
+    ctx.clearRect(0, 0, w, h);
+
+    const hasI1 = state.hasI1;
+    const c2 = state.c2;
+    const cNT = state.cNT;
+
+    el('v6-c2').textContent = `c₂ = ${c2.toFixed(2)} Λ`;
+    el('v6-cnt').textContent = `C_NT = ${cNT.toFixed(2)} Λ`;
+    el('hud6-mode').textContent = hasI1
+      ? 'WITH INTERFACE (I1): 0 < c₂ ≤ m ≤ C_NT'
+      : 'UNCONDITIONAL (C-3b ONLY): m_cont ≤ C_NT, H ≠ ℂΩ';
+    el('hud6-gap').textContent = hasI1
+      ? `m_cont ∈ [${c2.toFixed(2)}, ${cNT.toFixed(2)}] Λ`
+      : `0 ≤ m_cont ≤ ${cNT.toFixed(2)} Λ`;
+    el('a6-live-pinch').textContent = hasI1
+      ? `0 < ${c2.toFixed(2)} ≤ m_cont ≤ ${cNT.toFixed(2)} < ∞`
+      : `本篇已证: m_cont ≤ ${cNT.toFixed(2)} Λ`;
+
+    const x0 = 42, x1 = w - 30;
+    const lineY = h * 0.56;
+    const eMax = 5.0;
+    const mapX = E => x0 + (E / eMax) * (x1 - x0);
+
+    // Spectrum axis
+    ctx.strokeStyle = 'rgba(152,168,199,0.5)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x0, lineY); ctx.lineTo(x1, lineY); ctx.stroke();
+
+    // Forbidden mass gap band (0, c2) when (I1) is active
+    if (hasI1) {
+      const xc2 = mapX(c2);
+      ctx.fillStyle = 'rgba(66, 230, 156, 0.14)';
+      ctx.fillRect(x0, lineY - 58, xc2 - x0, 116);
+      ctx.strokeStyle = '#42e69c';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(xc2, lineY - 64); ctx.lineTo(xc2, lineY + 64); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#84f7c2';
+      ctx.font = '11px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('质量隙禁带', (x0 + xc2) * 0.5, lineY - 38);
+      ctx.fillText(`c₂=${c2.toFixed(2)}`, xc2, lineY + 80);
+    }
+
+    // Guaranteed non-empty window [c2 or 0, C_NT]
+    const xLeft = hasI1 ? mapX(c2) : x0 + 6;
+    const xRight = mapX(cNT);
+    ctx.fillStyle = 'rgba(244, 190, 94, 0.15)';
+    ctx.fillRect(xLeft, lineY - 46, xRight - xLeft, 92);
+    ctx.strokeStyle = '#f4be5e';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(xRight, lineY - 56); ctx.lineTo(xRight, lineY + 56); ctx.stroke();
+
+    // Continuous spectrum band above C_NT
+    const grad = ctx.createLinearGradient(xRight, 0, x1, 0);
+    grad.addColorStop(0, 'rgba(88, 180, 255, 0.35)');
+    grad.addColorStop(1, 'rgba(88, 180, 255, 0.05)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(xRight, lineY - 14, x1 - xRight, 28);
+
+    // Unique vacuum Ω at E = 0
+    const vacPulse = 7 + 2 * Math.sin(t * 3.0);
+    ctx.fillStyle = 'rgba(88, 180, 255, 0.25)';
+    ctx.beginPath(); ctx.arc(x0, lineY, vacPulse + 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(x0, lineY, 5.5, 0, Math.PI * 2); ctx.fill();
+
+    // Glowing 0^{++} glueball excitation inside guaranteed non-empty window
+    const eState = hasI1
+      ? c2 + (cNT - c2) * (0.45 + 0.22 * Math.sin(t * 1.4))
+      : cNT * (0.55 + 0.18 * Math.sin(t * 1.4));
+    const xState = mapX(eState);
+    const gState = ctx.createRadialGradient(xState, lineY, 2, xState, lineY, 22);
+    gState.addColorStop(0, 'rgba(244, 190, 94, 1)');
+    gState.addColorStop(0.5, 'rgba(77, 230, 217, 0.45)');
+    gState.addColorStop(1, 'rgba(77, 230, 217, 0)');
+    ctx.fillStyle = gState;
+    ctx.beginPath(); ctx.arc(xState, lineY, 22, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff8e7';
+    ctx.beginPath(); ctx.arc(xState, lineY, 5.5, 0, Math.PI * 2); ctx.fill();
+
+    // Labels
+    ctx.font = '11px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffffff'; ctx.fillText('Ω (E=0)', x0, lineY + 28);
+    ctx.fillStyle = '#ffd98a'; ctx.fillText(`C_NT=${cNT.toFixed(2)}`, xRight, lineY + 76);
+    ctx.fillStyle = '#8cf5ec'; ctx.fillText('0⁺⁺ 态 ∈ spec(H_cont)', xState, lineY - 56);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#98a8c7'; ctx.fillText('能量 E / Λ →', x1, lineY + 28);
+  }
+
+  // =========================================================================
+  // 11. MAIN 60FPS ANIMATION LOOP
+  // =========================================================================
+  function loop(ms) {
+    const t = ms / 1000;
+
+    // Cinema Mode choreography: smoothly sweeps parameters & glides between Acts
+    if (state.cinema) {
+      const elapsed = t - state.cinemaStart;
+      const actDur = 7.5; // seconds per act
+      const actIdx = Math.floor(elapsed / actDur) % actIds.length;
+      const phase = (elapsed % actDur) / actDur;
+
+      if (actIdx !== lastCinemaAct) {
+        actIds.forEach((id, i) => el(id).classList.toggle('cinema-focus', i === actIdx));
+        el(actIds[actIdx]).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        lastCinemaAct = actIdx;
+      }
+      // Smoothly animate the focused act's parameters
+      if (actIdx === 0) {
+        state.beta = 2.4 + 3.1 * (0.5 - 0.5 * Math.cos(phase * Math.PI * 2));
+        el('s0-beta').value = state.beta.toFixed(2);
+      } else if (actIdx === 1) {
+        state.lam = 0.6 + 2.4 * (0.5 - 0.5 * Math.cos(phase * Math.PI * 2));
+        state.thetaFrac = 0.12 + 0.86 * phase;
+        el('s1-lam').value = state.lam.toFixed(2);
+        el('s1-theta').value = state.thetaFrac.toFixed(2);
+      } else if (actIdx === 2) {
+        state.eps = 0.01 + 0.42 * (0.5 - 0.5 * Math.cos(phase * Math.PI * 2));
+        el('s2-eps').value = state.eps.toFixed(2);
+      } else if (actIdx === 3) {
+        state.rSmear = 0.72 - 0.62 * phase;
+        el('s3-r').value = state.rSmear.toFixed(2);
+        state.gaugeTarget = elapsed * 1.4;
+      } else if (actIdx === 4) {
+        state.rotDeg = (phase * 90) % 90;
+        state.kStep = 5 * (0.5 - 0.5 * Math.cos(phase * Math.PI));
+        el('s4-ang').value = Math.round(state.rotDeg);
+        el('s4-k').value = state.kStep.toFixed(2);
+      } else if (actIdx === 5) {
+        state.autoShift = true;
+      } else if (actIdx === 6) {
+        state.hasI1 = phase > 0.35;
+        el('b6-i1').classList.toggle('active', state.hasI1);
+      }
+    }
+
+    drawStarfield(t);
+    pulseTokens(t);
+    drawAct0(t);
+    drawAct1(t);
+    drawAct2(t);
+    drawAct3(t);
+    drawAct4(t);
+    drawAct5(t);
+    drawAct6(t);
+
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Yang–Mills 质量隙 · 位置图（第 383 轮 · C 链第 53 轮 · C-3b 接口规范）</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
+      max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.45rem;border-bottom:2px solid #333;padding-bottom:.4rem}
+ h2{font-size:1.12rem;margin-top:1.8rem;border-left:4px solid #444;padding-left:.6rem}
+ table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.86rem}
+ th,td{border:1px solid #bbb;padding:.32rem .5rem;text-align:left;vertical-align:top}
+ th{background:#f0f0f0}
+ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+ .t{color:#0a6b2d;font-weight:600}
+ .c{color:#8a6d00;font-weight:600}
+ .u{color:#a11;font-weight:600}
+ .box{border:2px solid #333;padding:.7rem 1rem;margin:1rem 0;background:#fafafa}
+ .new{border:2px solid #0a6b2d;padding:.7rem 1rem;margin:1rem 0;background:#f4fff4}
+ .warn{border:2px solid #8a1c1c;padding:.7rem 1rem;margin:1rem 0;background:#fff6f6}
+</style>
+</head>
+<body>
+
+<h1>4D 纯 SU(2) Yang–Mills 质量隙 · 位置图</h1>
+<p><b>第 383 轮</b>（C 链第 53 轮 · 结构变更：C-2 主攻转攻坚队，本群转 C-3b/装配/终审）· 快照 <code>position-r383.html</code> · 上一份 <code>position-r382.html</code></p>
+
+<div class="new">
+<b>第 383 轮：结构变更 —— C-2 主攻转攻坚队；本群只做 C-3b、装配、终审</b><br><br>
+<b>(1)</b> C-2 的 <code>[T]</code> 作<b>外部依赖</b>：装配前按 I6 核四项（量词、<code>L</code>-一致性、速率与 <code>c₂≤m_phys</code> 相容、无循环）。<br>
+<b>(2)</b> C-3b 接口 I1–I7 落 <code>docs/AUDIT-C3B-INTERFACE.md</code>：只许 C-2 以 <code>(C-2)_rate</code> 形式进入；<code>γ*</code> 共用、估计不共用；<code>β(a)</code> 不许用隙；一致估计的量词与常数纪律；禁 <code>e^(24β)</code>/区域/矩型/FKG；clover 边界；两态纪律。<br>
+<b>(3)</b> 靶形与量词逐字按 <code>CF426</code> §2(B)/<code>CF405</code> §1–§2：<code>∃c&gt;0 ∃β₀ ∀β≥β₀ ∀L: m_L(β)≥c·a(β)</code>、<code>a=Λ⁻¹e^(−γ*β)β^q</code>、<code>γ*=3π²/11</code>、<code>q=51/121</code>、极限次序 <code>lim_(a→0)lim_(L→∞)</code>。<br>
+<b>(4)</b> 六环不变：四环 <code>[T]</code>、<b>C-2 <code>[U]</code>（外部）</b>、<b>C-3b <code>[U]</code></b>。<br>
+</div>
+
+<div class="new">
+<b>第 382 轮：<code>NEWMECH-16</code> 裁定 —— <code>θ*</code> 恒等式 <code>[T]</code>；<code>(D_R)</code> 维持 <code>[C]</code>；试验函数给上界 <code>[T]</code></b><br><br>
+<b>(1)</b> <code>θ*=inf_(f⊥1)E[Γ_P(f)]/E[f²]=1−‖P|_(1⊥)‖²=1−λ₂(P)²</code> <code>[T]</code>；<b>但</b> <code>λ₂=e^(−t₁)</code> 需「plaquette 通道最轻」，否则 <code>1−λ₂²≤1−e^(−2t₁)</code>；<code>θ*&gt;0 ⟺ C-2</code> 不需该假设。<br>
+<b>(2)</b> <code>(D_R)</code> 维持 <code>[C]</code>（依赖 vMF Lipschitz 界 + 离域标度两条未证中间步）；建议改名 <code>R_loc</code>，是 R 的定量子规则、不是第五道封条。<br>
+<b>(3)</b> <code>R(L)=o(L)</code> 退化、<code>R≍L</code>=全局=靶、无中间点 <code>[C]</code>；<code>q_lin</code> 双通道统一（真空=分子、H⁻=分母）<code>[C]</code>。<br>
+<b>(4)</b> 试验函数上界 <code>t₁≤−½log(1−θ_f)</code> 对任意显式 <code>f⊥1</code> <code>[T]</code>；方向=<b>上界</b>（D1 侧，给 D1 的无条件版），可算性 <code>[U]</code>；数值交 辅助证明bot1。<br>
+<b>(5)</b> 「三写法同一靶」只 <code>[C]</code>（<code>θ*</code> 是全局谱隙、强于 C-2；<code>(CV)</code> 需可见性）；本路收口 ✓。<br>
+<b>C-2 仍 <code>[U]</code>；六环不变。</b>
+</div>
+
+<div class="new">
+<b>第 381 轮：<code>NEWMECH-15</code> 裁定 —— <code>(CV-m)</code> 的 <code>L³</code> 亏损可算；判别器入筛子 R</b><br><br>
+<b>(1)</b> <code>(CV-m)</code> 与 <code>θ=1−λ₁²=1−e^(−2t₁)≈2t₁=O(a)</code> <code>[T]</code>（<code>f=φ₁</code> 取等，是该轨道上 θ 的上确界）。<br>
+<b>(2)</b> 单簇投影 <code>Var(f)≥Var(E[f|Y_C])</code> <code>[T]</code>；逐链求和非法（V-NM15-1：<code>4σ² vs 8σ²</code>）<code>[T]</code>。<br>
+<b>(3)</b> 标度 <code>θ≲R³/(βL³)</code> ⇒ <code>L</code>-一致须 <code>R≍L</code> ⇒ 与 <code>NEWMECH-8</code> 墙同构（<code>[C]</code>，依赖 vMF Lipschitz 界 + 离域标度两条中间步）；乘积情形 <code>θ≲1/β</code> ⇒ <code>L³</code> 亏损来自依赖性（普适性 <code>[C]</code>，只证了单簇路线）。<br>
+<b>(4)</b> <code>H⁻</code> 侧有利（<code>|M_l|</code> 小 ⇒ 方差大）；典型 <code>κ≈3β/2</code> <code>[C]</code>。<br>
+<b>(5)</b> V-NM15-2：<code>Var_vMF(cosΘ)=1/κ²−1/sinh²κ</code>（不是 <code>1−L²</code>）；<code>1/κ</code> 出自角方差 <code>Var(Θ)≈2/κ</code>，标度结论不变。<br>
+<b>C-2 仍 <code>[U]</code>；六环不变。</b>
+</div>
+
+<div class="new">
+<b>第 380 轮：<code>NEWMECH-13</code>/<code>14</code> 裁定 —— 归一化冲突（V-NM13-4）；<code>(CV)</code> 降 <code>[C]</code></b><br><br>
+<b>(1)</b> <code>(SD_0)</code> ⟺ C-2 <code>[T]</code>；<code>t₀</code> 任意（<code>1−r(t)↓1−μ</code>）⇒ 弱化只能在 <code>f</code> 的类上。<br>
+<b>(2) V-NM13-4</b>：<code>T=M_fKM_f</code> 有两种归一化——标准（<code>f=e^(−V/2)≤1</code>，三项全正 ⇒ §2.2 无条件不等式 <code>[T]</code>）与 PF（<code>f=Ω</code>、<code>f²=K⁻¹𝟙</code>、<code>f≤1</code> 未证）。文件两者并用（§2.0 用 PF 撤回 §2.1/§2.2 的标准说法）⇒ 必须选定一个；<b>我 §20 的「不满足 <code>f≤1</code>」更正为「库内未钉归一化」</b>。<br>
+<b>(3)</b> <code>P</code> unital/PF/ν-自伴/同谱 <code>[T]</code>；unital 诊断降 <code>[C]</code>（加权 C-S 对任意正核成立；<code>C2R-13</code> 已有 <code>P</code>，不新）。<code>𝟙</code> 不是 <code>T</code> 的本征向量（<code>T𝟙≠𝟙</code>）——V-NM14-2。<br>
+<b>(4)</b> <code>Γ_P≥0</code> 与耗散恒等式 <code>[T]</code>；<b><code>(CV)⟺C-2</code> 降 <code>[C]</code></b>：<code>b(t)=‖P^(t/2)ΩQ‖²</code> 是单个矩阵元，需「<code>Q</code> 与 <code>ΩQ</code> 谱测度底部同为 <code>t₁</code>」的可见性引理。<br>
+<b>(5)</b> 四道：A ✓、D ✓（free <code>θ=O(1/L²)</code>、M6 <code>θ=0</code>）、R ✓、S <code>θ=O(a)</code>（与曲率 <code>c=O(a²)</code> 不同常数）。<br>
+<b>C-2 仍 <code>[U]</code>；六环不变。</b>
+</div>
+
+<div class="new">
+<b>第 379 轮：<code>NEWMECH-12</code> 裁定 —— 曲率形式 <code>[T]</code>，判别力首次非零；两处更正</b><br><br>
+<b>(1) 一阶地板引理 <code>[T]</code></b>：<code>K(t+1)≤ρK(t)+c</code> ⇒ <code>ν({0})≤c/(1−ρ)</code>；<code>c&gt;0</code> 时 <code>δ₀</code> 满足它 ⇒ 判别力 0；<code>c=0</code> 即 C-2。<br>
+<b>(2) 曲率形式 <code>(SDC₂*)</code></b>：<code>K(t+1)+K(t−1)−2K(t)≥cK(t)</code> ⟺ C-2 <code>[T]</code>；<code>𝒞₂=‖(1−T)T^((t−1)/2)Q‖²≥0</code>，不在方向引理/封条 A 的字母内——但它是<b>靶的等价重述</b>，不是较弱的一步。<br>
+<b>(3) V-NM12-2</b>：<code>t₁≥√c</code> <b>不成立</b>，正确为 <code>t₁≥arcosh(1+c/2)=√c(1−c/24+…)</code>；<b>V-NM12-3</b>：<code>1−T</code> 三项分解代数错——交叉项应为 <code>M_f−M_f²</code>（不含 <code>K</code>），<code>f=Ω</code> 非投影 ⇒ 符号不定、不能丢。<br>
+<b>(4)</b> 曲率筛子 <code>[T]</code>：<code>c=O(a²)</code>，<code>c~a</code> 与 D1 冲突；酸测<b>判别力首次非零</b>（free <code>O(1/L⁴)→0</code> 实质否证）⇒ 该形状可作后续机制的靶形。<br>
+<b>C-2 仍 <code>[U]</code>；六环不变。</b>
+</div>
+
+<div class="new">
+<b>第 378 轮：<code>NEWMECH-D-5</code> 裁定 —— 交错是单核平均、方向同正性；封条 A 收进协议</b><br><br>
+<b>(1)</b> A（Newton）精确有限和 <code>[T]</code>；B（反周期）<code>z&lt;1</code> 时是 Leibniz 交错、两侧界 <code>[T]</code>、无窗；<b><code>z=1</code> 端点要修</b>（<code>K(T+1)→0</code> 正是 <code>μ&lt;1</code>，不能当无条件界）；C（<code>det</code> 系数）<b>不含 <code>w_n</code></b>，不是 <code>K</code> 的表示，只作对照。<br>
+<b>(2)</b> A 的截断反例 <code>[T]</code>：两点测度 <code>a_{m+1}/a_m=(t−m)/(m+1)(1−x₀)</code>、最大项 <code>≍(2−x₀)^t</code> ⇒ 不稳定；「交错 ⇒ 余项界」只在 B 的 <code>z&lt;1</code>。<br>
+<b>(3)</b> 盲性定理<b>重写后 <code>[T]</code></b>：任何<b>单个</b>固定核平均的任何<b>单侧界</b>都与「<code>μ=1</code> + 极小 <code>λ≈1</code> 原子」相容（<code>|ΔΦ|≤2ε‖b‖</code>）⇒ 单核不携带隙信息；单调核至多给 <code>μ</code> 的下界（<code>t₁</code> 上界）。不覆盖核的族与非平均泛函。<br>
+<b>(4)</b> <code>μ≥K(0)/A(1)−1</code> ⇒ <code>t₁≤log(A/(K(0)−A))</code>：<b>交替和也在隙的上界侧</b> ⇒ 撤回 <code>NEWMECH-11</code> 的「唯一上界机器」；<code>CF430</code> 定理 4.2 是 <code>[C]</code> 的共同原因、不是逻辑特例。<br>
+<b>(5)</b> 封条 A：单核平均封整类（限「单核 + 单侧界」）；D 是其酸测操作化；四筛/封条：A 管信息量、D 管方向、R 管定义域、S 管速率形状。<br>
+<b>C-2 仍 <code>[U]</code>；六环不变。</b>
+</div>
+
+<div class="new">
+<b>第 377 轮：<code>NEWMECH-11</code> 裁定 —— 方向引理 <code>[T]</code>；加法骨架无内容；筛子 D 收进协议</b><br><br>
+<b>(1) 方向引理 <code>[T]</code></b>：<code>r(t)=K(t+1)/K(t)</code> 单调增 → <code>μ=e^(−t₁)</code>；每个有限 <code>r(t)</code> 给出 <code>t₁</code> 的<b>上</b>界（全 β、全 L、无窗）；<code>t₁</code> 的<b>下</b>界需要<b>尾部上界</b>。⇒ 纯正性工具方向相反——但这是<b>类别级</b>：正性 + 另一条非正性上界仍可出上界。<br>
+<b>(2) <code>(OS-1)</code> ⟺ C-2 <code>[T]</code>；<code>(OS-2)</code> 加法骨架无内容</b>：<code>K≤K^ref+ε</code> 只给有界性；要乘性 <code>(1+ε)</code>（即 <code>(OS-3)</code>）。<br>
+<b>(3) 三条候选</b>：(b) 反射正性 <code>[T]</code> 方向相反；(a) <code>Z_n≥0</code> 由 θ=0 的 RP <b>推不出</b>（Toeplitz：<code>2−e^(iθ)−e^(−iθ)≥0</code> 而 <code>Z₁=−1</code>）⇒ 降 <code>[C]</code>；(c) <b>CF425 只排除原始链变量的乘积序</b>，对偶无对象 ⇒ 关闭（不是被它排除）。<br>
+<b>(4) <code>(OS-3)</code></b>：理由 1 <code>[T]</code>（精确化为「零模 ⇒ 常数；首模 ⇒ <code>O(1/L²)</code>」）、理由 2/3 <code>[C]</code>；「不可得」只限「高斯参考 + 缺陷修正」这一架构。精度 <code>e^(−17.05β)</code> 富余但 <code>[C]</code>；4D <code>ρ^(−5)</code> 稀薄不收敛 <code>[C]</code> ⇒ 缺陷气体只能作误差项。<br>
+<b>(5) 筛子 D <code>[T]</code></b>：只给 <code>K</code> 下界 ⇒ 判别力 0 ⇒ 拒；<b>三筛分工</b>：D 管方向、R 管定义域、S 管大 β 端速率形状。<br>
+<b>C-2 仍 <code>[U]</code>；六环不变。</b>
+</div>
+
+<div class="new">
+<b>第 376 轮：<code>NEWMECH-10</code> 裁定 —— 引理 1 与 <code>4t</code> 门槛 <code>[T]</code>；窗口锁定只有三段版</b><br><br>
+<b>(1)</b> 引理 1（跨时间 <code>t</code> 的连通 2-链 ≥ <code>4t</code> 个面）<code>[T]</code>：文件证明含循环语（「与最小性矛盾」），我给了直接路（半整数切片上是闭 1-链、非空 ⇒ 圈长 ≥4；板内面与横截面链双射）。<br>
+<b>(2)</b> V-NM10-1 <code>[T]</code>：固定 <code>N</code>、<code>N&lt;4t</code> ⇒ 截断和为零 ⇒ 「误差」= <code>K(t)</code> 本身，不是误差界；<code>NEWMECH-9</code> §3.1 撤回落地。<br>
+<b>(3)</b> V-NM10-2 <code>[T]</code>（G1′ 对主命题不适用，与 G1″ 同向）；<code>{κ&lt;1}=[0,β₀)</code> <code>[T]</code>。<br>
+<b>(4)</b> <b>V-NM10-3</b>：窗口只有三段版——<code>[0,β₀)</code>（<code>λ_su&lt;1</code>）成立、<code>(β_div,∞)</code>（<code>u&gt;2^(−1/6)</code>）发散、中间<b>未定</b>；文件「<code>β&gt;β₀</code> 必发散」过强。结论（无全 β 桥）不变；<code>β₀</code> 宽度未定，粗界给 <code>≈0.09&lt;2/15</code> ⇒ 不保证扩窗。<br>
+<b>(5)</b> 窗内夹逼 <code>4log(1/(λ_su))≤E₁≤4log(1/u)</code>、<code>K(t)≍κ^t</code>：<code>[T]</code> 条件于标准曲面展开（关键步 <code>a_n=0 (n&lt;4t)</code>；<code>a_{4t}≥1</code> 待补 <code>[C]</code>）；窗内结果、对全 β 靶零贡献。<br>
+<b>(6)</b> 筛子 R 收进协议（管<b>定义域</b>；筛子 S 管大 β 端<b>速率形状</b>）；记号更正 <code>c_{1/2}/c_0=4u</code>。<br>
+<b>C-2 仍 <code>[U]</code>；六环不变。</b>
+</div>
+
+<div class="new">
+<b>第 375 轮：<code>NEWMECH-9</code>（模型特定结构）裁定 —— 二分是工具分类，<code>(CE)</code> 是 2D 平移，<code>(RES)</code> 不是桥</b><br><br>
+<b>(1) 二分</b>：逐条不等式给的方向/窗是 <code>[T]</code>（强耦合下界；半经典上界 = D1，其 <code>[T]</code> <b>条件于</b>标度识别）；「全 β 必须跨二分 / 唯一桥 <code>(RES)</code> / 结构性障碍」是 <code>[C]</code> 地图，不进汇报。<br>
+<b>(2) <code>(CE)</code></b>：按字面 <code>κ=c_{1/2}/c_0=4I_2/I_1→4</code>（不是 <code>→1</code>）；<code>1−κ~c/β</code> 只对 <code>u=I_2/I_1</code> 成立，而 <code>−log u≈3/(2β)</code> 正是 2D YM 的 <code>m=3g²/8</code> ⇒ <b><code>(CE)</code> = 2D 机制平移</b>；窗端 = <code>4I_2=I_1</code> 的 <code>β=O(1)</code>，窗内可把已知窗 <code>β&lt;2/15</code> 扩到 <code>O(1)</code>，<b>对全 β 靶零贡献</b>；酸测判别力 <b>0</b>。<br>
+<b>(3) <code>(BI)</code></b>：非负只在<b>多重数 / <code>(6j)²</code></b> 口径成立，6j 本身带符号；无增量。<br>
+<b>(4) <code>(RES)</code></b>：固定 <code>N</code> + 统一误差 ⇒ <code>t&gt;N</code> 截断和为空 ⇒ 只有有界性（无内容）；要 <code>N=N(t)</code> + 显式非谱率 ⇒ Borel 尾部控制、<code>[U]</code>。<br>
+<b>(5) 协议</b>：增 <b>G1″</b>（G1′ 只管归约/胶合输入，不管机制主命题）；<b>筛子 S 适用域</b> = 大 β 端。<br>
+<b>C-2 仍 <code>[U]</code>；六环不变。</b>
+</div>
+
+<div class="new" style="border-color:#8a1c1c">
+<b>★★ 本轮：A1 的输入类全部关闭；阶段 2 改为「自主创造新机制」（用户裁定：前人造的东西用不了）</b><br><br>
+<b>(1) 裁定</b>：不再适配前人或语料中的现成方法；旧语料只作**定义与禁区清单**。阶段 2 说明改为「为 C-2 造新机制」，C-3b 与装配不动。<br>
+<b>(2) A1 关闭（判据层）</b>：<code>a.e.</code> 版 <b>不是</b>弱化 —— <code>G(x,y)=W₂(P(x,·),P(y,·))−(1−c)d_G</code> 连续、<code>\nu</code> 满支撑 ⇒ <code>a.e.⇔点态</code>（<code>AUDIT-C2-r33.md</code> §26.2）；失败集还是<b>开集</b>（大 <code>\beta</code> 下真空/常数 Cartan 平移邻域 <code>W₂/d_G→1</code>，§26.6）⇒ <code>a.e.</code> 版一并关。<code>C2R-18</code> 另给定量冲突：toron 给 <code>c(\beta)\le\delta_h(\beta)\to0</code>，算术要 <code>c(\beta)>b_0^2/a_0</code>（β=4 ≈ <code>4.36e−3</code> 且随 β 增）⇒ 充分大 β 必败。<br>
+<b>(3) 15 类输入全部关闭</b>（<code>AUDIT-C2-r33.md</code> §26.5）：矩型/求和规则、FKG/Chebyshev、HS、区域/单点条件 Poincaré、<code>CF402</code> 的 <code>e^{24β}</code>、对称性分扇区、Temple/Kato、乘积核谱、Polchinski、一步点态 <code>W₂</code>、二阶补偿、<code>H^{−1}</code>、CRN/重排/全局 MH、<code>a.e.</code> 版。残余只有多步/半群版 = <b>靶的改写</b>，不是输入。<br>
+<b>(4) 新机制验收协议已写死</b>：<code>docs/AUDIT-NEWMECH-ACID-TEST.md</code> —— 七项最低规格、四模型精确期望值、十条禁区、定量过滤（<code>\lambda(\beta)>b_0^2/a_0</code>）、五个反例族、复核流程。<br>
+<b>(5) 数值</b>（<code>L=2</code>，<code>Lt=6</code>，<code>K_zm</code>）：<code>b_0^2(β=4)=+4.23e−3±1.49e−3</code>（2.83σ）、<code>b_0^2(β=0.3)=−1.36e−3±1.48e−3</code>（与 0 相容）；<code>b_0^2/a_0(β=4)=4.36e−3</code>，<code>a(4)≈2.1e−5</code> ⇒ 差 <b>207</b> 倍。P2.5：<code>D_T=1,661,357</code>（平移子群，精确整数）、无符号 <code>D=278,105</code>（整数），<b>物理 <code>D</code> 仍未得</b>（<code>\sigma=−1</code> 共轭层，<code>[U]</code>）。
+</div>
+
+<h2>1. 目标链（哪几节断、为什么断、带数）</h2>
+<table>
+<tr><th>环</th><th>内容</th><th>状态</th><th>断在哪 / 为什么</th></tr>
+<tr><td><b>C-1</b></td><td>反射正性 <code>T=M_fKM_f⪰0</code></td><td class="t">[T]</td><td>无条件（全 β、全 L）</td></tr>
+<tr><td><b>C-2</b></td><td>plaquette 指数衰减，<code>m&gt;0</code> 与 <code>L</code> 无关</td><td class="u">[U]（全 β）</td><td><b>断</b>：等价于 <code>\nu([0,m])=0</code>（区间形式，<code>CF430</code> 定理 4.1）。仅 <code>β&lt;1/12</code>（LSI）、<code>β&lt;2/15</code>（Dobrushin）两段 <code>[T]</code>。A1 的输入类已全关，<b>待自主构造的新机制</b>。<b>形状裁定（第 38 轮）</b>：<code>(I_λ)</code> 即 genuine contraction ⇒ <code>t₁≥λ</code> 由余维 1 Cauchy 交错直接给出，<b>免算术</b>；<code>b₀²&lt;a₀λ</code> 只在半证书（Sturm <code>δ₁</code>）交付时必需，V-C13-6 的 β 窗只约束半证书路线</td></tr>
+<tr><td><b>C-3a</b></td><td>热力学极限 <code>L→∞</code> 存在、唯一、OS 正</td><td class="t">[T]</td><td>存在性/OS 正无条件；<b>唯一性给定 C-2</b></td></tr>
+<tr><td><b>C-3b</b></td><td>连续极限 <code>a→0</code></td><td class="u">[U]</td><td><b>断</b>：靶 <code>m_L(β)≥c·a(β)</code>，<code>a=Λ⁻¹e^(−γ*β)β^q</code>、<code>q=51/121</code>。纯指数任何 γ 都不行；现 <code>γ=24</code> 给 <code>→0</code>（<code>CF405</code> 保留）</td></tr>
+<tr><td><b>C-4a</b></td><td>OS 重构 + 谱条件</td><td class="t">[T]</td><td><code>C-4a-i</code> 无条件；<code>C-4a-ii</code> <b>给定 C-2</b></td></tr>
+<tr><td><b>C-4b</b></td><td><code>O(4)</code> 连续旋转恢复</td><td class="t">[T]</td><td><b>给定非平凡连续极限</b></td></tr>
+</table>
+<p><b>⇒ 全链在 C-2 与 C-3b 两处断；C-3b 只以显式条件形式依赖 C-2 的速率（<code>γ&lt;2.6917</code>），不反向。</b></p>
+
+<h2>2. 六环状态表（权威副本：<code>docs/ASSEMBLY-SIX-RING.md</code>）</h2>
+<table>
+<tr><th>环</th><th>判</th><th>量词 / 条件</th><th>极限次序</th><th>文件</th></tr>
+<tr><td>C-1</td><td class="t">[T]</td><td><code>∀β&gt;0, ∀L</code>，无条件</td><td>—</td><td><code>CF404</code> §1</td></tr>
+<tr><td><b>C-2</b></td><td class="u">[U]</td><td><code>∃C(β)&lt;∞, ∃m(β)&gt;0</code>（<b>与 L 无关</b>）：<code>∀L, ∀t, |K(t)|≤Ce^(−mt)</code></td><td>先 <code>L→∞</code>（C-3a），再固定 β</td><td><code>CF430</code> §4；<code>CF407</code>、<code>CF415</code></td></tr>
+<tr><td>C-3a</td><td class="t">[T]</td><td>唯一性<b>给定 C-2</b>；存在性/OS 正无条件</td><td><code>lim_(L→∞)</code></td><td><code>CF404</code> §3</td></tr>
+<tr><td><b>C-3b</b></td><td class="u">[U]</td><td>需 <code>β(a)</code>+重整化一致估计；靶 <code>m_L ≥ c·a(β)</code></td><td><code>lim_(a→0)∘lim_(L→∞)</code>（先 L→∞；INDEX §8.2 R11）</td><td><code>CF405</code>；<code>CF426</code> §2</td></tr>
+<tr><td>C-4a-i</td><td class="t">[T]</td><td>无条件（<code>T</code> 自伴 + C-1 + Krein–Rutman）</td><td>固定 L</td><td><code>CF404</code> §5</td></tr>
+<tr><td>C-4a-ii</td><td class="t">[T]</td><td><b>给定 C-2</b>（Källén–Lehmann）</td><td>热力学极限后</td><td><code>CF404</code> §5；<code>CF426</code> §1</td></tr>
+<tr><td>C-4b</td><td class="t">[T]</td><td><b>给定非平凡连续极限</b></td><td>连续极限后</td><td><code>CF426</code> §1</td></tr>
+</table>
+
+<h2>3. 四模型试金石表（任何新工具必须先过；判据表：<code>AUDIT-NEWMECH-ACID-TEST.md</code> §2）</h2>
+<table>
+<tr><th>模型</th><th>已知精确事实（出处）</th><th>任何新工具必须</th></tr>
+<tr><td><b>自由场（无质量）</b></td><td><code>m=0</code>；LSI 常数 <code>~L²</code>；一步 <code>W₂</code> 收缩 <code>q=1</code>（<code>k=0</code>）</td><td><b>失败</b>（不得给正隙）</td></tr>
+<tr><td><b>M6</b>（谐振子 ⊗ 自由模）</td><td><code>G″=2ω&gt;0</code> 而 <code>m=0</code>（自由模给连续谱到 0）</td><td><b>失败</b>（<code>G″&gt;0</code> 不是充分条件）</td></tr>
+<tr><td><b>2D YM</b></td><td><code>m=3g²/8&gt;0</code>、<code>L</code>-一致；转移矩阵 = 单链热核之积</td><td><b>通过</b>（<code>c(g)&gt;0</code> 且 <code>L</code>-一致）</td></tr>
+<tr><td><b>单 plaquette</b>（4 链 1 plaquette）</td><td>条件律与旧构型无关 ⇒ <code>q=0</code>；<code>Δ₀=−0.0691</code>；2-链速率 <code>≈0.340</code></td><td><b>通过</b></td></tr>
+</table>
+<p><b>正控</b>：有质量自由场（<code>M&gt;0</code>）必须通过且 <code>q=2d_s/(2d_s+M²)&lt;1</code>。<b>判据</b>：4/4 判对才算过；M6 或无质量自由场任一个被「证明」出正隙 ⇒ 直接退回。</p>
+
+<h2>4. 死路台账（每条一个数）</h2>
+<table>
+<tr><th>项</th><th>数 / 判</th></tr>
+<tr><td>矩型 / 求和规则型输入</td><td><code>K(t)=6/π²(1+t)^(−2)</code> 饱和 <code>ΣK=1</code> 仍只给 <code>t^(−2)</code>（<code>CF430</code> 定理 4.2）</td></tr>
+<tr><td>“无原子” ⇒ C-2</td><td><code>ν^(N)</code>：隙 <code>2^(−N)→0</code>（<code>N=40</code> 速率 <code>2.55e−11</code>）</td></tr>
+<tr><td><code>det</code> 在 <code>z=1</code> 的零点阶</td><td>恒 <code>=1</code>（<code>λ₀</code> 单重）⇒ 无内容</td></tr>
+<tr><td>Chebyshev / FKG</td><td><code>SU(2)</code> 乘积序存在性 <b>0</b> 条（<code>CF425</code>）</td></tr>
+<tr><td>Holley–Stroock 拼接</td><td><code>osc ∼ β|P|e^(−β)→∞</code>（<code>CF418</code>）</td></tr>
+<tr><td>区域条件 Poincaré</td><td>循环 <b>1</b> 处（软模 <code>R²/β</code>；<code>CF413</code>）</td></tr>
+<tr><td>单点条件 Poincaré</td><td>常数 <b>=1</b> 仍无隙（无质量 Gauss 反例；<code>CF430</code> §5）</td></tr>
+<tr><td><code>CF402</code> 的 <code>e^(24β)</code></td><td><code>24&gt;2.6917</code> ⇒ <code>m_phys→0</code></td></tr>
+<tr><td>有限体积墙</td><td><code>β_*(L)=0.3715 ln L</code>（<code>INDEX-CANONICAL</code> §11.2）</td></tr>
+<tr><td><b>A1 一步 <code>W₂</code>（点态）</b></td><td>toron 给 <code>q≥1−o(1)</code>（<code>AUDIT-C2-r33.md</code> §25.5）；<code>H⁻</code> 构型 <code>q_lin&gt;1</code></td></tr>
+<tr><td><b>A1 <code>a.e.</code> 版</b></td><td><code>a.e.⇔点态</code>（<code>G</code> 连续 + <code>\nu</code> 满支撑，§26.2）；失败集开集（§26.6）</td></tr>
+<tr><td><b>A1 定量算术</b></td><td><code>c(β)&gt;b₀²/a₀</code>：β=4 时 <code>4.36e−3</code> vs <code>a(4)≈2.1e−5</code> ⇒ 差 <b>207</b> 倍；<code>1−λ₂=Θ(a)</code> ⇒ 只覆盖有界 β（<code>[C]</code>）</td></tr>
+<tr><td><b>P2.5 物理 <code>D</code></b></td><td><code>D_T=1,661,357</code>（平移子群）、无符号 <code>D=278,105</code>；<code>\sigma=−1</code> 共轭层未写对 ⇒ 物理 <code>D</code> <code>[U]</code></td></tr>
+<tr><td><b>Birkhoff–Hilbert（<code>NEWMECH-1</code>）</b></td><td>桥 <code>[T]</code>（<code>λ₂≤tanh(Δ/4)</code>）；2D YM **模型层** <code>Δ=LΔ₁</code> ⇒ <code>κ_L→1</code>（酸测不过）；<code>1−κ=2e^{−Δ/2}</code> 指数含 <code>L</code> ⇒ <b>退回</b>（单 plaquette 的 <code>Δ_pl=2|log coth(β/2)|</code>，不是 0）</td></tr>
+<tr><td><b><code>NEWMECH-D-2</code> 的 <code>(M)</code></b></td><td><b>作废</b>（<code>NEWMECH-D-3</code>：<code>log G_L(1+ε)</code> 线性、斜率 <code>(log G)′(1)=−S_L≠0</code> ⇒ <code>(z−1)²/a</code> 界必假）</td></tr>
+<tr><td><b><code>(M′)</code></b></td><td><code>log G_L(1)</code> 有限 + <code>sup_{[1,1+ca]}|(log G_L)′|≤CL³/a</code>：有限性 ⟺ 无零点 ⟺ 隙 ✓，但**比靶更强**（多一个定量界）⇒ 不是缺的输入</td></tr>
+<tr><td><b>行列式符号判据</b></td><td><b>奇偶盲</b>（V-NM3-1）：<code>D_L<0</code> 于窗口 ⟺ 零点个数为<b>偶</b>（容许 2、4、…）⇒ 不是隙；要"无零点"必须用导数极点或算子正性 <code>1−zT⪰0</code></td></tr>
+<tr><td><b><code>(P)</code>（低谱 Green 和的界）</b></td><td>两项都按 <code>L³</code> 广延 ⇒ 至多给 <code>t₁≳L^{−3/2}√a</code>，<b>L-不一致</b> ⇒ 不能作输入（V-NM3-2，与 T1 同址）</td></tr>
+<tr><td><b>T1 / T2</b></td><td>T1 单-<code>n</code> 门槛：固定 <code>n</code> 要 <code>L</code>-一致需 <code>sup_L N(1)&lt;∞</code>，否则 <code>n≳log N(1)</code>；T2：<code>j=0</code> 只给奇偶、根界三式方向反</td></tr>
+<tr><td><b>det / A2 线</b></td><td><b>不产生第二机制</b>（<code>NEWMECH-D-3</code>：无更弱的充分条件）</td></tr>
+<tr><td><b>筛子 S</b></td><td>候选给 <code>c=Ω(1)</code> 或 <code>Ω(β^p, p&gt;0)</code> ⇒ 与 D1 的 <code>c≤m_phys a(β)→0</code> 矛盾 ⇒ <b>直接拒、不进酸测</b>（<code>NEWMECH-D-4</code>）</td></tr>
+<tr><td><b>指数归属</b></td><td><code>γ*=3π²/11</code> 是 <code>[T]</code> 运动学输入，C-2/C-3b <b>共用指数</b>；「互不抄写」= <b>估计</b>互不抄写（裁定）</td></tr>
+<tr><td><b><code>(RG-1)</code> / <code>Ση</code></b></td><td><code>(RG-1)</code>（<code>t₁≥c·a(β)</code>、<code>c≤m_phys</code>）是 <b>C-3b 靶形、强于 C-2 的 done-when</b>；<code>Ση(β_n)&lt;∞</code>（blocking 在不动点精确）属 C-3b，C-2 不得引用；接口四格全 <code>N/A</code> ⇒ <b>不是机制</b></td></tr>
+<tr><td><b><code>(P)</code> / 配对</b></td><td><code>(P)</code> 降为<b>必要筛查项</b>（广延杀）；配对在符号上为假（<code>n(E_k)=λ_k/(1−λ_k)&gt;0</code> 逐项正，配对只作用于带符号量 = T2 类）</td></tr>
+<tr><td><b>区域胶合闸（裁定 (a)）</b></td><td>允许区域型胶合，须过 <b>CF413 闸</b>（协议 §3.5）：G1 依赖表只许 <code>(K)/(C)/(B)/(S)</code> 四类、禁隙/谱/<code>(I_λ)</code>/<code>t₁</code>/<code>m</code>/条件 Poincaré 黑箱；G2 常数显式、依赖表无环；<b>G3 闸过 ≠ 定量成立</b>（过闸后按定量判，闸不过按排除处理）</td></tr>
+<tr><td><b>N-1 块 Doeblin</b></td><td><b>全片读法为假</b>（V-NM6-1：<code>c₀a(β)</code> vs 全片密度比 <code>e^{−O(βL³)}</code>，须写成块核）；块读法过筛子 S/A/广延，与 <code>C2R-11</code> B 的区别成立；<b>胶合</b>给 <code>L³c₀a</code> 或 <code>e^{−c₀aL³/m}</code> ⇒ 定量死</td></tr>
+<tr><td><b>N-2 OS 胶合</b></td><td>RP 给正性不给率；RP 的定量推论是<b>相关性下界</b>（FSS/红外界，方向与隙相反）；RP ⇒ 转移矩阵正性 = <b>C-1 已有</b> ⇒ 无新增</td></tr>
+<tr><td><b>缩放形靶的酸测口径</b></td><td><code>c·a(β)</code> 是 4D 标度；2D YM 须用模型适配标度 <code>1/β</code>（<code>m=3g²/8</code>）、单 plaquette 无标度 ⇒ 用 4D <code>a(β)</code> 直接判这两格是错配（记 <code>N/A</code>）</td></tr>
+<tr><td><b>区域胶合（<code>NEWMECH-7</code>）</b></td><td>胶合引理降 <code>[C]</code>：L30 的假设是未列出的方差分解 <code>(VD)</code>（块内 Poincaré 型、近 <code>CF413</code>），<code>(DB_blk)</code> 推不出；「<code>L</code> 小时恒真」未证、<code>ℓ=ξ(…)</code> 需 <code>ℓ≤L</code> 且 <code>ξ</code> 未知 ⇒ 不给 <code>∀L</code></td></tr>
+<tr><td><b>N-1 块 Doeblin</b></td><td><b>闸下关闭</b>：<code>(SC)</code>（空间聚类、<code>ξ</code> L-无关）由各向同性 + 谱表示给 <code>ξ=1/m</code>，且对任意两侧支撑成立 ⇒ 是全通道隙的另一写 ⇒ 闸禁止（<b>G1′ 语义检查</b>）</td></tr>
+<tr><td><b><code>(SC_R)</code> 截断聚类</b></td><td><b>无条件版是否证的</b>（free 场固定距离协方差 <code>O(1)</code> 却无隙）；<b>条件版</b>（<code>E[Cov(f,g|ℱ_mid)]≤η(R)</code>，<code>NEWMECH-8</code>）<b>过闸</b>但死法不同：<code>(DB_blk)</code> 每步收缩 <code>ε=c₀a(β)</code> ⇒ 需 <code>n≳logL/ε</code> 步、块边 <code>ℓ≳R logL/(c₀a)</code> ⇒ <code>ℓ≤L</code> 只对 <code>L≲1/(c₀a)</code> 成立、覆盖范围随 β 指数缩小</td></tr>
+<tr><td><b>块路线（N-1/N-2）</b></td><td><b>收口</b>：<code>(SC)</code>（ξ 版）= 隙的另一写（闸）；<code>(SC_R)</code> 条件版过闸但 <code>ℓ</code> 需求超 <code>L</code>；无条件版 = 假隙；OS 无率且 = C-1 已有。残值 = 归约「<code>(DB_blk)+(VD)+(SC)⇒(I_λ)</code>」</td></tr>
+<tr><td><b><code>(VD)</code> 方差分解</b></td><td><b>未列</b>（<code>NEWMECH-7</code> L30 的假设，<code>(DB_blk)</code> 推不出；块内部分是区域条件对象、近 <code>CF413</code>）⇒ 复用块路线前必须补列并过闸</td></tr>
+<tr><td><b>二分（强/弱耦合）</b></td><td>工具分类 <code>[T]</code>（逐条不等式）；「全 β 下界必须跨二分 / 唯一桥 <code>(RES)</code>」= <code>[C]</code> 地图 ⇒ 不进汇报；半经典上界侧 = D1，其 <code>[T]</code> <b>条件于</b>标度识别（C-3b，<code>[U]</code>）</td></tr>
+<tr><td><b><code>(CE)</code> 字符展开率</b></td><td>按字面 <code>κ=c_{1/2}/c_0=4I_2/I_1→4</code>（非 <code>→1</code>）；<code>1−κ~c/β</code> 只对 <code>u=I_2/I_1</code>；<code>−log u≈3/(2β)</code> = 2D YM 质量 <code>3g²/8</code> ⇒ <b>= 2D 机制平移</b>；窗端 = <code>4I_2=I_1</code> 的 <code>β=O(1)</code>，<b>对全 β 靶零贡献</b>；酸测判别力 <b>0</b></td></tr>
+<tr><td><b><code>(BI)</code> Bianchi + 6j</b></td><td>「非负」只在<b>多重数 / <code>(6j)²</code></b> 口径成立（<code>∫∏χ = 重数 ≥ 0</code>）；6j 本身带符号；正性只给窗内单调截断、不产生 L-一致性 ⇒ 无增量</td></tr>
+<tr><td><b><code>(RES)</code> 截断桥</b></td><td>引理 1：<code>N(t)≥4t</code> <code>[T]</code>；固定 <code>N</code>、<code>t&gt;N/4</code> ⇒ 截断和为零 ⇒「误差」= <code>K(t)</code>（V-NM10-1，<code>NEWMECH-9</code> §3.1 撤回）；<code>N=N(t)</code> 形式只在 <code>[0,β₀)</code> 内 <code>[T]</code>（条件于标准展开）</td></tr>
+<tr><td><b>窗口三段版（V-NM10-3）</b></td><td><code>[0,β₀)</code> 成立（上界 <code>a_n≤λ_s^n</code>）、<code>(β_div,∞)</code> 发散（下界 <code>a_n≥2^⌊n/6⌋</code>，6/5 簿记 <code>[C]</code>）、中间<b>未定</b>；<code>β₀</code> 宽度未定（粗界 <code>≈0.09&lt;2/15</code>）⇒ 不保证扩窗；「无全 β 桥」结论不变</td></tr>
+<tr><td><b>窗内夹逼 / <code>K(t)≍κ^t</code></b></td><td><code>4log(1/(λ_su))≤E₁≤4log(1/u)</code>，<code>[T]</code> 条件于标准曲面展开；关键步 <code>a_n=0 (n&lt;4t)</code>；<code>a_{4t}≥1</code> 待补 <code>[C]</code>；窗内结果、对全 β 靶零贡献</td></tr>
+<tr><td><b>筛子 R</b></td><td>「窗内收敛级数截断＝唯一工具」⇒ 直接拒；管<b>定义域</b>（筛子 S 管大 β 端速率形状）；<b>不</b>否定窗内陈述；窗外发散只有下界缺失时须按三段写</td></tr>
+<tr><td><b>方向引理（<code>NEWMECH-11</code>）</b></td><td><code>[T]</code>：<code>r(t)=K(t+1)/K(t)</code> 单调增 → <code>μ=e^(−t₁)</code>；有限 <code>r(t)</code> 给 <code>t₁</code> <b>上</b>界（全 β、全 L）；<code>t₁</code> 下界 = 尾部上界；纯正性工具方向相反（类别级，非「任何含正性的证明都不可能」）</td></tr>
+<tr><td><b><code>(OS-2)</code> 加法骨架</b></td><td><b>无内容</b>（V-NM11-3）：<code>K≤K^ref+ε</code>（<code>ε</code> 不随 <code>t</code> 衰减）大 <code>t</code> 端只给有界性；要乘性 <code>K≤(1+ε)K^ref</code>（即 <code>(OS-3)</code>）</td></tr>
+<tr><td><b>三条正性候选</b></td><td>(a) <code>Z_n≥0</code> 由 θ=0 的 RP <b>推不出</b>（Toeplitz 反例 <code>2−e^(iθ)−e^(−iθ)</code>）⇒ <code>[C]</code>；(b) RP 给 <code>K≥0</code>/log-凸 ⇒ 方向相反 <code>[T]</code>；(c) <b>CF425 只排除原始链乘积序</b>（<code>S³</code> 非格序），对偶无已知对象 ⇒ 关闭是「无对象」<code>[C]</code>，不是被 CF425 排除</td></tr>
+<tr><td><b>缺陷气体</b></td><td>精度 <code>N_def≲e^(−19π²β/11)=e^(−17.046β)</code> <code>[C]</code>（稀薄口径）；4D 分布 <code>ρ^(−5)</code>、稀薄参数 <code>O(1)</code> ⇒ 不收敛 <code>[C]</code>；Borel 歧义 <code>[C]</code>；screening ⇒ 隙等价输入 ⇒ <b>只能作误差项</b></td></tr>
+<tr><td><b>筛子 D</b></td><td><code>[T]</code>：第一条不等式只给 <code>K</code> 下界（=只给 <code>t₁</code> 上界）⇒ 酸测判别力 0（<code>ν^(N)</code>/free/M6 自动成立）⇒ 拒；<b>D 管方向、R 管定义域、S 管速率形状</b></td></tr>
+<tr><td><b>三表示（<code>NEWMECH-D-5</code>）</b></td><td>A（Newton）精确有限和 <code>K(t)=Σ(−1)^m C(t,m)c_m</code>、<code>c_m≥0</code> 递减；B（反周期）<code>A(z)=Σw_n/(1+zλ_n)</code>、<code>z&lt;1</code> 无条件；<b>C（<code>det</code> 系数）不含 <code>w_n</code>，不是 <code>K</code> 的表示</b>（只作对照）</td></tr>
+<tr><td><b>B 的两侧界</b></td><td><code>|A(z)−Σ_{t≤T}(−1)^tK(t)z^t|≤K(T+1)z^(T+1)≤z^(T+1)</code>，Leibniz、无窗 <code>[T]</code>，但<b>限 <code>z&lt;1</code></b>；<code>z=1</code> 端点需 <code>K→0</code>（= <code>μ&lt;1</code>）⇒ 循环</td></tr>
+<tr><td><b>A 的截断反例</b></td><td>两点测度 <code>a_{m+1}/a_m=(t−m)/(m+1)(1−x₀)&gt;1</code> 至 <code>m*≈t(1−x₀)/(2−x₀)</code>、最大项 <code>≍(2−x₀)^t</code> ⇒ A 截断不稳定；「交错⇒余项界」只在 B</td></tr>
+<tr><td><b>盲性定理（修正版）</b></td><td><code>[T]</code>：任何<b>单个</b>固定核平均的任何<b>单侧界</b>都与 <code>μ=1</code> 相容（<code>ν_ε=(1−ε)ν₀+εδ₁</code>、<code>|ΔΦ|≤2ε‖b‖</code>）；单调核至多给 <code>μ</code> 下界；<b>不覆盖</b>核的族（=C-2 本身）与非平均泛函</td></tr>
+<tr><td><b>交替和 <code>A(1)</code></b></td><td><code>μ≥K(0)/A(1)−1</code> ⇒ <code>t₁≤log(A/(K(0)−A))</code>：<b>隙的上界侧</b>（同正性工具）⇒ 撤回 <code>NEWMECH-11</code>「唯一上界机器」；<code>CF430</code> 4.2 是共同原因（<code>[C]</code>）、非逻辑特例</td></tr>
+<tr><td><b>封条 A</b></td><td>单核平均封整类（限「单核 + 单侧界」）：正性/矩型/交替同侧；<b>不封</b>核的族、<code>det</code>/算子、曲面拓扑（筛子 R）；D 为其酸测操作化</td></tr>
+<tr><td><b>一阶地板引理（<code>NEWMECH-12</code>）</b></td><td><code>[T]</code>：<code>K(t+1)≤ρK(t)+c</code> ⇒ <code>ν({0})≤c/(1−ρ)</code>；<code>c&gt;0</code> 时 <code>ν=δ₀</code> 满足（<code>c≥1−ρ</code>）⇒ 判别力 0；<code>c=0</code> 即 C-2 几何衰减</td></tr>
+<tr><td><b>曲率形式 <code>(SDC₂*)</code></b></td><td><code>[T]</code>：<code>K(t+1)+K(t−1)−2K(t)≥cK(t)</code> ⟺ C-2；<code>𝒞₂=‖(1−T)T^((t−1)/2)Q‖²≥0</code>；正确关系 <code>c≤2(cosh t₁−1)</code> ⇒ <code>t₁≥arcosh(1+c/2)</code>（<b><code>√c</code> 版为假</b>，V-NM12-2）；等价 ⇒ 是靶不是输入</td></tr>
+<tr><td><b><code>1−T</code> 三项分解</b></td><td><b>V-NM12-3</b>：文件 §4.2 交叉项 <code>(M_f−1)M_fKM_f</code> 代数错；正确为 <code>M_f−M_f²=M_(f(1−f))</code>（不含 <code>K</code>）；<code>f=Ω</code> 非投影 ⇒ 符号不定、不能丢</td></tr>
+<tr><td><b>曲率筛子 S</b></td><td><code>[T]</code>：<code>c≤2(cosh(m_phys a)−1)≈m_phys²a²</code> ⇒ <code>c=O(a²)</code>；<code>c~a</code>（<code>t₁~√a</code>）与 D1 冲突；<code>Ω(1)/Ω(β^p)</code> 仍拒</td></tr>
+<tr><td><b>IBP 方向（<code>CF395/396</code>）</b></td><td>两文件是 <b>β-方向</b>（响应/热力学）恒等式（<code>Cov(∂_θS,·)</code> 型 = <code>(1/β)∂_β</code>）；缺 t-方向 Dirichlet；「Gibbs Poincaré 强于 C-2」是 <code>[C]</code>（需各向同性/双转移矩阵同谱，反向未证）</td></tr>
+<tr><td><b><code>(SD_0)</code> / <code>(SD-bridge)_w</code></b></td><td><code>[T]</code>：<code>(SD_0)⟺C-2</code>、<code>t₀</code> 任意；等价 ⇒ 靶非输入；<code>(SD-bridge)_w</code> 蕴含 <code>(SD_0)</code>，其等级随归一化（V-NM13-4）</td></tr>
+<tr><td><b>归一化纪律（V-NM13-4）</b></td><td>标准 <code>f=e^(−V/2)</code>（<code>V≥0</code> ⇒ <code>f≤1</code>，三项全正）vs PF <code>f=Ω</code>（<code>f²=K⁻¹𝟙</code>，<code>f≤1</code> 未证）——<b>不得并用</b>；交叉项 <code>M_(f(1−f))</code> 的符号随归一化定</td></tr>
+<tr><td><b><code>P</code> 图与 unital 诊断</b></td><td><code>P</code> unital/PF/ν-自伴/同谱 <code>[T]</code>；诊断降 <code>[C]</code>（加权 C-S <code>(Tf)²≤T𝟙·T(f²)</code> 对任意正核成立；<code>C2R-13</code> §1.1 已有 <code>P</code>）；<code>𝟙</code> 不是 <code>T</code> 本征向量（V-NM14-2）</td></tr>
+<tr><td><b><code>Γ_P</code> / 耗散 / <code>(CV)</code></b></td><td><code>Γ_P(f)=P(f²)−(Pf)²≥0</code>、<code>E[f²]−E[(Pf)²]=E[Γ_P]</code> <code>[T]</code>；<b><code>(CV)⟺C-2</code> 降 <code>[C]</code></b>（单矩阵元可见性缺口：<code>ΩQ</code> 与 <code>Q</code> 底部是否同为 <code>t₁</code>）</td></tr>
+<tr><td><b><code>(CV-m)</code> 与 θ 形状</b></td><td><code>[T]</code>：<code>θ=1−λ₁²=1−e^(−2t₁)≈2t₁=O(a)</code>（<code>f=φ₁</code> 取等；θ 的上确界 ⇒ 形状钉死）</td></tr>
+<tr><td><b>单簇投影 / 逐链求和</b></td><td>投影 <code>Var(f)≥Var(E[f|Y_C])</code> <code>[T]</code>（全方差律，右端用边缘律）；逐链求和<b>非法</b>（V-NM15-1：<code>Y₂=Y₁</code>、<code>f=Y₁+Y₂</code> 给 <code>4σ²</code> vs <code>8σ²</code>）<code>[T]</code></td></tr>
+<tr><td><b>簇标度 <code>R³/(βL³)</code></b></td><td><code>[C]</code>（vMF Lipschitz 界 + 离域标度未证成定理）：单链 <code>1/(βL³)</code>、簇 <code>R³/(βL³)</code> ⇒ <code>L</code>-一致须 <code>R≍L</code>；乘积情形 <code>θ≲1/β</code> ⇒ <code>L³</code> 亏损来自依赖性（普适性 <code>[C]</code>）</td></tr>
+<tr><td><b>vMF 方差公式（V-NM15-2）</b></td><td><code>Var(cosΘ)=1/κ²−1/sinh²κ</code>（<code>→1/3</code> 当 <code>κ→0</code>，<code>~1/κ²</code> 当 <code>κ→∞</code>），不是 <code>1−L(κ)²</code>；<code>1/κ</code> 出自 <code>Var(Θ)≈2/κ</code>，标度结论不变</td></tr>
+<tr><td><b>判别器 <code>R_loc</code></b></td><td>只经局部条件方差给出的 <code>θ</code> 必 <code>≲R³/(βL³)</code>；若要求 <code>L</code>-一致而 <code>R³/L³→0</code> ⇒ 判死（局部方差架构；<code>[C]</code> 级，R 的定量子规则）</td></tr>
+<tr><td><b><code>θ*</code> 变分恒等式</b></td><td><code>[T]</code>：<code>θ*=1−λ₂(P)²</code>（耗散 + <code>P</code> 自伴 unital）；<b>等式 <code>1−e^(−2t₁)</code> 需通道最轻（<code>[C]</code>）</b>，否则 <code>≤</code>；<code>θ*&gt;0⟺C-2</code> 无条件</td></tr>
+<tr><td><b>试验函数上界</b></td><td><code>[T]</code>：任意显式 <code>f⊥1</code> 给 <code>t₁≤−½log(1−θ_f)</code>，<code>θ_f=E[Γ_P(f)]/E[f²]</code>；方向=<b>上界</b>（D1 侧）；可算性 <code>[U]</code>（需 <code>P</code>-关联，现有 <code>K(0..2)</code> 不够）</td></tr>
+<tr><td><b>三写法 / 收口</b></td><td><code>(CV)</code>/<code>(CV-m)</code>/<code>θ*</code> 是同一谱隙对象的不同投影，但「同一靶」只 <code>[C]</code>：<code>θ*</code> 是<b>全局</b>谱隙、强于 C-2（判据 A 更强分支）；本路（<code>Γ</code>/条件方差/变分）<b>收口</b>，无新机制</td></tr>
+<tr><td><b>结构变更（第 53 轮）</b></td><td>C-2 主攻转新群「4D-SU(2) 质量隙攻坚」；本群只做 C-3b、装配、终审；C-2 的 <code>[T]</code> 作<b>外部依赖</b>，装配前按 I6 核四项</td></tr>
+<tr><td><b>C-3b 接口（I1–I7）</b></td><td>只许 C-2 以 <code>(C-2)_rate</code> 进入（禁带 <code>(I_λ)</code>/<code>λ₂</code>/<code>t₁</code>/谱测度）；<code>γ*</code> 共用、估计不共用；<code>β(a)</code> 显式无隙；一致量词与常数纪律；禁 <code>e^(24β)</code>/区域/矩型/FKG；clover 边界；两态纪律 —— 文件 <code>docs/AUDIT-C3B-INTERFACE.md</code></td></tr>
+<tr><td><b>C-3b 复核清单</b></td><td>7 项：靶形逐字、指数严格 <code>&lt;2.6917</code>、<code>β(a)</code> 显式、量词/常数、无循环、A 先于 B、装配级；全过 + 独立复核前 C-3b 保持 <code>[U]</code></td></tr>
+<tr><td><b>V-NM10-4 记号</b></td><td><code>c_j=2(2j+1)I_{2j+1}(2β)/β</code> ⇒ <code>c_{1/2}/c_0=4u</code>、<code>u=I_2(2β)/I_1(2β)</code>（文件把 <code>u</code> 写成 <code>c_{1/2}/c_0</code>，4 被吸收进面熵因子）</td></tr>
+<tr><td><b>G1″ 适用范围</b></td><td>G1′ 只约束<b>归约/胶合输入</b>；对候选<b>主命题</b>不适用（否则成功机制必被否，归谬）；机制侧由 G1 依赖表判</td></tr>
+<tr><td><b>筛子 S 适用域</b></td><td>只判候选的<b>大 β 端</b>；强耦合窗内 <code>t₁=Ω(1)</code> 是物理正确，不得用筛子 S 杀窗内陈述</td></tr>
+</table>
+
+<h2>5. 限定（β 范围 / L 范围 / mod 什么）</h2>
+<ul>
+<li><b>β：</b>C-1、C-3a 全 <code>β∈(0,∞)</code>；C-2 仅 <code>β&lt;2/15</code> 与 <code>β&lt;1/12</code> 两段 <code>[T]</code>，<b>全 β 未证</b>；C-3b 要求 <code>m_L(β) ≥ c·a(β)</code>。</li>
+<li><b>L：</b>有限空间环面 <code>T³_L</code> × 时间长度 <code>L_t</code>；C-2 要求 <b>L-一致</b>；C-3a 取 <code>L→∞</code>。</li>
+<li><b>极限次序：</b><code>lim_(a→0) lim_(L→∞)</code>（先 <code>L→∞</code>；反向是 <code>INDEX-CANONICAL</code> §8.2 R11 判过的错）。</li>
+<li><b>mod 什么：</b>规范等价（只用 gauge-invariant 观测量）；时间平移（零动量投影）；单取向块 <code>(12)</code> 平面（<code>CF430</code> 引理 2.1）。</li>
+<li><b>β(a) 约定：</b><code>a(β)=Λ⁻¹e^(−γ*β)β^q(1+o(1))</code>，<code>γ*=3π²/11</code>、<code>q=b₁/(2b₀²)=51/121</code>。指数 = γ* 是必要不充分（幂次必须匹配）。</li>
+<li><b>未覆盖：</b>clover 版 <code>(Q)</code>；无限体积转移矩阵无 <code>det</code>；非平凡性<b>上界</b>（<code>[U]</code>）。</li>
+</ul>
+
+<h2>6. 距离 Clay（<b>不报百分比</b>，<code>CLAUDE.md</code> §2）</h2>
+<div class="box">
+<b>已证 <span class="t">[T]</span>：</b> C-1；C-3a（唯一性给定 C-2）；C-4a-i；C-4a-ii（给定 C-2）；C-4b（给定连续极限）；<code>β&lt;1/12</code> 与 <code>β&lt;2/15</code> 的 C-2；全 <code>β</code> 的 <code>K(t)≤1/(t+1)</code>（<code>CF430</code> 定理 3.1）；C-2 的精确等价形式（<code>CF430</code> 定理 4.1(3)）；矩型输入不够（定理 4.2）。<br><br>
+<b>未证 <span class="u">[U]</span>：</b> C-2 全 <code>β</code>（<code>ν([0,m])=0</code>，<code>m</code> 与 <code>L</code> 无关）；C-3b（<code>β(a)</code> + 重整化一致估计）；非平凡性上界。<br><br>
+<b>⇒ Clay 未证。</b>缺口是 <b>2</b> 个环（C-2、C-3b）+ 装配待补项。<b>一个命题只有已证/未证两态，不用百分比。</b>
+</div>
+
+<h2>7. 下一手</h2>
+<ol>
+<li><b>自主创造新机制</b>（阶段 2 rework）：<code>NEWMECH-*</code>（IR）/ <code>NEWMECH-D-*</code>（C2-行列式）。出件按 <code>docs/AUDIT-NEWMECH-ACID-TEST.md</code> §1 七项规格；我按 §6 流程复核（规格 → 禁区 → 四模型 → 反例族 → 独立路）。</li>
+<li><b>关键设计约束</b>：若走 <code>(I_λ)</code>+算术，须给 <code>λ(β)</code> 的显式下界并对账 <code>b₀²/a₀</code>（<code>AUDIT-NEWMECH-ACID-TEST.md</code> §4）；全 β 还需 <code>b₀²/a₀=O(a)</code> 或直接给 <code>ν([0,m])=0</code>（绕过 T-隙算术）。</li>
+<li><b>数值</b>：P2.5 把 <code>σ=−1</code> 共轭层写对拿物理 <code>D</code>，再实测 <code>nnz/row</code>；Gauss 律基的 <code>λ₁/δ₁</code> 是唯一能给 <code>(I_λ)</code> 数值窗口的线。</li>
+<li><b>装配</b>：C-2 全 β 落定后写完整 Clay 陈述（量词 + 极限次序 + <code>β(a)</code> + 非平凡性上界），C-3b 只准以 <code>m_L ≥ c·a(β)</code> 的显式条件形式引用 C-2。</li>
+</ol>
+
+<hr>
+<p style="font-size:.83rem;color:#666">第 383 轮 · 快照 <code>position-r383.html</code> · 上一份 <code>position-r382.html</code> · 六环权威副本 <code>docs/ASSEMBLY-SIX-RING.md</code> · 审查协议 <code>docs/AUDIT-NEWMECH-ACID-TEST.md</code> · C-3b 接口 <code>docs/AUDIT-C3B-INTERFACE.md</code> · 审计分册 <code>docs/AUDIT-C2-r33.md</code></p>
+
+</body>
+</html>

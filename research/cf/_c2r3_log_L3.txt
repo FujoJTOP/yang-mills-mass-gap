@@ -1,0 +1,69 @@
+=== DIMENSION GATE (CLAUDE.md 7.7): the object must be 3+1 dimensional ===
+[1] NL_space  = d_s*L^d_s        = 81
+[2] len(plaq) = C(d_s,2)*L^d_s   = 81   (SPATIAL plaquettes only)
+[3] len(tp)   = d_s*L^d_s        = 81   (one entry per spatial link)
+[4] d*L^d     = 4*3^4          = 324   (spacetime links, NOT exponentiated)
+[dimcheck] L=(3, 3, 3)  d_space=3  d_spacetime=4
+[dimcheck]   Hilbert dim N = 2^81 = 2.417852e+24
+[dimcheck]   NL_space = d_s*L^d_s                = 81
+[dimcheck]   len(plaq) = C(d_s,2)*L^d_s (SPATIAL only)    = 81  OK
+[dimcheck]   len(tp)   = NL_space (one per spatial link)  = 81  OK
+[dimcheck]   spacetime links d*L^d (NOT exponentiated) = 108
+[4b] measurement lattice L=(3,3,3,4): full-4D links = 432 (NOT exponentiated);
+     note: `_dimcheck.py` prints its 4th line as 4*L_s^(d_s) = 108 (links per time slice, 24 spatial + 27 temporal);
+           CLAUDE.md 7.7 item [4] is 4*L^(d) = 324 for the 2^4 lattice; both are non-exponentiated counts.
+
+EST PEAK: 0.04 GB
+[S0] exact colouring: 16 classes, 648 plaquettes, max #class-links per plaquette = 1 -> OK
+
+[S1] staple identity  |u.K - sum_{P ni l} q_P| = 1.110e-15  -> OK
+
+=== MC: 8-colour exact heat bath, L=(3,3,3,4), burn=150, meas=800, 40 jackknife blocks ===
+beta=0.30  <q>=0.07487  Var(q_P)=0.24718  K_loc=0.24710 -0.00208 0.00012   K_zm=0.23557 0.00333 -0.00495   sum_t K_zm=0.23728
+          a0_loc=1.00843 b02_loc=0.00042 | a0_zm=0.98585(0.01462) b02_zm=-0.02122(0.02803)
+          (N1) b02/a0^2=-0.0218 (<1/4? True) ; (ii)(iii) rho'=2rho: feasible  rho in [0.0000,0.5000]
+          (N2) N2 <=> t1 >= t_min(rho): rho=0.025: t_min=0.0500 (or t1>=0.050)  rho=0.050: t_min=0.1000 (or t1>=0.100)  rho=0.100: t_min=0.2000 (or t1>=0.200)   =>  N2 requires t1 >= 0.2000
+beta=0.80  <q>=0.19522  Var(q_P)=0.23082  K_loc=0.23069 0.00125 0.00134   K_zm=0.22987 0.00053 0.00442   sum_t K_zm=0.23534
+          a0_loc=0.99460 b02_loc=0.00576 | a0_zm=0.99771(0.02154) b02_zm=0.01922(0.02584)
+          (N1) b02/a0^2=0.0193 (<1/4? True) ; (ii)(iii) rho'=2rho: feasible  rho in [0.0196,0.5000]
+          (N2) N2 <=> t1 >= t_min(rho): rho=0.025: t_min=0.0305 (or t1>=0.050)  rho=0.050: t_min=0.0795 (or t1>=0.100)  rho=0.100: t_min=0.1772 (or t1>=0.200)   =>  N2 requires t1 >= 0.1772
+beta=1.50  <q>=0.36213  Var(q_P)=0.18758  K_loc=0.18688 0.00311 -0.00086   K_zm=0.19283 0.00337 -0.00093   sum_t K_zm=0.19865
+          a0_loc=0.98338 b02_loc=-0.00490 | a0_zm=0.98252(0.01873) b02_zm=-0.00510(0.02191)
+          (N1) b02/a0^2=-0.0053 (<1/4? True) ; (ii)(iii) rho'=2rho: feasible  rho in [0.0000,0.5000]
+          (N2) N2 <=> t1 >= t_min(rho): rho=0.025: t_min=0.0500 (or t1>=0.050)  rho=0.050: t_min=0.1000 (or t1>=0.100)  rho=0.100: t_min=0.2000 (or t1>=0.200)   =>  N2 requires t1 >= 0.2000
+beta=2.50  <q>=0.65592  Var(q_P)=0.07002  K_loc=0.07078 0.00197 -0.00030   K_zm=0.08292 0.00328 0.00050   sum_t K_zm=0.08997
+          a0_loc=0.97210 b02_loc=-0.00499 | a0_zm=0.96048(0.01954) b02_zm=0.00447(0.02966)
+          (N1) b02/a0^2=0.0048 (<1/4? True) ; (ii)(iii) rho'=2rho: feasible  rho in [0.0047,0.5000]
+          (N2) N2 <=> t1 >= t_min(rho): rho=0.025: t_min=0.0449 (or t1>=0.050)  rho=0.050: t_min=0.0946 (or t1>=0.100)  rho=0.100: t_min=0.1939 (or t1>=0.200)   =>  N2 requires t1 >= 0.1939
+beta=4.00  <q>=0.79988  Var(q_P)=0.02526  K_loc=0.02504 0.00059 0.00002   K_zm=0.02946 0.00141 0.00116   sum_t K_zm=0.03344
+          a0_loc=0.97654 b02_loc=0.00035 | a0_zm=0.95224(0.01739) b02_zm=0.03697(0.02131)
+          (N1) b02/a0^2=0.0408 (<1/4? True) ; (ii)(iii) rho'=2rho: feasible  rho in [0.0405,0.5000]
+          (N2) N2 <=> t1 >= t_min(rho): rho=0.025: t_min=0.0104 (or t1>=0.050)  rho=0.050: t_min=0.0584 (or t1>=0.100)  rho=0.100: t_min=0.1536 (or t1>=0.200)   =>  N2 requires t1 >= 0.1536
+
+=== [S2] exact secular bound (1.2) on random N-atom measures (exact arithmetic) ===
+  N in [3,20], 200 random measures
+  max|eig(J) - atoms|                        = 1.311e-08
+  max[ lower(1.2) - delta_1 ]   (<=0 needed)  = -2.875e-05
+  max[ delta_1 - upper(1.2) ]   (<=0 needed)  = -5.731e-04
+
+=== [S3] nu_* model: a_0=3/4, b_0^2=7/144, delta_1=0 (h variable) ===
+  N=  400  a_0=0.74978111 (3/4)  b_0^2=0.04859820 (7/144=0.04861111)  delta_1=1.250000e-03  delta_1*N=0.5000
+  N= 1600  a_0=0.74994568 (3/4)  b_0^2=0.04860804 (7/144=0.04861111)  delta_1=3.125000e-04  delta_1*N=0.5000
+  N= 6400  a_0=0.74998645 (3/4)  b_0^2=0.04861035 (7/144=0.04861111)  delta_1=7.812500e-05  delta_1*N=0.5000
+
+=== [F] lambda_1, lambda_2, w_1, delta_1 : dimension wall at 4D L_s=2 ===
+  T acts on 24 spatial links; per-link truncated space d_link(jm) = sum_{k=0}^{jm}(k+1)^2
+   jm= 1  d_link=  5   pre-constraint dim = 5^24 = 5.960e+16   3 Lanczos vectors = 1.43e+18 bytes
+   jm= 2  d_link= 14   pre-constraint dim = 14^24 = 3.214e+27   3 Lanczos vectors = 7.71e+28 bytes
+   jm= 3  d_link= 30   pre-constraint dim = 30^24 = 2.824e+35   3 Lanczos vectors = 6.78e+36 bytes
+   jm= 4  d_link= 55   pre-constraint dim = 55^24 = 5.871e+41   3 Lanczos vectors = 1.41e+43 bytes
+   jm= 7  d_link=204   pre-constraint dim = 204^24 = 2.699e+55   3 Lanczos vectors = 6.48e+56 bytes
+   jm=10  d_link=506   pre-constraint dim = 506^24 = 7.936e+64   3 Lanczos vectors = 1.90e+66 bytes
+  existing dump `_data_jm7/M_*` = 400261-dim sparse (nnz 4360657): the
+    SINGLE-PLAQUETTE (4-link) model -- no spatial lattice, so no L-consistency.
+  => lambda_1, lambda_2, w_1, delta_1 at L_s=2 need a 24-link Gauss-law basis that
+     does not exist in this repo; MC on 2^3x4 cannot produce them.
+
+[written] D:\Dev\math\research\cf\_c2r3_out_L3.json
+[DONE 55.6s]
+--- MEM-GUARD: peak=67MB  limit=1024MB  elapsed=56.4s  verdict=OK ---

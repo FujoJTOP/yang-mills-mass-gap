@@ -1,0 +1,11 @@
+=== DIMENSION GATE (CLAUDE.md 7.7) ===
+[1] NL_space  = d_s*L^d_s        = 24
+[2] len(plaq) = C(d_s,2)*L^d_s   = 24
+[3] len(tp)   = d_s*L^d_s        = 24
+[4] d*L^d     = 4*2^4          = 64
+EST PEAK: 0.30 GB
+[S0] colouring=parity: 8 classes, 288 plaquettes, max class-links per plaquette = 1 -> OK
+[resume] per-beta counts = [15000 15000]
+[beta=0.30] +17000 sweeps in 106.0s ; total meas = 32000
+TIME GUARD: abort at 200s
+--- MEM-GUARD: peak=35MB  limit=1024MB  elapsed=200.4s  verdict=OK ---

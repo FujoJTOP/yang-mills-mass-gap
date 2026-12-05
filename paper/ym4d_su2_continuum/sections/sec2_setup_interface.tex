@@ -1,0 +1,272 @@
+\section{Lattice Setup, Scaling Trajectory, and Input Interface}
+\label{sec:setup}
+
+\subsection{Pure \texorpdfstring{$\SU(2)$}{SU(2)} Wilson Lattice Theory and Field Conventions}
+
+Let $\Lambda_0 = \T_L^4 = (\Z/L\Z)^4$ be the four-dimensional periodic hypercubic
+torus of side length $L \in \N_{\ge 2}$, with oriented nearest-neighbor links
+$E(\Lambda_0) = \{(x,\mu) : x \in \Lambda_0,\, \mu \in \{0,1,2,3\}\}$ and elementary
+plaquettes $\calP(\Lambda_0)$. A gauge configuration is a map $U : E(\Lambda_0) \to \SU(2)$
+with $U_{-\mu}(x+\hat{\mu}) = U_\mu(x)^\dagger$. For each plaquette
+$P = (x;\mu,\nu) \in \calP(\Lambda_0)$ we define the holonomy
+\begin{equation}
+U_P := U_\mu(x)\, U_\nu(x+\hat{\mu})\, U_\mu(x+\hat{\nu})^\dagger\, U_\nu(x)^\dagger \in \SU(2),
+\qquad
+q_P(U) := \frac{1}{2}\tr(U_P) \in [-1, 1].
+\end{equation}
+The bare Wilson lattice action and finite-volume Gibbs probability measure at inverse
+coupling $\beta = 4/g^2 > 0$ are
+\begin{equation}
+S_W(U) := \sum_{P \in \calP(\Lambda_0)} \big(1 - q_P(U)\big),
+\qquad
+d\mu_{\beta,L}(U) := \frac{1}{Z_{\Lambda_0}(\beta)}\, e^{-\beta S_W(U)} \prod_{\ell \in E(\Lambda_0)} dU_\ell,
+\end{equation}
+where $dU_\ell$ is normalized Haar measure on $\SU(2) \cong S^3$.
+
+We adopt the Hermitian Lie-algebra convention $T^c = \sigma^c / 2$ ($c=1,2,3$,
+$\tr(T^c T^d) = \frac{1}{2}\delta^{cd}$). For any $U \in \SU(2) \setminus \{-\mathbf{1}\}$,
+there is a unique $\vec{w} \in \R^3$ with $|\vec{w}| < 2\pi$ such that
+$U = \exp(i\,\vec{w}\cdot\vec{T}) = \cos(|\vec{w}|/2)\,\mathbf{1} + i\sin(|\vec{w}|/2)\,(\hat{w}\cdot\vec{\sigma})$.
+The bi-invariant Riemannian geodesic distance on $\SU(2)$ is
+\begin{equation}
+\label{eq:su2-geodesic}
+d_{\SU(2)}(U, \mathbf{1}) := \|\log U\| = |\vec{w}| = 2\arccos\!\big(\tfrac{1}{2}\tr U\big) \in [0, 2\pi].
+\end{equation}
+Setting $\theta_U := \frac{1}{2} d_{\SU(2)}(U, \mathbf{1}) \in [0, \pi]$, one has
+$1 - \frac{1}{2}\tr U = 1 - \cos\theta_U = 2\sin^2(\theta_U/2)$ and the exact global
+two-sided comparison
+\begin{equation}
+\label{eq:sin-quad}
+\frac{1}{2\pi^2}\, d_{\SU(2)}(U, \mathbf{1})^2
+\;\le\;
+1 - \frac{1}{2}\tr U
+\;\le\;
+\frac{1}{8}\, d_{\SU(2)}(U, \mathbf{1})^2
+\qquad (\forall U \in \SU(2)).
+\end{equation}
+
+\begin{definition}[Normalized dimension-$1$ lattice gauge potential]
+\label{def:phi-a}
+At lattice spacing $a > 0$ and coupling $g(a) = 2/\sqrt{\beta(a)}$, define the bare
+lattice gauge potential and its canonical dimension-$1$ normalization by
+\begin{equation}
+A_{(x,\mu)}^\lat := \frac{1}{i a}\log U_{(x,\mu)} \in \su(2)_{\mathrm{Herm}},
+\qquad
+\Phi_{a,\mu}(x) := \frac{1}{g(a)} A_{(x,\mu)}^\lat = \frac{1}{i a g(a)}\log U_{(x,\mu)},
+\end{equation}
+and the dimensionless link field $\widetilde{A}_{0,(x,\mu)} := a\,\Phi_{a,\mu}(x)
+= \frac{1}{i g(a)}\log U_{(x,\mu)}$ (so $|\widetilde{A}_{0,\ell}|^2 = \frac{\beta(a)}{4} d_{\SU(2)}(U_\ell, \mathbf{1})^2$).
+For any smooth, compactly supported, zero-mean test function
+$f \in C_c^\infty(\R^4; \su(2)_{\mathrm{Herm}}^4)$ ($\int_{\R^4} f = 0$), let $f^{(a)}$
+be its lattice sampling on $a\Lambda_0$ with exact discrete zero mean
+$\sum_{x \in \Lambda_0} f^{(a)}_\mu(x) = 0$ (obtained by subtracting the $O(a^2)$
+quadrature residual supported in $\supp f$), and define the linear pairing
+\begin{equation}
+\Phi_a(f) := a^4 \sum_{x \in \Lambda_0} \sum_{\mu=0}^3 \big\langle f^{(a)}_\mu(x),\, \Phi_{a,\mu}(x) \big\rangle_{\su(2)}
+\;=\; a^3 \sum_{x \in \Lambda_0} \sum_{\mu=0}^3 \big\langle f^{(a)}_\mu(x),\, \widetilde{A}_{0,(x,\mu)} \big\rangle_{\su(2)}.
+\end{equation}
+\end{definition}
+
+\begin{remark}[Scaling dimensions of distinct field objects]
+\label{rem:dimensions}
+Careful separation of field objects by canonical mass dimension $\Delta$ is essential:
+(i)~the gauge-fixed potential $\Phi_a$ has $\Delta = 1$, targeting $H^{-1-\epsilon}_\loc$
+($p = 1+\epsilon$);
+(ii)~the covariant field strength $F_{\mu\nu}$ has $\Delta = 2$, targeting $H^{-2-\epsilon}_\loc$;
+(iii)~the gauge-invariant energy density $\tr F^2$ has $\Delta = 4$, targeting
+$H^{-4-\epsilon}_\loc$ after multiplicative and vacuum renormalization.
+In our construction, \textup{(UM-ii)} and \textup{(GD$_1$)} are proved for the
+$\Delta = 1$ potential $\Phi_a$, while reflection positivity \textup{(OS2)} is proved
+exclusively on the gauge-invariant smeared algebra $\calA^{\GI}$; Theorem~\ref{thm:main-OS-I8}(c)
+then identifies the two continuum objects.
+\end{remark}
+
+\subsection{Explicit Two-Loop Scaling Trajectory and Limit Order}
+
+Following the universal two-loop $\SU(2)$ beta-function
+coefficients~\cite{GrossWilczek1973,Politzer1973,Caswell1974,Jones1974},
+\begin{equation}
+b_0 = \frac{11}{24\pi^2}, \qquad b_1 = \frac{17}{96\pi^4},
+\qquad
+\gamma^* = \frac{1}{8 b_0} = \frac{3\pi^2}{11},
+\qquad
+q = \frac{b_1}{2 b_0^2} = \frac{51}{121},
+\end{equation}
+we fix a physical mass unit $\Lambda > 0$ and define the bare lattice spacing as a
+strictly decreasing function of $\beta > q/\gamma^* \approx 0.1566$ by~\eqref{eq:intro-scaling},
+$a(\beta) = \Lambda^{-1} e^{-\gamma^*\beta}\beta^q$. Its inverse $\beta = \beta(a)$
+on $(0, a_0]$ has the explicit asymptotic expansion
+\begin{equation}
+\label{eq:beta-of-a}
+\beta(a) = \frac{11}{3\pi^2}\ln\frac{1}{a\Lambda}
+  + \frac{17}{11\pi^2}\ln\ln\frac{1}{a\Lambda} + O(1),
+\end{equation}
+and contains \emph{no} spectral-gap, mass, or correlation-length quantities (strict
+compliance with non-circularity interfaces \textup{I2}--\textup{I3}).
+Throughout the paper, all continuum limits are taken strictly in the
+\textbf{thermodynamic-first order}
+\begin{equation}
+\label{eq:limit-order}
+\lim_{a \downarrow 0} \circ \lim_{L \to \infty},
+\end{equation}
+with finite-volume estimates proved uniformly on the trajectory domain
+$\beta \ge \beta_0$, $L \ge L_0(\beta) := L_{\min} b^{K(\beta)}$ (with $L = L_c b^{K(\beta)}$,
+$L_c \ge L_{\min}$ even).
+
+\subsection{Unconditional Lattice Theorems \textup{(C-1)} and \textup{(C-3a)}}
+
+We record two completely unconditional theorems for the pure $\SU(2)$ Wilson measure
+$\mu_{\beta,L}$ on $\T_L^4$:
+
+\begin{proposition}[Lattice reflection positivity \textup{(C-1)}~\cite{OsterwalderSeiler1978}]
+\label{prop:C1}
+For every $\beta > 0$ and every even $L \ge 2$, the Wilson measure $\mu_{\beta,L}$ is
+reflection-positive across every coordinate site hyperplane $\{x^\mu = m\}$ and every
+coordinate bond-bisecting hyperplane $\{x^\mu = m - \frac{1}{2}\}$: for every bounded
+measurable function $F$ depending only on links in the strict positive half-space
+$\{x^\mu > m - \frac{1}{2}\}$ (resp.\ $\{x^\mu \ge m\}$),
+\begin{equation}
+\E_{\mu_{\beta,L}}\!\big[ (\Theta F) \cdot F \big] \;\ge\; 0,
+\end{equation}
+where $\Theta$ denotes Euclidean hyperplane reflection (reversing links crossing the
+hyperplane and conjugating orientations). Consequently, the transfer matrix $T$ is a
+positive self-adjoint contraction ($0 \preceq T \preceq \mathbf{1}$) on the gauge-invariant
+OS Hilbert space $\calH_{\phys,L}$, with unique Perron--Frobenius vacuum $\Omega$.
+\end{proposition}
+
+\begin{proposition}[Thermodynamic limit existence \textup{(C-3a)}]
+\label{prop:C3a}
+For every fixed $\beta > 0$ (hence every fixed $a > 0$), by compactness of $\SU(2)$ and
+Tychonoff/diagonal extraction along $L_m = 2 m\, b^{K(\beta)} \to \infty$, there exists
+at least one translation-invariant, $H_4$-invariant, reflection-positive infinite-volume
+Gibbs measure $\mu_{\beta}^\infty = \lim_{m\to\infty}\mu_{\beta,L_m}$ on $\SU(2)^{E(\Z^4)}$.
+All finite-volume bounds that are uniform in $L \ge L_0(\beta)$ transfer verbatim to
+$\mu_\beta^\infty$.
+\end{proposition}
+
+\subsection{Axiomatized Multi-Scale Ultraviolet RG Input Package \textup{(UV-RG)}}
+\label{subsec:uv-rg-input}
+
+All ultraviolet multi-scale renormalization group ingredients used in this paper are
+collected in the following explicit, self-contained axiomatic input package, abstracting
+the structural outputs of a Balaban-type smeared ultraviolet renormalization
+group~\cite{Balaban1987,Balaban1988a,Balaban1988b,Balaban1989a,Balaban1989b} (an explicit
+realization of which is developed alongside the infrared mass-gap analysis in forthcoming
+work~\cite{CompanionPillar1C2}). Every proof in Sections~\ref{sec:geodesic}--\ref{sec:gap-transfer}
+depends \emph{solely} on Assumptions~\textup{(RG1)}--\textup{(RG7)} and the unconditional
+lattice propositions above.
+
+\begin{interfacebox}
+\begin{assumption}[Multi-Scale Smeared UV RG Package \textup{(UV-RG)}]
+\label{ass:UV-RG}
+Fix an even blocking factor $b \ge 2$ (typically $b = 4$, realized as $B_2^\avg \circ B_2^\avg$),
+smearing stiffness $\alpha \ge 2$, small-field exponent $\varepsilon \in (0, 1/8]$ (e.g.\
+$\varepsilon = 1/10$), polymer decay exponent $\eta = 1/4$, and a fixed finite threshold
+$\beta_0 < \infty$ (independent of $\beta$ and $L$). For every bare coupling
+$\beta \ge \beta_0$ and every volume $L = L_c b^{K(\beta)}$ with $L_c \ge L_{\min} \ge 4$:
+\begin{enumerate}[label=\textup{(RG\arabic*)},leftmargin=2.8em]
+\item \emph{Globally real-analytic, normalized, gauge-covariant soft blocking kernel:}
+There is a globally real-analytic kernel $T_{b,\alpha,\beta_k}(V_{k+1}, U_k)$ built from
+the gauge-covariant block-averaging map $Q_b^\avg$ (paths strictly inside $b$-blocks,
+$H_4$-symmetric, obeying the exact semigroup $B_{b_1}^\avg \circ B_{b_2}^\avg = B_{b_1 b_2}^\avg$),
+satisfying $\int dV_{k+1}\,T_{b,\alpha,\beta_k}(V_{k+1}, U_k) \equiv 1$ and exact
+coarse gauge covariance $T(g_c \cdot V, g \cdot U) = T(V, U)$. Iterating
+$\rho_{k+1}(V) = \int T_{b,\alpha,\beta_k}(V, U)\rho_k(U)\,dU$ preserves the partition
+function identically for $k = 0, 1, \dots, K(\beta)$.
+
+\item \emph{Uniform two-loop running coupling and stopping-time scaling:}
+There is a unique stopping time $K(\beta) \in \N$ such that $\beta_k \ge \beta_0$ for
+all $0 \le k \le K(\beta)$, $\beta_{K(\beta)} \in [\beta_0, \beta_0 + \Delta]$
+(with fixed $\Delta = O(\ln b)$),
+\begin{equation}
+\label{eq:rg-beta-step}
+\beta_{k+1} = \beta_k - 8 b_0 \ln b - \frac{32 b_1}{\beta_k}\ln b + r_k,
+\qquad
+|r_k| \le C_{\mathrm{art}}\, b^{-2k} + C_{\mathrm{rem}}\,\beta_k^{-3/2},
+\end{equation}
+and there exist explicit constants $0 < c_- \le c_+ < \infty$ (independent of $\beta, L_c$)
+such that the physical landing mesh $a_K := b^{K(\beta)} a(\beta)$ lies in the fixed
+macroscopic window $[c_-\Lambda^{-1}, c_+\Lambda^{-1}]$, i.e.,
+\begin{equation}
+\label{eq:rg-stopping}
+c_-\, e^{\gamma^*\beta}\,\beta^{-51/121}
+\;\le\;
+b^{K(\beta)}
+\;\le\;
+c_+\, e^{\gamma^*\beta}\,\beta^{-51/121}
+\qquad (\forall \beta \ge \beta_0).
+\end{equation}
+
+\item \emph{Curved small-field background minimizer and $b^{-2}$ curvature contraction:}
+On the scale-$(k+1)$ small-field region $\Omega_{k+1}^\sfreg = \{\max_P d_{\SU(2)}(V_P,\mathbf{1}) \le 2\delta_{k+1}\}$
+($\delta_k := \beta_k^{-1/2+\varepsilon}$), the total classical functional
+$F_{\mathrm{tot}}(U;V) = S_W(U) + \alpha \sum_E (r_E(U) - \frac{1}{2}\tr(V_E^\dagger M_E(U)))$
+admits a unique gauge-covariant minimizer $U_\bg(V)$ in internal Landau gauge
+$P_{\mathrm{int}} d_\bg^\dagger \phi = 0$, with exact stationarity $\nabla F_{\mathrm{tot}}(U_\bg;V) = 0$,
+curvature contraction
+\begin{equation}
+\label{eq:rg-curv-contr}
+\max_p d_{\SU(2)}(U_{\bg,p}(V), \mathbf{1})
+\;\le\;
+C_\bg\, b^{-2}\, \max_P d_{\SU(2)}(V_P, \mathbf{1}),
+\end{equation}
+and linear-plus-nonlinear decomposition
+$A_\bg(V) = \calA_k V + R_{\mathrm{nl}}(V)$ with $\|R_{\mathrm{nl}}(V)\| \le C_{\mathrm{nl}} g_k \|F(V)\|^2$
+and exponential locality $|\partial U_\bg(x)/\partial V_E| \le C e^{-\gamma_{\mathrm{CT}} d_1(x, bX)}$.
+
+\item \emph{Uniform fluctuation spectral gap and Combes--Thomas exponential decay:}
+The internal Faddeev--Popov Dirichlet ghost operator $-\Delta_\bg^{\mathrm{Dir}}$ and
+unconstrained coarse-gauge-covariant gluon fluctuation operator $\calH_{k,\alpha}^{\mathrm{int}}(U_\bg)$
+have $k,L,\beta$-uniform strictly positive spectral gaps $\ge \lambda_{\min} > 0$,
+uniform spectral equivalence to the scale-$k$ Wilson Hessian, and Combes--Thomas
+exponentially decaying propagators $C_k(U_\bg) = (\calH_{k,\alpha}^{\mathrm{int}}(U_\bg))^{-1}$,
+$G_k^{\mathrm{Dir}}(U_\bg) = (-\Delta_\bg^{\mathrm{Dir}})^{-1}$:
+\begin{equation}
+\label{eq:rg-CT}
+\big|C_k(U_\bg; x, y)\big| \;\le\; \frac{2}{\lambda_{\min}}\, e^{-\gamma_{\mathrm{CT}} d_1(x,y)},
+\qquad
+\|C_k(U_\bg)\|_{\ell^2(\Lambda_k)\to\ell^2(\Lambda_k)} \;\le\; M_0.
+\end{equation}
+
+\item \emph{Hypercubic $H_4$ dimension-$4$ marginal operator uniqueness:}
+Every $H_4$-invariant, parity-even, gauge-invariant local operator of canonical
+dimension $\le 4$ is a linear combination of the constant vacuum density ($\dim 0$)
+and the unique $\mathrm{O}(4)$-invariant Yang--Mills density $\tr(F_{\mu\nu}^2)$ ($\dim 4$).
+No $\mathrm{O}(4)$-breaking dimension-$4$ counterterm exists.
+
+\item \emph{BKAR forest expansion, self-contained Koteck{\'y}--Preiss polymer convergence,
+and dim-$\ge 6$ $b^{-2}$ contraction:}
+At every scale $0 \le k \le K(\beta)$, the effective measure $\rho_k(V)$ admits a
+small-field/large-field polymer representation via BKAR forest decoupling and the
+self-contained Koteck{\'y}--Preiss criterion (requiring no external cluster-expansion
+black box). Small-field irrelevant polymers $\calV_k^\sfreg$ (all of dimension $\ge 6$)
+obey the uniform inductive closure bound $\|\calV_k^\sfreg\|_{\kappa,h_k} \le C_* \beta_k^{-\eta}$
+with single-step contraction factor $\rho_b = C_{\mathrm{dim}} b^{-2} \le 1/2$, while
+all large-field polymers $Y$ carry stretched-exponential Peierls suppression
+$\exp(-\frac{1}{2} c_\lfreg \beta_k^{2\varepsilon} |Y|)$.
+
+\item \emph{Global Peierls free-energy stability:}
+There exist constants $C_1, c_\lfreg > 0$ (independent of $\beta \ge \beta_0$ and
+$L_c \ge L_{\min}$) such that the renormalized UV free-energy density is uniformly
+bounded and forcing every coarse $b^{K(\beta)}$-cube $y_c \in \T_{L_c}^4$ simultaneously
+into the scale-$K$ large-field event $\calB_K^\lfreg(y_c)$ satisfies the global
+partition-function ratio bound
+\begin{equation}
+\label{eq:rg-global-peierls}
+\P_{\mu_{\beta,L}}\!\Big( \bigcap_{y_c \in \T_{L_c}^4} \calB_K^\lfreg(y_c) \Big)
+\;\le\;
+\Big( \exp\big(C_1 - c_\lfreg\, \beta_{K(\beta)}^{2\varepsilon}\big) \Big)^{L_c^4}.
+\end{equation}
+\end{enumerate}
+\end{assumption}
+\end{interfacebox}
+
+\begin{remark}[Independence from infrared physics]
+Every property \textup{(RG1)}--\textup{(RG7)} holds purely in the asymptotically free
+ultraviolet regime $\beta_k \ge \beta_0$ and uses no infrared mass gap on $\mu_{K(\beta)}$.
+In particular, \textup{(RG7)} bounds only the \emph{global} probability that \emph{every}
+coarse cube on the torus is simultaneously large-field (a single partition-function
+comparison at fixed coupling $\beta_K \ge \beta_0$); in Section~\ref{sec:nt} we combine
+\textup{(RG7)} with the bare-lattice chessboard inequality \textup{(C-1)} to extract
+$L_c$-uniform \emph{local} small-field control without assuming exponential clustering.
+\end{remark}

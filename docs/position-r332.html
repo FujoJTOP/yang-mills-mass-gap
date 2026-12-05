@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Yang–Mills 质量隙 · 位置图（第 331 轮 · 装配线 C 链第 33 轮）</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
+      max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.45rem;border-bottom:2px solid #333;padding-bottom:.4rem}
+ h2{font-size:1.12rem;margin-top:1.8rem;border-left:4px solid #444;padding-left:.6rem}
+ table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.86rem}
+ th,td{border:1px solid #bbb;padding:.32rem .5rem;text-align:left;vertical-align:top}
+ th{background:#f0f0f0}
+ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+ .t{color:#0a6b2d;font-weight:600}
+ .c{color:#8a6d00;font-weight:600}
+ .u{color:#a11;font-weight:600}
+ .box{border:2px solid #333;padding:.7rem 1rem;margin:1rem 0;background:#fafafa}
+ .new{border:2px solid #0a6b2d;padding:.7rem 1rem;margin:1rem 0;background:#f4fff4}
+ .warn{border:2px solid #8a1c1c;padding:.7rem 1rem;margin:1rem 0;background:#fff6f6}
+</style>
+</head>
+<body>
+
+<h1>4D 纯 SU(2) Yang–Mills 质量隙 · 位置图</h1>
+<p><b>第 332 轮</b>（装配线 C 链第 33 轮 · 后继）· 快照 <code>position-r332.html</code> · 上一份 <code>position-r331.html</code></p>
+
+<div class="new" style="border-color:#8a1c1c">
+<b>★★ 本轮（后继）：C-3b 的<b>靶定义变了</b>（<code>AGENTS.md</code> §6 触发条件 3）</b>（<code>AUDIT-C3B-GAMMA-r33.md</code>）<br><br>
+<b>(1) 确认</b>：<code>γ&lt;2.6917</code> 不是可持续靶。<code>γ&lt;γ*</code> 给 <code>m_phys→∞</code>（极限平凡，与非平凡性不相容）；<code>γ&gt;γ*</code> 给 <code>→0</code>（无隙）。<br>
+<b>(2) 两处必须收紧</b>：<code>γ=γ*</code> 单独<b>不够</b> —— <code>a(β)∝e^(−γ*β)β^(+51/121)</code>，纯指数 <code>m≥ce^(−γ*β)</code> 给 <code>m_phys∝β^(−51/121)→0</code>（数值 <code>log10</code>：<code>β=10²,10⁴,10⁶</code> 给 <code>−0.843,−1.686,−2.529</code>）。<code>GAMMA-169</code> §4.1 第 2 行与 <code>C3B-GAMMA24-LEDGER</code> §5.1 第 2 行均误。<br>
+<b>(3) 唯一可行形式</b>：<code>∃c&gt;0 ∃β₀ ∀β≥β₀ ∀L: m_L(β) ≥ c·a(β)</code>，<code>a(β):=Λ⁻¹e^(−γ*β)β^q</code>、<code>q=51/121</code>。<code>∀Λ</code> 不入靶（属充分条件）。<br>
+<b>(4) 「范畴错误」标签收缩</b>：<code>24</code> 与 <code>γ*</code> 都是同一 β 的指数，比较合法；错在「把 24 当可压计数」与「把 γ&lt;γ* 当靶」。<code>INDEX-CANONICAL</code> §3 #26 不覆盖本比较，不得用它撤回 <code>CF405</code> §1。<br>
+<b>(5) 抄链一致</b>：两份文件同一因子分解 <code>24=2×6×2</code>，指数只在 HS 步进入；HS 双幂→单幂（<code>24→12</code>）是 <code>[C]</code> 常数，不改变任何结论。
+</div>
+
+<div class="new" style="border-color:#0a6b2d">
+<b>★ 本轮前一步：C-2 两条形状（A1 预解式 / A2 行列式）的验收窗口 + 三处目标更正</b>（<code>AUDIT-C2-r33.md</code>）<br><br>
+<b>(1) 矩型判据 <code>M*</code></b>：两条路必须能在下面两族反例上指出失效步，否则属被 <code>CF430</code> 定理 4.2 排除的矩型类：<br>
+&nbsp;· <code>ν_sharp</code>：<code>dν=(6/π²)Ee^(−E)dE</code>，完全单调、<code>Σ_tK(t)=1</code>（数值 <code>0.9999997</code>），但 <code>ν([0,m])&gt;0</code> 对每个 <code>m&gt;0</code>（<code>m=1e−6</code> 给 <code>3.04e−13</code>）。<br>
+&nbsp;· <code>ν^(N)=Σ_(n=1..N) 2^(−n)δ_(2^(−n))</code>：<b>离散且无原子</b>，<code>K(0)→1</code>，但隙 <code>=2^(−N)→0</code>；<code>N=40</code> 时 <code>−lnK(t)/t=2.55e−11</code>。<br>
+<b>⇒ “无原子” 不等于 C-2</b>；正确形式只有区间形式 <code>∃m&gt;0</code>（与 <code>L</code> 无关）<code>: ν([0,m])=0</code>。<br><br>
+<b>(2) Γ(z) 判据 <code>Γ*</code></b>（<code>CF64</code> §5）：把 <code>Γ</code> 在 <code>|z|&gt;L</code> 上任意改掉，结论若不变 ⇒ 偷用 <code>O(L)</code> 尺度。三个已登记陷阱：T1 有限时间求和、T2 <code>χ_L≤1</code>、T3 <code>δ_L=1</code>。<br><br>
+<b>(3) C2D 验收更正</b>：<code>det(1−zT)</code> 在 <code>z=1</code> 的零点阶 <b>恒等于 1</b>（每个有限 <code>L</code>；<code>λ₀=1</code> 单重，Krein–Rutman <code>[T]</code>）⇒ 该命题<b>不含 C-2 信息</b>。正确形式 = <b>零点间隙</b>：<code>inf_L(e^(E₁(L))−1)&gt;0</code> ⟺ <code>det≠0</code> 于 <code>1&lt;|z|≤1+m′</code>。<br><br>
+<b>(4) 账面去环</b>：<code>C-4a</code> 拆为 <code>C-4a-i</code>（谱表示 / 重构，<b>无条件</b> <code>[T]</code>）与 <code>C-4a-ii</code>（谱条件，<b>给定 C-2</b>）。C-2 的证明只准引 <code>C-4a-i</code>。<br><br>
+<b>(5) 两条路的内容核对 = <code>[U]</code></b>：截至本轮落盘，<code>glob docs/C2[RD]-*.md</code> → <b>0 命中</b>（工具 OK）⇒ 验收清单已锁（<code>AUDIT-C2-r33.md</code> §7），文件到后逐条勾。
+</div>
+
+<h2>1. 目标链（哪几节断、为什么断、带数）</h2>
+<table>
+<tr><th>环</th><th>内容</th><th>状态</th><th>断在哪 / 为什么</th></tr>
+<tr><td><b>C-1</b></td><td>反射正性 <code>T=M_fKM_f⪰0</code></td><td class="t">[T]</td><td>无条件（全 β、全 L）</td></tr>
+<tr><td><b>C-2</b></td><td>plaquette 指数衰减，<code>m&gt;0</code> 与 <code>L</code> 无关</td><td class="u">[U]（全 β）</td><td><b>断</b>：等价于零能谱测度无原子<b>区间形式</b> <code>ν([0,m])=0</code>（<code>CF430</code> 定理 4.1）。仅 <code>β&lt;1/12</code>（LSI）与 <code>β&lt;2/15</code>（Dobrushin）两段 <code>[T]</code></td></tr>
+<tr><td><b>C-3a</b></td><td>热力学极限 <code>L→∞</code> 存在、唯一、OS 正</td><td class="t">[T]</td><td>存在性/OS 正无条件；<b>唯一性给定 C-2</b></td></tr>
+<tr><td><b>C-3b</b></td><td>连续极限 <code>a→0</code></td><td class="u">[U]</td><td><b>断</b>：靶是 <code>m_L(β) ≥ c·a(β)</code>（<code>a=Λ⁻¹e^(−γ*β)β^q</code>，<code>q=51/121</code>）。<b>纯指数任何 γ 都不行</b>；现 <code>γ=24</code> 给 <code>→0</code>（<code>CF405</code> 保留）</td></tr>
+<tr><td><b>C-4a</b></td><td>OS 重构 + 谱条件</td><td class="t">[T]</td><td><code>C-4a-i</code> 无条件；<code>C-4a-ii</code> <b>给定 C-2</b></td></tr>
+<tr><td><b>C-4b</b></td><td><code>O(4)</code> 连续旋转恢复</td><td class="t">[T]</td><td><b>给定非平凡连续极限</b></td></tr>
+</table>
+<p><b>⇒ 全链在 C-2 与 C-3b 两处断；C-3b 以显式条件形式依赖 C-2 的速率（<code>γ&lt;2.6917</code>），不反向。</b></p>
+
+<h2>2. 六环状态表（权威副本：<code>docs/ASSEMBLY-SIX-RING.md</code>）</h2>
+<table>
+<tr><th>环</th><th>判</th><th>量词 / 条件</th><th>极限次序</th><th>文件</th></tr>
+<tr><td>C-1</td><td class="t">[T]</td><td><code>∀β&gt;0, ∀L</code>，无条件</td><td>—</td><td><code>CF404</code> §1</td></tr>
+<tr><td><b>C-2</b></td><td class="u">[U]</td><td><code>∃C(β)&lt;∞, ∃m(β)&gt;0</code>（<b>与 L 无关</b>）：<code>∀L, ∀t, |K(t)|≤Ce^(−mt)</code></td><td>先 <code>L→∞</code>（C-3a），再固定 β</td><td><code>CF430</code> §4；<code>CF407</code>、<code>CF415</code></td></tr>
+<tr><td>C-3a</td><td class="t">[T]</td><td>唯一性<b>给定 C-2</b>；存在性/OS 正无条件</td><td><code>lim_(L→∞)</code></td><td><code>CF404</code> §3</td></tr>
+<tr><td><b>C-3b</b></td><td class="u">[U]</td><td>需 <code>β(a)</code>+重整化一致估计；靶 <code>m_L ≥ c·a(β)</code>（第 33 轮更正）</td><td><code>lim_(a→0)∘lim_(L→∞)</code>（先 L→∞；INDEX §8.2 R11）</td><td><code>CF405</code>；<code>CF426</code> §2</td></tr>
+<tr><td>C-4a-i</td><td class="t">[T]</td><td>无条件（<code>T</code> 自伴 + C-1 + Krein–Rutman）</td><td>固定 L</td><td><code>CF404</code> §5</td></tr>
+<tr><td>C-4a-ii</td><td class="t">[T]</td><td><b>给定 C-2</b>（Källén–Lehmann）</td><td>热力学极限后</td><td><code>CF404</code> §5；<code>CF426</code> §1</td></tr>
+<tr><td>C-4b</td><td class="t">[T]</td><td><b>给定非平凡连续极限</b></td><td>连续极限后</td><td><code>CF426</code> §1</td></tr>
+</table>
+
+<h2>3. 四模型试金石表（任何新工具必须先过）</h2>
+<table>
+<tr><th>模型</th><th>已知事实（出处）</th><th>任何新工具必须</th></tr>
+<tr><td><b>自由场</b></td><td><code>m=0</code>（无隙）</td><td>失效（不得给正隙）</td></tr>
+<tr><td><b>2D YM</b></td><td><code>m=3g²/8&gt;0</code>；<code>G″=0</code>；<code>f₁²≡0</code>；<code>Δ_dyn=−W_full&lt;0</code></td><td>不得以 <code>f₁²</code> / <code>Δ₀</code> 为必要条件（<code>YANG-MILLS-MASTER.md</code> §5.1）</td></tr>
+<tr><td><b>M6</b>（谐振子⊗自由模）</td><td><code>G″=2ω&gt;0</code> 而 <code>m=0</code></td><td>不得以 <code>G″&gt;0</code> 为充分条件（同上）</td></tr>
+<tr><td><b>单 plaquette</b></td><td>有限维可精确解；<code>Δ₀=−0.0691</code>；2-链速率收敛 <code>≈0.340</code></td><td>必须可精确算（不得依赖大 L 近似）</td></tr>
+</table>
+<p><b>本轮更正的 C-2 形式在这四模型上的判定：4/4 判对</b>——自由场与 M6 的谱测度在 0 处有质量（<code>ν([0,m])&gt;0</code> ⇒ 失败），2D YM 与单 plaquette 有正隙（通过）。这正是“无原子”误读做不到的（M6 的 <code>ν({0})=0</code> 也可能成立）。</p>
+
+<h2>4. 死路台账（每条一个数）</h2>
+<table>
+<tr><th>项</th><th>数 / 判</th></tr>
+<tr><td>矩型 / 求和规则型输入</td><td><code>Σ_tK(t)=1</code> 可被 <code>K(t)=6/π²(1+t)^(−2)</code> 饱和 ⇒ 只给 <code>t^(−2)</code>；任何 <code>p≥1</code> 矩不够（<code>CF430</code> 定理 4.2）</td></tr>
+<tr><td>“无原子” ⇒ C-2</td><td>反例 <code>ν^(N)</code>：隙 <code>2^(−N)→0</code>（<code>N=40</code> 速率 <code>2.55e−11</code>）</td></tr>
+<tr><td><code>det</code> 在 <code>z=1</code> 的零点阶</td><td>恒 <code>=1</code>（<code>λ₀</code> 单重）⇒ 无内容</td></tr>
+<tr><td>Chebyshev / FKG</td><td><code>SU(2)</code> 乘积序存在性 <b>0</b> 条（<code>CF425</code>）</td></tr>
+<tr><td>Holley–Stroock 拼接</td><td><code>osc ∼ β|P|e^(−β)→∞</code>（<code>CF418</code>）</td></tr>
+<tr><td>区域条件 Poincaré</td><td>循环 <b>1</b> 处（软模 <code>R²/β</code>；<code>CF413</code>）</td></tr>
+<tr><td>单点条件 Poincaré</td><td>常数 <code>=1</code> 仍无隙（无质量 Gauss 反例；<code>CF430</code> §5）</td></tr>
+<tr><td><code>CF402</code> 的 <code>e^(24β)</code> 路线</td><td><code>24 &gt; 2.6917</code> ⇒ <code>m_phys→0</code></td></tr>
+<tr><td>有限体积墙</td><td><code>β_*(L)=0.3715 ln L</code>（<code>INDEX-CANONICAL</code> §11.2）</td></tr>
+</table>
+
+<h2>5. 限定（β 范围 / L 范围 / mod 什么）</h2>
+<ul>
+<li><b>β：</b>C-1、C-3a 全 <code>β∈(0,∞)</code>；C-2 仅 <code>β&lt;2/15</code> 与 <code>β&lt;1/12</code> 两段 <code>[T]</code>，<b>全 β 未证</b>；C-3b 要求 <code>m_L(β) ≥ c·a(β)</code>（<code>a=Λ⁻¹e^(−γ*β)β^q</code>）。</li>
+<li><b>L：</b>有限空间环面 <code>T³_L</code> × 时间长度 <code>L_t</code>；C-2 要求 <b>L-一致</b>；C-3a 取 <code>L→∞</code>。</li>
+<li><b>极限次序：</b><code>lim_(a→0) lim_(L→∞)</code>（先 <code>L→∞</code>；反向是 <code>INDEX-CANONICAL</code> §8.2 R11 判过的错）。</li>
+<li><b>mod 什么：</b>规范等价（只用 gauge-invariant 观测量）；时间平移（零动量投影）；单取向块 <code>(12)</code> 平面（<code>CF430</code> 引理 2.1）。</li>
+<li><b>β(a) 约定：</b><code>a(β)=Λ⁻¹e^(−γ*β)β^q(1+o(1))</code>，<code>γ*=3π²/11</code>、<code>q=b₁/(2b₀²)=51/121</code>（<code>FORK4-R190</code>；幂次符号推导见 <code>AUDIT-C3B-GAMMA-r33.md</code> §3.1）。<b>「指数 = γ*」是必要不充分</b>：幂次必须匹配。</li>
+<li><b>未覆盖：</b>clover 版 <code>(Q)</code>；无限体积转移矩阵无 <code>det</code>；非平凡性<b>上界</b>（装配待补，<code>[U]</code>）。</li>
+<li><b>规范约定更正（文献线）：</b><code>β_W=4β_SZZ</code>；<code>CF426</code> §1 的「比 SZZ 大 6.4×」已按跨规范比较更正为 <code>1.60×</code>（<code>2/15</code> vs <code>1/12</code>），区间本身不变。</li>
+</ul>
+
+<h2>6. 距离 Clay（<b>不报百分比</b>，<code>CLAUDE.md</code> §2）</h2>
+<div class="box">
+<b>已证 <span class="t">[T]</span>：</b> C-1；C-3a（唯一性给定 C-2）；C-4a-i；C-4a-ii（给定 C-2）；C-4b（给定连续极限）；<code>β&lt;1/12</code> 与 <code>β&lt;2/15</code> 的 C-2；全 <code>β</code> 的 <code>K(t)≤1/(t+1)</code>（<code>CF430</code> 定理 3.1）；C-2 的精确等价形式（<code>CF430</code> 定理 4.1(3)）；矩型输入不够（定理 4.2）。<br><br>
+<b>未证 <span class="u">[U]</span>：</b> C-2 全 <code>β</code>（<code>ν([0,m])=0</code>，<code>m</code> 与 <code>L</code> 无关）；C-3b（<code>β(a)</code> + 重整化一致估计 + 靶 <code>m_L ≥ c·a(β)</code>）；非平凡性上界。<br><br>
+<b>⇒ Clay 未证。</b>缺口是 <b>2</b> 个环（C-2、C-3b）+ 装配待补项。
+</div>
+
+<h2>7. 下一手</h2>
+<ol>
+<li><b>A1（预解式）：</b>落 <code>docs/C2R-*.md</code>，过 <code>AUDIT-C2-r33.md</code> §7 的五条（<code>M*</code> / L-一致 m / 解析性 / <code>Γ*</code> / 窗口）。</li>
+<li><b>A2（行列式）：</b>落 <code>docs/C2D-*.md</code>，结论必须是<b>零点间隙</b>（不是阶数），先补迹类，并给出逃出 <code>β_*=0.3715 ln L</code> 的机制。</li>
+<li><b>装配：</b>C-2 全 β 落定后写完整 Clay 陈述（量词 + 极限次序 + <code>β(a)=Λ⁻¹e^(−γ*β)β^q</code> + 非平凡性上界），并复查 §2 的两处条件引用。C-3b 只准以 <code>m_L ≥ c·a(β)</code> 的显式条件形式引用 C-2。</li>
+</ol>
+
+<hr>
+<p style="font-size:.83rem;color:#666">第 332 轮 · 快照 <code>position-r332.html</code> · 上一份 <code>position-r331.html</code> · 六环权威副本 <code>ASSEMBLY-SIX-RING.md</code> · 本轮审查 <code>AUDIT-C2-r33.md</code>、<code>AUDIT-C3B-GAMMA-r33.md</code></p>
+
+</body>
+</html>

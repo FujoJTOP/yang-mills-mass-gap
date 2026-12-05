@@ -1,3 +1,46 @@
 research/cf/*.npy
 research/cf/*.npz
 
+__pycache__/
+*.pyc
+tools/*/target/
+.dsh-diag/
+.mimosa/
+.tmp_*/
+.tools/
+
+# Lean 4 build artifacts
+.lake/
+*.olean
+*.ilean
+*.trace
+*.hash
+
+# Large numerical dumps & local caches
+*.npz
+*.npy
+*.f64
+*.i32
+*.pkl
+*.nbc
+*.nbi
+
+# Compiled executables
+loment-exp/**/*.exe
+
+# LaTeX build intermediates & large video renders
+*.aux
+*.bbl
+*.blg
+*.toc
+paper/**/*.log
+paper/**/*.out
+docs/paper-*/**/*.log
+docs/paper-*/**/*.out
+paper/**/*.mp4
+
+# Backup files, external clones, and temp reference PDFs
+*.bak-*
+vendor/
+docs/_refs_tmp/
+research/lit/

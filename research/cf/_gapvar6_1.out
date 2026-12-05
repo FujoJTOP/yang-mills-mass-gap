@@ -1,0 +1,79 @@
+[B-(2,2)] |X|=2^8=256  #spatial links=8  #time links=4  #plaquettes=4
+EST PEAK(B-(2,2)): 0.004 GB
+[B-(2,2)] GF(2) plaquette-boundary span: |C|=2^3=8 ;  S_Q={0}+plaquettes : 5 chars ; S_Q subset C : True
+
+--- B-(2,2)  beta=0.50 ---
+   top-8 r_n = 1.0000000000 0.3605161098 0.3605161098 0.1856234325 0.1176358376 0.1176358376 0.0788762793 0.0251213998
+   spec(T|A_C) [8 levels] : 1.0000000000 0.0788762793 0.0251213998 0.0251213998 0.0251213998 0.0251213998 0.0080009444 0.0006310847
+   block membership (C=in A_C, -=in A_C^perp): C - - - - - C C
+   v[0] r=1.00000000 : #chars(nz)=8  of which in C=8  top3=[np.int64(0), np.int64(15), np.int64(83)]
+   v[1] r=0.36051611 : #chars(nz)=16  of which in C=0  top3=[np.int64(5), np.int64(10), np.int64(48)]
+   v[2] r=0.36051611 : #chars(nz)=16  of which in C=0  top3=[np.int64(5), np.int64(10), np.int64(48)]
+   v[3] r=0.18562343 : #chars(nz)=8  of which in C=0  top3=[np.int64(53), np.int64(58), np.int64(102)]
+   v[4] r=0.11763584 : #chars(nz)=4  of which in C=0  top3=[np.int64(5), np.int64(10), np.int64(48)]
+   v[5] r=0.11763584 : #chars(nz)=4  of which in C=0  top3=[np.int64(5), np.int64(10), np.int64(48)]
+   vacuum 1 in A_C: True ;  max level of A_C (non-vacuum) = 0.0788762793  (1-mu=9.211e-01)
+   invariance check T(A_C): leak=1.74e-16
+   invariance check T(A_C^perp): leak=2.95e-16
+
+--- B-(2,2)  beta=1.00 ---
+   top-8 r_n = 1.0000000000 0.9209114224 0.9209114224 0.8535994475 0.0324132312 0.0269543580 0.0269543580 0.0156342192
+   spec(T|A_C) [8 levels] : 1.0000000000 0.0324132312 0.0156342192 0.0156342192 0.0156342192 0.0156342192 0.0075410196 0.0002444288
+   block membership (C=in A_C, -=in A_C^perp): C - - - C - - C
+   v[0] r=1.00000000 : #chars(nz)=8  of which in C=8  top3=[np.int64(0), np.int64(15), np.int64(83)]
+   v[1] r=0.92091142 : #chars(nz)=16  of which in C=0  top3=[np.int64(5), np.int64(10), np.int64(48)]
+   v[2] r=0.92091142 : #chars(nz)=16  of which in C=0  top3=[np.int64(5), np.int64(10), np.int64(48)]
+   v[3] r=0.85359945 : #chars(nz)=8  of which in C=0  top3=[np.int64(53), np.int64(58), np.int64(102)]
+   v[4] r=0.03241323 : #chars(nz)=8  of which in C=8  top3=[np.int64(0), np.int64(15), np.int64(83)]
+   v[5] r=0.02695436 : #chars(nz)=4  of which in C=0  top3=[np.int64(5), np.int64(10), np.int64(48)]
+   vacuum 1 in A_C: True ;  max level of A_C (non-vacuum) = 0.0324132312  (1-mu=9.676e-01)
+   invariance check T(A_C): leak=1.03e-16
+   invariance check T(A_C^perp): leak=1.80e-16
+
+--- B-(2,2)  beta=2.00 ---
+   top-8 r_n = 1.0000000000 0.9986563452 0.9986563452 0.9973162987 0.0003710552 0.0003599964 0.0003599964 0.0003345623
+   spec(T|A_C) [8 levels] : 1.0000000000 0.0003710552 0.0003345623 0.0003345623 0.0003345623 0.0003345623 0.0003016585 0.0000001119
+   block membership (C=in A_C, -=in A_C^perp): C - - - C - - C
+   v[0] r=1.00000000 : #chars(nz)=8  of which in C=8  top3=[np.int64(0), np.int64(15), np.int64(83)]
+   v[1] r=0.99865635 : #chars(nz)=16  of which in C=0  top3=[np.int64(5), np.int64(10), np.int64(48)]
+   v[2] r=0.99865635 : #chars(nz)=16  of which in C=0  top3=[np.int64(5), np.int64(10), np.int64(48)]
+   v[3] r=0.99731630 : #chars(nz)=8  of which in C=0  top3=[np.int64(53), np.int64(58), np.int64(102)]
+   v[4] r=0.00037106 : #chars(nz)=8  of which in C=8  top3=[np.int64(0), np.int64(15), np.int64(83)]
+   v[5] r=0.00036000 : #chars(nz)=4  of which in C=0  top3=[np.int64(5), np.int64(10), np.int64(48)]
+   vacuum 1 in A_C: True ;  max level of A_C (non-vacuum) = 0.0003710552  (1-mu=9.996e-01)
+   invariance check T(A_C): leak=4.44e-16
+   invariance check T(A_C^perp): leak=3.91e-17
+
+[C-(3,2)] |X|=2^12=4096  #spatial links=12  #time links=6  #plaquettes=6
+EST PEAK(C-(3,2)): 0.942 GB
+[C-(3,2)] GF(2) plaquette-boundary span: |C|=2^5=32 ;  S_Q={0}+plaquettes : 7 chars ; S_Q subset C : True
+
+--- C-(3,2)  beta=0.50 ---
+   top-8 r_n = 1.0000000000 0.3985951122 0.1823664494 0.1584425452 0.1584425452 0.1274270908 0.0990124430 0.0807548506
+   spec(T|A_C) [32 levels] : 1.0000000000 0.0990124430 0.0490939805 0.0490939805 0.0354126662 0.0329948364 0.0329948364 0.0213486223
+   block membership (C=in A_C, -=in A_C^perp): C - - - - - C -
+   v[0] r=1.00000000 : #chars(nz)=32  of which in C=32  top3=[np.int64(0), np.int64(63), np.int64(323)]
+   v[1] r=0.39859511 : #chars(nz)=32  of which in C=0  top3=[np.int64(192), np.int64(255), np.int64(387)]
+   v[2] r=0.18236645 : #chars(nz)=32  of which in C=0  top3=[np.int64(21), np.int64(42), np.int64(342)]
+   v[3] r=0.15844255 : #chars(nz)=30  of which in C=0  top3=[np.int64(192), np.int64(255), np.int64(387)]
+   v[4] r=0.15844255 : #chars(nz)=30  of which in C=0  top3=[np.int64(192), np.int64(255), np.int64(387)]
+   v[5] r=0.12742709 : #chars(nz)=32  of which in C=0  top3=[np.int64(213), np.int64(234), np.int64(406)]
+   vacuum 1 in A_C: True ;  max level of A_C (non-vacuum) = 0.0990124430  (1-mu=9.010e-01)
+   invariance check T(A_C): leak=5.75e-16
+   invariance check T(A_C^perp): leak=2.98e-16
+
+--- C-(3,2)  beta=1.00 ---
+   top-8 r_n = 1.0000000000 0.9859927679 0.8863740585 0.8766575800 0.0417831212 0.0335645133 0.0335645133 0.0276824713
+   spec(T|A_C) [32 levels] : 1.0000000000 0.0417831212 0.0244958313 0.0244958313 0.0207881707 0.0188525133 0.0188525133 0.0174203488
+   block membership (C=in A_C, -=in A_C^perp): C - - - C - - -
+   v[0] r=1.00000000 : #chars(nz)=32  of which in C=32  top3=[np.int64(0), np.int64(63), np.int64(323)]
+   v[1] r=0.98599277 : #chars(nz)=32  of which in C=0  top3=[np.int64(192), np.int64(255), np.int64(387)]
+   v[2] r=0.88637406 : #chars(nz)=32  of which in C=0  top3=[np.int64(21), np.int64(42), np.int64(342)]
+   v[3] r=0.87665758 : #chars(nz)=32  of which in C=0  top3=[np.int64(213), np.int64(234), np.int64(406)]
+   v[4] r=0.04178312 : #chars(nz)=32  of which in C=32  top3=[np.int64(0), np.int64(63), np.int64(323)]
+   v[5] r=0.03356451 : #chars(nz)=30  of which in C=0  top3=[np.int64(192), np.int64(255), np.int64(387)]
+   vacuum 1 in A_C: True ;  max level of A_C (non-vacuum) = 0.0417831212  (1-mu=9.582e-01)
+   invariance check T(A_C): leak=3.29e-16
+   invariance check T(A_C^perp): leak=8.18e-17
+
+TOTAL elapsed 7.5 s

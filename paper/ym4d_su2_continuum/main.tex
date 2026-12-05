@@ -1,0 +1,338 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[protrusion=true,expansion=true]{microtype}
+\usepackage[margin=1.0in,headsep=18pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{bookmark}
+
+% -----------------------------------------------------------------------------
+% Visual Identity & Academic Color Palette (CMP / Annals Monograph Style)
+% -----------------------------------------------------------------------------
+\definecolor{ymNavy}{HTML}{16324F}
+\definecolor{ymSlate}{HTML}{3A5A78}
+\definecolor{ymTint}{HTML}{F4F7FB}
+\definecolor{ymRule}{HTML}{C6D4E1}
+\definecolor{ymGold}{HTML}{7A5A10}
+\definecolor{ymGoldTint}{HTML}{FCF9F0}
+\definecolor{ymGreen}{HTML}{185B3C}
+\definecolor{ymGreenTint}{HTML}{F2FAF5}
+\definecolor{ymInk}{HTML}{1E242B}
+
+\linespread{1.08}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\emergencystretch=2.2em
+\let\origunderscore\_
+\renewcommand{\_}{\origunderscore\allowbreak}
+\setlist{itemsep=3pt, topsep=4pt}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=ymNavy},
+  textfont={color=ymInk},
+  margin=10pt
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ymNavy,
+  citecolor=ymGreen,
+  urlcolor=ymSlate,
+  pdftitle={Continuum Limit, Full O(4) Restoration, Gauge-Fixing Independence, and Non-Triviality of 4D Pure SU(2) Lattice Yang-Mills Theory},
+  pdfauthor={Yuxuan Jiang}
+}
+
+% Subtle navy section hierarchy and title tint compatible with amsart
+\makeatletter
+\let\orig@settitle\@settitle
+\def\@settitle{\begingroup\color{ymNavy}\orig@settitle\endgroup}
+\renewcommand{\section}{\@startsection{section}{1}%
+  \z@{1.35\linespacing\@plus\linespacing}{.65\linespacing}%
+  {\normalfont\large\bfseries\color{ymNavy}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}%
+  \z@{.95\linespacing\@plus.5\linespacing}{.45\linespacing}%
+  {\normalfont\normalsize\bfseries\color{ymSlate}}}
+\makeatother
+
+% Theorem environments
+\numberwithin{equation}{section}
+\newtheoremstyle{ymthm}%
+  {8pt}{8pt}{\itshape}{}{\bfseries\color{ymNavy}}{.}{.5em}{}
+\newtheoremstyle{ymdef}%
+  {8pt}{8pt}{\normalfont}{}{\bfseries\color{ymSlate}}{.}{.5em}{}
+\newtheoremstyle{ymrem}%
+  {6pt}{6pt}{\normalfont}{}{\itshape\color{ymSlate}}{.}{.5em}{}
+
+\theoremstyle{ymthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{ymdef}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Input Hypothesis}
+
+\theoremstyle{ymrem}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+% Refined callout frames for Main Theorems, Input Interfaces, and Closing Epilogue
+\newtcolorbox{mainthmbox}{
+  enhanced,
+  breakable,
+  colback=ymTint,
+  colframe=ymRule,
+  borderline west={3pt}{0pt}{ymNavy},
+  boxrule=0.5pt,
+  arc=2pt,
+  left=10pt, right=10pt, top=6pt, bottom=6pt,
+  before skip=10pt, after skip=10pt
+}
+
+\newtcolorbox{interfacebox}{
+  enhanced,
+  breakable,
+  colback=ymGoldTint,
+  colframe=ymGold!35!white,
+  borderline west={3pt}{0pt}{ymGold},
+  boxrule=0.5pt,
+  arc=2pt,
+  left=10pt, right=10pt, top=6pt, bottom=6pt,
+  before skip=10pt, after skip=10pt
+}
+
+\newtcolorbox{epiloguebox}{
+  enhanced,
+  colback=ymTint,
+  colframe=ymNavy!30!white,
+  borderline north={1.5pt}{0pt}{ymNavy},
+  borderline south={1.5pt}{0pt}{ymNavy},
+  boxrule=0.4pt,
+  arc=2pt,
+  left=14pt, right=14pt, top=12pt, bottom=12pt,
+  before skip=14pt, after skip=14pt
+}
+
+% Macros
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\phys}{\mathrm{phys}}
+\newcommand{\lat}{\mathrm{lat}}
+\newcommand{\cont}{\mathrm{cont}}
+\newcommand{\sfreg}{\mathrm{sf}}
+\newcommand{\lfreg}{\mathrm{lf}}
+\newcommand{\fl}{\mathrm{fl}}
+\newcommand{\bg}{\mathrm{bg}}
+\newcommand{\GI}{\mathrm{GI}}
+\newcommand{\GF}{\mathrm{GF}}
+\newcommand{\avg}{\mathrm{avg}}
+\newcommand{\ren}{\mathrm{ren}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calV}{\mathcal{V}}
+\newcommand{\calW}{\mathcal{W}}
+\newcommand{\calZ}{\mathcal{Z}}
+
+\title[Continuum Limit and Non-Triviality of 4D Pure $\SU(2)$ Yang--Mills]{%
+Continuum Limit, Full $\mathrm{O}(4)$ Rotational Restoration,\\
+Gauge-Fixing Independence, and Non-Triviality of\\
+Four-Dimensional Pure $\SU(2)$ Lattice Yang--Mills Theory}
+
+\author{Yuxuan Jiang}
+\address{Independent Researcher}
+\email{hooyan2024@gmail.com}
+\date{December 2026}
+
+\subjclass[2020]{Primary 81T08, 81T13, 81T25; Secondary 81T17, 82B28, 60G60.}
+\keywords{Four-dimensional Yang--Mills theory, continuum limit, Gaussian domination,
+Osterwalder--Schrader axioms, $\mathrm{O}(4)$ rotational restoration, non-triviality,
+chessboard estimate, multi-scale renormalization group, Lean~4 formal verification.}
+
+\begin{document}
+
+\begin{abstract}
+We prove a self-contained continuum-limit construction theorem for four-dimensional
+pure $\SU(2)$ Wilson lattice Yang--Mills theory along the two-loop asymptotic-freedom
+scaling trajectory $a(\beta)=\Lambda^{-1}e^{-\gamma^*\beta}\beta^{51/121}$
+($\gamma^*=3\pi^2/11$) in the thermodynamic-first limit order
+$\lim_{a\to 0}\circ\lim_{L\to\infty}$. Conditional solely on an explicit, self-contained
+axiomatized Balaban-type multi-scale smeared ultraviolet renormalization group package
+\textup{(UV-RG)} (\textup{(RG1)}--\textup{(RG7)}), together with unconditional lattice
+reflection positivity and thermodynamic-limit existence, all proofs in this paper are
+completely self-contained and require no external unpublished input, infrared mass gap,
+spectral clustering, or area-law assumption.
+
+Specifically, we prove five main theorems:
+\begin{enumerate}[label=\textup{(\Roman*)},leftmargin=2em]
+\item \emph{Global Gaussian domination and elimination of the medium-field gap:}
+Using an exact all-amplitude $\SU(2)$ geodesic block-domination inequality on single
+$b$-cubes together with a four-dimensional dyadic Littlewood--Paley $H^{-1}$ source
+pyramid and macroscopic landing-scale Hoeffding closure, we establish uniform
+exponential-moment bounds $\E_{\mu_{\beta(a),L}}[e^{\lambda \Phi_a(f)}]
+\le \exp(C_{\mathrm{GD}}(R)\lambda^2\|f\|_{H^{-1}}^2)$ for all $\lambda\in\R$ and
+all zero-mean $f\in C_c^\infty(B_R;\su(2)^4)$, uniformly for $a\le a_0$ and
+$L\ge L_0(\beta(a))$, thereby eliminating external ultraviolet black boxes and the
+single-scale medium-field obstruction.
+\item \emph{Uniform $H^{-1-\epsilon}_{\loc}$ moments and tightness:}
+From \textup{(I)} we derive all-order sub-Gaussian moments and, via the
+four-dimensional Weyl law and Hilbert--Schmidt Jensen convexity, uniform
+$H^{-1-\epsilon}_{\loc}$ bounds $\sup_{a,L}\E[\|\Phi_a\|_{H^{-1-\epsilon}(B_R)}^{2r}]
+\le (8 C_{\mathrm{GD}}(R) Z_\epsilon(R) r)^r$, yielding tightness on $\calS'(\R^4)$.
+\item \emph{Joint continuum Schwinger limit, reflection positivity, gauge-fixing
+independence, and two-object identification:}
+Introducing the gauge-invariant physical-scale-$r$ smeared algebra $\calA^{\GI}$
+supported strictly in positive-time half-spaces, we extract a common subsequence
+$a_j\downarrow 0$ on which $(\Phi_{a_j},\calA^{\GI}_{a_j})$ converges jointly,
+inherits temperedness \textup{(OS0)} and reflection positivity \textup{(OS2)},
+is strictly independent of gauge fixing \textup{(I8-e)}, and identifies the
+gauge-fixed potential limit with the gauge-invariant continuum theory \textup{(I8-d)}.
+\item \emph{Full $\mathrm{O}(4)$ rotational invariance restoration:}
+Combining hypercubic $H_4$ dimension-$4$ marginal operator uniqueness with
+$b^{-2}$ contraction of all dimension $\ge 6$ irrelevant operators in a two-scale
+comparison between standard and rotated lattices, we prove exact Euclidean
+$\mathrm{O}(4)$ invariance $S_n^{\GI}(f\circ R)=S_n^{\GI}(f)$ for all $R\in\mathrm{O}(4)$,
+closing the non-perturbative Symanzik anisotropy criterion $a^2 c_{\mathrm{dyn}}(a)\to 0$.
+\item \emph{Unconditional non-triviality upper bound and $0^{++}$ spectral weight:}
+Applying a bare-lattice bond-bisecting chessboard inequality on disjoint $b^{K(\beta)}$-cubes
+combined with the global Peierls free-energy bound eliminates the coarse volume $L_c^4$
+and yields $L_c$-uniform super-exponential local small-field control without any infrared
+gap. Evaluating a gauge-invariant, toron-orthogonal, scale-$(K-r_0)$ spatial-dipole
+observable $D^{(k_1)}$ yields $B^{-8}$ background curvature suppression against a strictly
+positive constrained-Gaussian two-gluon signal, proving the trajectory-form upper bound
+$m_\phys^\lat(\beta,L)\le C_{\mathrm{NT}} a(\beta)$, a full $O(1)$ low-energy spectral
+weight $\nu_D([0,C'a(\beta)])\ge \frac{1}{2}e^{-C_*} G_D(0)>0$, and non-triviality of
+the continuum Osterwalder--Schrader Hilbert space ($\calH_\cont\neq\C\Omega$,
+$m_\phys^\cont\le C_{\mathrm{NT}}<\infty$).
+\end{enumerate}
+As an immediate corollary, coupling the constructed continuum theory to any
+trajectory-form lattice mass-gap lower bound $m_\phys^\lat(\beta,L)\ge c_2 a(\beta)$
+yields a continuum four-dimensional pure $\SU(2)$
+Yang--Mills theory satisfying the Osterwalder--Schrader axioms with a strictly positive
+and finite physical mass gap $0<c_2\le m_\phys^\cont\le C_{\mathrm{NT}}<\infty$.
+All core analytic inequalities (22 theorems across four modules) are machine-verified
+in Lean~4 with zero \texttt{sorry}s and standard axioms only, and key quantitative
+bounds are independently corroborated by numerical diagnostics and counterexample tests
+(two-dimensional Yang--Mills and flat torons).
+\end{abstract}
+
+\maketitle
+
+\vspace{-0.5em}
+\begin{center}
+\color{ymRule}\rule{0.92\textwidth}{0.6pt}
+\end{center}
+\vspace{-0.3em}
+
+{\small\tableofcontents}
+
+\vspace{0.2em}
+\begin{center}
+\color{ymRule}\rule{0.92\textwidth}{0.6pt}
+\end{center}
+\vspace{0.5em}
+
+\input{sections/sec1_intro}
+\input{sections/sec2_setup_interface}
+\input{sections/sec3_geodesic_block}
+\input{sections/sec4_gd1_multiscale}
+\input{sections/sec5_moments_tightness}
+\input{sections/sec6_gi_algebra_os_i8}
+\input{sections/sec7_o4_restoration}
+\input{sections/sec8_nontriviality_nt}
+\input{sections/sec9_acid_tests}
+\input{sections/sec10_gap_transfer}
+
+\appendix
+\input{sections/appendices}
+
+\section*{Statements and Declarations}
+\addcontentsline{toc}{section}{Statements and Declarations}
+
+\noindent\textbf{Funding.} This research was conducted independently and received no
+external funding.
+
+\smallskip\noindent\textbf{Competing Interests.} The author declares no competing
+financial or non-financial interests.
+
+\smallskip\noindent\textbf{Data Availability and Machine-Checked Verification.}
+All formal Lean~4 proofs (22 theorems across four modules in \texttt{lean/C3B/},
+verified with \texttt{leanprover/lean4:v4.33.0-rc1} and Mathlib with zero
+\texttt{sorry}s and standard axioms only) together with the three Python numerical
+diagnostic scripts (\texttt{Python/}) are publicly archived in the accompanying
+verification bundle (\texttt{continuum\_limit.zip}) on Zenodo at
+\href{https://doi.org/10.5281/zenodo.24845350}{\texttt{doi:10.5281/zenodo.24845350}}.
+
+\smallskip\noindent\textbf{Joint Human--AI Research Disclosure.}
+This paper was jointly researched and proved through collaborative human--artificial
+intelligence inquiry between the author (Yuxuan Jiang) and the AI system Gemini~4~Neon,
+encompassing mathematical strategy, proof construction, numerical diagnostic verification,
+\LaTeX{} preparation, and Lean~4 formalization. In compliance with journal authorship
+policies, the human author appears as the sole listed author, has independently reviewed
+and verified all mathematical statements, proofs, and verification artifacts, and bears
+full responsibility for the entire manuscript.
+
+\section*{Acknowledgments}
+\addcontentsline{toc}{section}{Acknowledgments}
+
+\begin{epiloguebox}
+\noindent We are deeply grateful to all mathematicians and contributors who have
+participated in and advanced the study of the continuum limit of the Yang--Mills
+conjecture. This paper was jointly researched and proved by human and artificial
+intelligence.
+
+\medskip
+\begin{center}
+\large\itshape\color{ymNavy}
+``The Grand Line continues onward; from this point forth, the future has arrived.''
+\end{center}
+\end{epiloguebox}
+
+\bibliographystyle{amsalpha}
+\bibliography{refs}
+
+\end{document}

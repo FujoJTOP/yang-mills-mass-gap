@@ -1,0 +1,25 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3 -> 3+1D
+  BAKRY-EMERY on the link space G^E with the PRODUCT metric
+    Ric(SU(2)) = 2 g  (unit S^3)  =>  Ric(G^E) = 2  in every direction  (VOLUME-INDEPENDENT)
+    Gamma_2 = ||Hess f||^2 + <(Ric + Hess V) grad f, grad f>   =>  need Ric + Hess V >= rho
+    V = beta S ;  q_P is MULTILINEAR in the link quaternions
+      => the DIAGONAL of Hess q_P vanishes ; only CROSS terms l,m in a common plaquette
+    each link is in 6 plaquettes, each plaquette has 3 other links => 18 cross entries
+    |Hess q_P|_{lm} <= 1  =>  ||Hess V||_op <= 18 beta
+    => rho >= 2 - 18 beta > 0  <=>  beta < 1/9
+    => LSI(2-18beta) => exponential clustering, rate ~ rho, L-UNIFORM
+EST PEAK: ~0.1 GB
+
+  thresholds of the three independent methods:
+  method                             beta_D       vs 1/48   
+  Dobrushin (TV, Lagrangian)         0.13333      6.40      
+  Bakry-Emery (LSI, volume-uniform)  0.11111      5.33      
+  SZZ (LSI)                          0.02083      1.00      
+
+  KEY structural point: the BE constant rho = 2 - 18 beta does NOT contain |E|, so the
+  inequality is UNIFORM IN L.  All the volume-growing obstacles of CF413 (TV->1, c_Lambda~R^2,
+  Hilbert diameter ~ L^4) are ABSENT here: the Ricci curvature is local.
+  The price: Hess V is bounded by its WORST case 18 beta, which is what caps beta < 1/9.
+
+  => the open problem is now sharp: improve  ||Hess V||_op <= 18 beta  in the TYPICAL field,
+     i.e. control the SAVVIDY NEGATIVE directions.  That is exactly the wall of the repo (#16).

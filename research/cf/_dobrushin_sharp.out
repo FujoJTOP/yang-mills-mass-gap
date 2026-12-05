@@ -1,0 +1,27 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; S^3 vMF ; d_s=3 -> 3+1D ; N_adj=15
+  FIXED: weight = (2/pi)sqrt(1-t^2) Dt * (1/2) dz ,  z uniform on [-1,1]
+  u = (t, sqrt(1-t^2) z, rest) ;  u.A = kap t ;  u.B = B0 t + B1 sqrt(1-t^2) z
+  TV = pi^2 * E_Haar|p_A - p_B|
+EST PEAK: ~0.1 GB
+  weight sum = 1.0082607012 (should be 1)
+
+  sanity TV(0,d) vs 2d/(3pi):
+    d=0.010 TV=2.15746741e-03  2d/(3pi)=2.12206591e-03 ratio=1.0167
+    d=0.050 TV=1.07869143e-02  2d/(3pi)=1.06103295e-02 ratio=1.0166
+    d=0.200 TV=4.30921119e-02  2d/(3pi)=4.24413182e-02 ratio=1.0153
+
+beta      15*supTV       c<1?        
+0.0200    0.129446       YES         
+0.0500    0.323517       YES         
+0.1000    0.646382       YES         
+0.1400    0.903739       YES         
+0.1500    0.967922       YES         
+0.1550    0.999981       YES         
+0.1600    1.032018       no          
+0.1700    1.096023       no          
+0.2000    1.287478       no          
+
+  SHARP threshold beta_D = 0.155003
+  SZZ 1/48 = 0.02083 ; ratio = 7.44x
+  small-beta law: c = 15*(2*2b)/(3pi) = 20b/pi  => beta_D = pi/20 = 0.157080
+  elapsed 1.3s

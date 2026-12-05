@@ -1,0 +1,20 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; character expansion ; d_s=3 -> 3+1D
+  FIXED: chi_j(-1) = (-1)^(2j)(2j+1) with 2j = jj  =>  sign = (-1)^jj  (not (-1)^(2jj))
+  zeta(beta) = [sum_j c_j (-1)^jj (2j+1)] / [sum_j c_j (2j+1)]   (vortex / no-vortex)
+EST PEAK: ~0.1 GB
+
+beta      zeta           -ln zeta       2*beta        
+0.020     0.960789       0.040000       0.040000      
+0.050     0.904837       0.100000       0.100000      
+0.100     0.818731       0.200000       0.200000      
+0.200     0.670320       0.400000       0.400000      
+0.500     0.367879       1.000000       1.000000      
+1.000     0.135335       2.000000       2.000000      
+2.000     0.018316       4.000000       4.000000      
+2.500     0.006738       5.000000       5.000000      
+4.000     0.000335       8.000000       8.000000      
+
+  small beta: zeta ~ (1-2beta)/(1+2beta) => -ln zeta ~ 2 beta  (vortex area law)
+  large beta: zeta -> 1  (-ln zeta -> 0)  : the vortex becomes FREE
+  => for LARGE beta, typical boundary conditions are vortex-free; frustration is O(1)
+     => the D-S obstruction is ONLY the 'uniform over ALL boundary conditions' requirement.

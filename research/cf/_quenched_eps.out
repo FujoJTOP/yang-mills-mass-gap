@@ -1,0 +1,22 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3 -> 3+1D
+  quenched D-S bad-set measure: eps(R) ~ R^{d-1} * e^{-2 beta}   (small vortices, area O(1))
+  for uniformity in R we would need eps bounded: fails as R^{d-1}
+  BUT: a small vortex frustrates only O(1) plaquettes => c_Lambda <= e^{C beta} (C indep of R)
+  and Zegarlinski only needs c_* finite at FIXED beta, NOT uniform in beta.
+  => the correct target is:  c_Lambda <= e^{C beta}  with C independent of Lambda
+EST PEAK: ~0.1 GB
+
+  table: what uniformity in R costs vs what is actually needed
+  requirement                  bad-set eps(R)         c_Lambda              
+  D-S (classical)              0 (all bc)             <= c_*                
+  quenched (naive)             R^{d-1} e^{-2 beta}    <= c_*                
+  quenched (correct)           R^{d-1} e^{-2 beta}    <= e^{C beta}         
+
+  the third row is what Zegarlinski actually needs at fixed beta, and it IS compatible
+  with a bad set that grows like R^{d-1} e^{-2 beta}: the bad set only costs a factor
+  e^{C beta} in the RATE, not in the CONSTANT.
+
+  so the precise target is:
+    [U]  c_Lambda(bc) <= e^{C beta}   uniformly in Lambda and in the boundary condition.
+  This is WEAKER than complete analyticity (which wants beta-uniform) and is exactly
+  what gives m >= c_0 e^{-C beta}  -- the same shape as CF407 but for ALL beta.

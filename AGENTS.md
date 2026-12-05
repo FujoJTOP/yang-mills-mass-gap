@@ -141,7 +141,7 @@ print("EST PEAK: %.2f GB" % (peak_bytes/1e9))
 | 单进程峰值内存 | **≤ 3 GB**（留 ~12 GB 给系统/DSH） |
 | 单次密集数组 | ≤ 500 MB |
 | `scipy.sparse` 的 `nnz` | ≤ 1.5e8（~1.8 GB） |
-| 后台作业 | 一次**最多 1 个**，且满足 §7.1 |
+| 后台作业 | **允许并行所有所需要的后台程序**（2026-12-03 用户授权修订）；各进程须满足 §7.1、§7.5、§7.6（单进程 `mem_guard.ps1` 护航 + 单线程 BLAS `OMP/OPENBLAS/MKL/NUMEXPR_NUM_THREADS=1`），且并发峰值总内存严格受控于空闲内存（为系统/IDE 预留 ≥ 8 GB 余量） |
 | Python `list` 累积 | **禁止** >1e7 项（改用预分配 `numpy` / `array`） |
 
 ### §7.3 已知内存墙（不再重试）

@@ -1,0 +1,31 @@
+GATE: d_s=2 (3D), L=(3,2): NL=12, N=4096, 6 plaquettes; pair (P0,P2) shares 1 link(s) [8]
+EST PEAK: 0.08 GB
+
+beta     P(eta_P)       P(eta_Q)       P(both)        Cov_full       sign        
+0.1111   0.44464713     0.44464713     0.19774771     3.66372532e-05 +           
+   cond: tower residual |sum wbg cov - cov_full| = 2.99e-03
+   background sign split: P(c_P c_Q=+1)=0.506201  P(-1)=0.493799  P(0)=0.000000
+   aligned bg (all other links +1): p=0.60935275 c_Pc_Q=+1 cov=+2.38041976e-01
+   20 random bgs: cov in [-2.500e-01, 2.380e-01]; #negative=14/20
+   cond cov range over all bgs: [-2.500e-01, 2.380e-01]
+1.0000   0.00288412     0.00288412     0.00054986     5.41541105e-04 +           
+   cond: tower residual |sum wbg cov - cov_full| = 6.36e-04
+   background sign split: P(c_P c_Q=+1)=0.995331  P(-1)=0.004669  P(0)=0.000000
+   aligned bg (all other links +1): p=0.99945441 c_Pc_Q=+1 cov=+5.45296604e-04
+   20 random bgs: cov in [-2.500e-01, 8.128e-03]; #negative=7/20
+   cond cov range over all bgs: [-2.500e-01, 8.128e-03]
+2.0000   0.00000069     0.00000069     0.00000012     1.17100332e-07 +           
+   cond: tower residual |sum wbg cov - cov_full| = 6.01e-08
+   background sign split: P(c_P c_Q=+1)=0.999999  P(-1)=0.000001  P(0)=0.000000
+   aligned bg (all other links +1): p=0.99999988 c_Pc_Q=+1 cov=+1.17100489e-07
+   20 random bgs: cov in [-2.500e-01, 8.874e-05]; #negative=12/20
+   cond cov range over all bgs: [-2.500e-01, 8.874e-05]
+
+SELF-CHECKS
+  (a) tower identity sum_bg P(bg) Cov_cond = Cov_full (residual printed per beta)
+  (b) conditional Cov = c_P c_Q p(1-p) is exact (one free link)
+  (c) |B|=3 abstract counterexample (GAP-VAR-19): marginals 1/2, pairwise 0.24,
+      triple 0.20 -> check consistency: 0.2+3*0.04+3*0.22+P000=1 => P000=0.02
+      sum = 1.000000 ; P(1)=0.500000 ; P(pair 11)=0.240000 ; P(111)=0.200000
+      pairwise Cov = -0.010000 (<0) ; triple/marginal^3 = 1.600000 (>1)
+TOTAL 10.7 s

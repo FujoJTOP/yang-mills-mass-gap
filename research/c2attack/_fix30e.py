@@ -1,0 +1,10 @@
+p=r'docs\C2ATTACK-30.md'
+s=open(p,encoding='utf-8').read()
+s=s.replace("W_4(\theta)\\\\ \\\\propto","W_4(\\theta)\\ \\propto")
+s=s.replace("W_m(\theta)\\\\ \\\\propto","W_m(\\theta)\\ \\propto")
+s=s.replace("W_4(\theta)","W_4(\\theta)").replace("W_m(\theta)","W_m(\\theta)")
+s=s.replace("(	heta)","(\\theta)")
+s=s.replace("dμ=sinε\\,dε/(sinψ\\sinθ)","dμ=sinε dε/(sinψ sinθ)")
+s=s.replace("`∫_{|ψ−θ|}^{U}e^{βcosε}sinε dε=(1/β)[e^{βcos(ψ−θ)}−e^{βcos(ψ+θ)}]`","`∫_{|ψ−θ|}^{U} e^{βcosε}sinε dε = (1/β)[e^{βcos(ψ−θ)}−e^{βcos(ψ+θ)}]`")
+open(p,'w',encoding='utf-8').write(s)
+print("done")

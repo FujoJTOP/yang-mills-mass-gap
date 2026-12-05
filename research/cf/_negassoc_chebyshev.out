@@ -1,0 +1,26 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; single plaquette = 1 class angle ; dimension-free
+  THEOREM (Chebyshev): cos(th) and cot(th) are BOTH strictly decreasing on (0,pi)
+  => Cov_mu(cos th, cot th) >= 0  for ANY positive density
+  => Cov_mu(q, Phi') = Cov(cos, -2cot) = -2 Cov(cos,cot) <= 0
+  test it numerically for the Wilson measure exp(-beta(1-cos th)) sin^2 th d th
+
+beta     Cov(cos,cot)   Cov(q,Phi')    <q>            sign        
+0.0208   4.243980e-01   -8.487960e-01  5.199906e-03   NEG-OK      
+0.1000   4.240938e-01   -8.481875e-01  2.498959e-02   NEG-OK      
+0.5000   4.166469e-01   -8.332937e-01  1.237179e-01   NEG-OK      
+1.0000   3.954701e-01   -7.909403e-01  2.401937e-01   NEG-OK      
+2.0000   3.338019e-01   -6.676038e-01  4.331274e-01   NEG-OK      
+2.5000   3.029448e-01   -6.058896e-01  5.071951e-01   NEG-OK      
+4.0000   2.326402e-01   -4.652803e-01  6.580473e-01   NEG-OK      
+8.0000   1.528279e-01   -3.056558e-01  8.192494e-01   NEG-OK      
+20.0000  9.206679e-02   -1.841336e-01  9.259877e-01   NEG-OK      
+
+  compare CF374/C8: their pair was (sin rho, -2 cot rho) -- sin is NOT monotone,
+  so Chebyshev does not apply and its sign is free.  C8 found Cov>0 there.
+  the CORRECT pair for the association is (q, Phi') = (cos th, -2 cot th) => NEGATIVE.
+
+  ALSO: check the marginal density f(q) is increasing (that is what the lattice needs):
+  dmu/dth = exp(-beta(1-cos th)) sin^2 th ; density in q=cos th is exp(-beta(1-q)) sqrt(1-q^2)
+  => increasing in q for every beta>0 (need derivative >=0)
+    beta=1.0 : min df/dq = -2.1743e+01  (>=0 ? NO)
+    beta=2.5 : min df/dq = -2.1640e+01  (>=0 ? NO)

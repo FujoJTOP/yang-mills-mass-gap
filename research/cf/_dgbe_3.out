@@ -1,0 +1,32 @@
+BLOCK GATE: single defect block = 4 links (12 params, gauge orbit 9, physical 3),
+  1 plaquette, conditional measure on q_P<0 ; no lattice => all constants L-independent
+EST PEAK: 0.09 GB  (stiffness+mass N=2400 dense: 2*2400^2*8 = 92 MB)
+
+beta     gap l=0        gap l=1        gap l=2        min gap       
+  (BE certificate rho_BE = 2 - beta*c_def = 2 - beta)
+0.00     8.00438499     3.00045948     8.00104423     3.00045948    
+0.50     8.18901104     2.84237092     7.72578982     2.84237092    
+1.00     8.45199324     2.70602894     7.48627566     2.70602894    
+2.00     9.21192707     2.49163915     7.09495790     2.49163915    
+3.00     10.28241859    2.34052779     6.80352863     2.34052779    
+5.00     13.31790632    2.16784261     6.43836360     2.16784261    
+10.00    25.18508284    2.04311640     6.12592196     2.04311640    
+20.00    55.18087320    2.01021856     6.02964335     2.01021856    
+
+SELF-CHECK beta=0 (uniform hemisphere): gap must be exactly 3 (l=1, S^3 eigenvalue)
+   gap l=1 at beta=0 = 3.0004594757
+   analytic: phi=sin(delta) solves the l=1 equation with lambda=3
+
+GRID CONVERGENCE (beta=1, l=0): N=600/1200/2400
+   8.4565565522  8.4519932364  8.4519715737   (differences 4.56e-03, 2.17e-05)
+
+BE certificate vs exact gap:
+beta     rho_BE=2-beta    exact gap        BE valid? 
+0.50     1.50000000       2.84237092       yes       
+1.00     1.00000000       2.70602894       yes       
+2.00     0.00000000       2.49163915       NO (<=0)  
+3.00     -1.00000000      2.34052779       NO (<=0)  
+
+beta->infinity: rho_BE = 2-beta  (linear, zero at beta=2, slope -1)
+   exact gap grows: gap(10)=2.043116 gap(20)=2.010219 ; ratios gap/beta = 0.2043 / 0.1005
+TOTAL 8.7 s

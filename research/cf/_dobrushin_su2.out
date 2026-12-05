@@ -1,0 +1,22 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3 -> 3+1D ; plaquettes per link 2(d-1)=6
+  DOBRUSHIN dependence coefficient, refined:  N_adj = 15 (counted exactly)
+  c(beta) <= 15 * sup TV ; threshold solves 15*TVmax(6b,2b) = 1
+EST PEAK: ~0.3 GB
+
+  refined threshold:  beta_D = 0.16115   (SZZ 1/48 = 0.02083 ; ratio 7.74x)
+
+  the full c(beta) curve:
+beta      c=15*TV        c<1?      
+0.0200    0.127338       YES       
+0.0500    0.317623       YES       
+0.0800    0.506129       YES       
+0.1000    0.630334       YES       
+0.1200    0.753063       YES       
+0.1400    0.874084       YES       
+0.1550    0.963604       YES       
+0.1800    1.110212       no        
+0.2200    1.337451       no        
+0.3000    1.762453       no        
+
+  HONEST CAP: at large beta, |A|~6beta grows, TV -> 1, c -> 15 : Dobrushin MUST fail.
+  so this dependence route is intrinsically a STRONG-COUPLING statement.

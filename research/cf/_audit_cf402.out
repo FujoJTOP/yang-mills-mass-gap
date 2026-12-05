@@ -1,0 +1,24 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; single link = S^3 ; dimension-free
+  AUDIT of CF402:
+  (A) Haar Poincare constant on SU(2): test f=q_a (quaternion coordinate)
+  (B) the 'class-angle divergence' of CF401 is a COORDINATE artifact: check Var(q0)/E||grad q0||^2
+      on the FULL group (grad over all 3 directions), not just the class angle
+  (C) the Holley-Stroock bound  (1/3) exp(2*gamma*osc(cos))
+EST PEAK: ~0.4 GB
+
+  (A) Haar: Var(q0) = 0.24983345   (theory 1/4 = 0.25)
+      E||grad q0||^2 on S^3 = 1 (exactly)  => c = Var/1 = 0.249833  <= 1/3
+
+  (B) tilted measure exp(gamma q0) dU : Var(q0) and c = Var(q0)/1
+gamma    Var(q0)        c=Var(q0)      HS bound (1/3)e^{4g}
+0.0      2.498335e-01   2.498335e-01   3.333333e-01  
+1.0      2.216605e-01   2.216605e-01   1.819938e+01  
+2.5      1.341836e-01   1.341836e-01   7.342155e+03  
+4.0      7.351823e-02   7.351823e-02   2.962037e+06  
+8.0      2.164149e-02   2.164149e-02   2.632099e+13  
+12.0     9.924861e-03   9.924861e-03   2.338912e+20  
+20.0     3.650731e-03   3.650731e-03   1.846874e+34  
+
+  => c = Var(q0) <= 1/4 for EVERY gamma : the group Poincare constant is O(1).
+  => CF401's 1e6 was for the CLASS-ANGLE-ONLY 1D slice: a coordinate artifact.
+  => CF402 uses the GROUP; its constant is 1/3 (Haar) and (1/3)e^{2*osc} (Holley-Stroock).

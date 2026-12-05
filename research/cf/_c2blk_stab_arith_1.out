@@ -1,0 +1,71 @@
+DIMCHECK: N/A (pure arithmetic, no lattice/transfer-matrix operator)
+EST PEAK: 0.0001 GB
+
+=== 1. constants (15 digits) ===
+gamma = 1/(8b0)  [id: 3pi^2/11]    | 2.69171029120619         | 2.69171029120619 | MATCH  (|diff|=0.00e+00, half-ulp=5.0e-13, identity)
+8b0 = 1/gamma   [id: 11/(3pi^2)]   | 0.371511006688572        | 0.371511006688572 | MATCH  (|diff|=0.00e+00, half-ulp=5.0e-13, identity)
+d = 8b0*log2    [doc sec7: .257511806833171] | 0.257511806833171        | 0.257511806833171 | MATCH  (|diff|=4.44e-16, half-ulp=5.0e-16, doc sec7 item 8)
+d - log2/gamma  (identity residual) | 0.257511806833171        | 0.257511806833171 | MATCH  (|diff|=0.00e+00, half-ulp=5.0e-13, identity)
+q/gamma [id: q*8b0]                | 0.156587283810886        | 0.156587283810886 | MATCH  (|diff|=0.00e+00, half-ulp=5.0e-13, identity)
+
+=== 2. per-endpoint (bb in {0.0123731, 0.0070291, 0.015712}) ===
+--- bb = 0.0123731 ---
+  N* = ceil((1-bb)/d)              | 4                        | 4              | MATCH  (|diff|=0.00e+00, half-ulp=5.0e-01, doc sec3.2)
+  beta3 = 1-3d                     | 0.227464579500488        | 0.2274645795   | MATCH  (|diff|=4.88e-13, half-ulp=5.0e-11, doc sec3.2)
+  b4 = exp(gamma*(beta3-bb))       | 1.78418896194646         | 1.784189       | MATCH  (|diff|=3.81e-08, half-ulp=5.0e-07, doc sec3.2)
+  eps* = 1/9-bb                    | 0.0987380111111111       | 0.098738       | MATCH  (|diff|=1.11e-08, half-ulp=5.0e-08, doc sec4.1)
+  C9* = 1/(9bb)-1                  | 7.98005440116956         | 7.98005        | MATCH  (|diff|=4.40e-06, half-ulp=5.0e-06, doc sec4.1)
+  C18* = 1/(18bb)-1                | 3.49002720058478         | 3.49003        | MATCH  (|diff|=2.80e-06, half-ulp=5.0e-06, doc sec4.1)
+  g_b = 2/sqrt(bb) [id: sqrt(4/bb)] | 17.9800433381598         | 17.9800433381598 | MATCH  (|diff|=3.55e-15, half-ulp=5.0e-13, identity)
+  g_b^2 = 4/bb     [id: g_b^2]     | 323.281958442104         | 323.281958442104 | MATCH  (|diff|=5.68e-14, half-ulp=5.0e-13, identity)
+  bb^2             [id: bb*bb]     | 0.00015309360361         | 0.00015309360361 | MATCH  (|diff|=0.00e+00, half-ulp=5.0e-16, identity)
+--- bb = 0.0070291 ---
+  N* = ceil((1-bb)/d)              | 4                        | 4              | MATCH  (|diff|=0.00e+00, half-ulp=5.0e-01, doc sec3.2)
+  beta3 = 1-3d                     | 0.227464579500488        | 0.2274645795   | MATCH  (|diff|=4.88e-13, half-ulp=5.0e-11, doc sec3.2)
+  b4 = exp(gamma*(beta3-bb))       | 1.81003910265004         | 1.810039       | MATCH  (|diff|=1.03e-07, half-ulp=5.0e-07, doc sec3.2)
+  eps* = 1/9-bb                    | 0.104082011111111        | 0.104082       | MATCH  (|diff|=1.11e-08, half-ulp=5.0e-08, doc sec4.1)
+  C9* = 1/(9bb)-1                  | 14.8073026576818         | 14.8073        | MATCH  (|diff|=2.66e-06, half-ulp=5.0e-06, doc sec4.1)
+  C18* = 1/(18bb)-1                | 6.9036513288409          | 6.90365        | MATCH  (|diff|=1.33e-06, half-ulp=5.0e-06, doc sec4.1)
+  g_b = 2/sqrt(bb) [id: sqrt(4/bb)] | 23.8550392092854         | 23.8550392092854 | MATCH  (|diff|=0.00e+00, half-ulp=5.0e-13, identity)
+  g_b^2 = 4/bb     [id: g_b^2]     | 569.062895676545         | 569.062895676544 | MATCH  (|diff|=1.14e-13, half-ulp=5.0e-13, identity)
+  bb^2             [id: bb*bb]     | 4.940824681e-05          | 4.940824681e-05 | MATCH  (|diff|=0.00e+00, half-ulp=5.0e-16, identity)
+--- bb = 0.0157120 ---
+  N* = ceil((1-bb)/d)              | 4                        | 4              | MATCH  (|diff|=0.00e+00, half-ulp=5.0e-01, doc sec3.2)
+  beta3 = 1-3d                     | 0.227464579500488        | 0.2274645795   | MATCH  (|diff|=4.88e-13, half-ulp=5.0e-11, doc sec3.2)
+  b4 = exp(gamma*(beta3-bb))       | 1.76822566992613         | 1.768226       | MATCH  (|diff|=3.30e-07, half-ulp=5.0e-07, doc sec3.2)
+  eps* = 1/9-bb                    | 0.0953991111111111       | 0.0953991      | MATCH  (|diff|=1.11e-08, half-ulp=5.0e-08, doc sec4.1)
+  C9* = 1/(9bb)-1                  | 6.07173568680697         | 6.07174        | MATCH  (|diff|=4.31e-06, half-ulp=5.0e-06, doc sec4.1)
+  C18* = 1/(18bb)-1                | 2.53586784340348         | 2.53587        | MATCH  (|diff|=2.16e-06, half-ulp=5.0e-06, doc sec4.1)
+  g_b = 2/sqrt(bb) [id: sqrt(4/bb)] | 15.9556411568151         | 15.9556411568151 | MATCH  (|diff|=1.78e-15, half-ulp=5.0e-13, identity)
+  g_b^2 = 4/bb     [id: g_b^2]     | 254.582484725051         | 254.582484725051 | MATCH  (|diff|=2.84e-14, half-ulp=5.0e-13, identity)
+  bb^2             [id: bb*bb]     | 0.000246866944           | 0.000246866944 | MATCH  (|diff|=0.00e+00, half-ulp=5.0e-16, identity)
+
+=== 3. (E2) cross-check: solve 18(1+C)*0.0157109 = 1 for C ===
+C solving 18(1+C)*0.0157109=1      | 2.53611540749133         | 2.53612        | MATCH  (|diff|=4.59e-06, half-ulp=5.0e-06, doc sec4.1 cross-check)
+   (C18* at the sharp endpoint 0.015712 = 2.53586784340348 ; doc C_18^* = 2.53587)
+
+=== 4. §5.3 budget: rho=1/16, C2=1, bb=0.0123731 ===
+  T1 = C2*bb^2/(1-rho)             | 0.000163299843850667     | 0.00016        | MATCH  (|diff|=3.30e-06, half-ulp=5.0e-06, doc sec5.3 '~1.6e-4' (2 sf))
+  T2 = 2C2*bb*d*rho/(1-rho)^2      | 0.000453151194613689     | 0.00038        | DIFF  (|diff|=7.32e-05, half-ulp=5.0e-06, doc sec5.3 '~3.8e-4' (2 sf))
+  T3 = C2*d^2*rho(1+rho)/(1-rho)^3 | 0.0053442826486245       | 0.00534        | MATCH  (|diff|=4.28e-06, half-ulp=5.0e-06, doc sec5.3 '5.34e-3' (3 sf))
+  T4 = C2*rho^4/(1-rho)            | 1.62760416666667e-05     | 1.62760416666667e-05 | MATCH  (|diff|=0.00e+00, half-ulp=5.0e-13, identity)
+  rho^4  [doc text '1.5e-5']       | 1.52587890625e-05        | 1.5e-05        | MATCH  (|diff|=2.59e-07, half-ulp=5.0e-07, doc sec5.3 (2 sf))
+  S = 2*(T1+T2+T3+T4)              | 0.011954019457511        | 0.012          | MATCH  (|diff|=4.60e-05, half-ulp=5.0e-04, doc sec5.3 'lesssim 1.2e-2' (2 sf))
+  S - 2*(sum of the four)          | 0.011954019457511        | 0.011954019457511 | MATCH  (|diff|=0.00e+00, half-ulp=5.0e-13, identity)
+  S / 0.0987380 = 0.12106807366476   (acceptance threshold 0.0987380)
+  rho^4 = 1.52587890625e-05 ; (1-rho)^3 = 0.823974609375 ; d^2 = 0.0663123306584841
+
+=== 5. self-checks ===
+gamma - 3*pi^2/11                 = 0.000e+00
+d - log(2)/gamma                   = 0.000e+00
+N* at three endpoints             = [4, 4, 4] ; all equal 4 : True
+8b0*gamma - 1                     = 0.000e+00
+q - 51/121                        = 0.000e+00
+
+=== summary ===
+DIMCHECK: N/A (pure arithmetic, no lattice/transfer-matrix operator)
+EST PEAK: 0.0001 GB
+elapsed = 0.01 s
+verdict = MISMATCH
+items = 40 ; MISMATCH = 1
+TOOL-FAIL: 0

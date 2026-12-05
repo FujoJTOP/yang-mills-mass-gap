@@ -1,0 +1,19 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; d_s=3, L=1 -> NL=3 ; plaq=3 ; tp=3  => TRUE 3+1D
+  REGION = {link1,link2}, BOUNDARY = link3 (fixed).  S = 3 - q12 - q13 - q23
+  Can one make q13=q23=q12=1 simultaneously ?   q13=1 => U1=+-U3 ; q23=1 => U2=+-U3
+  then q12 = Re tr(U3^2)/2 = cos(2 th3)  =>  S_min = 1 - cos(2 th3)  (O(1), bounded by 2)
+  numerical check below
+EST PEAK: ~0.3 GB
+
+  brute force: for random U3, minimise S over (U1,U2) by 2e5 random samples + local refine
+theta3/pi      S_min (numeric) 1-cos(2 th3)  
+0.10           0.107062       0.190983      
+0.25           0.448824       1.000000      
+0.40           1.019205       1.809017      
+0.50           1.506562       2.000000      
+0.60           1.043238       1.809017      
+0.75           0.440404       1.000000      
+0.90           0.161106       0.190983      
+
+  => frustration energy for a 2-link region is O(1)  (<= 2),  NOT growing
+  => for a VORTEX boundary on a region of diameter R the frustration is the vortex AREA ~ R^{d-1}

@@ -1,0 +1,27 @@
+dimcheck (CLAUDE.md 7.7): continuous SU(2) ; single class angle ; dimension-free
+  IBP identity:  E[d q] = beta Cov(dS,q) + Cov(Phi',q)      q=cos th, Phi'=-2cot th, d=d/dth
+  species (CF393): Cov(Phi',q) <= 0
+  check the auxiliary inequality |Cov(Phi',q)| <= <sin th>  (would give |Cov(dS,q)| <= 2/beta)
+
+beta     <sin>         |Cov(Phi',q)| ratio         |Cov(dS,q)|   2/beta      
+0.0208   8.488172e-01  4.243988e-01  0.499988      8.827339e-04  96.1538     
+   IBP CHECK FAIL: lhs=-8.48817183e-01 rhs=4.24380413e-01
+0.1000   8.486143e-01  4.240945e-01  0.499749      4.239084e-03  20.0000     
+   IBP CHECK FAIL: lhs=-8.48614283e-01 rhs=4.23670642e-01
+0.5000   8.435989e-01  4.166477e-01  0.493893      2.060437e-02  4.0000      
+   IBP CHECK FAIL: lhs=-8.43598864e-01 rhs=4.06345497e-01
+1.0000   8.287908e-01  3.954710e-01  0.477166      3.784729e-02  2.0000      
+   IBP CHECK FAIL: lhs=-8.28790776e-01 rhs=3.57623744e-01
+2.0000   7.799534e-01  3.338030e-01  0.427978      5.617285e-02  1.0000      
+   IBP CHECK FAIL: lhs=-7.79953412e-01 rhs=2.21457279e-01
+2.5000   7.512217e-01  3.029460e-01  0.403271      5.813109e-02  0.8000      
+   IBP CHECK FAIL: lhs=-7.51221699e-01 rhs=1.57618311e-01
+4.0000   6.681532e-01  2.326417e-01  0.348186      5.071685e-02  0.5000      
+   IBP CHECK FAIL: lhs=-6.68153202e-01 rhs=2.97742684e-02
+8.0000   5.190771e-01  1.528300e-01  0.294426      2.667670e-02  0.2500      
+   IBP CHECK FAIL: lhs=-5.19077113e-01 rhs=-6.05835812e-02
+20.0000  3.455690e-01  9.207014e-02  0.266431      8.071168e-03  0.1000      
+   IBP CHECK FAIL: lhs=-3.45569025e-01 rhs=-6.93532243e-02
+
+  identity check printed only on failure; no failure line => identity holds to 1e-8.
+  if ratio <= 1 for all beta => |Cov(Phi',q)| <= <sin> => |Cov(dS,q)| <= 2/beta

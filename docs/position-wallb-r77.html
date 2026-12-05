@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Yang–Mills 硬墙 B (β ∈ [0.65, 2.40]) · 独立位置图（第 77 轮 · 26 条 Lean 4 0 sorry 定理 · 77 探针 · WB-6/7/8 + 65k 4-Cube 饱和 0.1794 · 无条件 [T] 0.72 · 主攻 (0.72, 2.40]）</title>
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
+ h1{font-size:1.4rem;border-bottom:2px solid #333;padding-bottom:.4rem}
+ h2{font-size:1.1rem;margin-top:1.6rem;border-left:4px solid #444;padding-left:.6rem}
+ table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.86rem}
+ th,td{border:1px solid #bbb;padding:.34rem .5rem;text-align:left;vertical-align:top}
+ th{background:#f0f0f0}
+ code{background:#f4f4f4;padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+ .t{color:#0a6b2d;font-weight:600}.u{color:#a11;font-weight:600}.ng{color:#777;font-weight:600}
+ .new{border:2px solid #0a6b2d;padding:.7rem 1rem;margin:1rem 0;background:#f4fff4}
+ .warn{border:2px solid #8a1c1c;padding:.7rem 1rem;margin:1rem 0;background:#fff6f6}
+</style>
+</head>
+<body>
+<h1>4D 纯 SU(2) Yang–Mills 硬墙 B（<code>β ∈ [0.65, 2.40]</code>）· 独立位置图</h1>
+<p><b>第 77 轮（Wall B 独立线，快照 <code>position-wallb-r77.html</code>，上份 <code>r66</code>）</b> · <code>77</code> 项零 MC 精确探针（<code>TOOL-FAIL = 0</code>，全部 <code>&lt; 140 MB</code>，单次 <code>&lt; 30 s</code>）· <b>Lean 4 形式化 <code>26 / 26</code> 条 <code>0 sorry / 0 warnings</code></b>（<a href="file:///d:/Dev/math/lean/Pillar2/WallBTransferContraction.lean">WallBTransferContraction.lean</a>，仅标准公理 <code>[propext, Classical.choice, Quot.sound]</code>）· <b>硬墙 B 完整闭合度：<code>[U]</code>（无条件 <code>[T]</code> 4D 锚点 <code>[0, 0.72]</code>；核心未闭区间 <code>(0.72, 2.40]</code>；Clay 整体诚实保持 <code>[U]</code>）</b></p>
+
+<div class="new">
+<b>第 53–77 轮核心突破（累计 <code>26 / 26</code> 条 Lean 4 <code>0 sorry / 0 warnings</code> 定理）：</b><br>
+1. <b>定理 WB-6a/b/c（不变 Bellman–Lipschitz 锥 <code>B(u) = log(T_Λ e^u)</code>，Lean 4 <code>[T]</code>，Probe 54–56, 76B）</b>：同时消灭未知基态 <code>ψ₀</code> 与对抗边界 <code>U₂</code>（彻底绕过 <code>WB-NG2</code>）。4D Free Maxwell <code>θ_* = 1.00000000</code>、4D Proca <code>θ_* = e^{-m_lat}</code> 零松弛（<code>5.55e-17</code>），一步自动球不变性 <code>B̃(ALL GI v) ⊆ V_β</code> 对一切 <code>β &gt; 0, L</code> 无条件成立；稀疏 FWHT 精确遍历 <code>2×2×1</code>（4-立方 <code>65,536</code> 态全状态最大值）显示 <code>th(I) === th(MAX) = 0.1794</code>（仅比精确 <code>λ₂/λ₁ = 0.1677</code> 高 <code>7%</code>），且从 <code>3×1×1</code>（<code>0.1772</code>）到 <code>2×2×1</code>（<code>0.1794</code>）完全饱和。<br>
+2. <b>定理 WB-7（精确 <code>S³</code> vs <code>S¹</code> 反射耦合 <code>W₁</code> 分离常数，Lean 4 <code>[T]</code>，Probe 57A）</b>：所有合成场 <code>R</code> 上一致界 <code>C_{S³} = 8/(9π) = 0.28294</code> vs <code>C_{S¹} = 2/π = 0.63662</code>（精确 <code>9/4 = 2.25×</code> 优势；<code>β = 2.40</code> 处 <code>0.679 &lt; 1</code> vs <code>1.528 &gt; 1</code>）。<br>
+3. <b>定理 WB-8a/b/c（规范协变 <code>L²</code> 梯度 / 商 Poincaré–Bellman + 非阿贝尔共享边恒等式，Lean 4 <code>[T]</code>，Probe 64–69）</b>：<code>λ₂/λ₁ ≤ sup_{[U]} Θ₂^{GI}([U]) ≤ sup (L_score / κ_{3D}^{GI})</code>，4D Proca 连 <code>T₁ + T₂</code> 在 <code>m = 0.20 (ξ = 5)</code> 都精确零松弛 <code>0.819002</code>；单链 <code>S³</code> 具由 <code>Ric_{S³} = +2</code> 驱动的多项式收缩 <code>1 - Θ₂² ~ 2/β</code>（<code>2.40</code> 处 <code>0.5592</code>）vs <code>S¹</code> 指数消失 <code>O(e^{-2β})</code>；O'Neill 淹没定理给出商空间曲率 <code>Ric_{M_Λ} ≥ +2 I</code>；2 行 Schur 共享边收缩界 <code>(1+3u₁)/4 &lt; 0.39</code> vs <code>U(1) 1.000</code>；在 <code>2P</code> 正交自旋网络基中证出 <code>|6j|² ≥ 0</code> 无符号正性（<code>5.55e-16</code>）。<br>
+4. <b>精确 <code>b = 2</code> 粗粒化结构核验（Probe 58, 67, 74）</b>：全特征 <code>b=2</code> MK 流 <code>F_{k+1} = ((F_k)⁴)^{*4}</code> 把 4D <code>SU(2)</code> 从 <code>2.40/4.00</code> 8–15 步打到 <code>0.0000</code> 而 4D <code>U(1)@1.011/1.139</code> 永停库仑相 <code>0.572/0.614</code>（单边 <code>Z^{(+)}</code> 界）；精确闭合解验证 <code>2×2</code> 粗面在最坏阻挫 <code>V_P = -I</code> 下仍有条件谱隙 <code>γ_{2×2}(-I) = 0.8576</code>（<code>+I: 0.9672</code>）；固定 <code>2ℤ⁴</code> 1-骨架（<code>V_{e_c} = U₁ U₂</code>）的 4D Free Maxwell 全 BZ 条件谱隙下界为 <code>λ_min = 0.708497 &gt; 0</code>（零红外零模！）。<br>
+5. <b>精确 4D HTG 切片+竖直星 Knabe 恒等式（Probe 75A）</b>：<code>γ_{4D}^{HTG} ≥ γ_{3D}^{star} - 2 r₆</code>（去掉 <code>1/√(1-r²)</code> 损耗），并经 <code>Probe 77A</code> 精确 128 态检验诚实证伪了 <code>2D</code> 2-星对重叠为 <code>u³</code> 的启发式估计（精确值为 <code>u</code>）。
+</div>
+
+<h2>1. 目标链与状态</h2>
+<table>
+<tr><th>环节</th><th>范围 / 对象</th><th>状态</th><th>关键数值与出处</th></tr>
+<tr><td>强耦合无条件区间</td><td><code>β ∈ [0, 0.72]</code></td><td class="t">[T]</td><td><code>H_4^{TG}</code> + 定理 WB-1（Probe 34, 70A + Lean 4）；<code>C2ATTACK-60</code> 连续盒认证 <code>[0, 0.62]</code></td></tr>
+<tr><td>硬墙 B 核心区间</td><td><code>β ∈ (0.72, 2.40]</code></td><td class="u">[U]</td><td>仅存两大零松弛 / 多尺度活路：① <b>商空间 WB-6 / WB-8 的 <code>L → ∞</code> 提升</b>；② <b>非高斯 <code>b=2</code> 双尺度 Poincaré 块转移</b>（<code>V_{e_c} = U₁ U₂</code> 条件隙已验 <code>0.7085</code> / <code>2×2(-I) = 0.858</code>，缺粗边际 <code>ν_β(dV)</code> 非微扰有效作用控制）</td></tr>
+<tr><td>跨 Fisher 零点禁行</td><td><code>β_Fisher ≈ 2.25 ± 0.15 i</code></td><td class="t">[T] 禁行</td><td><code>|u_{1/2}(β_*)| = 0.4731 &lt; 0.4935</code>（<code>theorem_wb_ng_fisher_zero_nogo</code>）</td></tr>
+<tr><td>大 <code>β</code> 对抗共存边界禁行</td><td><code>sup_{U_{-1},U_2} ρ_inv</code></td><td class="t">[T] 禁行</td><td><code>k = m</code> 共存双阱强制 <code>ρ &gt; 1/2</code>（<code>theorem_wb_ng2_adversarial_coexistence_witness</code>；已被 WB-6/WB-8 绕过）</td></tr>
+</table>
+
+<h2>2. 五模型试金石表</h2>
+<table>
+<tr><th>模型</th><th>定理 WB-6（Bellman–Lipschitz 锥）</th><th>定理 WB-8（商 <code>L²</code> 梯度 / Poincaré–Bellman）</th><th>全特征 <code>b=2</code> MK 流动（Probe 58）</th></tr>
+<tr><td>4D Free Maxwell</td><td class="t">精确零松弛拒斥（<code>θ_* = 1.00000000</code>，Lean 4）</td><td class="t">精确零松弛拒斥（<code>Θ₂ = 1.000000</code>，Lean 4）</td><td class="t">精确拒斥（不动点线）</td></tr>
+<tr><td>4D Compact <code>U(1)</code>（<code>β &gt; 1.011</code>）</td><td class="t"><code>1P</code> 差 <code>1.74×–2.87×</code>；<code>2P</code> 差 <code>1.68×–2.18×</code></td><td class="t">单链 <code>O(e^{-2β})</code>；<code>1P</code> 差 <code>1.75×–2.82×</code>；<code>Ric = 0</code></td><td class="t">精确拒斥（<code>1.011/1.139 → 0.572/0.614</code>）</td></tr>
+<tr><td>2D Pure <code>SU(2)</code></td><td class="t">精确质量隙</td><td class="t">精确质量隙</td><td class="t">一步 <code>u → u⁴ → 0</code></td></tr>
+<tr><td>M6 / 1P</td><td class="t"><code>1P@2.40: 0.0385 ≪ 1</code>（全 <code>V_β: 0.0685</code>）</td><td class="t"><code>1P@2.40: 0.0417 ≪ 1</code>（<code>WB-8b: 0.0439</code>）</td><td class="t">精确通过</td></tr>
+<tr><td>4D Pure <code>SU(2)</code></td><td class="u">Proca <code>e^{-m_lat}</code> 零松弛；<code>2×2×1 (65k): 0.1794</code>；待 <code>L→∞</code></td><td class="u">Proca <code>m=0.20 (ξ=5): 0.81900</code> 零松弛；<code>2C: 0.198</code>；待 <code>L→∞</code></td><td class="u"><code>2.40 → 0.0000</code>（8 步），仅单边 <code>Z^{(+)}</code> 界</td></tr>
+</table>
+
+<h2>3. 死路与硬天花板台账（14 类，全部精确零 MC 核验，禁止重试）</h2>
+<table>
+<tr><th>路线</th><th>精确死因与硬天花板</th><th>出处</th></tr>
+<tr><td>裸 4D 特征/自旋泡沫展开</td><td><code>&gt; 2.25</code> 被 Fisher 零点禁行；全分叉鞅 <code>C_all = 14.94</code>（<code>Z₂: 6.835</code>）；全自旋 <code>14.94·M₂ = 4.83</code> at <code>0.65</code></td><td>Probe 6, 29, 44B, 62A, 71B</td></tr>
+<tr><td>3D <code>P_{u*}</code> 裸特征展开</td><td><code>P₀(b/2)</code> 达 <code>1.05</code>，但固定点 <code>P_{u*}(b)</code> 在 <code>2.40</code> 处 <code>PROD_full = 13.75 &gt; 1</code></td><td>Probe 62B, 62C</td></tr>
+<tr><td>未商掉 <code>G^V</code> 的 <code>P_{u*}</code> / HTG 3D Poincaré</td><td>纯规范模在 <code>β_c(3D O(4)) ≈ 0.936</code> 发生 Goldstone 相变（含偶点抽样后奇子格仍同为 <code>0.936</code>）</td><td>Probe 41B, 66C, 69B</td></tr>
+<tr><td><code>H_4^{TG}</code> 真实 <code>C₃</code> / 3D 偶星 <code>C₃</code> / 3D 八面体</td><td><code>H_4^{TG}</code> 真实 <code>Z₂ C₃</code> 止于 <code>≈ 0.80</code>；3D 偶星 <code>C₃</code> 止于 <code>0.70</code>；八面体含纯规范零模 <code>g_oct(FM)=0</code></td><td>Probe 70B, 73B, 76A</td></tr>
+<tr><td>单阶 <code>4D → 3D</code> <code>WB-5</code>（最坏阻挫 6-链星）与 2D 2-星对 Knabe</td><td>6-链星阻挫 <code>r₆(2.40)=0.4875 &gt; 0.4472</code>；2D 2-星对精确重叠为 <code>u</code>（非 <code>u³</code>），<code>4g-3</code> 止于 <code>1.0</code></td><td>Probe 63B, 77A</td></tr>
+<tr><td><code>Q₂</code> 8-链星十字多胞体 <code>K_{2,2,2,2}</code> Dobrushin</td><td>FM 处 <code>6‖dA‖₁ = 2.000</code>（2× 松弛），Proca 需 <code>m ≥ 2.5</code>；<code>Z₂</code> 处 <code>b=0.20</code> 已 <code>6·TV(-1)=1.18 &gt; 1</code></td><td>Probe 72A, 72B</td></tr>
+<tr><td>全时间规范 1-轴 <code>WB-1+WB-4</code> / 1-轴 OR / 3D <code>P₀</code> OR</td><td><code>2.26</code>（<code>1/√5</code>）；<code>1.50</code>（<code>κ₁=3</code>）；<code>β_s &lt; 0.25</code>（阻挫面 Hessian）</td><td>Probe 46A, 46B, 65C</td></tr>
+<tr><td><code>1P</code>/<code>C₃</code>/<code>Q₁</code>/<code>Q₂</code> 链 Knabe / 链 Dobrushin / <code>P_flux</code></td><td><code>1P ≤ 0.654</code>，<code>H_4^{TG} ≤ 0.72</code>；链 Dobrushin <code>≤ π/16 = 0.196</code>；<code>‖P_flux‖_∞ = 2.16</code></td><td>Probe 5, 9, 10, 34, 44A, 57A</td></tr>
+<tr><td>纯时间 BB / 逐点 <code>S³</code> BE / 裸 FK / 裸 SD / 弱钉扎 <code>ALL-V</code></td><td>BB <code>≤ 1.00</code>；逐点 Hessian <code>-4 ⇒ β ≤ 1/3</code>；FK <code>p=0.505</code>；SD <code>≤ 0.50</code>；<code>ALL-V</code> <code>α≤0.85</code> 破 <code>U(1)</code>，<code>b_len=3,4</code> 降 <code>q_{U1}</code></td><td>Probe 24, 27, 39A, 53A, 71A</td></tr>
+</table>
+
+<h2>4. 诚实限定与第 78 轮攻关方向</h2>
+<p><b>限定</b>：所有 <code>[T]</code> 结论均零 MC、过 5 模型酸测且经 Lean 4 机检（<code>26/26</code>，<code>0 sorry</code>）；无条件 4D <code>[T]</code> 锚点仍为 <code>[0, 0.72]</code>，尚未闭合 <code>(0.72, 2.40]</code>。<b>第 78 轮主攻方向</b>：全部精力聚焦于经 77 轮筛查后唯二零松弛/多尺度活路——<b>① 商空间 WB-6 / WB-8 的无限体积提升（研究如何用 <code>2×2×1</code> 饱和现象 + O'Neill <code>Ric ≥ +2</code> + <code>|6j|²</code> 在 <code>T_L³</code> 上证出 <code>L</code>-一致收缩）</b> 与 <b>② <code>V_{e_c} = U₁ U₂</code> 精确 <code>b=2</code> 非高斯粗边际 <code>ν_β(dV)</code> 的双尺度谱隙传递</b>。</p>
+</body>
+</html>

@@ -1,0 +1,66 @@
+BLOCK GATE (4-link plaquette block, not a lattice model):
+  #links = 4 ; #link params = 4*3 = 12 ; gauge orbit dim = 9 ; physical = 12-9 = 3
+  #plaquettes = 1 ; action V = beta*(1-q_P), q_P = (1/2)tr(U1U2U3U4)
+EST PEAK: 0.0001 GB  (2x2 complex matrices + 12x12 Hessian)
+
+base point: U1=U2=U3=1, U4=-1
+   q_P = -1.00000000000000000000   V/beta = 2.00000000000000000000
+
+gradient at base point: max|dV/dtheta|/beta = 0.000e+00  (critical point; covariant = mixed 2nd deriv)
+
+12x12 Hessian built in 0.6 s ; symmetry max|H-H^T| = 0.00e+00
+eigenvalues of Hess/beta (12): 0.0000000000 0.0000000000 0.0000000000 0.0000000000 -0.0000000000 -0.0000000000 -0.0000000000 -0.0000000000 -0.0000000000 -1.0000000000 -1.0000000000 -1.0000000000
+  -> 9 gauge zeros: max|lambda| = 2.39e-16 ; 3 physical: -1.00000000 -1.00000000 -1.00000000
+  c_def (link-space covariant) = |lambda_neg|/beta = 1.000000000000
+
+3x3 gauge-orthogonal (harmonic) block  H_ab = v_a^T H v_b,  v_a=(T_a,T_a,T_a,T_a)/2:
+   -1.000000000000 +0.000000000000 +0.000000000000
+   +0.000000000000 -1.000000000000 +0.000000000000
+   +0.000000000000 +0.000000000000 -1.000000000000
+   eigenvalues = -1.000000000000 -1.000000000000 -1.000000000000
+
+ANALYTIC:  H(X,X,X,X; Y,Y,Y,Y) = -4*beta*tr[(XY+YX)W] ;  on the harmonic block
+  W = exp(phi n.T):  eigenvalue (per unit link-space norm) = beta*cos(phi/2) = beta*q_P
+  => c_def(phi) = max(0, -q_P) ; max = 1 at q_P=-1 (phi=2*pi)
+
+CONVENTION (II): holonomy chart W = -exp(psi.T) (geodesic normal at W=-1)
+  V = beta*(1+cos(|psi|/2))  =>  Hess_psi = -(beta/4)*I_3
+  numerical 3x3 Hess_psi/beta:
+   -0.249999999999974 +0.000000000000000 +0.000000000000000
+   +0.000000000000000 -0.249999999999974 +0.000000000000000
+   +0.000000000000000 +0.000000000000000 -0.249999999999974
+  c_def (holonomy-coordinate) = 0.250000000000   ratio to (I) = 4.000000
+  analytic Hess_psi/beta = -1/4 = -0.250000000000
+
+SCAN q_P in [-1,1]  (analytic + numerical link-space check):
+phi      q_P        analytic -q numerical c_def 
+0.0000   1.000000   0.000000   (analytic)      
+1.5708   0.707107   0.000000   (analytic)      
+3.1416   0.000000   0.000000   (analytic)      
+3.9270   -0.382683  0.382683   (analytic)      
+4.7124   -0.707107  0.707107   (analytic)      
+5.4978   -0.923880  0.923880   (analytic)      
+5.9690   -0.987688  0.987688   (analytic)      
+6.2832   -1.000000  1.000000   (analytic)      
+  max over phi: c_def = 1.0 at phi = 2*pi (q_P = -1)
+
+COVARIANT HESSIAN AT GENERAL q_P:  H_cov = mixed2 - (1/2)[X,Y]f (left-inv. frame)
+  check: 9 gauge zero eigenvalues must persist; report physical 3.
+  phi=1.5708 q_P=+0.707107 : 9 zero max=8.89e-01 ; physical 3 = -0.0351630710 -0.2645650209 -0.2645650209 ; min=-0.2645650209
+  phi=3.1416 q_P=+0.000000 : 9 zero max=6.04e-01 ; physical 3 = -0.1035533906 -0.6035533906 -0.6035533906 ; min=-0.6035533906
+  phi=4.7124 q_P=-0.707107 : 9 zero max=2.65e-01 ; physical 3 = -0.7071067812 -0.8887164616 -0.8887164616 ; min=-0.8887164616
+  phi=5.4978 q_P=-0.923880 : 9 zero max=1.17e-01 ; physical 3 = -0.9238795325 -0.9713625233 -0.9713625233 ; min=-0.9713625233
+  phi=6.2832 q_P=-1.000000 : 9 zero max=2.86e-16 ; physical 3 = -1.0000000000 -1.0000000000 -1.0000000000 ; min=-1.0000000000
+
+GATE:  c_def = 1.000000000000   vs   e/2 = 1.3591409142
+  ratio c_def/(e/2) = 0.735759   =>  PASSES (c_def < e/2)
+  DG-BE density margin: E[D] <= 4*c_def*beta*e^{-beta} <= 4c/e = 1.471518 < 2  (rho >= 0.528482)
+  Gershgorin comparison: 6 -> 1.000  (improvement factor 6.000)
+
+SELF-CHECKS
+  V(q=-1) = 2*beta : 2.000000000000000 (vs 2)
+  gradient at base: max 0.00e+00 (critical point)
+  eigenvalues: 9 zeros + 3 x (-1): -1.000000000000 -1.000000000000 -1.000000000000
+  harmonic block residual |H3 + I| = 1.04e-13
+  all-equal (T_3,T_3,T_3,T_3) V''/beta = -4.000000000000 (analytic -4, norm^2=4 => -1)
+  total 3.6 s
