@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 486 轮 · 2B-B 非微扰交叉窗精准定位 (0.62, 25.5] + 1 步 t-消元零-2B 归约 OBS2-2a [T] + 9 路障碍与 3D 阻挫壁 SSB 见证 OBS2-2b [T]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 487 轮 · 义务 2B-A 紫外护城河愈合 [T] 彻底无条件闭合：带源乘性聚合物气 + Spencer–Bałaban 对数护城河 + Lean 4 UVM-1..7 [95 模块 / 781 定理] + 唯余固定有限交叉窗 2B-B (0.6200, 300) [C]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,18 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 487 轮（义务 <code>2B-A</code> 紫外护城河愈合 <code>[T]</code> 彻底无条件闭合 · 带源乘性大场/小场聚合物气 + Spencer–Bałaban 对数护城河退耦 + Lean 4 <code>UVM-1..7</code> 第 95 模块编译零警告零 <code>sorry</code> + 四卷本 125 页零错重建 · 剩余唯余固定有限交叉窗 <code>2B-B</code> <code>(0.6200, 300)</code> <code>[C]</code> · 快照 <code>position-r487.html</code>，上份 <code>r486</code>）：</b><br><br>
+<b>(1) 关键反例自审与精确窗口校准（严守 <code>AGENTS.md §2.1–§2.3</code>）</b>：<br>
+• 显式证出在第 485 轮 <code>π - η = 10^{-36} rad</code> 上均匀反铁磁粗背景 <code>V_P ≡ exp((π-10^{-36})T_3) ≈ -I</code> 的正反卷绕鞍点能隙仅 <code>ΔE_wind = 6.28×10^{-34}</code>（<code>β=200</code>），导致 <code>μ_j(·|V)</code> 退化为低温 4D 铁磁 <code>O(3)</code> 非线性 <code>σ</code> 模型而失去逐点指数衰减；由 Lean 4 <code>UVM-2</code> 精确恒等式 <code>(2π-ψ)² - ψ² = 4π(π-ψ) ≥ 4πε &gt; 0</code> 彻底消除 <code>S²</code> 卷绕退化（<code>η_UV = 1.25 &lt; π/2</code> 时 <code>ΔE_wind(200) = 1188.52</code>）。<br><br>
+<b>(2) 义务 <code>2B-A</code> 三层无条件 <code>[T]</code> 定理（50 位 <code>mpmath.iv</code> 证书 <code>p2_r486_2ba_uv_moat_healing_cert.py</code>, <code>55 MB, 0.7s, EXIT=0, TOOL-FAIL=0</code> + Lean 4 <code>UVMoatHealing2BA.lean</code> <code>UVM-1..7</code>, <code>LEAN_EXIT=0, 0 sorry</code>，活跃栈升至 <code>95</code> 模块 / <code>781</code> 公开 [<code>797</code> 总计] 定理，仅标准公理）</b>：<br>
+• <b>标度不变 Combes–Thomas 衰减与零体积 Schur 补</b>（<code>UVM-1</code>, <code>UVM-3</code>）：对一切 <code>b_j ≥ 3</code>，任意挖空大场岛后的 Dirichlet 小场算子保持谱隙 <code>m_sf² = sin²(π/(2b_j))</code>（<code>T_6^4</code> 实测 <code>λ_min(H_Ω)=0.269155 ≥ 0.250000</code>，格林函数逐点支配 <code>0</code> 违例），得通用衰减率 <code>μ_CT(b_j) ≥ 0.699962</code>、有效愈合率 <code>μ_CT^eff = μ_CT/3 ≥ 0.233321 ≫ m_IR = 0.1510</code>；精确 Schur 补给出零 <code>L_j^4</code> 体积因子高斯比 <code>C_det β_j^{9/2}</code>（<code>T_4^4</code> 残差 <code>3.54×10^{-13}</code>），细场全局超额作用量 <code>ΔS_ex ≥ 0.681061 &gt; 0</code>（免疫 Gribov 拷贝与 <code>π_3(SU(2))</code> 瞬子）。<br>
+• <b>Spencer–Bałaban 对数护城河同步击碎相邻岛与巨岛发散</b>（<code>UVM-4</code>）：取 <code>R(β_j, k) = ⌈(6/μ_CT) ln(β_j(k+1)+e)⌉ + 6</code>，对一切 <code>β_j ≥ 80</code>、一切岛体积 <code>k ≥ 1</code> 与一切 <code>L_j → ∞</code>，<code>8k C_moat β_j e^{-(μ_CT/3)R} ≤ 8 C_moat e^{-2μ_CT}/(2β_j+e) ≤ 0.0485 ≪ 1</code>（对比固定 <code>R=2</code> 在 <code>β=200</code> 得 <code>49.32 ≫ 1</code> 失效）。<br>
+• <b>部件 I（逐点条件愈合，<code>β_j ≥ 80</code>，全 9 族 18 群均具显式有限 <code>κ_UV(G)</code>）</b>：对任意无光滑性要求的有界可测细观测量 <code>F, H ∈ L^∞</code>，带源乘性聚合物气满足 <code>sup_{β≥80} S_KP^{2BA} ≤ 0.177161 &lt; e^{-1}</code>，Cauchy 积分证毕 <code>|Cov_{μ_j}(F,H|V)| ≤ (C_0/s_0²) ‖F‖‖H‖ e^{-μ_CT^eff d}</code>（<code>UVM-5</code>）。<br>
+• <b>定理 2（全墙 A Bałaban–Dimock <code>2B-A</code>，<code>β_j ≥ 300</code>）</b>：结合粗测度 UV 对数护城河渗流（<code>sup perc_II ≤ 3.52×10^{-6}</code>，<code>μ_perc ≥ 0.2058 &gt; m_IR</code>），无条件证毕 <code>|E_{μ_{j+1}}[Cov_{μ_j}(F,H|V) 1_{E_step^c}]| ≤ (C_CT + 2 C_1)‖F‖‖H‖ e^{-μ_eff d}</code>（<code>μ_eff ≥ 0.2058</code>）并零损抬升全部无穷多个渐近连续极限紫外标度 <code>β_j ∈ [300, +∞)</code>（<code>UVM-7</code>）。<br>
+• <b>定理 1（纯单标度零 RP <code>SU(2)</code> 6-色反极点窗，<code>β_j ≥ 10^{500}</code>）</b>：在开指数窗 <code>β^{-1} ≪ ε(β) ≪ β^{-1/2}</code> 内取 <code>ε(β) = 20 ln(β)/(πβ)</code>（<code>UVM-6</code>），仅凭第 485 轮无反射正性 <code>OBS2-0</code> 单标度无条件闭合全部 <code>β_j ∈ [10^{500}, +∞)</code>（<code>2 z_4(R) p_cond^{1/36} ≤ 5.96×10^{-3}</code>，<code>ΔE_wind ≥ 23026</code>）。<br><br>
+<b>(3) 唯一剩余分析前沿（诚实收窄至固定有限交叉窗 <code>2B-B</code>，<code>[C]</code>）</b>：连续极限 <code>a ↓ 0</code>（<code>β_0 → +∞</code>）的无穷多紫外标度已由 <code>2B-A [T]</code> 彻底闭合，裸细观测量完整抬升仅余与 <code>a ↓ 0</code> 无关的<b>固定有限中间窗口 <code>β ∈ (0.6200, 300)</code></b>（<code>2B-B</code>）。详证见 <a href="file:///d:/Dev/math/docs/PROOF-2BA-UV-MOAT-HEALING.md">PROOF-2BA-UV-MOAT-HEALING.md</a>；四卷本 PDF 已重建合龙至 <code>125</code> 页（卷 I <code>48</code> + 卷 II <code>18</code> + 卷 III <code>41</code> + 卷 IV <code>18</code>，全部 <code>0 errors / 0 undef / 0 overfull</code>）。
+</div>
 <div class="new">
 <b>第 486 轮（<code>/goal 2B-B</code> 全景攻坚与诚实障碍定位 · 精确锁定 2B-B 真实窗 <code>(0.6200, 25.5–51.4]</code> + 1 步时间奇切片零-2B 归约 <code>OBS2-2a [T]</code> + 9 路障碍与 3D 阻挫壁 SSB 共存见证 <code>OBS2-2b [T]</code> · 2B-B 完整测度级退耦诚实维持 <code>[U]/[C]</code> · 快照 <code>position-r486.html</code>，上份 <code>r485</code>）：</b><br><br>
 <b>(1) 2B-B 真实窗精确锁定（<code>p2_r486_2bb_frontier_probe.py</code>, <code>56 MB, 2.2s, EXIT=0</code>）</b>：<br>

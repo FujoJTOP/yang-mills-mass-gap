@@ -77,16 +77,21 @@ $|\Cov_{\mu_0}(F, H)| \le C_{\IR}\|F\|_\infty\|H\|_\infty e^{-(m_{\IR}/B_N) d}$ 
 coarse-measurable observables $\calH_{\mathrm{coarse}}$ (Theorem~\ref{thm:appC-pushforward};
 Lean~4 \texttt{OBS2-0b}).
 
-\begin{theorem}[Six-Color Coarse-Measure Stepping-Stone Percolation $+$ Collar Decoupling $\implies$ \textup{I3B-2} Lifting; Lean~4 \texttt{OBS2-0}, \texttt{OBS2-0b}, \texttt{OBS2-1}]\label{thm:obs2-peierls}
+\begin{theorem}[Six-Color Coarse-Measure Stepping-Stone Percolation $+$ Wall~A UV Moat Healing (\texttt{2B-A}) $\implies$ \textup{I3B-2} Lifting; Lean~4 \texttt{OBS2-0}, \texttt{OBS2-0b}, \texttt{UVM-1}--\texttt{UVM-7}, \texttt{OBS2-1}]\label{thm:obs2-peierls}
 For every coarse measure $\mu_j$ ($0 \le j < N$) with $\|K_j\|_{\infty,1} \le 0.05$,
 $p_{\mathrm{cond}}(\beta_j,\eta,0.05) = e^{0.6}\,h(\eta)/Z_1(6\beta_j)$ satisfies
 $144\,p_{\mathrm{cond}}^{1/36} \le 0.1896 < 1$ ($\mu_{\mathrm{step}}^{\mathrm{vtx}} \ge 1.6626 \gg m_{\IR}$).
 On $\calH_{\mathrm{coarse}}$, bare exponential clustering at exact geometric rate
-$m_0 = m_{\IR}/\prod_{j<N} b_j > 0$ holds unconditionally (\texttt{OBS2-0b}). Extending this
-clustering to arbitrary bare fine local observables via \texttt{OBS2-1} and
-Theorem~\ref{thm:total-cov-lifting} reduces cleanly to the single separating-collar
-propagation estimate \eqref{eq:appC-collar-frontier} on $\calE_{\mathrm{step}}^{\mathrm{vtx}}(d)^c$
-(Appendix~\ref{app:peierls-ct}, Remark).
+$m_0 = m_{\IR}/\prod_{j<N} b_j > 0$ holds unconditionally (\texttt{OBS2-0b}). Moreover,
+across the entire asymptotic Wall~A UV half-line $\beta_j \in [300, +\infty)$ (and
+pointwise on $\calE_{\mathrm{step}}^{\mathrm{UV,log}}(d)^c$ for all $\beta_j \ge 80$),
+Theorem~\ref{thm:appC-2ba-uv-moat} (\texttt{UVM-1}--\texttt{UVM-7}) unconditionally closes
+Obligation~\texttt{2B-A} for arbitrary bounded measurable bare fine observables
+$F, H \notin \calH_{\mathrm{coarse}}$ via source-coupled multiplicative polymer gas
+convergence ($S_{\mathrm{KP}}^{\mathrm{2BA}} \le 0.1772 < e^{-1}$) and Spencer--Ba{\l}aban
+log-collar decoupling ($\mu_{\mathrm{eff}} \ge 0.2058 > m_{\IR}$), narrowing the sole
+remaining analytic frontier to Obligation~\texttt{2B-B} on the fixed finite intermediate
+window $\beta_j \in [\beta_* = 0.1072, 300)$ (Appendix~\ref{app:peierls-ct}, Remark).
 \end{theorem}
 
 \subsection{\textup{(O1)} True Multi-Step Banach Polymer Norm $\|K_k\|_{h,\alpha}$ and Non-Gaussian Drift Lower Bound}

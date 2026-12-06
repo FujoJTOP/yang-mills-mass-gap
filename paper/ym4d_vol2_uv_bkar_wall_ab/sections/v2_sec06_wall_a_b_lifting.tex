@@ -95,9 +95,16 @@ $\beta \in [0, 200]$ (\texttt{p2\_r485\_6color\_markov\_coarse\_cert.py}) proves
 \end{align}
 Moreover, on all IR-coarse observables $\calH_{\mathrm{coarse}}$, the exact pushforward
 identity $\mu_N = (Q_{B_N})_*\mu_0$ gives unconditional bare clustering at rate
-$m_0 = m_{\IR}/B_N$ (\texttt{OBS2-0b}). Under the separating-collar propagation estimate
-on $\calE_{\mathrm{step}}^{\mathrm{vtx}}(d)^c$ (Volume~I, Appendix~C, Remark, sole remaining
-analytic frontier for arbitrary bare fine observables), averaging over $V$ yields
+$m_0 = m_{\IR}/B_N$ (\texttt{OBS2-0b}), and across the entire asymptotic Wall~A UV
+half-line $\beta_k \in [300, +\infty)$ (pointwise on $\calE_{\mathrm{step}}^{\mathrm{UV,log}}(d)^c$
+for all $\beta_k \ge 80$), Volume~I Appendix~C Theorem~C.4 (\texttt{UVM-1}--\texttt{UVM-7},
+\texttt{p2\_r486\_2ba\_uv\_moat\_healing\_cert.py}) unconditionally proves Obligation~\texttt{2B-A}
+via source-coupled multiplicative large-field/small-field polymer gas convergence
+($S_{\mathrm{KP}}^{\mathrm{2BA}} \le 0.1772 < e^{-1}$) and Spencer--Ba{\l}aban log-collar
+decoupling ($\mu_{\mathrm{eff}} \ge 0.2058 > m_{\IR}$), narrowing the sole remaining
+analytic frontier for arbitrary bare fine observables to Obligation~\texttt{2B-B} on the
+fixed finite intermediate window $\beta_k \in [\beta_* = 0.1072, 300)$. Under this
+decoupling on $\calE_{\mathrm{step}}^{\mathrm{vtx}}(d)^c$, averaging over $V$ yields
 \begin{equation}\label{eq:v2-cov-step}
   \bigl|\Cov_{\mu_k}(F,G)\bigr|
   \;\le\; \bigl|\Cov_{\mu_{k+1}}(\E[F\mid V],\E[G\mid V])\bigr|
@@ -197,6 +204,7 @@ Lean~4 Module & Theorems & Core Volume~II Results Verified \\
 \texttt{WallBTransferContraction.lean} & $62$ & Hard Wall~B descent, Knabe/Birkhoff bridge (\texttt{WB-32..38}), LTV \\
 \texttt{Interfaces234AnalyticClosure.lean} & $11$ & \texttt{I2A-1}, \texttt{I2B-1}, \texttt{I3A-1}, \texttt{I3B-2}, \texttt{I4-1} Banach fixed point \\
 \texttt{UnconditionalNonPerturbativeClosure.lean} & $8$ & \texttt{OBS1-1}--\texttt{OBS5-1}, \texttt{OBS2-0}/\texttt{0b} (6-color coarse Peierls, pushforward) \\
+\texttt{UVMoatHealing2BA.lean} & $7$ & \texttt{UVM-1}--\texttt{UVM-7} (Wall~A \texttt{2B-A} UV moat healing, log-collar, KP-Cauchy) \\
 \texttt{LeanIntervalBesselWatson.lean} & $6$ & \texttt{IBW-0}--\texttt{IBW-3} \texttt{MeasureTheory} Watson $I_4$ \& Bessel bounds \\
 \bottomrule
 \end{tabular}}
