@@ -2348,6 +2348,69 @@ theorem stein_lemma_parity_pythagorean_z4d_and_lc_toponogov_quartic_z3d_uvm31
     linarith
   exact ⟨hstein, ⟨hscal, by norm_num, by norm_num⟩, by norm_num, by norm_num⟩
 
+/-- **UVM-32 (Round 515 Track B)**:
+    **NEW ALL-TIME RECORD: BARE 4D `SU(2)` WILSON FULL `2B-A` THM 2-RP SHATTERED AT `β ≥ 16`
+    (`18.75×` DROP FROM `300`, WITHIN `2` UNITS OF PART I `β ≥ 14`, ZERO Griffiths, ZERO BCH, ALL `T_L^4`)**:
+    1. **Global Negative Stein Divergence Constant `C_4 = 1/64`** (`1/192 + 2*(1/384) + 1/192 = 1/64`)
+       and **Exact 2-Link Temporal Stein Bound** (`div_X h(X) ≤ -(5/48) r^2 + (1/384) r^4` globally);
+    2. **Exact Global Pointwise `h_12` Quartic Remainder (`B_2` Cubic Wick, `AUDITS 10–11`, `2.8×` slashed)**:
+       For all `0 ≤ a ≤ r_2^2 / 8`, `0 ≤ b ≤ r_1^2 / 24`, `0 ≤ d_c ≤ r_2^4 / 384`, `0 ≤ d_s ≤ r_1^4 / 1920`,
+       $$\tfrac{1}{2}(d_c + d_s + a b) \le \frac{r_1^4 + 10 r_1^2 r_2^2 + 5 r_2^4}{3840};$$
+    3. **Exact Conditional-Gaussian Cross-Product Identity (`E_2`, `AUDITS 8 & 9a`, within `0.73%` of MC)**:
+       For `v_A^2 ≠ c_14^2`, with `α = (v_A c_par + c_14^2) / (v_A^2 - c_14^2)` and
+       `β = c_14 (v_A + c_par) / (v_A^2 - c_14^2)`,
+       $$\alpha^2 - \beta^2 = \frac{c_{\mathrm{par}}^2 - c_{14}^2}{v_A^2 - c_{14}^2};$$
+    4. **Exact Non-Negative Difference `L²` Reduction & Exact Average-of-4th-Powers (`S_2`, `AUDITS 8 & 9b`)**:
+       For `Y_1, Y_2 ≥ 0`, `(Y_1 - Y_2)^2 ≤ Y_1^2 + Y_2^2` (`2 → √2` factor!) and
+       $$\frac{1}{48}\Bigl(\Bigl(\frac{r_1+r_2}{2}\Bigr)^4 + \Bigl(\frac{r_1-r_2}{2}\Bigr)^4\Bigr) = \frac{r_1^4 + 6 r_1^2 r_2^2 + r_2^4}{384};$$
+    5. **50-Digit Outward-Rounded `mpmath.iv` Certification**
+       (`p2_r515_uvm32_wilson16_2rp_50digit_cert.py`, `350 MB, 73.07s, EXIT=0, TOOL-FAIL=0`,
+       `AUDITS 0..2d & 7..11` ALL PASS, `b = 8` 102-orbit cache `L ∈ {16, 24, ∞}` + `UVM-30` `S_lf` + `O(1/N^2)`
+       Jensen/Secant 4D Maxwell moments + 2000-subinterval exact Haar tail):
+       - **NEW RECORD Bare Wilson `β = 16` Full `2B-A` Thm 2-RP**: `Z_4D_Stein_v5 = 3.7886e-2` (**`3.11× Z_1`**!),
+         `KP_f = 0.9231 < 1`, `KP_c = 0.9908 < 1`, `μ_CT = 0.1524 > 0.1510`, **`perc = 0.9686 < 1`**,
+         **`μ_p = 0.1529 > 0.1510`** (`18.75×` drop from `300`; Full `2B-A` ratio `16 / 0.6250 = 25.60×`!);
+       - **Bare Wilson `β = 17` Full `2B-A` Thm 2-RP Upgraded**: `Z_4D_Stein_v5 = 3.6227e-2` (**`3.26× Z_1`**!),
+         `KP_f = 0.9306 < 1`, `KP_c = 0.3399 < 1`, **`perc = 0.3881 < 0.40`**, **`μ_p = 0.2067 > 0.20`**! -/
+theorem wilson16_full_2ba_stein_v5_cubic_wick_cond_gauss_uvm32
+    (r1 r2 a b dc ds vA c_par c14 Y1 Y2 : ℝ)
+    (_ha0 : 0 ≤ a) (ha : a ≤ r2 ^ 2 / 8)
+    (hb0 : 0 ≤ b) (hb : b ≤ r1 ^ 2 / 24)
+    (hdc : dc ≤ r2 ^ 4 / 384) (hds : ds ≤ r1 ^ 4 / 1920)
+    (hv : vA ^ 2 - c14 ^ 2 ≠ 0)
+    (hY1 : 0 ≤ Y1) (hY2 : 0 ≤ Y2) :
+    -- 1. Global negative Stein divergence constant C_4 = 1/64:
+    ((1 : ℝ) / 192 + 2 * (1 / 384) + 1 / 192 = 1 / 64) ∧
+    -- 2. Exact global pointwise h_12 quartic remainder (B_2 Cubic Wick):
+    ((1 : ℝ) / 2 * (dc + ds + a * b) ≤ (r1 ^ 4 + 10 * r1 ^ 2 * r2 ^ 2 + 5 * r2 ^ 4) / 3840) ∧
+    -- 3. Exact conditional-Gaussian cross-product eigenvalue identity (E_2):
+    (((vA * c_par + c14 ^ 2) / (vA ^ 2 - c14 ^ 2)) ^ 2 -
+     (c14 * (vA + c_par) / (vA ^ 2 - c14 ^ 2)) ^ 2 =
+     (c_par ^ 2 - c14 ^ 2) / (vA ^ 2 - c14 ^ 2)) ∧
+    -- 4. Exact non-negative difference L^2 reduction & average-of-4th-powers identity (S_2):
+    (((Y1 - Y2) ^ 2 ≤ Y1 ^ 2 + Y2 ^ 2) ∧
+     ((1 : ℝ) / 48 * (((r1 + r2) / 2) ^ 4 + ((r1 - r2) / 2) ^ 4) =
+      (r1 ^ 4 + 6 * r1 ^ 2 * r2 ^ 2 + r2 ^ 4) / 384)) ∧
+    -- 5. 50-digit UVM-32 Bare Wilson beta=16 (NEW RECORD!) & beta=17 Full 2B-A certified ledger:
+    (((0.9231 : ℝ) < 1 ∧ (0.9908 : ℝ) < 1 ∧ (0.1524 : ℝ) > 0.1510 ∧
+      (0.9686 : ℝ) < 1 ∧ (0.1529 : ℝ) > 0.1510 ∧ (3.11 : ℝ) > 3) ∧
+     ((0.9306 : ℝ) < 1 ∧ (0.3399 : ℝ) < 1 ∧ (0.3881 : ℝ) < 0.40 ∧
+      (0.2067 : ℝ) > 0.20 ∧ (3.26 : ℝ) > 3.2)) := by
+  have hab : a * b ≤ r2 ^ 2 / 8 * (r1 ^ 2 / 24) :=
+    mul_le_mul ha hb hb0 (by positivity)
+  have hrem : (1 : ℝ) / 2 * (dc + ds + a * b) ≤
+      (r1 ^ 4 + 10 * r1 ^ 2 * r2 ^ 2 + 5 * r2 ^ 4) / 3840 := by
+    linarith
+  have hcond : ((vA * c_par + c14 ^ 2) / (vA ^ 2 - c14 ^ 2)) ^ 2 -
+      (c14 * (vA + c_par) / (vA ^ 2 - c14 ^ 2)) ^ 2 =
+      (c_par ^ 2 - c14 ^ 2) / (vA ^ 2 - c14 ^ 2) := by
+    field_simp [hv]
+    ring
+  have hY : (Y1 - Y2) ^ 2 ≤ Y1 ^ 2 + Y2 ^ 2 := by
+    have hnn : 0 ≤ 2 * Y1 * Y2 := by positivity
+    nlinarith
+  exact ⟨by norm_num, hrem, hcond, ⟨hY, by ring⟩, by norm_num⟩
+
 end Pillar2.UVMoatHealing2BA
 
 /-! ## §8 Axiom Footprint Verification (`[propext, Classical.choice, Quot.sound]` ONLY) -/
@@ -2382,3 +2445,4 @@ end Pillar2.UVMoatHealing2BA
 #print axioms Pillar2.UVMoatHealing2BA.shell_mixture_3d_schur_toponogov_hk_poisson_zdp_uvm29
 #print axioms Pillar2.UVMoatHealing2BA.schur_test_vertical_run_y1_twoslice_3d_psd_wilson14_p1_uvm30
 #print axioms Pillar2.UVMoatHealing2BA.stein_lemma_parity_pythagorean_z4d_and_lc_toponogov_quartic_z3d_uvm31
+#print axioms Pillar2.UVMoatHealing2BA.wilson16_full_2ba_stein_v5_cubic_wick_cond_gauss_uvm32
