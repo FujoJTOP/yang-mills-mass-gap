@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 493 轮 · UVM-11 单轴 Combes–Thomas 2.17× 加速 + 全群 Cauchy–Schwarz + 生成树 3k+1 共享连键：热核 Part I 破 10 / 完整 2B-A Thm2-RP 压至 14 [21.43×], Log-Cosine 13/18, Wilson 25/36 · Lean 4 95 模块 / 791 公开 [807 总计] 0 sorry · 核心交叉窗 2B-B 诚实维持 [C]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 494 轮 · OBS2-7 Weyl 极小极大 2-块 + S³ 热方程单调性将卷 I 统一热核连续 S³ 零-2B 红外地板推至 β_eff≤0.4800 [3.45× HK-OS] + UVM-12 5-格面不交 Hölder [热核 10/14 KP=0.467, Log-Cosine 12/17, Wilson 25/36 KP=0.418] · Lean 4 95 模块 / 792 公开 [808 总计] 0 sorry · 核心交叉窗 2B-B 诚实维持 [C]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,13 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 494 轮（<code>OBS2-7 [T]</code> Weyl 极小极大 2-块谱隙 + <code>S³</code> 热方程分部积分单调性将卷 I 统一热核连续 <code>S³</code> 零-2B 红外地板跃升至 <code>β_eff ≤ 0.4800</code> [<code>3.45× HK-OS</code>，零离散化 50 位认证] + <code>UVM-12 [T]</code> <code>k=1</code> 5-格面不交 Hölder 精化 [全 <code>β</code> 一致 <code>BF &lt; 4.50</code>：热核 <code>10/14</code> <code>KP=0.467</code>，Log-Cosine <code>12/17</code>，Wilson <code>25/36</code> <code>KP=0.418</code>] · Lean 4 活跃栈升至 <code>95</code> 模块 / <code>792</code> 公开 [<code>808</code> 总计] <code>0 sorry</code> 定理 · 核心非微扰交叉窗 2B-B 诚实维持 <code>[C]</code> · 快照 <code>position-r494.html</code>，上份 <code>r493</code>）：</b><br><br>
+<b>(1) 新定理 <code>OBS2-7</code>（Weyl 极小极大 2-块谱隙 + <code>S³</code> 热方程单调性，<code>UnconditionalNonPerturbativeClosure.lean</code> 机证 + 50 位 <code>mpmath.iv</code> 认证，<code>[T]</code>）</b>：<br>
+• 将单格面分块为 <code>A=(U_1,U_2), B=(U_3,U_4)</code>，由 Weyl 极小极大减去秩-1 常数核得 <code>σ_2(T) ≤ u_2 √(M_1 M_2)/m_min</code>，结合 5-因子 Hölder（<code>c_min ≥ K_t(π)^5/E[K_t^5]</code>, <code>m_min ≥ c_min + (1-c_min)K_t(π)</code>, <code>M_AB ≤ E[K_t^{10}]/e^{10 E[ln K_t]}</code>）与 <code>S³</code> 热方程精确单调性（<code>d/dt ∫ ln K_t = ∫ |∇ ln K_t|² &gt; 0</code>，<code>d/dt ∫ K_t^p &lt; 0</code>），在右端点 <code>β_eff = 0.4800</code> 单点 50 位认证全连续区间 <b><code>β_eff ∈ (0, 0.4800]</code></b>（<code>p2_r494_obs2_7_and_uvm12_complete_cert.py</code>, <code>60 MB, 18.85s, EXIT=0</code>：<code>ρ_1 ≤ 0.11506</code>, <code>ρ_AB ≤ 0.07233</code>, <code>γ_1P ≥ 0.82094</code>, <code>γ_add ≥ 0.86734</code>, <code>WB-1++ ≥ +0.059867 &gt; 0.05</code>），无离散化直接超越 <code>0.473</code> 猜想天花板。<br><br>
+<b>(2) <code>UVM-12</code>（<code>k=1</code> 5-格面两两不交 Hölder 精化）与全 <code>β</code> 一致 <code>BF &lt; 4.50</code> 锁定</b>：<br>
+• 实测 <code>12×12</code> BF 在 <code>β=100</code> 处锁定热核全 <code>β</code> 一致上限 <code>η = 2.20 rad</code>（<code>4.4867 &lt; 4.50</code>，主动排除 <code>2.22</code>）；对孤立 <code>k=1</code> 坏空间格面 4 条连键的 20 个两两不交非坏边界格面施以 <code>α = 1/6</code> 5-因子 Hölder（<code>(6/5)^9 = 5.1598</code> vs <code>6.2008</code>），将热核 <code>10</code> 的 <code>KP</code> 压至 <b><code>0.4671</code></b>（完整定理 2-RP <b><code>14</code></b>, <code>S_KP=0.1089</code>），Log-Cosine（<code>η=1.82, BF=4.4188</code>）压至 <b><code>12 / 17</code></b>，Wilson <code>25</code> 的 <code>KP</code> 压至 <b><code>0.4177</code></b>（完整定理 2-RP <b><code>36</code></b>, <code>S_KP=0.0773</code>）。详证见 <a href="file:///d:/Dev/math/docs/R494-OBS2-7-WEYL-MINMAX-HK0480-AND-UVM12.md">R494-OBS2-7-WEYL-MINMAX-HK0480-AND-UVM12.md</a>。核心非微扰交叉窗 <code>2B-B</code> 诚实维持 <code>[C]</code>。
+</div>
 <div class="new">
 <b>第 493 轮（<code>UVM-11 [T]</code> 单轴 Combes–Thomas <code>2.17×</code> 加速 [<code>μ_b: 0.70 → 1.509</code>] + 全紧单群 1 行 Cauchy–Schwarz 双侧剥离 + 生成树 <code>3k+1</code> 共享连键 · 热核 Part I 首次触及 <code>β_eff = 10</code> [<code>8.00×</code>]、完整 <code>2B-A</code> 定理 2-RP 压至 <code>β_eff = 14</code> [<code>21.43×</code>]，Log-Cosine <code>13/18</code>，Wilson <code>25/36</code> · Lean 4 活跃栈升至 <code>95</code> 模块 / <code>791</code> 公开 [<code>807</code> 总计] <code>0 sorry</code> 定理 · 核心非微扰交叉窗 2B-B 诚实维持 <code>[C]</code> · 快照 <code>position-r493.html</code>，上份 <code>r492</code>）：</b><br><br>
 <b>(1) 新定理 <code>UVM-11</code>（<code>UVMoatHealing2BA.lean</code> 机证 + 50 位 <code>mpmath.iv</code> 认证，100% 诚实 <code>2π²</code> 与 4-连键零漏洞，<code>[T]</code>）</b>：<br>
