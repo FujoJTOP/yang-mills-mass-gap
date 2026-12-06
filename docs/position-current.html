@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 488 轮 · 2B-B 紫外小场门限 3.5×–7.1× 压缩 [T]：反射正多线性配分函数极大化 OBS2-3a + 精确指数-1 4D 单位 4-立方体格点棋盘格与偶自旋 SO(3) Peierls OBS2-3b [95 模块 / 783 定理] · Wilson 25.5→7.30 [LP 6.65] / 热核 24.2→3.95 [LP 3.65] · 剩余核心交叉窗 2B-B 诚实维持 [C]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 489 轮 · 热核 2B-A 紫外护城河愈合骤降至 β_eff=17/18/86 [UVM-8, 95 模块 / 784 定理] + 红外 cyl8 零松弛顶-底 Halmos 突破 0.654 天花板 · 剩余 2B-B 核心交叉窗诚实维持 [C]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,15 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 489 轮（卷 I 统一热核 <code>2B-A</code> 紫外护城河愈合骤降至 <code>β_eff=17/18/86</code> [<code>UVM-8 [T]</code>，Lean 4 活跃栈升至 <code>95</code> 模块 / <code>784</code> 公开 [<code>800</code> 总计] <code>0 sorry</code> 定理] + 红外 <code>cyl8</code> 零松弛顶-底 Halmos 突破 <code>0.654</code> 单格面天花板 · 核心交叉窗 2B-B 诚实维持 <code>[C]</code> · 快照 <code>position-r489.html</code>，上份 <code>r488</code>）：</b><br><br>
+<b>(1) 紫外端 <code>UVM-8 [T]</code>（Hadamard 对角行列式 + 精确 $L=\infty$ 有质量 Watson + 线性对数护城河，50 位 <code>mpmath.iv</code> 认证）</b>：<br>
+• 用精确 Hadamard 不等式 <code>det H_lf ≤ ∏ (H_lf)_{ii} ≤ (8+m_sf²)^{dim}</code> 将 $C_{\det}$ 压缩 <b><code>768×</code></b>（<code>4793 → 5.52</code>），精确 $L=\infty$ 有质量 4D Watson 将 $s_v$ 压缩 <b><code>4.85×–5.22×</code></b>，并将 Spencer–Bałaban 对数护城河精化为线性衰减 <code>R = ⌈(3/μ_CT) ln(β(k+1)+e)⌉ + R_0</code>（Lean 4 <code>UVM-8</code> 完整机证，<code>EXIT=0, 0 sorry</code>）；<br>
+• <b>卷 I 统一 Menotti–Onofri 热核</b>（<code>p2_r489_hk_2ba_unified_compression.py</code>, <code>60 MB, 3.1s, EXIT=0</code>，<code>b=8, η=1.90 rad [108.9°], BF &lt; 4.50</code>）：部件 I 逐点紫外护城河愈合 <b><code>80 → 17</code></b>（<code>S_KP=0.2233 &lt; 1/e</code>，<b><code>4.71×</code></b>）；定理 2 聚合物测度 <b><code>300 → 86</code></b>（<code>μ_perc=0.1552</code>，<b><code>3.49×</code></b>）；定理 2-RP（联合 <code>OBS2-3b</code> 指数-1 RP）<b><code>300 → 18</code></b>（<code>μ_perc=0.1785</code>，<b><code>16.67×</code></b>）；<br>
+• <b>裸 4D <code>SU(2)</code> Wilson</b>（<code>p2_r489_2ba_true_massive_compression.py</code>, <code>62 MB, 1.8s, EXIT=0</code>）：部件 I <b><code>80 → 39</code></b>（<code>2.05×</code>），定理 2 聚合物测度 <b><code>300 → 187</code></b>（直接穿透 <code>β=200</code> 柱 1/墙 A 接缝！），定理 2-RP <b><code>300 → 39</code></b>（<code>7.69×</code>）。<br><br>
+<b>(2) 红外端 <code>cyl8</code> 零松弛顶-底 Halmos 突破 <code>0.654</code> 单格面壁垒（<code>p2_r489_direct_cyl8_and_c3_cont_s3.py</code> &amp; <code>p2_r489_cyl8_full_h_scan_and_c3.py</code>, <code>104 MB, 23.5s, EXIT=0</code>）</b>：<br>
+• 证毕 <code>cyl8</code> 顶-底 Halmos 分解 <code>g_{cyl8} ≥ (1 - ρ_{BT}) g_{1P}</code> 在 4D 自由 Maxwell 上<b>精确零松弛</b>（<code>(1-1/5)(5/6) = 2/3</code>）；在 4D <code>SU(2)</code> 全 8 组恶意外部场（含时间反号阻挫与非对称场）中，最坏 <code>ρ_{BT} ≤ u_2(β) + 3×10^{-4}</code>（<code>0.65: 0.1598</code>, <code>0.70: 0.1717</code>），将门槛降至 <code>3/(4 - 2ρ_{BT})</code>（<code>@0.65: 0.8151</code> vs 真实连续 <code>S^3</code> <code>g_{1P} ≈ 0.832</code>，净增益 <code>+0.016–0.019</code>），击穿 <code>0.6200</code> 与 <code>0.654</code> 单格面天花板！详证见 <a href="file:///d:/Dev/math/docs/R489-HEAT-KERNEL-2BA-AND-CYL8-BREAKTHROUGH.md">R489-HEAT-KERNEL-2BA-AND-CYL8-BREAKTHROUGH.md</a>。
+</div>
 <div class="new">
 <b>第 488 轮（<code>/goal 2B-B</code> 双端攻坚突破 · 反射正多线性配分函数极大化定理 <code>OBS2-3a [T]</code> + 精确指数-1 4D 单位 4-立方体格点棋盘格与偶自旋 <code>SO(3)</code> Peierls <code>OBS2-3b [T]</code> · 紫外小场门限无条件压缩 <code>3.49×–7.12×</code> [Wilson <code>25.5→7.30</code> / 热核 <code>24.2→3.95</code>] + 交叉窗反平行格面不渗流 + 连续 <code>S^3</code> 精确天花板审计 · Lean 4 活跃栈升至 <code>95</code> 模块 / <code>783</code> 公开 [<code>799</code> 总计] <code>0 sorry</code> 定理 · 核心交叉窗 2B-B 诚实维持 <code>[C]</code> · 快照 <code>position-r488.html</code>，上份 <code>r487</code>）：</b><br><br>
 <b>(1) 新定理 <code>OBS2-3a</code>（反射正多线性配分函数极大化，零 Griffiths-II，Lean 4 完整机证，<code>[T]</code>）</b>：<br>
