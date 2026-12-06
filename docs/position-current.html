@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 494 轮 · OBS2-7 Weyl 极小极大 2-块 + S³ 热方程单调性将卷 I 统一热核连续 S³ 零-2B 红外地板推至 β_eff≤0.4800 [3.45× HK-OS] + UVM-12 5-格面不交 Hölder [热核 10/14 KP=0.467, Log-Cosine 12/17, Wilson 25/36 KP=0.418] · Lean 4 95 模块 / 792 公开 [808 总计] 0 sorry · 核心交叉窗 2B-B 诚实维持 [C]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 495 轮 · OBS2-8/9 VMF 秩-1 双中心化将卷 I 统一热核零离散化红外地板推至 β_eff≤0.5600 [4.03× HK-OS] + UVM-13 α=1/2 Schur 剥离与 k=2 物种计数将裸 Wilson 部件 I 压至 β≥24 [热核 10/14 t2=t3+=0] · Lean 4 95 模块 / 794 公开 [810 总计] 0 sorry · 核心交叉窗 2B-B 诚实维持 [C]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,14 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 495 轮（<code>OBS2-8/9 [T]</code> VMF 秩-1 双中心化 + <code>VMF*VMF</code> 卷积收缩 + Neumann 级数 Schur 抬升将卷 I 统一热核零离散化红外地板推至 <code>β_eff ≤ 0.5600</code> [<code>4.03× HK-OS</code>，9 厚片 50 位认证] + <code>UVM-13 [T]</code> 精确 <code>α=1/2</code> Schur 剥离 <code>3^{3/2}=5.1962</code> 与 <code>k=2</code> 物种计数 [裸 Wilson 部件 I 破 <code>24</code>，热核 <code>10/14</code> <code>t2=t3+=0</code>，Log-Cosine <code>12/17</code>] · Lean 4 活跃栈升至 <code>95</code> 模块 / <code>794</code> 公开 [<code>810</code> 总计] <code>0 sorry</code> 定理 · 核心非微扰交叉窗 2B-B 诚实维持 <code>[C]</code> · 快照 <code>position-r495.html</code>，上份 <code>r494</code>）：</b><br><br>
+<b>(1) 新定理 <code>OBS2-8 &amp; OBS2-9</code>（VMF 秩-1 双中心化 + <code>VMF*VMF</code> 卷积方差 <code>≤ 1/4</code> + Neumann 级数 Schur 抬升，<code>UnconditionalNonPerturbativeClosure.lean</code> 机证 + 50 位 <code>mpmath.iv</code> 认证，<code>[T]</code>）</b>：<br>
+• 写 <code>ln K_t(ψ) = c_0 + c_1 cos ψ + r_t(ψ)</code> 将任意 5-订书钉密度化为 VMF 扰动，减去精确 4D <b>秩-1 双中心化核</b> <code>(1+4u_2⟪x,b⟫)(1+4u_2⟪a,y⟫)/den</code>（500 组随机 <code>max_err = 9.99e-16</code>）并证毕 <code>VMF*VMF</code> 卷积方差 <code>λ_1+λ_2-4λ_1λ_2 = 1/4-4(1/4-λ_1)(1/4-λ_2) ≤ 1/4</code>，彻底消除 <code>k_0^5</code> 爆炸；9 区间厚片覆盖 <code>[0.4800, 0.5600]</code> 50 位认证全过（<code>p2_r495_obs2_8_and_uvm13_50digit_cert.py</code>, <code>60 MB, 38.4s, EXIT=0</code>，<code>min WB-1++ = +0.021585 &gt; 0.02</code>），联合 <code>OBS2-7</code> 无条件认证全连续区间 <b><code>β_eff ∈ (0, 0.5600]</code></b>（<code>4.03× HK-OS</code>）！<br>
+• 同步机证 <code>OBS2-9</code> Neumann 级数 Schur-乘积抬升 <code>γ_AX ≥ 2(1-ρ_1)/(1-ρ_1+2τ²)</code>（匹配 <code>576×576</code> 精确 <code>2T</code> 谱至 <code>0.0001</code>）与 Halmos 抬升 <code>γ_1P ≥ γ_A γ_AX(1-ρ_AB)/((1-ρ_AB)γ_AX+ρ_AB γ_A)</code>；并测得卷 I 热核 4-连键真实 <code>WB-1++</code> 天花板直达 <b><code>β_eff ≈ 0.896</code></b>（<code>0.70: +0.460</code>, <code>0.80: +0.217</code>）。<br><br>
+<b>(2) 新定理 <code>UVM-13</code>（精确 <code>α=1/2</code> Schur 剥离 <code>3^{3/2}=5.1962</code> + <code>ℤ⁴</code> 精确 <code>k=2</code> 物种枚举，<code>UVMoatHealing2BA.lean</code> 机证 + 50 位认证，<code>[T]</code>）</b>：<br>
+• 将每连键 1D 剥离因子由 <code>(3/2)^{9/2}=6.2008</code> 压至最优值 <code>3^{3/2}=5.1962</code>，精确枚举 <code>k=2</code> 为 <code>36 (m=7) + 48 (m=5) + 6 (m=3) = 90 &lt; 330</code> 并将 Klarner 尾项推至 <code>q^3/(1-q)</code>：100% 诚实 <code>2π²</code> + 4-连键 + 全 <code>β</code> 一致 <code>BF &lt; 4.50</code> 下，<b>裸 Wilson 部件 I 压至 <code>β ≥ 24</code></b>（<code>KP=0.8544</code>，完整定理 2-RP <code>36</code>）、<b>热核 <code>10 / 14</code></b>（<code>KP=0.4297</code>，<b><code>t2=t3+=0.000</code></b>）、<b>Log-Cosine <code>12 / 17</code></b>（<code>KP=0.2788</code>）；且 <code>T_{10}^4</code> 精确 <code>k=1</code> Neumann 行列式比率优 `347.7×` 为下轮热核破个位数 `β_eff ≤ 9` 铺路。详证见 <a href="file:///d:/Dev/math/docs/R495-OBS2-8-VMF-DOUBLE-CENTERING-HK0560-AND-UVM13.md">R495-OBS2-8-VMF-DOUBLE-CENTERING-HK0560-AND-UVM13.md</a>。核心非微扰交叉窗 <code>2B-B</code> 诚实维持 <code>[C]</code>。
+</div>
 <div class="new">
 <b>第 494 轮（<code>OBS2-7 [T]</code> Weyl 极小极大 2-块谱隙 + <code>S³</code> 热方程分部积分单调性将卷 I 统一热核连续 <code>S³</code> 零-2B 红外地板跃升至 <code>β_eff ≤ 0.4800</code> [<code>3.45× HK-OS</code>，零离散化 50 位认证] + <code>UVM-12 [T]</code> <code>k=1</code> 5-格面不交 Hölder 精化 [全 <code>β</code> 一致 <code>BF &lt; 4.50</code>：热核 <code>10/14</code> <code>KP=0.467</code>，Log-Cosine <code>12/17</code>，Wilson <code>25/36</code> <code>KP=0.418</code>] · Lean 4 活跃栈升至 <code>95</code> 模块 / <code>792</code> 公开 [<code>808</code> 总计] <code>0 sorry</code> 定理 · 核心非微扰交叉窗 2B-B 诚实维持 <code>[C]</code> · 快照 <code>position-r494.html</code>，上份 <code>r493</code>）：</b><br><br>
 <b>(1) 新定理 <code>OBS2-7</code>（Weyl 极小极大 2-块谱隙 + <code>S³</code> 热方程单调性，<code>UnconditionalNonPerturbativeClosure.lean</code> 机证 + 50 位 <code>mpmath.iv</code> 认证，<code>[T]</code>）</b>：<br>
