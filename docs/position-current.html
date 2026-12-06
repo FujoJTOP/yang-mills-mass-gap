@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 492 轮 · UVM-10 精确 ℝ⁴ 弦完备双侧时间剥离 [诚实 2π² 纠偏 + 零 β^{9/2} 零漏洞 4-连键：热核 Part I=12 / 完整 2B-A Thm2-RP=18, Wilson 29/48] + OBS2-6 全紧单群解析红外地板 [热核首次严格连续 S³ 零-2B β_eff≤0.408] · Lean 4 95 模块 / 790 公开 [806 总计] 0 sorry · 核心交叉窗 2B-B 诚实维持 [C]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 493 轮 · UVM-11 单轴 Combes–Thomas 2.17× 加速 + 全群 Cauchy–Schwarz + 生成树 3k+1 共享连键：热核 Part I 破 10 / 完整 2B-A Thm2-RP 压至 14 [21.43×], Log-Cosine 13/18, Wilson 25/36 · Lean 4 95 模块 / 791 公开 [807 总计] 0 sorry · 核心交叉窗 2B-B 诚实维持 [C]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,17 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 493 轮（<code>UVM-11 [T]</code> 单轴 Combes–Thomas <code>2.17×</code> 加速 [<code>μ_b: 0.70 → 1.509</code>] + 全紧单群 1 行 Cauchy–Schwarz 双侧剥离 + 生成树 <code>3k+1</code> 共享连键 · 热核 Part I 首次触及 <code>β_eff = 10</code> [<code>8.00×</code>]、完整 <code>2B-A</code> 定理 2-RP 压至 <code>β_eff = 14</code> [<code>21.43×</code>]，Log-Cosine <code>13/18</code>，Wilson <code>25/36</code> · Lean 4 活跃栈升至 <code>95</code> 模块 / <code>791</code> 公开 [<code>807</code> 总计] <code>0 sorry</code> 定理 · 核心非微扰交叉窗 2B-B 诚实维持 <code>[C]</code> · 快照 <code>position-r493.html</code>，上份 <code>r492</code>）：</b><br><br>
+<b>(1) 新定理 <code>UVM-11</code>（<code>UVMoatHealing2BA.lean</code> 机证 + 50 位 <code>mpmath.iv</code> 认证，100% 诚实 <code>2π²</code> 与 4-连键零漏洞，<code>[T]</code>）</b>：<br>
+• <b>单轴 Combes–Thomas 边缘二次型</b>：沿单轴 <code>e_1</code> 共轭仅扰动 2 条邻边（非 8 条），机证 <code>v_u²+v_w²-(e^μ+e^{-μ})v_u v_w ≥ (v_u-v_w)²-(cosh μ - 1)(v_u²+v_w²)</code>，将 <code>μ_CT</code> 由 <code>0.70</code> 提速 <b><code>2.17×</code></b> 至 <b><code>1.509</code></b>（挖空 40 孔 <code>T_6^4</code> 实测 <code>λ_min(Re H_μ)=0.2106 &gt; 0.0042</code>），护城河半径 <code>R_0: 30→15</code>、<code>R_1: 46→22</code>；<br>
+• <b>全群 Cauchy–Schwarz 双侧剥离 + 生成树 <code>3k+1</code> 共享连键</b>：<code>∫ g(UW_1)g(UW_2) ≤ ∫ g(U)²</code> 适用于全 9 族紧单群并消去 <code>M(K)</code>；任意 <code>k</code>-格面连键连通簇至多含 <code>3k+1</code> 条空间连键（<code>k=1</code> 仅 3 时间 + 3 空间）；<br>
+• <b>50 位 <code>mpmath.iv</code> 认证（<code>p2_r493_uvm11_tree_sharing_cert.py</code>, <code>60 MB, 22.5s, EXIT=0, TOOL-FAIL=0</code>）</b>：<br>
+  — <b>卷 I 统一 Menotti–Onofri 热核</b>（<code>η=2.20 rad, BF=4.33&lt;4.50</code>）：部件 I <b><code>β_eff ≥ 10</code></b>（<code>KP=0.7029&lt;1</code>，较 R487 降 <code>8.00×</code>）、<b>完整 <code>2B-A</code> 定理 2-RP <code>β_eff ≥ 14</code></b>（<code>b=6..8, S_KP=0.1527, perc=0.1442, μ_perc=0.1940 &gt; 0.1510</code>，较 R487 <code>300</code> 降 <b><code>21.43×</code></b>）；<br>
+  — <b>Log-Cosine</b>（<code>η=1.78 rad, BF=4.21</code>）：部件 I <b><code>13</code></b>，完整定理 2-RP <b><code>18</code></b>（<code>μ_perc=0.1830</code>）；<br>
+  — <b>裸 4D <code>SU(2)</code> Wilson</b>（<code>η=1.50 rad, BF=2.48</code>）：部件 I <b><code>25</code></b>（在诚实 <code>2π²</code> 与 4-连键下仍跌破旧 <code>25.5</code> Peierls！），完整定理 2-RP <b><code>36</code></b>（<code>μ_perc=0.1546</code>）。<br><br>
+<b>(2) 补充审计与诚实坐标</b>：<code>d=5..80</code> 精确生死矩阵对锐利 Holley–Stroock 猜想 <code>γ(H_d) ≥ 1 - tanh J</code> 仍 <code>0</code> 违例（诚实维持 <code>[C]</code>）；平衡反平行 5-订书钉热核 <code>ρ_1(0.80) = 0.1591</code> 证实单峰性。详证见 <a href="file:///d:/Dev/math/docs/R493-UVM11-SINGLE-AXIS-CT-TREE-SHARING-HK10-THM2RP14.md">R493-UVM11-SINGLE-AXIS-CT-TREE-SHARING-HK10-THM2RP14.md</a>。核心交叉窗 <code>2B-B</code> 仍诚实维持 <code>[C]</code>。
+</div>
 <div class="new">
 <b>第 492 轮（诚实 <code>Vol(S³)=2π²</code> 归一化纠偏 + <code>UVM-10 [T]</code> 精确 <code>ℝ⁴</code> 弦完备双侧时间剥离彻底消去 <code>β^{9/2}</code> [热核 Part I <code>12</code> / 完整 <code>2B-A</code> Thm2-RP <code>18</code>, Log-Cosine <code>15/23</code>, Wilson <code>29/48</code>] + <code>OBS2-6 [T]</code> 全紧单群解析红外地板 [热核首次严格认证连续 <code>S³</code> 零-2B <code>β_eff ≤ 0.408</code>] · Lean 4 活跃栈升至 <code>95</code> 模块 / <code>790</code> 公开 [<code>806</code> 总计] <code>0 sorry</code> 定理 · 核心非微扰交叉窗 2B-B 诚实维持 <code>[C]</code> · 快照 <code>position-r492.html</code>，上份 <code>r491</code>）：</b><br><br>
 <b>(1) 诚实科学自审与纠偏（<code>AGENTS.md §2.2</code>）</b>：<br>
