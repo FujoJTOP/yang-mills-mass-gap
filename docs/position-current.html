@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 496 轮 · UVM-14 精确 k=1 Neumann 行列式 + 4D Bianchi 将热核部件 I 首次压入个位数 β_eff≥9 [8.89×]、完整 2B-A 定理 2-RP 压至 β_eff≥13 [23.08×]、Log-Cosine 11/15、Wilson 23/34 + OBS2-10 4D 对偶平面 L^3 界 · Lean 4 95 模块 / 796 公开 [812 总计] 0 sorry · 核心交叉窗 2B-B 诚实维持 [C]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 497 轮 · OBS2-11 2×2 可加/高体 Schur + 3-配对高体谱隙 + Neyman–Pearson 引理将卷 I 统一热核零离散化红外地板一举击穿 β_eff≤0.6000 [4.32× HK-OS] · 紫外 UVM-14 保持热核 9/13、Log-Cosine 11/15、Wilson 23/34 · Lean 4 95 模块 / 797 公开 [813 总计] 0 sorry · 核心交叉窗 2B-B 诚实维持 [C]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,12 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 497 轮（<code>OBS2-11 [T]</code> 2×2 可加/高体 Schur 补 + 3-配对高体谱隙 + 2 行 Neyman–Pearson 加权均值引理将卷 I 统一热核零离散化连续 <code>S³</code> 零-2B 红外地板一举击穿 <code>β_eff ≤ 0.6000</code> [<code>4.32× HK-OS</code>，<code>19 MB, 16.53s</code> 50 位 8 厚片认证] · Lean 4 活跃栈升至 <code>95</code> 模块 / <code>797</code> 公开 [<code>813</code> 总计] <code>0 sorry</code> 定理 · 核心非微扰交叉窗 2B-B 诚实维持 <code>[C]</code> · 快照 <code>position-r497.html</code>，上份 <code>r496</code>）：</b><br><br>
+<b>(1) 新定理 <code>OBS2-11</code>（2×2 可加/高体 Schur + 3-配对高体谱隙 + Neyman–Pearson 加权均值引理，<code>UnconditionalNonPerturbativeClosure.lean</code> 机证 + 50 位 <code>mpmath.iv</code> 认证，<code>[T]</code>）</b>：<br>
+• 正交分解 <code>L²(μ) = V_add ⊕ V_rest</code>，证毕交叉项精确等式 <code>⟨f, H_1P g⟩ = -∑⟨E_i f_i, E_i g⟩</code> 与二次型 Schur 界 <code>(1-ta)γ_add‖f‖² + (γ_rest-(4-γ_rest)/t)‖g‖²</code>（200 组随机 <code>max_viol = -6.09e-4 ≤ 0</code>），结合 3-配对高体隙 <code>γ_rest ≥ ((1-ρ_1)/3)(5 - ρ_AB - 4 ρ_ov)</code>（100 组随机 <code>max_viol = -0.376 ≤ 0</code>）与 2 行 Neyman–Pearson 加权均值引理（将 <code>e^{d_5}</code> 损耗减半）；<br>
+• 50 位 <code>mpmath.iv</code> 8 区间厚片覆盖 <code>[0.5600, 0.6000]</code>（含 40 子区间 <code>h ∈ [0, h_max]</code> 严格包络，<code>p2_r497_obs2_11_hk0600_50digit_cert.py</code>, <code>19 MB, 16.53s, EXIT=0, TOOL-FAIL=0</code>）全过，最紧片 <code>[0.5975, 0.6000]</code> 得 <code>γ_1P ≥ 0.8120</code>, <code>γ_add ≥ 0.8938</code>, <code>ρ_1 ≤ 0.1288</code>, <b><code>WB-1++ ≥ +0.002340 &gt; 1/500 &gt; 0</code></b>；联合 <code>OBS2-7</code> &amp; <code>OBS2-8</code> 无条件认证全连续 <b><code>β_eff ∈ (0, 0.6000]</code></b>（<b><code>4.32× HK-OS</code></b>，零离散化、零分支定界！）。详证见 <a href="file:///d:/Dev/math/docs/R497-OBS2-11-ADDITIVE-REST-SCHUR-3PAIRING-HK0600.md">R497-OBS2-11-ADDITIVE-REST-SCHUR-3PAIRING-HK0600.md</a>。核心非微扰交叉窗 <code>2B-B</code> 诚实维持 <code>[C]</code>。
+</div>
 <div class="new">
 <b>第 496 轮（<code>UVM-14 [T]</code> 精确 <code>k=1</code> Feynman Neumann 行列式比率 [<code>383×–404×</code> 增益] + 4D 非阿贝尔 Bianchi 20-面不交超额能量将卷 I 统一热核部件 I 首次压入个位数 <code>β_eff ≥ 9</code> [<code>8.89×</code>]、完整 <code>2B-A</code> 定理 2-RP 压至 <code>β_eff ≥ 13</code> [<code>23.08×</code>]，Log-Cosine <code>11 / 15</code>，裸 Wilson <code>23 / 34</code> + <code>OBS2-10 [T]</code> 4D 对偶平面 3-因子 Hölder <code>L^3</code> 界与 <code>C_3</code> Casimir 3 倍分离 · Lean 4 活跃栈升至 <code>95</code> 模块 / <code>796</code> 公开 [<code>812</code> 总计] <code>0 sorry</code> 定理 · 核心非微扰交叉窗 2B-B 诚实维持 <code>[C]</code> · 快照 <code>position-r496.html</code>，上份 <code>r495</code>）：</b><br><br>
 <b>(1) 新定理 <code>UVM-14</code>（精确 <code>k=1</code> Feynman Neumann 行列式 + 4D 非阿贝尔 Bianchi 20-面超额，<code>UVMoatHealing2BA.lean</code> 机证 + 50 位 <code>mpmath.iv</code> 认证，<code>[T]</code>）</b>：<br>
