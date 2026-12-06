@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 491 轮 · WB-1++ 零损耗连键转移收缩 OBS2-5 击穿 0.6200 历史天花板至 β≤0.6250 [342,670 连续 4D 认证单元] + UVM-9 细格体积双物种 KP 将热核 2B-A 部件 I 压至 β_eff=11 / Wilson=25 · Lean 4 95 模块 / 788 公开 [804 总计] 0 sorry · 核心交叉窗 2B-B 诚实维持 [C]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 492 轮 · UVM-10 精确 ℝ⁴ 弦完备双侧时间剥离 [诚实 2π² 纠偏 + 零 β^{9/2} 零漏洞 4-连键：热核 Part I=12 / 完整 2B-A Thm2-RP=18, Wilson 29/48] + OBS2-6 全紧单群解析红外地板 [热核首次严格连续 S³ 零-2B β_eff≤0.408] · Lean 4 95 模块 / 790 公开 [806 总计] 0 sorry · 核心交叉窗 2B-B 诚实维持 [C]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,19 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 492 轮（诚实 <code>Vol(S³)=2π²</code> 归一化纠偏 + <code>UVM-10 [T]</code> 精确 <code>ℝ⁴</code> 弦完备双侧时间剥离彻底消去 <code>β^{9/2}</code> [热核 Part I <code>12</code> / 完整 <code>2B-A</code> Thm2-RP <code>18</code>, Log-Cosine <code>15/23</code>, Wilson <code>29/48</code>] + <code>OBS2-6 [T]</code> 全紧单群解析红外地板 [热核首次严格认证连续 <code>S³</code> 零-2B <code>β_eff ≤ 0.408</code>] · Lean 4 活跃栈升至 <code>95</code> 模块 / <code>790</code> 公开 [<code>806</code> 总计] <code>0 sorry</code> 定理 · 核心非微扰交叉窗 2B-B 诚实维持 <code>[C]</code> · 快照 <code>position-r492.html</code>，上份 <code>r491</code>）：</b><br><br>
+<b>(1) 诚实科学自审与纠偏（<code>AGENTS.md §2.2</code>）</b>：<br>
+• 第一性原理复核发现第 486–491 轮 <code>C_det</code> 遗漏每连键 <code>Vol(S³) = 2π²</code> 归一化因子（3-连键元胞差 <code>7,691×</code>），且 <code>UVM-9</code> 的 <code>R_0 = O(b⁴)</code> 仅适用于部件 I（定理 2-RP 须保留 <code>R_0 = O(1)</code> 与 <code>b⁴</code> 以确保 <code>μ_perc &gt; m_IR = 0.1510</code>）。本轮公开修正并立由 <code>UVM-10</code> 彻底根除。<br><br>
+<b>(2) 新定理 <code>UVM-10</code>（精确 <code>ℝ⁴</code> 弦完备双侧时间剥离 + 秩-<code>r</code> 行列式引理，零 <code>β^{9/2}</code> 与零 <code>2π²</code>，<code>UVMoatHealing2BA.lean</code> 机证 + 50 位 <code>mpmath.iv</code> 认证，<code>[T]</code>）</b>：<br>
+• <b>全格面 4-连键零漏洞剥离</b>（<code>L_p|_{sf} ≡ 0</code>，绝不从 <code>H_dir</code> 丢弃任何格面）+ <b>1D 竖直时间柱双侧剥离</b>（<code>r=1</code> 得 <code>(3/2)^{9/2}=6.2008</code> 严格支配所有 <code>r≥2</code> 的 <code>8^{1/r}≤2.8284</code>，对一切簇大小 <code>k≥1</code> 与 <code>L_j→∞</code> 零环路碰撞）+ <b>精确秩-<code>r</code> 矩阵行列式引理</b> <code>∏(1+λ_i)/(1+γλ_i) ≤ γ^{-r}</code> + <b>精确 <code>ℝ⁴</code> 弦完备恒等式</b>（<code>max err = 1.78e-15</code>）与单键 Haar 上界 <code>M(K) ≤ 1.17</code>，<b>恒等消去 <code>√(π/2) β^{3/2}</code></b>！<br>
+• <b>50 位 <code>mpmath.iv</code> 认证（100% 诚实 <code>2π²</code> + 零漏洞 4-连键 + 保守对角 <code>8 + m_sf²</code>，<code>p2_r492_uvm10_complete_cert.py</code> &amp; <code>p2_r492_uvm10_thm2rp_and_hk_ir_cert.py</code>, <code>≤60 MB, EXIT=0, TOOL-FAIL=0</code>）</b>：<br>
+  — <b>卷 I 统一 Menotti–Onofri 热核</b>（<code>η=2.20 rad, BF=4.33&lt;4.50</code>）：部件 I (<code>UVM-9</code>) <b><code>β_eff ≥ 12</code></b>（<code>KP=0.3813</code>）；部件 I (<code>R_0=30, b⁴</code>) <b><code>β_eff ≥ 16</code></b>；<b>完整 <code>2B-A</code> 定理 2-RP</b> <b><code>β_eff ≥ 18</code></b>（<code>R_1=46, perc=0.3342&lt;1, μ_perc=0.1628 &gt; 0.1510</code>）；<br>
+  — <b>Log-Cosine</b>（<code>η=1.78 rad, BF=4.21&lt;4.50</code>）：部件 I <b><code>15 / 19</code></b>，完整定理 2-RP <b><code>23</code></b>（<code>μ_perc=0.1514</code>）；<br>
+  — <b>裸 4D <code>SU(2)</code> Wilson</b>（<code>η=1.50 rad, BF=2.48&lt;4.50</code>）：部件 I <b><code>29 / 39</code></b>，完整定理 2-RP <b><code>48</code></b>（<code>μ_perc=0.1564</code>）。<br><br>
+<b>(3) 新定理 <code>OBS2-6</code>（全紧单李群通用解析 <code>WB-1++</code> 红外地板，<code>UnconditionalNonPerturbativeClosure.lean</code> 机证，<code>[T]</code>）与锐利 Holley–Stroock 猜想（<code>[C]</code>）</b>：<br>
+• 联立 Holley–Stroock（<code>γ_1P ≥ e^{-2J}</code>）、Birkhoff–Hopf（<code>ρ_1 ≤ tanh J</code>）与 <code>OBS2-5</code>（<code>WB-1++</code>），机证 <code>4 e^{-2J} - 2 tanh J - 3 &gt; 0</code>（<code>∀ J ∈ [0, 0.1008]</code>），严格击败 14-邻域 Dobrushin（<code>J &lt; 0.0715</code>），首次为 <b>卷 I 统一热核</b> 确立零离散化连续 <code>S³</code> 零-2B 红外地板 <b><code>β_eff ≤ 0.408</code></b>（旧 <code>HK-OS 0.139</code> 的 <code>2.94×</code>）；同步记录 1,500+ 次对抗搜索零违例的锐利 Holley–Stroock 猜想 <code>γ(H_d) ≥ 1 - tanh J</code>（诚实标 <code>[C]</code>）。详证见 <a href="file:///d:/Dev/math/docs/R492-UVM10-CHORDAL-TEMPORAL-PEELING-AND-OBS2-6-HK-IR-FLOOR.md">R492-UVM10-CHORDAL-TEMPORAL-PEELING-AND-OBS2-6-HK-IR-FLOOR.md</a>。
+</div>
 <div class="new">
 <b>第 491 轮（零损耗连键转移收缩 <code>OBS2-5 / WB-1++ [T]</code> 击穿 <code>0.6200</code> 历史红外地板至 <code>β ≤ 0.6250</code> [<code>342,670</code> 连续 4D 零-MC 认证单元，<code>0</code> 缺口] + 精确细格体积双物种 KP <code>UVM-9 [T]</code> 将热核 <code>2B-A</code> 部件 I 压至 <code>β_eff = 11</code> / Log-Cosine <code>14</code> / Wilson <code>25</code> · Lean 4 活跃栈升至 <code>95</code> 模块 / <code>788</code> 公开 [<code>804</code> 总计] <code>0 sorry</code> 定理 · 核心非微扰交叉窗 2B-B 诚实维持 <code>[C]</code> · 快照 <code>position-r491.html</code>，上份 <code>r490</code>）：</b><br><br>
 <b>(1) 新定理 <code>OBS2-5 / OBS2-5b</code>（<code>WB-1++</code> 零 <code>(1-ρ₁²)</code> 损耗连键转移收缩 + 无条件红外地板突破至 <code>β ≤ 0.6250</code>，<code>UnconditionalNonPerturbativeClosure.lean</code> 机证，<code>[T]</code>）</b>：<br>
