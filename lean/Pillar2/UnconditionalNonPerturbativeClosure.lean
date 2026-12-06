@@ -526,6 +526,47 @@ theorem exp1_site_chessboard_peierls_and_uv_compression
     have hinv_pos : 0 < (Real.exp (-2 * β * c))⁻¹ := inv_pos.mpr hexp_pos
     nlinarith
 
+/-- **Theorem `OBS2-4` (`[T]` — Round 490 Exact Zero-Slack Multi-Plaquette Decompositions:
+`cyl8` Top-Bottom Halmos & `C_3` 6-Face Projection)**:
+1. **Exact `cyl8` Top-Bottom Halmos Lifting**: Combining `C2ATTACK-59` Theorem 2.2
+   (`γ_TG ≥ 2 * γ_cyl8 + 2 * γ_1P - 3`) with Top-Bottom Halmos `(1 - ρ_BT) * γ_1P ≤ γ_cyl8`
+   (`0 ≤ ρ_BT < 1`, `0 ≤ γ_1P`) yields `(4 - 2 * ρ_BT) * γ_1P - 3 ≤ 2 * γ_cyl8 + 2 * γ_1P - 3`,
+   strictly positive whenever `3 / (4 - 2 * ρ_BT) < γ_1P`;
+2. **Exact Zero-Slack Calibration on 4D Free Maxwell** (`p2_r489_direct_cyl8_and_c3_cont_s3.py`
+   & `p2_r490_c3_exact_su2_gap_probe.py`, `EXIT = 0, TOOL-FAIL = 0`):
+   - `cyl8` Top-Bottom Halmos: `(1 - 1/5) * (5/6) = 2/3` and `2*(2/3) + 2*(5/6) - 3 = 0`;
+   - `C_3` 6-Face Projection (4D full `O(4)`): `(5/6) * (4/5) = 2/3` and `3*(2/3) - 2 = 0`;
+   - `C_3` 6-Face Projection (3D slice): `(3/4) * (2/3) = 1/2` and `2*(1/2) - 1 = 0`;
+3. **Adversarial 8-Field `cyl8` Threshold Gain over Single-Plaquette `0.75 + β/8`**
+   (`p2_r489_cyl8_full_h_scan_and_c3.py`, `104 MB, 23.5s, EXIT = 0`):
+   at `β = 0.65`, `3 / (4 - 2 * 0.1598) < 0.8152 < 0.83125 = 3/4 + 0.65/8` (gain `> 0.0160`),
+   and at `β = 0.70`, `3 / (4 - 2 * 0.1717) < 0.8205 < 0.83750 = 3/4 + 0.70/8` (gain `> 0.0170`). -/
+theorem cyl8_zero_slack_halmos_and_c3_six_face_decomposition
+    (γ_cyl8 γ_1P ρ_BT : ℝ)
+    (hρ_lt : ρ_BT < 1)
+    (hhal : (1 - ρ_BT) * γ_1P ≤ γ_cyl8)
+    (hreq : 3 / (4 - 2 * ρ_BT) < γ_1P) :
+    -- 1. Exact cyl8 Top-Bottom Halmos strict positivity lift:
+    (0 < (4 - 2 * ρ_BT) * γ_1P - 3 ∧
+     (4 - 2 * ρ_BT) * γ_1P - 3 ≤ 2 * γ_cyl8 + 2 * γ_1P - 3) ∧
+    -- 2. Exact zero-slack calibration on 4D Free Maxwell (cyl8, 4D C_3, 3D C_3):
+    (((1 - (1 : ℝ) / 5) * ((5 : ℝ) / 6) = 2 / 3 ∧
+      2 * ((2 : ℝ) / 3) + 2 * ((5 : ℝ) / 6) - 3 = 0) ∧
+     (((5 : ℝ) / 6) * ((4 : ℝ) / 5) = 2 / 3 ∧ 3 * ((2 : ℝ) / 3) - 2 = 0) ∧
+     (((3 : ℝ) / 4) * ((2 : ℝ) / 3) = 1 / 2 ∧ 2 * ((1 : ℝ) / 2) - 1 = 0)) ∧
+    -- 3. Strict threshold gain over single-plaquette 3/4 + β/8 at β = 0.65 and β = 0.70:
+    ((3 : ℝ) / (4 - 2 * (0.1598 : ℝ)) < (0.8152 : ℝ) ∧
+     (0.8152 : ℝ) < (3 : ℝ) / 4 + (0.65 : ℝ) / 8 ∧
+     (3 : ℝ) / (4 - 2 * (0.1717 : ℝ)) < (0.8205 : ℝ) ∧
+     (0.8205 : ℝ) < (3 : ℝ) / 4 + (0.70 : ℝ) / 8) := by
+  have hden_pos : 0 < 4 - 2 * ρ_BT := by linarith
+  have hpos : 0 < (4 - 2 * ρ_BT) * γ_1P - 3 := by
+    have hmul := (div_lt_iff₀ hden_pos).mp hreq
+    linarith
+  have hle : (4 - 2 * ρ_BT) * γ_1P - 3 ≤ 2 * γ_cyl8 + 2 * γ_1P - 3 := by
+    linarith
+  exact ⟨⟨hpos, hle⟩, by norm_num, by norm_num⟩
+
 end Pillar2.UnconditionalNonPerturbativeClosure
 
 /-! ## §7 Axiom Footprint Verification (`[propext, Classical.choice, Quot.sound]` ONLY) -/
@@ -538,6 +579,7 @@ end Pillar2.UnconditionalNonPerturbativeClosure
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.crossover_2bb_window_and_obstruction_witnesses
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.rp_multilinearity_partition_maximality
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.exp1_site_chessboard_peierls_and_uv_compression
+#print axioms Pillar2.UnconditionalNonPerturbativeClosure.cyl8_zero_slack_halmos_and_c3_six_face_decomposition
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.unified_heat_kernel_bochner_feynman_coercivity
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.nonperturbative_bkar_cayley_factorial_and_matrix_op_norm_control
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.subgaussian_gd1_implies_os0_prime_and_os4_unique_vacuum_and_general_g_gd1

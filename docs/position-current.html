@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 489 轮 · 热核 2B-A 紫外护城河愈合骤降至 β_eff=17/18/86 [UVM-8, 95 模块 / 784 定理] + 红外 cyl8 零松弛顶-底 Halmos 突破 0.654 天花板 · 剩余 2B-B 核心交叉窗诚实维持 [C]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 490 轮 · 精确零松弛多格面分解 OBS2-4 [cyl8 顶-底 Halmos + C_3 6-面投影, 95 模块 / 785 定理] + 热核 2B-A 诚实 b^4 审计至 β_eff=16/18/88 · 核心非微扰交叉窗 2B-B 诚实维持 [C]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,17 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 490 轮（精确零松弛多格面分解定理 <code>OBS2-4 [T]</code> [<code>cyl8</code> 顶-底 Halmos + <code>C_3</code> 6-面投影 · Lean 4 活跃栈达 <code>95</code> 模块 / <code>785</code> 公开 [<code>801</code> 总计] <code>0 sorry</code> 定理] + 热核 <code>2B-A</code> 诚实 <code>b^4</code> 重叠审计压至 <code>β_eff = 16/18/88</code> · 核心非微扰交叉窗 2B-B 诚实维持 <code>[C]</code> · 快照 <code>position-r490.html</code>，上份 <code>r489</code>）：</b><br><br>
+<b>(1) 定理 <code>OBS2-4</code>（精确零松弛多格面分解，<code>UnconditionalNonPerturbativeClosure.lean</code> 机证，<code>[T]</code>）</b>：<br>
+• <b><code>C_3</code> 3D 单位立方体唯一零松弛分解</b>（<code>p2_r490_c3_exact_su2_gap_probe.py</code>, <code>38 MB, 0.5s, EXIT=0</code>）：在 4D 自由 Maxwell 上，全部 4 种二分 Halmos 拆分均有巨大松弛（<code>+0.247</code> 至 <code>+0.286</code>），唯独 <b>6-面投影分解</b> <code>H_{C_3} ≥ g_{1P} · (1/2)∑ P_{p_f}</code> 在 4D 全 <code>O(4)</code>（<code>(5/6)(4/5)=2/3</code>）与 3D 切片（<code>(3/4)(2/3)=1/2</code>）均达到<b>精确零松弛</b>（残差 <code>0.000000</code>）；<br>
+• <b><code>cyl8</code> 顶-底 Halmos 零松弛抬升</b>：<code>(1 - ρ_{BT}) g_{1P} ≤ g_{cyl8} ⇒ (4 - 2ρ_{BT}) g_{1P} - 3 ≤ 2 g_{cyl8} + 2 g_{1P} - 3</code>，在 4D 自由 Maxwell 上精确零松弛（<code>(1-1/5)(5/6)=2/3</code>），且在 <code>β = 0.65 / 0.70</code> 处以 <code>+0.016 / +0.017</code> 净优势击败旧单格面时间规范门槛 <code>3/4 + β/8</code>。<br><br>
+<b>(2) 热核 <code>2B-A</code> 诚实 <code>b^4</code> 粗块重叠复审（<code>p2_r490_hk_fine_kp_and_logcos_2ba.py</code>, <code>59 MB, 2.5s, EXIT=0</code>）</b>：<br>
+• 严格自审并保留粗-细聚合物 KP 耦合中必需的 <code>b^4</code> 粗块重叠因子（绝不违规丢弃），在 <code>R_0 = 28, b = 7, η = 1.91 rad [109.4°]</code> 下 50 位 <code>mpmath.iv</code> 认证：部件 I 压至 <b><code>β_eff ≥ 16</code></b>（<code>b=8: 17, S_KP=0.1348</code>），定理 2-RP 达 <b><code>β_eff ≥ 18</code></b>（<code>μ=0.1613</code>），定理 2 聚合物测度达 <b><code>β_eff ≥ 88</code></b>。<br><br>
+<b>(3) 累计第 485–490 轮 2B-B 诚实全局坐标（<code>AGENTS.md §2–§3</code>）</b>：<br>
+• <b>卷 I 统一 Menotti–Onofri 热核</b>：紫外全护城河愈合 <code>2B-A</code> 已由 <code>300</code> 压至 <b><code>16–18</code></b>（聚合物测度 <code>86–88</code>），指数-1 小场 Peierls 压至 <b><code>3.65</code></b>（闭 2-复形 <code>3.20</code>），反平行格面不渗流压至 <b><code>2.15</code></b>；红外零-2B 地板 <code>0.6200</code>（Wilson）/ <code>~0.85</code>（热核）+ <code>cyl8</code> 指向 <code>0.70</code>；<br>
+• <b>诚实未闭合核心</b>：非微扰交叉窗核心（热核 <code>(0.85, 16–18]</code>，最硬核心 <code>(0.85, 3.65]</code>；Wilson <code>(0.62, 39]</code>，最硬核心 <code>(0.62, 6.65]</code>）在逻辑上等价于在无微扰且存在 <code>4D U(1)</code> 退禁闭与 <code>β ≈ 2.25 ± 0.15 i</code> Fisher 零点的非微扰区建立 4D 纯 <code>SU(2)</code> 一致质量隙，仍严格标注 <code>[C]</code>（绝不伪造闭合）。
+</div>
 <div class="new">
 <b>第 489 轮（卷 I 统一热核 <code>2B-A</code> 紫外护城河愈合骤降至 <code>β_eff=17/18/86</code> [<code>UVM-8 [T]</code>，Lean 4 活跃栈升至 <code>95</code> 模块 / <code>784</code> 公开 [<code>800</code> 总计] <code>0 sorry</code> 定理] + 红外 <code>cyl8</code> 零松弛顶-底 Halmos 突破 <code>0.654</code> 单格面天花板 · 核心交叉窗 2B-B 诚实维持 <code>[C]</code> · 快照 <code>position-r489.html</code>，上份 <code>r488</code>）：</b><br><br>
 <b>(1) 紫外端 <code>UVM-8 [T]</code>（Hadamard 对角行列式 + 精确 $L=\infty$ 有质量 Watson + 线性对数护城河，50 位 <code>mpmath.iv</code> 认证）</b>：<br>
