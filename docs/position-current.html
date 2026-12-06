@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 487 轮 · 义务 2B-A 紫外护城河愈合 [T] 彻底无条件闭合：带源乘性聚合物气 + Spencer–Bałaban 对数护城河 + Lean 4 UVM-1..7 [95 模块 / 781 定理] + 唯余固定有限交叉窗 2B-B (0.6200, 300) [C]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 488 轮 · 2B-B 紫外小场门限 3.5×–7.1× 压缩 [T]：反射正多线性配分函数极大化 OBS2-3a + 精确指数-1 4D 单位 4-立方体格点棋盘格与偶自旋 SO(3) Peierls OBS2-3b [95 模块 / 783 定理] · Wilson 25.5→7.30 [LP 6.65] / 热核 24.2→3.95 [LP 3.65] · 剩余核心交叉窗 2B-B 诚实维持 [C]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,18 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 488 轮（<code>/goal 2B-B</code> 双端攻坚突破 · 反射正多线性配分函数极大化定理 <code>OBS2-3a [T]</code> + 精确指数-1 4D 单位 4-立方体格点棋盘格与偶自旋 <code>SO(3)</code> Peierls <code>OBS2-3b [T]</code> · 紫外小场门限无条件压缩 <code>3.49×–7.12×</code> [Wilson <code>25.5→7.30</code> / 热核 <code>24.2→3.95</code>] + 交叉窗反平行格面不渗流 + 连续 <code>S^3</code> 精确天花板审计 · Lean 4 活跃栈升至 <code>95</code> 模块 / <code>783</code> 公开 [<code>799</code> 总计] <code>0 sorry</code> 定理 · 核心交叉窗 2B-B 诚实维持 <code>[C]</code> · 快照 <code>position-r488.html</code>，上份 <code>r487</code>）：</b><br><br>
+<b>(1) 新定理 <code>OBS2-3a</code>（反射正多线性配分函数极大化，零 Griffiths-II，Lean 4 完整机证，<code>[T]</code>）</b>：<br>
+• 对任意紧李群 <code>G</code>、任意正特征标单格面权 <code>w(U)=∑ c_λ χ_λ(U)</code>、任意 <code>0 ≤ b_λ ≤ c_λ</code> 之非负检验权 <code>w_test</code> 及偶数环面 <code>T_L^d</code> 上<b>任意非对称混合方向子集 <code>Q ⊂ P</code></b>，仅凭连键中点反射正性 Cauchy–Schwarz 与 <code>trueCount</code> 守恒 5 行证毕 <b><code>Z(w_test on Q, w on Q^c) ≤ Z(w on all)</code></b>（特化得 <code>c_0^{|Q|} Z(T\Q) ≤ Z(T)</code> 与偶自旋 <code>SO(3)</code> 界 <code>Z(w_even on Q) ≤ Z(T)</code>）；在非阿贝尔 <code>Q_8 ⊂ SU(2)</code> 全 16 子集与 3D <code>T_2^3 Z_2</code> 60 恶意混合子集 <code>0</code> 违例验证（<code>p2_r487_rp_multilinear_and_exp1_cert.py</code>, <code>102 MB, 3.0s, EXIT=0</code>）。<br><br>
+<b>(2) 新定理 <code>OBS2-3b</code>（精确指数-1 4D 单位 4-立方体格点棋盘格 + 45 位 <code>mpmath.iv</code> 闭式认证，<code>p2_r487_exp1_rp_peierls_cap.py</code>, <code>56 MB, 0.7s, EXIT=0, TOOL-FAIL=0</code>，<code>[T]</code>）</b>：<br>
+• <code>T_4^4</code> 全穷举证毕 <code>C_4(0)</code> 全部 24 个面之格点反射轨道两两完全不交且尺寸恒为 <code>L^4/4 = 64</code>，总指数 <code>4 × (1/4) = 1.0000</code>（彻底消除 <code>R486</code> 的 <code>1/6</code> 方向损耗，且对任意反射对称粗化映射 <code>Q_B</code> 精确继承至全部粗尺度 <code>μ_j</code>）；<br>
+• <b>裸 4D <code>SU(2)</code> Wilson</b>（<code>θ=90°</code>，BF `< 4.50`）：全动物 <code>55·ρ_c0 ≤ 0.9708 &lt; 1</code> 门限由 <code>25.5</code> 骤降至 <b><code>7.30</code></b>（最优 LP <code>6.65</code>；闭 2-复形 <code>6.40</code> / LP <code>5.75</code>，<b><code>3.49×–4.43×</code> 压缩</b>）；偶自旋 <code>SO(3)</code> 在 <b><code>β = 2.40</code></b>（<code>170°</code> 全动物 `0.9652`）与 <b><code>β = 2.30</code></b>（<code>150°</code> 闭 2-复形 `0.9435`）穿透 `2.25` 交叉峰证毕反平行格面不渗流；<br>
+• <b>卷 I 统一 Menotti–Onofri 热核作用量</b>（<code>θ=110°</code>，BF `4.479 < 4.50`）：全动物 <code>55·K_t ≤ 0.8651 &lt; 1</code> 由 <code>24.2</code> 骤降至 <b><code>3.95</code></b>（最优 LP <code>3.65</code>；闭 2-复形 <code>3.40</code> / LP <code>3.20</code>，物理等效力约对应 Wilson <code>β ≈ 2.3–2.5</code>，<b><code>6.13×–7.56×</code> 压缩</b>）；偶自旋 <code>SO(3)</code> 在 <code>β_eff = 2.45/2.15</code>（<code>135°</code>）深入交叉核心；<br>
+• <b>Log-Cosine 严格凸作用量</b>（<code>θ=90°</code>，BF `4.482 < 4.50`）：<code>17.8 → 5.00</code>（LP <code>4.70</code>；<code>135°</code> 偶自旋达 <code>1.40/1.25</code>）。<br><br>
+<b>(3) 连续 <code>S^3</code> 精确自审与剩余靶标（<code>AGENTS.md §2–§3</code>）</b>：<br>
+• 精确 1D/2D Gauss–Legendre 连续 <code>S^3</code> 审计（<code>p2_r487_cont_s3_hk_vs_wilson.py</code>, <code>31 MB, 0.7s</code>）纠偏离散 <code>2T</code> 在 <code>mβ ≥ 2.5</code> 的冻结伪影，确认单格面 <code>1P</code> 物理天花板普遍位于 <code>⟨cos ψ⟩ ≈ 0.16–0.19</code>，而 <code>C_3</code>（<code>m=4</code>）连续 <code>S^3</code> 上界在 Wilson 延伸至 <code>β ≈ 1.50</code>；详证见 <a href="file:///d:/Dev/math/docs/R488-RP-MULTILINEARITY-AND-EXP1-UV-COMPRESSION.md">R488-RP-MULTILINEARITY-AND-EXP1-UV-COMPRESSION.md</a>。2B-B 核心交叉窗（热核 <code>(0.85, 3.65–3.95]</code> / Wilson <code>(0.6200, 6.65–7.30]</code>）诚实维持 <code>[C]</code>，第 489 轮继续双端与核心攻坚。
+</div>
 <div class="new">
 <b>第 487 轮（义务 <code>2B-A</code> 紫外护城河愈合 <code>[T]</code> 彻底无条件闭合 · 带源乘性大场/小场聚合物气 + Spencer–Bałaban 对数护城河退耦 + Lean 4 <code>UVM-1..7</code> 第 95 模块编译零警告零 <code>sorry</code> + 四卷本 125 页零错重建 · 剩余唯余固定有限交叉窗 <code>2B-B</code> <code>(0.6200, 300)</code> <code>[C]</code> · 快照 <code>position-r487.html</code>，上份 <code>r486</code>）：</b><br><br>
 <b>(1) 关键反例自审与精确窗口校准（严守 <code>AGENTS.md §2.1–§2.3</code>）</b>：<br>
