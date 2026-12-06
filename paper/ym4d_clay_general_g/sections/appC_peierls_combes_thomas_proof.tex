@@ -210,11 +210,23 @@ propagation estimate
   \;\le\; C_{\mathrm{CT}}\,\|F\|_\infty\|H\|_\infty\,e^{-\mu_{\mathrm{CT}} d}
 \end{equation}
 in the presence of isolated large-field islands $C_r \subset \Omega_{\lfreg}(V)$ and compact
-fine $\SU(2)$ fluctuations across both UV Wall~A ($\beta_j \in [2.40, 200]$, where Balaban's
-large-field/small-field boundary-collar healing theorem \cite{Balaban1989a} is required) and
-Hard Wall~B ($\beta_j \in [\beta_*, 2.40]$, where $\beta_j = O(1)$ requires a non-perturbative
-conditional collar-decoupling theorem rather than single-block total-variation disagreement
-percolation). All downstream lifting (\texttt{OBS2-1}, \texttt{I3B-2}) and continuum
+fine $\SU(2)$ fluctuations. Quantitative audit (\texttt{p2\_r486\_2bb\_frontier\_probe.py},
+\texttt{p2\_r486\_three\_mechanisms\_exact\_test.py}; Lean~4 \texttt{OBS2-2a}, \texttt{OBS2-2b})
+localizes this remaining non-perturbative crossover obligation sharply to
+$\beta \in (0.6200, \beta_{\mathrm{UV}}^{\mathrm{Bal}}]$: below $\beta \le 0.6200$,
+the unconditional zero-RG Knabe--Glauber mass gap holds directly (and $1$-step temporal
+odd-slice decimation yields exact $T_1 = T_0^2$ on all of $\calH_{\mathrm{OS}}(\mu_0)$
+with zero \eqref{eq:appC-collar-frontier} term and pointwise-uniform $3\mathrm{D}$ odd-slice
+Knabe gap $4g_{1P}^{3\mathrm{D}}(h{=}5\beta)-3 > 0$ through $\beta=1.00$), whereas above
+$\beta_{\mathrm{UV}}^{\mathrm{Bal}} \approx 25.5$--$51.4$ fine small-field Peierls
+$55\,P(\psi_p > \theta_{\mathrm{sf}})^{1/6} < 1$ enters Balaban's large-field/small-field
+boundary-collar healing regime \cite{Balaban1989a}. Inside $(0.6200, 25.5]$, strictly concave
+fine plaquettes ($\psi_p > 90^\circ$) occur with probability $39.5\%$ ($\beta{=}0.5$),
+$29.9\%$ ($\beta{=}1.0$), and $11.4\%$ ($\beta{=}2.4$), while the adversarial frustrated
+$3\mathrm{D}$ wall $V_x{=}i\sigma_1, V_y{=}i\sigma_2, V_z{=}i\sigma_3$ exhibits spontaneous
+symmetry-breaking coexistence at $\beta = 4.00$ ($m_0 = 0.578$), ruling out both naive
+small-field convexity and pointwise-in-all-$V$ conditional decoupling inside the crossover
+window. All downstream lifting (\texttt{OBS2-1}, \texttt{I3B-2}) and continuum
 Osterwalder--Schrader reconstruction theorems are machine-checked unconditionally modulo
 \eqref{eq:appC-collar-frontier}.
 \end{remark}

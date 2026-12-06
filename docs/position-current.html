@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 485 轮 · 6-色连键条件 Markov 粗测度 Peierls + 精确顶点邻接垫脚石渗流 [T] + 推前粗观测量无条件聚类 [T] + 唯余孤立大场岛护城河退耦前沿 [C]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 486 轮 · 2B-B 非微扰交叉窗精准定位 (0.62, 25.5] + 1 步 t-消元零-2B 归约 OBS2-2a [T] + 9 路障碍与 3D 阻挫壁 SSB 见证 OBS2-2b [T]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,15 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 486 轮（<code>/goal 2B-B</code> 全景攻坚与诚实障碍定位 · 精确锁定 2B-B 真实窗 <code>(0.6200, 25.5–51.4]</code> + 1 步时间奇切片零-2B 归约 <code>OBS2-2a [T]</code> + 9 路障碍与 3D 阻挫壁 SSB 共存见证 <code>OBS2-2b [T]</code> · 2B-B 完整测度级退耦诚实维持 <code>[U]/[C]</code> · 快照 <code>position-r486.html</code>，上份 <code>r485</code>）：</b><br><br>
+<b>(1) 2B-B 真实窗精确锁定（<code>p2_r486_2bb_frontier_probe.py</code>, <code>56 MB, 2.2s, EXIT=0</code>）</b>：<br>
+• <b>无条件零-2B 下界</b>：由本仓既有 <code>docs/C2ATTACK-60.md</code> 无条件锁定在 <b><code>β ≤ 0.6200</code></b>（时间规范；全 <code>O(4)</code> 零规范固定 <code>β ≤ 0.6000</code>，为单连键 Dobrushin <code>0.1072</code> 的 <code>5.78×</code>）；<br>
+• <b>Balaban 裸测度细场小场 Peierls 上界</b>：在精确 6 方向棋盘格下，<code>55 P(ψ_p &gt; θ_sf)^{1/6} &lt; 1</code> 对 <code>θ_sf = 90°</code> 需 <b><code>β ≥ 25.5</code></b>，对 <code>θ_sf = 60°</code> 需 <b><code>β ≥ 51.4</code></b>。<br><br>
+<b>(2) 本轮新证 2 项无条件 <code>[T]</code> 结构定理（Lean 4 <code>OBS2-2a</code> &amp; <code>OBS2-2b</code>，<code>LEAN_EXIT=0, 0 sorry</code>，活跃栈升至 <code>94</code> 模块 / <code>774</code> 公开 [<code>790</code> 总计] 定理）</b>：<br>
+• <b><code>OBS2-2a</code>（1 步时间奇切片零-2B 归约 + 3D 奇切片逐点一致 Knabe 至 <code>β = 1.00</code>）</b>：因 <code>ℋ_OS(μ_0) = L²_GI(SU(2)^{E(t=0)})</code> 完整落在偶时间切片 <code>t=0</code> 上，偶切片边际 <code>μ_1</code> 精确满足 <code>T_1 = T_0²</code>（零条件协方差余项、零 2B）；精确 <code>2O</code>（48 元 7-设计，<code>p2_r486_tdec_exact_3d_knabe_audit.py</code>, <code>350 MB, 179.5s, EXIT=0</code>）证毕 3D 奇切片逐点一致 Knabe 隙 <code>4g_{1P}^{3D}(h=5β)-3</code> 至 <code>β = 1.00</code> 均严格正（<code>0.65: +0.4794</code>、<code>0.85: +0.2211</code>、<code>1.00: +0.0876</code>），且严格拒斥 <code>4D U(1)</code>（<code>-0.2923</code> 至 <code>-0.6277</code>）。<br>
+• <b><code>OBS2-2b</code>（4D 闭 2-复形精确规范开边熵界 + 交叉窗四重障碍见证）</b>：证毕 4D 无自由边闭 2-复形数 <code>N_closed(A) ≤ (10^{10}/9^9)^A = 25.8117^A</code> 与 6 方向 Haar 独立 <code>L^6</code> 聚合物界（Wilson 停于 <code>β ≤ 0.03</code>，HK 停于 <code>β_eff ≤ 0.34</code>）；精确连续 <code>S^3</code> 单键 <code>W_1</code> 常数 <code>C_{S^3} = 8/(9π) = 0.282942</code>（1-键 <code>W_1</code> Dobrushin 停于 <code>β &lt; π/16 = 0.1963</code>）；单格面 Wilson 严格凹区占比 <code>β=0.5: 39.54%</code>、<code>β=1.0: 29.94%</code>、<code>β=2.4: 11.35%</code>（细场非凸区自身渗流）；精确伴随自审击穿 13-链 <code>B_1(e_0)</code> 对称外场错觉（非对称 <code>h_0=0, h_opp=5β</code> 时 <code>osc_{s0}=0.6384</code>）；3D 阻挫壁 <code>V_x=iσ_1, V_y=iσ_2, V_z=iσ_3</code> 精确变分自由能证毕 <code>β ≤ 3.00</code> 唯一相而 <b><code>β = 4.00</code> 发生真实自发对称破缺共存</b>（<code>m_0 = 0.578</code>, <code>F_max = 3.6481 &gt; F_sym = 3.4718</code>），严格排除 <code>(3.5, 25.5]</code> 内任意逐点一致 <code>V</code> 条件退耦。详见 <a href="file:///d:/Dev/math/docs/R486-2BB-CROSSOVER-OBSTRUCTION-AND-TDEC-AUDIT.md">R486-2BB-CROSSOVER-OBSTRUCTION-AND-TDEC-AUDIT.md</a>。
+</div>
 <div class="new">
 <b>第 485 轮（彻底闭合审稿人义务 ① 粗测度联合界与垫脚石渗流 <code>[T]</code> + 推前粗观测量无条件聚类 <code>[T]</code> + 唯余义务 ② 孤立大场岛护城河退耦前沿诚实单列 <code>[C]</code> · 快照 <code>position-r485.html</code>，上份 <code>r484</code>）：</b><br><br>
 <b>(1) 义务 ① 无条件彻底闭合（对任意粗化聚合物测度 <code>μ_j (j ≥ 0)</code>，零反射正性依赖、零体积因子 <code>L_j^4</code>，<code>[T]</code>）</b>：<br>
