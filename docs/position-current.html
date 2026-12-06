@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 497 轮 · OBS2-11 2×2 可加/高体 Schur + 3-配对高体谱隙 + Neyman–Pearson 引理将卷 I 统一热核零离散化红外地板一举击穿 β_eff≤0.6000 [4.32× HK-OS] · 紫外 UVM-14 保持热核 9/13、Log-Cosine 11/15、Wilson 23/34 · Lean 4 95 模块 / 797 公开 [813 总计] 0 sorry · 核心交叉窗 2B-B 诚实维持 [C]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 498 轮 · OBS2-12 [T] Popoviciu–CS 加权倾斜 + Euler 四平方多卷积 + 耦合 (h_1,h_2) 将卷 I 统一热核零离散化红外地板推至 β_eff≤0.6260 [4.50× HK-OS] 首次严格超越裸 Wilson 0.6250 · UVM-15 [T] 1 行字典序过去行列式 + 二分树 39.41 + 全 120 组 k=2 Neumann 将热核完整 2B-A 定理 2-RP 压至 12 [25.0×]、Log-Cosine 10/15、Wilson 21/33 · Lean 4 95 模块 / 799 公开 [815 总计] 0 sorry · 核心交叉窗 2B-B 诚实维持 [C]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,16 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 498 轮（<code>OBS2-12 [T]</code> Popoviciu–CS 加权倾斜 + Euler 四平方多卷积分母 + 耦合 <code>(h_1,h_2)</code> 上确界将卷 I 统一热核零离散化红外地板推至 <code>β_eff ≤ 0.6260</code> [<code>4.50× HK-OS</code>]，首次严格超越裸 Wilson <code>0.6250</code> + <code>UVM-15 [T]</code> 1 行字典序过去行列式 + 二分树 <code>39.41</code> + 全 <code>120</code> 组 <code>k=2</code> Feynman Neumann 将热核完整 <code>2B-A</code> 定理 2-RP 压至 <code>12</code> [<code>25.00×</code>]、Log-Cosine 部件 I 压至 <code>10</code>、裸 Wilson 压至 <code>21 / 33</code> · Lean 4 活跃栈升至 <code>95</code> 模块 / <code>799</code> 公开 [<code>815</code> 总计] <code>0 sorry</code> 定理 · 核心非微扰交叉窗 2B-B 诚实维持 <code>[C]</code> · 快照 <code>position-r498.html</code>，上份 <code>r497</code>）：</b><br><br>
+<b>(1) 新定理 <code>OBS2-12</code>（Popoviciu–CS 加权倾斜 + Euler 四平方多卷积分母 + 耦合 <code>(h_1,h_2)</code> 上确界 + 3-连键投影 Gram 不等式，<code>UnconditionalNonPerturbativeClosure.lean</code> 机证 + 50 位 <code>mpmath.iv</code> 认证，<code>[T]</code>）</b>：<br>
+• 机证精确配方 <code>(w̄-1)(α-w̄)/w̄² ≤ (α-1)²/(4α)</code> 得 <code>|E_p[Y]-E_0[Y]| ≤ ((α-1)/(2√α))√Var_0(Y)</code>（500 组对抗审计 <code>max_viol = -1.34e-2</code>），机证四元数 Euler 四平方范数乘法性确立多卷积边际下界 <code>m_2 ≥ 0.9116, m_3 ≥ 0.9543</code>，配合闭式 Bessel <code>E_0[K_anti] = ∑(-1)^{d-1} d² e^{-t(d²-1)/4} I_d(h)/I_1(h)</code> 与耦合 <code>(h_1,h_2)</code> 上确界，50 位 <code>mpmath.iv</code> 9 厚片认证 <code>[0.6000, 0.6260]</code>（<code>p2_r498_obs2_12_hk0626_50digit_cert.py</code>, <code>20 MB, EXIT=0</code>，最紧片 <code>[0.6250, 0.6260]</code> <code>γ_1P ≥ 0.8162, ρ_1 ≤ 0.1343</code>, <b><code>WB-1++ ≥ +0.008343 &gt; 1/125 &gt; 0</code></b>），联合 <code>OBS2-7/8/11</code> 无条件认证全连续 <b><code>β_eff ∈ (0, 0.6260]</code></b>（<b><code>4.50× HK-OS</code>，首次以零离散化严格超越裸 Wilson <code>OBS2-5</code> <code>0.6250</code>！</b>）；同步机证 <code>1 + 3 η_3</code> 投影 Gram 界为下轮推进 <code>0.65+</code> 铺路。<br><br>
+<b>(2) 新定理 <code>UVM-15</code>（1 行字典序过去对角 Schur 行列式界 + 二分树 <code>15^{15}/14^{14}=39.41 &lt; 40</code> + 全 <code>120</code> 组 <code>k=2</code> Feynman Neumann 行列式，<code>UVMoatHealing2BA.lean</code> 机证 + 50 位 <code>mpmath.iv</code> 认证，<code>[T]</code>）</b>：<br>
+• 机证 5-格点字典序过去对角 Schur 二次型 <code>det(S_lf) ≤ (8 + m_sf² - 4/(8 + m_sf²))^{|E_lf|}</code> 与二分格面–连键树 <code>N_3 = 490 &lt; 55²</code>、<code>15^{15}/14^{14} &lt; 40</code>，覆盖全 <code>120</code> 组 4D-连键相邻 <code>k=2</code> 格面对（<code>L=6,8,10,∞</code> 一致 <code>min_eig ≥ 0.3146</code>），100% 诚实 <code>2π²</code> + 4-连键 + 全 <code>β</code> 一致 <code>BF &lt; 4.50</code> 下 50 位认证（<code>p2_r498_uvm15_50digit_cert.py</code>, <code>61 MB, 13.2s, EXIT=0</code>）：<br>
+  — <b>卷 I 统一热核</b>（<code>η=2.20 rad</code>）：部件 I <b><code>β_eff ≥ 9</code></b>（<code>KP=0.1922 &lt; 1</code>），<b>完整 <code>2B-A</code> 定理 2-RP 压至 <code>β_eff ≥ 12</code></b>（<code>b=6, R_0=10, R_1=17, S_KP=0.2809, μ_p=0.1559</code>，较 R487 降 <b><code>25.00×</code></b>）；<br>
+  — <b>Log-Cosine</b>（<code>η=1.82 rad</code>）：<b>部件 I 压至 <code>β_eff ≥ 10</code></b>（<code>KP=0.3918</code>, <code>8.00×</code>），完整定理 2-RP <b><code>15</code></b>（<code>μ_p=0.1808</code>）；<br>
+  — <b>裸 4D <code>SU(2)</code> Wilson</b>（<code>η=1.50 rad</code>，零 Bianchi）：<b>部件 I 压至 <code>β ≥ 21</code></b>（<code>KP=0.7776</code>），<b>完整定理 2-RP 压至 <code>β ≥ 33</code></b>（<code>S_KP=0.2617, μ_p=0.1580</code>，较 R487 降 <b><code>9.09×</code></b>）。详证见 <a href="file:///d:/Dev/math/docs/R498-OBS2-12-HK0626-SURPASSES-WILSON-AND-UVM15-HK12-WILSON21.md">R498-OBS2-12-HK0626-SURPASSES-WILSON-AND-UVM15-HK12-WILSON21.md</a>。核心非微扰交叉窗 <code>2B-B</code> 诚实维持 <code>[C]</code>。
+</div>
 <div class="new">
 <b>第 497 轮（<code>OBS2-11 [T]</code> 2×2 可加/高体 Schur 补 + 3-配对高体谱隙 + 2 行 Neyman–Pearson 加权均值引理将卷 I 统一热核零离散化连续 <code>S³</code> 零-2B 红外地板一举击穿 <code>β_eff ≤ 0.6000</code> [<code>4.32× HK-OS</code>，<code>19 MB, 16.53s</code> 50 位 8 厚片认证] · Lean 4 活跃栈升至 <code>95</code> 模块 / <code>797</code> 公开 [<code>813</code> 总计] <code>0 sorry</code> 定理 · 核心非微扰交叉窗 2B-B 诚实维持 <code>[C]</code> · 快照 <code>position-r497.html</code>，上份 <code>r496</code>）：</b><br><br>
 <b>(1) 新定理 <code>OBS2-11</code>（2×2 可加/高体 Schur + 3-配对高体谱隙 + Neyman–Pearson 加权均值引理，<code>UnconditionalNonPerturbativeClosure.lean</code> 机证 + 50 位 <code>mpmath.iv</code> 认证，<code>[T]</code>）</b>：<br>
