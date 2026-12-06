@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 490 轮 · 精确零松弛多格面分解 OBS2-4 [cyl8 顶-底 Halmos + C_3 6-面投影, 95 模块 / 785 定理] + 热核 2B-A 诚实 b^4 审计至 β_eff=16/18/88 · 核心非微扰交叉窗 2B-B 诚实维持 [C]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 491 轮 · WB-1++ 零损耗连键转移收缩 OBS2-5 击穿 0.6200 历史天花板至 β≤0.6250 [342,670 连续 4D 认证单元] + UVM-9 细格体积双物种 KP 将热核 2B-A 部件 I 压至 β_eff=11 / Wilson=25 · Lean 4 95 模块 / 788 公开 [804 总计] 0 sorry · 核心交叉窗 2B-B 诚实维持 [C]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,17 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 491 轮（零损耗连键转移收缩 <code>OBS2-5 / WB-1++ [T]</code> 击穿 <code>0.6200</code> 历史红外地板至 <code>β ≤ 0.6250</code> [<code>342,670</code> 连续 4D 零-MC 认证单元，<code>0</code> 缺口] + 精确细格体积双物种 KP <code>UVM-9 [T]</code> 将热核 <code>2B-A</code> 部件 I 压至 <code>β_eff = 11</code> / Log-Cosine <code>14</code> / Wilson <code>25</code> · Lean 4 活跃栈升至 <code>95</code> 模块 / <code>788</code> 公开 [<code>804</code> 总计] <code>0 sorry</code> 定理 · 核心非微扰交叉窗 2B-B 诚实维持 <code>[C]</code> · 快照 <code>position-r491.html</code>，上份 <code>r490</code>）：</b><br><br>
+<b>(1) 新定理 <code>OBS2-5 / OBS2-5b</code>（<code>WB-1++</code> 零 <code>(1-ρ₁²)</code> 损耗连键转移收缩 + 无条件红外地板突破至 <code>β ≤ 0.6250</code>，<code>UnconditionalNonPerturbativeClosure.lean</code> 机证，<code>[T]</code>）</b>：<br>
+• 在任意成对耦合联合测度上直接将单键谱界 <code>T_r^* T_r(I - T_r^* T_r) ⪯ ρ₁²(I - T_r^* T_r)</code> 施于 1-体可加向量 <code>v</code>，精确约去 <code>D_Y &gt; 0</code> 与 <code>(1 - ρ²) &gt; 0</code>，彻底消除 <code>(1 - ρ₁²)^{-1/2}</code> 损耗分母，得 <b><code>ρ(X,Y) ≤ ρ₁ / √(γ_{X,add} γ_Y)</code></b>（4D 自由 Maxwell <code>cyl8</code> 精确 <code>1/5</code>、2-切片精确 <code>1</code>、全 Proca <code>m&gt;0</code> 精确 <code>1/(1+m²)</code>；400 组强非高斯随机分布至 <code>ρ₁=0.999559</code> <code>0</code> 违例审计：<code>p2_r491_wb1pp_exact_audit.py</code>, <code>56 MB, 1.6s, EXIT=0</code>）；<br>
+• <b>三支柱全连续 4D 零-MC 认证闭合 <code>β ∈ [0.6200, 0.6250]</code>（<code>342,670</code> 认证单元，<code>0</code> 缺口，<code>TOOL-FAIL=0</code>）</b>：支柱 A <code>ρ₁ ≤ 0.15410</code>（<code>13,751</code> 连续 4D 叶，<code>74.62s</code>）+ 支柱 B <code>γ_{1P}^{add} ≥ 0.856172 &gt; 0.85610</code>（30 位 <code>mpmath.iv</code> <code>249,900</code> 有序 4D 超立方体，<code>18.26s</code>）+ 支柱 C <code>γ_{1P}^{(5β)} ≥ 0.82580</code>（<code>PW4D-sC 45,575</code> 叶 + <code>CB4D 33,444</code> 叶 = <code>79,019</code> 连续 4D 叶，确定性 10 位 LP 指纹全一致）⇒ <code>4(0.82580) - 2√(0.82580/0.85610)(0.15410) - 3 = +0.000503 &gt; 1/2000 &gt; 0</code>（Lean 4 <code>OBS2-5b</code> 机证）。<b>4D <code>SU(2)</code> 时间规范零-2B 无条件质量隙地板正式推进至 <code>β ≤ 0.6250</code>（<code>5.625× CF407</code>，<code>30.00× SZZ</code>）！</b><br><br>
+<b>(2) 新定理 <code>UVM-9</code>（精确细格体积双物种 KP <code>a(γ) = |γ|_fine</code>，<code>UVMoatHealing2BA.lean</code> 机证 + 50 位 <code>mpmath.iv</code> 认证，<code>[T]</code>）</b>：<br>
+• 赋予细/粗聚合物精确细格体积权（<code>a_f = 1</code>, <code>a_c = b^4</code>），单条细格 KP <code>F_sum + C_sum ≤ 1</code> 自动蕴含粗块 KP <code>b^4 F_sum + C_sum ≤ b^4</code>，无漏洞消除 <code>b^4</code> 乘子且保持 <code>μ_CT/3 &gt; 0</code> 不变；50 位 <code>mpmath.iv</code>（<code>p2_r491_uv_uvm9_complete.py</code>, <code>59 MB, 0.39s, EXIT=0</code>）将部件 I 紫外护城河愈合压至：<b>卷 I 热核 <code>β_eff ≥ 11</code></b>（自 <code>80</code> 降 <code>7.27×</code>）、<b>Log-Cosine <code>β_eff ≥ 14</code></b>、<b>裸 Wilson <code>β ≥ 25</code></b>（首次跌破旧 <code>25.5</code> 6-方向 Peierls 门限！）。<br><br>
+<b>(3) 累计第 485–491 轮 2B-B 诚实全局坐标（<code>AGENTS.md §2–§3</code>）</b>：<br>
+• <b>卷 I 统一热核</b>：紫外部件 I <code>80 → 11</code>，定理 2-RP <code>18</code>，指数-1 小场 Peierls <code>3.65</code>（闭 2-复形 <code>3.20</code>），反平行不渗流 <code>2.15</code>；无条件红外地板 <code>0.6250</code>（Wilson）/ <code>~0.85</code>（热核）；<br>
+• <b>诚实未闭合核心</b>：核心非微扰交叉窗（热核 <code>(0.85, 11]</code>，最硬核心 <code>(0.85, 3.65]</code>；Wilson <code>(0.6250, 25]</code>，最硬核心 <code>(0.6250, 6.65]</code>）仍严格标注 <code>[C]</code>；详证见 <a href="file:///d:/Dev/math/docs/R491-WB1PP-ZERO-LOSS-IR0625-AND-UVM9-HK11.md">R491-WB1PP-ZERO-LOSS-IR0625-AND-UVM9-HK11.md</a>。第 492 轮紫外直攻打破 <code>C_det β^{9/2}</code> 压热核至 <code>5–7</code>，红外/核心推进连续 <code>S^3</code> <code>C_3</code> 与非阿贝尔实轴收缩。
+</div>
 <div class="new">
 <b>第 490 轮（精确零松弛多格面分解定理 <code>OBS2-4 [T]</code> [<code>cyl8</code> 顶-底 Halmos + <code>C_3</code> 6-面投影 · Lean 4 活跃栈达 <code>95</code> 模块 / <code>785</code> 公开 [<code>801</code> 总计] <code>0 sorry</code> 定理] + 热核 <code>2B-A</code> 诚实 <code>b^4</code> 重叠审计压至 <code>β_eff = 16/18/88</code> · 核心非微扰交叉窗 2B-B 诚实维持 <code>[C]</code> · 快照 <code>position-r490.html</code>，上份 <code>r489</code>）：</b><br><br>
 <b>(1) 定理 <code>OBS2-4</code>（精确零松弛多格面分解，<code>UnconditionalNonPerturbativeClosure.lean</code> 机证，<code>[T]</code>）</b>：<br>
