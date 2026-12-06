@@ -67,6 +67,7 @@ foreach ($cfg in @("lakefile.lean", "lakefile.toml", "lean-toolchain", "lake-man
 $certRoot = Join-Path $stageDir "04_Deterministic_and_Interval_Certificates"
 New-Item -ItemType Directory -Force -Path $certRoot | Out-Null
 $certFiles = @(
+    "research\c2attack\p2_r485_6color_markov_coarse_cert.py",
     "research\c2attack\p2_r484_referee_peierls_audit.py",
     "research\c2attack\p2_r484_test_6orient_march.py",
     "research\c2attack\p2_r482_verified_interval_cap_cert.py",

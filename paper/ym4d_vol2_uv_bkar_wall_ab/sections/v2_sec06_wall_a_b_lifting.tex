@@ -76,45 +76,48 @@ uniform Glauber gap on arbitrary rare large-field backgrounds $V$. Our proof byp
 pointwise large-field spectral gaps entirely via the averaged Law of Total Covariance
 combined with all-$\beta$ Peierls percolation.
 
-\begin{theorem}[Six-Orientation Bare-Measure Peierls Bound and Single-Step Covariance Reduction; Lean~4 \texttt{OBS2-1}]\label{thm:v2-peierls-cov}
-Let $z_4 = 55$ be the upper bound on the number of plaquette-connected $4\mathrm{D}$
-lattice animals per unit length containing a given plaquette. Partitioning any mixed-orientation
-cluster $\Gamma = \bigsqcup_{o=1}^6 \Gamma_o$ across the $6$ plaquette orientations and
-applying Osterwalder--Seiler chessboard domination per orientation with H\"older's
-inequality yields on the bare reflection-positive measure $\mu_\beta$ the exact joint
-cluster bound $\P_\beta(\Gamma\subset\Omega_{\lfreg}) \le \bigl(p_1^{(\infty)}(\beta,\eta)\bigr)^{|\Gamma|/6}$
-(avoiding the mixed-orientation $3\mathrm{D}$-cube Bianchi correlation violation of
-naive $p_1^{|\Gamma|}$; see Volume~I, Appendix~C). Across $\beta \in [0.05, 200.0]$ at
-antipodal threshold $\eta = 179.98^\circ$,
+\begin{theorem}[Six-Color Coarse-Measure Stepping-Stone Percolation, Exact Pushforward Clustering, and Single-Step Covariance Reduction; Lean~4 \texttt{OBS2-0}, \texttt{OBS2-0b}, \texttt{OBS2-1}]\label{thm:v2-peierls-cov}
+On every polymer-perturbed coarse gauge measure $\mu_k$ ($k \ge 0$) obeying the global
+polymer bound $\|K_k\|_{\infty,1} \le 0.05$, the reflection-positivity-free six-color
+direction-parity link-conditional Markov bound (Volume~I, Appendix~C) yields for any
+mixed-orientation plaquette set $\Gamma$ the volume-independent bound
+$\P_{\mu_k}(\Gamma\subset\Omega_{\lfreg}) \le p_{\mathrm{cond}}(\beta_k,\eta,0.05)^{|\Gamma|/18}$
+with $p_{\mathrm{cond}} = e^{0.6}\,h(\eta)/Z_1(6\beta_k)$ (avoiding both the $3\mathrm{D}$-cube
+Bianchi obstruction and reflection-positivity assumptions on $\mu_k$). With exact $\Z^4$
+vertex-adjacent plaquette degree $72$ (stepping-stone factor $2\cdot 72 = 144$) and
+$\pi - \eta = 10^{-36}\text{ rad}$, $45$-digit \texttt{mpmath.iv} certification across all
+$\beta \in [0, 200]$ (\texttt{p2\_r485\_6color\_markov\_coarse\_cert.py}) proves
 \begin{align}
-  \sup_{\beta\in[0.05, 200.0]} 55\,\bigl(p_1^{(\infty)}(\beta, 179.98^\circ)\bigr)^{1/6}
-  &\;\le\; 0.7955 \;<\; 1, \nonumber\\
-  \mu_{\mathrm{P}}^{(6)} \;:=\; \inf_{\beta\in[0.05, 200.0]}\bigl(-\ln(55\,p_1^{(\infty)}(\beta, 179.98^\circ)^{1/6})\bigr)
-  &\;=\; 0.2287 \;>\; m_{\IR}. \label{eq:v2-peierls-55}
+  \sup_{\beta\in[0, 200]} 55\,p_{\mathrm{cond}}(\beta,\eta,0.05)^{1/18}
+  &\;\le\; 9.539\times 10^{-5} \quad (\mu_{\mathrm{bridge}}^{(6)} \ge 9.2576), \nonumber\\
+  \sup_{\beta\in[0, 200]} 144\,p_{\mathrm{cond}}(\beta,\eta,0.05)^{1/36}
+  &\;\le\; 0.1896 \quad (\mu_{\mathrm{step}}^{\mathrm{vtx}} \ge 1.6626 \gg m_{\IR}). \label{eq:v2-peierls-55}
 \end{align}
-Under the coarse-measure extension of \eqref{eq:v2-peierls-55} and small-field separating-collar
-Combes--Thomas decoupling (Volume~I, Appendix~C Remark), averaging over $V$ yields the
-single-step Law of Total Covariance inequality
+Moreover, on all IR-coarse observables $\calH_{\mathrm{coarse}}$, the exact pushforward
+identity $\mu_N = (Q_{B_N})_*\mu_0$ gives unconditional bare clustering at rate
+$m_0 = m_{\IR}/B_N$ (\texttt{OBS2-0b}). Under the separating-collar propagation estimate
+on $\calE_{\mathrm{step}}^{\mathrm{vtx}}(d)^c$ (Volume~I, Appendix~C, Remark, sole remaining
+analytic frontier for arbitrary bare fine observables), averaging over $V$ yields
 \begin{equation}\label{eq:v2-cov-step}
   \bigl|\Cov_{\mu_k}(F,G)\bigr|
   \;\le\; \bigl|\Cov_{\mu_{k+1}}(\E[F\mid V],\E[G\mid V])\bigr|
   + C_{\mathrm{loc}}\|F\|_\infty\|G\|_\infty\,e^{-\mu_k\,d(X,Y)}
 \end{equation}
-with $\mu_k := \min(\mu_{\mathrm{P}}^{(6,k)}, \mu_{\mathrm{CT}}^{(k)}) > m_{\IR}$.
+with $\mu_k := \min(\mu_{\mathrm{step}}^{\mathrm{vtx}}, \mu_{\mathrm{CT}}^{(k)}) > m_{\IR}$.
 \end{theorem}
 
 \begin{proof}
 By the Law of Total Covariance, $\Cov_{\mu_k}(F,G) = \Cov_{\mu_{k+1}}(\E[F\mid V], \E[G\mid V]) + \E_{\mu_{k+1}}[\Cov_{\mu_k(\cdot\mid V)}(F,G)]$.
-Split the expectation of the conditional covariance into $\calE_{\mathrm{bridge}}(d)$ and
-$\calE_{\mathrm{bridge}}(d)^c$. On $\calE_{\mathrm{bridge}}(d)$, use the trivial bounded
-estimate $|\Cov(F,G)| \le 2\|F\|_\infty\|G\|_\infty$, giving contribution at most
-$2\|F\|_\infty\|G\|_\infty\,\P(\calE_{\mathrm{bridge}}(d)) \le 2 C_0 \|F\|_\infty\|G\|_\infty e^{-\mu_{\mathrm{P}} d}$
-via the chessboard reflection-positivity bound on disjoint plaquette events (Volume~I,
-Appendix~C). On $\calE_{\mathrm{bridge}}(d)^c$, every path from $X$ to $Y$ crosses a
-small-field collar where the Bochner--Feynman Hessian is uniformly strictly coercive
-(Theorem~\ref{thm:v2-frob-exact}), so the Combes--Thomas exponential resolvent bound
-implies $|\Cov_{\mu_k(\cdot\mid V)}(F,G)| \le C_{\mathrm{CT}}\|F\|_\infty\|G\|_\infty e^{-\mu_{\mathrm{CT}} d}$.
-Adding the two pieces establishes \eqref{eq:v2-cov-step}.
+Split the expectation of the conditional covariance into $\calE_{\mathrm{step}}^{\mathrm{vtx}}(d)$
+and its complement $\calE_{\mathrm{step}}^{\mathrm{vtx}}(d)^c$. On
+$\calE_{\mathrm{step}}^{\mathrm{vtx}}(d)$, the trivial bound $|\Cov(F,G)| \le 2\|F\|_\infty\|G\|_\infty$
+combines with the unconditional coarse-measure stepping-stone bound \eqref{eq:v2-peierls-55}
+to contribute at most $2 C_0 \|F\|_\infty\|G\|_\infty e^{-\mu_{\mathrm{step}}^{\mathrm{vtx}} d}$.
+On $\calE_{\mathrm{step}}^{\mathrm{vtx}}(d)^c$, every vertex-adjacent path from $X$ to $Y$
+crosses at least $d/2$ good blocks (and $d/24$ $R{=}12$-insulated good collars at
+$\pi-\eta=10^{-100}\text{ rad}$); combining this with the separating-collar propagation
+estimate (Volume~I, Appendix~C, Remark) yields the $e^{-\mu_{\mathrm{CT}} d}$
+term and establishes \eqref{eq:v2-cov-step}.
 \end{proof}
 
 \begin{theorem}[Zero-Loss $N$-Step Multiscale Total-Covariance Lifting; Lean~4 \texttt{I3B-2}]\label{thm:v2-zero-loss-lift}
@@ -193,7 +196,7 @@ Lean~4 Module & Theorems & Core Volume~II Results Verified \\
 \texttt{HonestKPCovariantQ7WallA.lean} & $9$ & Tight Lambert-$W$ Koteck\'y--Preiss $a_{\mathrm{KP}} = -W_0(-S)$ \\
 \texttt{WallBTransferContraction.lean} & $62$ & Hard Wall~B descent, Knabe/Birkhoff bridge (\texttt{WB-32..38}), LTV \\
 \texttt{Interfaces234AnalyticClosure.lean} & $11$ & \texttt{I2A-1}, \texttt{I2B-1}, \texttt{I3A-1}, \texttt{I3B-2}, \texttt{I4-1} Banach fixed point \\
-\texttt{UnconditionalNonPerturbativeClosure.lean} & $6$ & \texttt{OBS1-1}--\texttt{OBS5-1}, Cayley $n^n\le e^n n!$, Peierls + HK coercivity \\
+\texttt{UnconditionalNonPerturbativeClosure.lean} & $8$ & \texttt{OBS1-1}--\texttt{OBS5-1}, \texttt{OBS2-0}/\texttt{0b} (6-color coarse Peierls, pushforward) \\
 \texttt{LeanIntervalBesselWatson.lean} & $6$ & \texttt{IBW-0}--\texttt{IBW-3} \texttt{MeasureTheory} Watson $I_4$ \& Bessel bounds \\
 \bottomrule
 \end{tabular}}

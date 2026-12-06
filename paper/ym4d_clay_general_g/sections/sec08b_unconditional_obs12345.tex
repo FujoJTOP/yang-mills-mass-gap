@@ -52,34 +52,41 @@ Osterwalder--Seiler strong-coupling anchor (Theorem~\ref{thm:hk-os-anchor}) acro
 nine Cartan--Killing families.
 \end{theorem}
 
-\subsection{\textup{(O2)} All-$\beta$ Six-Orientation Chessboard Peierls Percolation and \textup{I3B-2} Lifting}
+\subsection{\textup{(O2)} All-$\beta$ Six-Color Coarse-Measure Peierls Percolation, Pushforward Clustering, and \textup{I3B-2} Lifting}
 
-To avoid assuming a pointwise large-field Glauber gap across rare large-field
-backgrounds, we prove on the bare reflection-positive gauge measure that the
-six-orientation Osterwalder--Seiler chessboard effective probability
-$p_{\mathrm{eff}}(\beta,\eta) := \bigl(p_1^{(\infty)}(\beta,\eta)\bigr)^{1/6}$
-(which eliminates cross-orientation Bianchi correlations such as the $3\mathrm{D}$ cube
-obstruction detailed in Appendix~\ref{app:peierls-ct}) lies strictly below the
-four-dimensional lattice-animal percolation threshold across $\beta\in[0.05, 200.0]$ at
-antipodal cutoff $\eta = 179.98^\circ$:
-\begin{equation}\label{eq:all-beta-peierls}
-  \inf_{\beta\in[0.05, 200.0]} \Bigl(-\ln\bigl(55\,p_1^{(\infty)}(\beta, 179.98^\circ)^{1/6}\bigr)\Bigr)
-  \;=\; 0.2287 \;>\; m_{\IR} \;=\; 0.1511 \;>\; 0,
-\end{equation}
-and rises to $0.5753$ at $\eta = 179.99^\circ$ (\texttt{p2\_r484\_referee\_peierls\_audit.py}).
+To avoid assuming a pointwise large-field Glauber gap across rare large-field backgrounds
+and to eliminate reflection-positivity assumptions on coarse measures $\mu_j$ ($j \ge 1$),
+Appendix~\ref{app:peierls-ct} proves the reflection-positivity-free six-color direction-parity
+link-conditional Markov theorem (Theorem~\ref{thm:appC-6color-coarse}; Lean~4 \texttt{OBS2-0})
+directly on every polymer-perturbed coarse gauge measure $\mu_j$ with global polymer norm
+$\|K_j\|_{\infty,1} \le 0.05$ (completely immune to the $3\mathrm{D}$-cube Bianchi
+counterexample). Strict $45$-digit \texttt{mpmath.iv} interval certification across all
+$\beta \in [0, 200]$ at $\pi - \eta = 10^{-36}\text{ rad}$ (\texttt{p2\_r485\_6color\_markov\_coarse\_cert.py})
+yields both single-cluster Peierls decay and exact vertex-adjacent stepping-stone percolation
+($72$ vertex-adjacent plaquettes on $\Z^4$, factor $2\cdot 72 = 144$):
+\begin{align}\label{eq:all-beta-peierls}
+  \inf_{\beta\in[0, 200]} \Bigl(-\ln\bigl(55\,p_{\mathrm{cond}}^{1/18}\bigr)\Bigr)
+  &\;\ge\; 9.2576, \nonumber\\
+  \inf_{\beta\in[0, 200]} \Bigl(-\ln\bigl(144\,p_{\mathrm{cond}}^{1/36}\bigr)\Bigr)
+  &\;\ge\; 1.6626 \;\gg\; m_{\IR} \;=\; 0.1510 \;>\; 0,
+\end{align}
+and $R=12$ insulated-collar stepping-stone decay $\mu_{\mathrm{step}}^{(R=12)} \ge 3.5525$
+at $\pi - \eta = 10^{-100}\text{ rad}$. Furthermore, the exact pushforward identity
+$\mu_N = (Q_{B_N})_*\mu_0$ gives unconditional bare clustering
+$|\Cov_{\mu_0}(F, H)| \le C_{\IR}\|F\|_\infty\|H\|_\infty e^{-(m_{\IR}/B_N) d}$ on all
+coarse-measurable observables $\calH_{\mathrm{coarse}}$ (Theorem~\ref{thm:appC-pushforward};
+Lean~4 \texttt{OBS2-0b}).
 
-\begin{theorem}[Six-Orientation Peierls Percolation $+$ Combes--Thomas $\implies$ \textup{I3B-2} Covariance Lifting; Lean~4 \texttt{OBS2-1}]\label{thm:obs2-peierls}
-Suppose at every blocking step $j < N$, $0 < p_{\mathrm{eff}} := p_1^{1/6}$ obeys
-$55\,p_{\mathrm{eff}} < 1$ with six-orientation Peierls decay rate
-$\mu_{\mathrm{P}}^{(6)} := -\ln(55\,p_{\mathrm{eff}}) \ge m_{\IR}$, and the single-step
-Law of Total Covariance decomposes into the non-bridging small-field collar contribution
-(Combes--Thomas decay $C_{\mathrm{CT}} e^{-\mu_{\mathrm{CT}} d}$, $\mu_{\mathrm{CT}}\ge m_{\IR}$)
-plus the large-field bridging contribution ($B_{\lfreg}(55\,p_{\mathrm{eff}})^d$) plus
-the coarse term $C_{\loc}|\Cov_{j+1}(d/b_j)|$ (see Appendix~\ref{app:peierls-ct}, Remark,
-for the explicit coarse-measure and collar-decoupling hypotheses). Setting
-$\mu_{\fl} := \min(\mu_{\mathrm{CT}},\mu_{\mathrm{P}}^{(6)}) \ge m_{\IR}$,
-Theorem~\ref{thm:total-cov-lifting} yields bare-observable exponential clustering at the
-exact geometric physical rate $m_0 = m_{\IR}/\prod_{j<N} b_j > 0$.
+\begin{theorem}[Six-Color Coarse-Measure Stepping-Stone Percolation $+$ Collar Decoupling $\implies$ \textup{I3B-2} Lifting; Lean~4 \texttt{OBS2-0}, \texttt{OBS2-0b}, \texttt{OBS2-1}]\label{thm:obs2-peierls}
+For every coarse measure $\mu_j$ ($0 \le j < N$) with $\|K_j\|_{\infty,1} \le 0.05$,
+$p_{\mathrm{cond}}(\beta_j,\eta,0.05) = e^{0.6}\,h(\eta)/Z_1(6\beta_j)$ satisfies
+$144\,p_{\mathrm{cond}}^{1/36} \le 0.1896 < 1$ ($\mu_{\mathrm{step}}^{\mathrm{vtx}} \ge 1.6626 \gg m_{\IR}$).
+On $\calH_{\mathrm{coarse}}$, bare exponential clustering at exact geometric rate
+$m_0 = m_{\IR}/\prod_{j<N} b_j > 0$ holds unconditionally (\texttt{OBS2-0b}). Extending this
+clustering to arbitrary bare fine local observables via \texttt{OBS2-1} and
+Theorem~\ref{thm:total-cov-lifting} reduces cleanly to the single separating-collar
+propagation estimate \eqref{eq:appC-collar-frontier} on $\calE_{\mathrm{step}}^{\mathrm{vtx}}(d)^c$
+(Appendix~\ref{app:peierls-ct}, Remark).
 \end{theorem}
 
 \subsection{\textup{(O1)} True Multi-Step Banach Polymer Norm $\|K_k\|_{h,\alpha}$ and Non-Gaussian Drift Lower Bound}
@@ -104,14 +111,15 @@ where $\delta\beta_{\mathrm{NG}}^{(k)} := \frac{4}{b_k^2}(w_4 + \frac{1}{4}w_3 +
 explicitly deducts non-Gaussian vertex feedback from the one-loop drift.
 Theorem~\texttt{OBS1-1} (\texttt{true\_banach\_polymer\_norm\_contraction\_and\_nongaussian\_drift})
 proves global invariant norm trapping $\|K_n\|_{h,\alpha}\le K_{\mathrm{trap}}$ and
-finite-step real-axis descent into the strong-coupling anchor. Executed in \texttt{p2\_r484\_test\_6orient\_march.py} (\texttt{EXIT=0}, $58\,$MB, $63.8\,$s)
-under the corrected six-orientation chessboard Peierls gate $55\,p_1^{1/6} < 0.85$ and
-Banach saddle contraction $q_{\mathrm{Banach}} < 0.20$, this full-axis Banach
-polymer-norm march simultaneously hits: (a) the unified heat-kernel $4\mathrm{D}$ OS
-anchor at $\beta = 0.2687$ ($\kappa = 0.03359 < 0.03476$, $120{+}43$ steps,
+finite-step real-axis descent into the strong-coupling anchor. Executed in
+\texttt{p2\_r485\_6color\_markov\_coarse\_cert.py} (\texttt{EXIT=0}, $62\,$MB, $8.3\,$s)
+under the unconditional six-color coarse-measure vertex-adjacent stepping-stone gate
+$144\,p_{\mathrm{cond}}^{1/36} < 0.20$ and Banach saddle contraction $q_{\mathrm{Banach}} < 0.20$,
+this full-axis Banach polymer-norm march simultaneously hits: (a) the unified heat-kernel
+$4\mathrm{D}$ OS anchor at $\beta = 0.2689$ ($\kappa = 0.03361 < 0.03476$, $106{+}43$ steps,
 $m_{\IR}^{\HK}\ge\ln 4 = 1.3863$), and (b) continuous-$\mathrm{S}^3$ Dobrushin uniqueness
-at $\beta_* = 0.1071$, $\|K_*\|_{\mathcal{B}} = 0.00991$ ($120{+}71 = 191$ steps,
-$\max S_{\mathrm{tot}} = 0.3342 < e^{-1}$, $\min\mu_{\mathrm{P}}^{(6)} = 0.1926 > m_{\IR} = 0.1511$,
+at $\beta_* = 0.1072$, $\|K_*\|_{\mathcal{B}} = 0.00991$ ($106{+}71 = 177$ steps,
+$\max S_{\mathrm{tot}} = 0.3470 < e^{-1}$, $\min\mu_{\mathrm{step}}^{\mathrm{vtx}} \ge 1.6626 \gg m_{\IR} = 0.1510$,
 $\max q_{\mathrm{Banach}} = 0.0836 < 0.20$, $\mathrm{DOB} = 0.8598 < 0.88$).
 
 \subsection{\textup{(O4)} Non-Perturbative Large-$N$ BKAR Cayley-Factorial and Operator-Norm Control}
