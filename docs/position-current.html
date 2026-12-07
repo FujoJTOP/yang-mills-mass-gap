@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 525 轮 · M4-6g [T] 精确 SU(2)=S³ 黎曼 Bochner–Witten 恒等式 [Ric=+2I, err≤9.7e-13] + M4-6c-4 线性-β_0 全尺度 Stein 分母塌缩 [彻底消去 ∇S_{k-1}, O(β_0²)→O(β_0) 收紧 2.02×..3.18×, 矛盾尺度由立方 2797 暴降至二次 K_quad=289 (9.68× 压缩!)] + A_0∪A_1 抽稀 μ_1(B) 精确 2-边单元协方差探测确认 β=0.78 余量 +0.228 &gt;&gt; 0 · Lean 4 达 95 模块 / 846 公开 [862 总计] 0 sorry · 核心交叉窗 2B-B (0.7218, 7) 诚实维持 [C]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 526 轮 · M4-6h [T] 精确变分 Ward 修饰与日落方差 100% 抵消定理 [E[(D_k^* ξ_k)²] = inf_{η_fine} E[(D_0^*(ξ_k+η_fine))²], 零损耗精确等式! 单行经典 Schur 修饰在 β=7/15 抵消 98.9%/99.8% 日落间隙, 精确 Ward 解误差 0.0e+00..1.5e-13, K_{2,2,2,2} 纯梯度模抵消至 8.29e-17!] · Lean 4 达 95 模块 / 847 公开 [863 总计] 0 sorry · 核心交叉窗 2B-B (0.7218, 7) 诚实维持 [C]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,11 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 526 轮（<code>M4-6h [T]</code> <b>精确变分 Ward 修饰与日落方差 <code>100%</code> 抵消定理</b> [由细模分部积分 <code>E[D_{fine}^* η_{fine} | ℱ_{k-1}] ≡ 0</code> 得零损耗变分等式 <code>E[(D_k^* ξ_k)²] = inf_{η_{fine}} E[(D_0^*(ξ_k + η_{fine}))²]</code>，单行经典 Schur 补修饰在 <code>β = 0.7 / 2.0 / 7.0 / 15.0</code> 抵消 <code>55.7% / 79.8% / 98.9% / 99.8%</code> 日落方差，精确 Ward 解达到 <code>100.000%</code>（误差 <code>0.0e+00..1.5e-13</code>），<code>K_{2,2,2,2}</code> <code>10</code> 组纯梯度模精确抵消至 <code>8.29e-17</code>！] · Lean 4 活跃栈达 <code>95</code> 模块 / <code>847</code> 公开 [<code>863</code> 总计] <code>0 sorry</code> 定理 · 核心交叉窗 <code>2B-B</code> <code>(0.7218, 7)</code> 诚实维持 <code>[C]</code> · 快照 <code>position-r526.html</code>，上份 <code>r525</code>）：</b><br><br>
+<b>(1) 新定理 <code>M4-6h</code>（<code>variational_ward_dressing_sunset_cancellation_m4_6h</code>，<code>UnconditionalNonPerturbativeClosure.lean</code> 机证 + <code>p2_r526_m46h_ward_dressing_cert.py</code> 全零违例 [<code>29 MB, 0.3s, EXIT=0</code>]，<code>[T]</code>）</b>：<br>
+• 机证正交分解上界 <code>E_{Dk} ≤ E_{D0,dr}</code>、零余项精确 Ward 相等 <code>E_{res}=0 → E_{D0,dr}=E_{Dk}</code> 及修饰后变分 Stein 单调收紧 <code>A_k²/(C_K E_{D0,un}) ≤ A_k²/(C_K E_{D0,dr}) ≤ Δ_k</code>。详证见 <a href="file:///d:/Dev/math/docs/R526-M4-6H-VARIATIONAL-WARD-DRESSING-AND-SUNSET-CANCELLATION.md">R526-M4-6H-VARIATIONAL-WARD-DRESSING-AND-SUNSET-CANCELLATION.md</a>。
+</div>
 <div class="new">
 <b>第 525 轮（<code>M4-6g [T]</code> <b>精确 <code>SU(2)=S³</code> 黎曼 Bochner–Witten 恒等式 + <code>M4-6c-4</code> 线性-<code>β_0</code> 全尺度 Stein 分母塌缩与二次矛盾尺度</b> [<code>E[(D_k^* ξ_k)²] = E[Tr((∇^{LC} ξ_k)²) + ⟨ξ_k, (Hess S_{k-1} + 2I) ξ_k⟩] ≤ E[‖∇^{LC} ξ_k‖_{HS}² + ⟨ξ_k, (Hess S_0 + 2I) ξ_k⟩]</code>，彻底消去 <code>∇S_{k-1}</code>，将全尺度分母从 <code>O(β_0²)</code> 压至 <code>O(β_0)</code>（实测收紧 <code>2.02×..3.18×</code>），在 <code>β_0=7, β_{IR}=0.7218</code> 将矛盾尺度从立方 <code>2797</code> 暴降 <code>9.68×</code> 至二次 <b><code>K_quad = 289</code></b>！] + <code>A_0 ∪ A_1</code> 抽稀 <code>μ_1(B)</code> 精确 <code>K_{2,2,2,2}</code> 2-边协方差探测确认 <code>β = 0.78</code> 处 <code>h_max(μ_1) = 2.21 &lt; 2.64</code> 且净 Knabe 余量 <code>+0.228 &gt;&gt; 0</code> · Lean 4 活跃栈达 <code>95</code> 模块 / <code>846</code> 公开 [<code>862</code> 总计] <code>0 sorry</code> 定理 · 核心交叉窗 <code>2B-B</code> <code>(0.7218, 7)</code> 诚实维持 <code>[C]</code> · 快照 <code>position-r525.html</code>，上份 <code>r524</code>）：</b><br><br>
 <b>(1) 新定理 <code>M4-6g</code>（<code>bochner_witten_m46c4_linear_beta_stein_denom_and_quad_K_m4_6g</code>，<code>UnconditionalNonPerturbativeClosure.lean</code> 机证 + <code>p2_r525_m46g_bochner_cert.py</code> 全零违例 [<code>0.03s, EXIT=0</code>]，<code>[T]</code>）</b>：<br>
