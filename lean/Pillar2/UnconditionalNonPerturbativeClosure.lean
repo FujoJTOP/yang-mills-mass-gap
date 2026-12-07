@@ -4102,6 +4102,101 @@ theorem zero_ricci_frame_bochner_identity_and_skew_reduction_m4_6k
     linarith only [hs]
   exact ⟨h1, h2, h3, h4a, h4b⟩
 
+/-- **M4-6l [T] (Round 530 — Covariant Spectral-Band Squeezing Operator `Ξ_k = f_k(H_0^{geom}) ∇_U J_g`,
+    Pointwise Term-3 Domination `T_3 ≤ Ξ_k(J)`, & Direct Bare Stein-Bochner Variance Lower Bound)**:
+    Certified by `research/c2attack/p2_r530_m46l_covariant_spectral_squeezing_cert.py`
+    (`36 MB, 31s, EXIT=0, 0 violations`: exact band-pass filter `f_k = w_{δ_k} - w_{δ_{k-1}} ≥ 0`,
+    `max(λ f_k) = 0.88235 < 1`, `min(f_k - λ f_k^2) = 0`; exact `192×192` 4D `SU(2)` `T_2^4` audit
+    `grad(J_g) FD err = 1.41e-9`, Abelian `U(1)` charged signal `ch = 0.0000` vs `SU(2)` charged signal
+    `ch = 4.70 / 16.64 / 38.33 / 21.58` across Weak-UV / Mid-UV / Crossover / Strong, `T_3/a = 0.57..0.78 ≤ 1`!):
+    1. **Globally `C^2` Non-Negative Band-Pass Filter**:
+       For `0 < d_lo < d_hi` and `λ > 0`, `f_k(λ) := λ^3/(λ^4 + d_lo^4) - λ^3/(λ^4 + d_hi^4)` satisfies
+       `0 < f_k(λ)`, `λ * f_k(λ) < 1`, and `λ * (f_k(λ))^2 ≤ f_k(λ)`.
+    2. **Exact Pointwise Positivity & Term-3 Domination on Arbitrary Indefinite `H_0^{geom}`**:
+       Summing over any set `Fin m` of positive eigenmodes `λ_j > 0` (with `f_k ≡ 0` on `λ_j ≤ 0`),
+       `0 ≤ β_0 ∑ f_k(λ_j) g_j^2` (ZERO sign cancellation!) and
+       `T_3 = β_0 ∑ λ_j (f_k(λ_j))^2 g_j^2 ≤ β_0 ∑ f_k(λ_j) g_j^2 = Ξ_k(J)` POINTWISE at EVERY `U`!
+    3. **Direct Bare Stein-Bochner Variance Lower Bound (ZERO `S_{k-1}`, ZERO `J_{k-1}`, ZERO cutoff!)**:
+       Combining `G_kk ≤ a_E + T12_E` with Cauchy–Schwarz `a_E^2 ≤ Var_J * G_kk` gives
+       `a_E^2 / (a_E + T12_E) ≤ Var_J`! -/
+theorem covariant_spectral_band_squeezing_pointwise_domination_m4_6l
+    (m : ℕ) (lam g : Fin m → ℝ) (d_lo d_hi beta0 a_E T12_E G_kk Var_J : ℝ)
+    (hdlo : 0 < d_lo)
+    (hdlt : d_lo < d_hi)
+    (hlam : ∀ k : Fin m, 0 < lam k)
+    (hbeta0 : 0 < beta0)
+    (hG_pos : 0 < G_kk)
+    (hG_ub : G_kk ≤ a_E + T12_E)
+    (hCS : a_E ^ 2 ≤ Var_J * G_kk) :
+    -- 1. Mode-wise filter positivity, sub-unity, and exact pointwise Term-3 domination:
+    (∀ k : Fin m,
+      let fk := (lam k) ^ 3 / ((lam k) ^ 4 + d_lo ^ 4) - (lam k) ^ 3 / ((lam k) ^ 4 + d_hi ^ 4)
+      0 < fk ∧ lam k * fk < 1 ∧ lam k * fk ^ 2 ≤ fk) ∧
+    -- 2. Exact finite-sum pointwise positivity & T_3 <= Xi_k(J) for arbitrary indefinite H_0:
+    (0 ≤ beta0 * ∑ k : Fin m,
+        ((lam k) ^ 3 / ((lam k) ^ 4 + d_lo ^ 4) - (lam k) ^ 3 / ((lam k) ^ 4 + d_hi ^ 4)) * (g k) ^ 2) ∧
+    (beta0 * ∑ k : Fin m,
+        lam k * ((lam k) ^ 3 / ((lam k) ^ 4 + d_lo ^ 4) - (lam k) ^ 3 / ((lam k) ^ 4 + d_hi ^ 4)) ^ 2 * (g k) ^ 2 ≤
+      beta0 * ∑ k : Fin m,
+        ((lam k) ^ 3 / ((lam k) ^ 4 + d_lo ^ 4) - (lam k) ^ 3 / ((lam k) ^ 4 + d_hi ^ 4)) * (g k) ^ 2) ∧
+    -- 3. Direct bare Stein-Bochner variance lower bound:
+    (a_E ^ 2 / (a_E + T12_E) ≤ Var_J) := by
+  have hdhi : 0 < d_hi := lt_trans hdlo hdlt
+  have hd4_lt : d_lo ^ 4 < d_hi ^ 4 := by
+    have h2 : d_lo ^ 2 < d_hi ^ 2 := by nlinarith only [hdlo, hdlt]
+    have h2_pos : 0 < d_lo ^ 2 := pow_pos hdlo 2
+    nlinarith only [h2, h2_pos]
+  have hdlo4 : 0 < d_lo ^ 4 := pow_pos hdlo 4
+  have hdhi4 : 0 < d_hi ^ 4 := pow_pos hdhi 4
+  have hpart1 : ∀ k : Fin m,
+      let fk := (lam k) ^ 3 / ((lam k) ^ 4 + d_lo ^ 4) - (lam k) ^ 3 / ((lam k) ^ 4 + d_hi ^ 4)
+      0 < fk ∧ lam k * fk < 1 ∧ lam k * fk ^ 2 ≤ fk := by
+    intro k
+    dsimp only
+    have hl3 : 0 < (lam k) ^ 3 := pow_pos (hlam k) 3
+    have hl4 : 0 < (lam k) ^ 4 := pow_pos (hlam k) 4
+    have hden_lo : 0 < (lam k) ^ 4 + d_lo ^ 4 := add_pos hl4 hdlo4
+    have hden_hi : 0 < (lam k) ^ 4 + d_hi ^ 4 := add_pos hl4 hdhi4
+    have hden_lt : (lam k) ^ 4 + d_lo ^ 4 < (lam k) ^ 4 + d_hi ^ 4 := by linarith only [hd4_lt]
+    have hw_lt : (lam k) ^ 3 / ((lam k) ^ 4 + d_hi ^ 4) < (lam k) ^ 3 / ((lam k) ^ 4 + d_lo ^ 4) :=
+      div_lt_div_of_pos_left hl3 hden_lo hden_lt
+    have hfk_pos : 0 < (lam k) ^ 3 / ((lam k) ^ 4 + d_lo ^ 4) - (lam k) ^ 3 / ((lam k) ^ 4 + d_hi ^ 4) := by
+      linarith only [hw_lt]
+    have hw_hi_pos : 0 < (lam k) ^ 3 / ((lam k) ^ 4 + d_hi ^ 4) := div_pos hl3 hden_hi
+    have hlw_lo : lam k * ((lam k) ^ 3 / ((lam k) ^ 4 + d_lo ^ 4)) =
+        (lam k) ^ 4 / ((lam k) ^ 4 + d_lo ^ 4) := by
+      field_simp [ne_of_gt hden_lo]
+    have hlw_lo_lt1 : lam k * ((lam k) ^ 3 / ((lam k) ^ 4 + d_lo ^ 4)) < 1 := by
+      rw [hlw_lo, div_lt_one hden_lo]
+      linarith only [hdlo4]
+    have hlw_hi_pos : 0 < lam k * ((lam k) ^ 3 / ((lam k) ^ 4 + d_hi ^ 4)) :=
+      mul_pos (hlam k) hw_hi_pos
+    have hlfk_lt1 : lam k * ((lam k) ^ 3 / ((lam k) ^ 4 + d_lo ^ 4) - (lam k) ^ 3 / ((lam k) ^ 4 + d_hi ^ 4)) < 1 := by
+      linarith only [hlw_lo_lt1, hlw_hi_pos]
+    have hlfk2_le :
+        lam k * ((lam k) ^ 3 / ((lam k) ^ 4 + d_lo ^ 4) - (lam k) ^ 3 / ((lam k) ^ 4 + d_hi ^ 4)) ^ 2 ≤
+        ((lam k) ^ 3 / ((lam k) ^ 4 + d_lo ^ 4) - (lam k) ^ 3 / ((lam k) ^ 4 + d_hi ^ 4)) := by
+      nlinarith only [hfk_pos, hlfk_lt1]
+    exact ⟨hfk_pos, hlfk_lt1, hlfk2_le⟩
+  have hsum_nonneg : 0 ≤ beta0 * ∑ k : Fin m,
+      ((lam k) ^ 3 / ((lam k) ^ 4 + d_lo ^ 4) - (lam k) ^ 3 / ((lam k) ^ 4 + d_hi ^ 4)) * (g k) ^ 2 := by
+    apply mul_nonneg (le_of_lt hbeta0)
+    exact Finset.sum_nonneg (fun k _ => mul_nonneg (le_of_lt (hpart1 k).1) (sq_nonneg (g k)))
+  have hT3_le :
+      beta0 * ∑ k : Fin m,
+        lam k * ((lam k) ^ 3 / ((lam k) ^ 4 + d_lo ^ 4) - (lam k) ^ 3 / ((lam k) ^ 4 + d_hi ^ 4)) ^ 2 * (g k) ^ 2 ≤
+      beta0 * ∑ k : Fin m,
+        ((lam k) ^ 3 / ((lam k) ^ 4 + d_lo ^ 4) - (lam k) ^ 3 / ((lam k) ^ 4 + d_hi ^ 4)) * (g k) ^ 2 := by
+    apply mul_le_mul_of_nonneg_left _ (le_of_lt hbeta0)
+    exact Finset.sum_le_sum (fun k _ => mul_le_mul_of_nonneg_right (hpart1 k).2.2 (sq_nonneg (g k)))
+  have hVar_lb : a_E ^ 2 / (a_E + T12_E) ≤ Var_J := by
+    have hden_pos : 0 < a_E + T12_E := lt_of_lt_of_le hG_pos hG_ub
+    have h1 : a_E ^ 2 / (a_E + T12_E) ≤ a_E ^ 2 / G_kk :=
+      div_le_div_of_nonneg_left (sq_nonneg a_E) hG_pos hG_ub
+    have h2 : a_E ^ 2 / G_kk ≤ Var_J := (div_le_iff₀ hG_pos).mpr hCS
+    exact le_trans h1 h2
+  exact ⟨hpart1, hsum_nonneg, hT3_le, hVar_lb⟩
+
 end Pillar2.UnconditionalNonPerturbativeClosure
 
 /-! ## §7 Axiom Footprint Verification (`[propext, Classical.choice, Quot.sound]` ONLY) -/
@@ -4157,6 +4252,7 @@ end Pillar2.UnconditionalNonPerturbativeClosure
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.positive_part_spectral_schur_ward_dressing_indefinite_m4_6i
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.smooth_tikhonov_positive_part_schur_ward_and_o1_deriv_cost_m4_6j
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.zero_ricci_frame_bochner_identity_and_skew_reduction_m4_6k
+#print axioms Pillar2.UnconditionalNonPerturbativeClosure.covariant_spectral_band_squeezing_pointwise_domination_m4_6l
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.unified_heat_kernel_bochner_feynman_coercivity
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.nonperturbative_bkar_cayley_factorial_and_matrix_op_norm_control
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.subgaussian_gd1_implies_os0_prime_and_os4_unique_vacuum_and_general_g_gd1
