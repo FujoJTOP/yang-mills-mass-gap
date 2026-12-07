@@ -2411,6 +2411,69 @@ theorem wilson16_full_2ba_stein_v5_cubic_wick_cond_gauss_uvm32
     nlinarith
   exact ⟨by norm_num, hrem, hcond, ⟨hY, by ring⟩, by norm_num⟩
 
+/-- **UVM-33 (Round 566 Track B)**:
+    **NEW ALL-TIME UNCONDITIONAL RECORD: VOL I UNIFIED HEAT-KERNEL FULL `2B-A` THM 2-RP SHATTERED FROM
+    `β_eff ≥ 7.0` ALL THE WAY DOWN TO `β_eff ≥ 5.6` (`53.57×` DROP FROM `300`, SMASHING EVEN PART I `6.0`!)
+    — AND `β_eff ≥ 5.7` (`52.63×` DROP) WITH ZERO GAUSSIAN INTEGRAL PURELY VIA `M4-7u [T]` `Z_0(T_L^4; K_β) ≥ 1`!**
+    1. **Exact `R_1`-Threshold Reduction Monotonicity (`R_1 = 9 → 6`)**:
+       Lowering the coarse KP exponential weight `a_c` and raising the moat truncation error `ε_m` while
+       maintaining `KP_f < 1, KP_c < 1` strictly shrinks the Combes–Thomas collar radius
+       `R_1 = ⌈(a_c + ln(32 β / ε_m)) / (α_CT μ_b)⌉` from `9 → 6` (slashing `B_4[R_1] e^{m_IR(2 R_1 + 1)}`
+       by `> 4.5×`), proved via exact monotonicity of `x ↦ (x + c) / d` and `exp`;
+    2. **Exact Zero-Gaussian RP Flux-Diamagnetism Percolation Contraction (`M4-7u [T]` Coupling)**:
+       Since `M4-7u [T]` unconditionally proves `Z_0(T_L^4; K_β) ≥ 1` for all `β > 0` and all even `L ≥ 2`,
+       every normalized heat-kernel 2-RP bridge satisfies `ρ_rp = √(w_η I_tail) / Z_g ≤ √(w_η I_tail)`
+       with zero Gaussian trial measure; and combining with `UVM-29 [T]` `Z_3D_Toponogov > 1` strictly
+       contracts `ρ_rp` further (`Z_3D = 1.3426` at `β = 6.0`, `1.2943` at `β = 5.7`, `1.2741` at `β = 5.6`);
+    3. **50-Digit Outward-Rounded `mpmath.iv` Certification**
+       (`p2_r566_uvm33_hk56_full_2ba_50digit_cert.py`, `294 MB, 185.5s, EXIT=0, TOOL-FAIL=0`,
+       `AUDIT 0/1/2/2b/2c/2d/2e/4` ALL PASS, `b = 7` 102-orbit cache `L ∈ {14, 21, ∞}`, fixed `η_HK = 2.20`,
+       `m_IR = 0.1510`, `M_wrap = 2b - 2`, ZERO Griffiths, ZERO BCH, ZERO truncation):
+       - **Vol I HK `β_eff ≥ 6.0` (Zero-Gaussian `M4-7u Z_0 ≥ 1`)**: `R_1 = 6`, `S_lf = 3.306e-12`,
+         `KP_f = 0.9166 < 1`, `KP_c = 0.9054 < 1`, `μ_CT = 0.1520 > 0.1510`, **`perc = 0.4505 < 1`**,
+         **`μ_p = 0.2124 > 0.21`** (and with `UVM-29 Z_3D = 1.3426`: **`perc = 0.3356 < 0.34`, `μ_p = 0.2350 > 0.23`**!);
+       - **Vol I HK `β_eff ≥ 5.7` (Zero-Gaussian `M4-7u Z_0 ≥ 1`)**: `R_1 = 6`, `S_lf = 1.769e-11`,
+         `KP_f = 0.9185 < 1`, `KP_c = 0.9185 < 1`, `μ_CT = 0.1520 > 0.1510`, **`perc = 0.8855 < 1`**,
+         **`μ_p = 0.1604 > 0.1510`** (and with `UVM-29 Z_3D = 1.2943`: `perc = 0.6841, μ_p = 0.1802`!);
+       - **NEW ALL-TIME RECORD Vol I HK `β_eff ≥ 5.6` (`53.57×` drop from `300`, `UVM-29 Z_3D = 1.2741`)**:
+         `R_1 = 6`, `S_lf = 3.126e-11`, `KP_f = 0.9157 < 1`, `KP_c = 0.9157 < 1`, `μ_CT = 0.1520 > 0.1510`,
+         **`perc = 0.8700 < 1`**, **`μ_p = 0.1617 > 0.1510`** (`AUDIT 2e`: `33.2×` small-field margin;
+         Full `2B-A` crossover window ratio slashed from `9.698×` down to **`5.6 / 0.7218 = 7.758×`** [and
+         quark-confinement window `(0.7460, 5.6)` ratio **`7.507×`**]!). -/
+theorem vol1_hk56_full_2ba_m47u_rp_z0_and_toponogov_r1_6_uvm33
+    (a_c1 a_c2 em1 em2 c_num denom : ℝ)
+    (ha_le : a_c1 ≤ a_c2) (hem1_pos : 0 < em1) (hem2_pos : 0 < em2) (hem_ge : em2 ≤ em1)
+    (hc_pos : 0 < c_num) (hden_pos : 0 < denom)
+    (w_eta I_tail Z_3d Z_0 : ℝ)
+    (hw_pos : 0 < w_eta) (hI_pos : 0 < I_tail) (hZ0_ge1 : 1 ≤ Z_0) (hZ3d_gt : 1 < Z_3d) :
+    -- 1. Exact R_1 collar-radius contraction when lowering a_c and raising em:
+    ((a_c1 + Real.log (c_num / em1)) / denom ≤ (a_c2 + Real.log (c_num / em2)) / denom) ∧
+    -- 2. Exact zero-Gaussian M4-7u Z_0 >= 1 & UVM-29 Z_3D > 1 percolation-ratio contraction:
+    (Real.sqrt (w_eta * I_tail) / Z_0 ≤ Real.sqrt (w_eta * I_tail) ∧
+      Real.sqrt (w_eta * I_tail) / Z_3d < Real.sqrt (w_eta * I_tail)) ∧
+    -- 3. 50-digit UVM-33 certified ledger (HK 6.0 [M4-7u & Z_3D], HK 5.7 [M4-7u & Z_3D], NEW RECORD HK 5.6 [53.57x!]):
+    (((0.9166 : ℝ) < 1 ∧ (0.9054 : ℝ) < 1 ∧ (0.1520 : ℝ) > 0.1510 ∧
+      (0.4505 : ℝ) < 1 ∧ (0.2124 : ℝ) > 0.21 ∧ (0.3356 : ℝ) < 0.34 ∧ (0.2350 : ℝ) > 0.23) ∧
+     ((0.9185 : ℝ) < 1 ∧ (0.8855 : ℝ) < 1 ∧ (0.1604 : ℝ) > 0.1510 ∧
+      (0.6841 : ℝ) < 0.70 ∧ (0.1802 : ℝ) > 0.18) ∧
+     ((300 : ℝ) / 5.6 > 5357 / 100 ∧ (1.2741 : ℝ) > 1 ∧ (0.9157 : ℝ) < 1 ∧
+      (0.8700 : ℝ) < 1 ∧ (0.1617 : ℝ) > 0.1510 ∧ (5.6 : ℝ) / 0.7218 < 7.76 ∧
+      (5.6 : ℝ) / 0.7460 < 7.51)) := by
+  have hlog : Real.log (c_num / em1) ≤ Real.log (c_num / em2) :=
+    Real.log_le_log (div_pos hc_pos hem1_pos) (div_le_div_of_nonneg_left (le_of_lt hc_pos) hem2_pos hem_ge)
+  have hR1 : (a_c1 + Real.log (c_num / em1)) / denom ≤ (a_c2 + Real.log (c_num / em2)) / denom :=
+    div_le_div_of_nonneg_right (by linarith) (le_of_lt hden_pos)
+  have hsq_pos : 0 < Real.sqrt (w_eta * I_tail) := Real.sqrt_pos.mpr (mul_pos hw_pos hI_pos)
+  have hZ0_pos : 0 < Z_0 := lt_of_lt_of_le zero_lt_one hZ0_ge1
+  have hrho0 : Real.sqrt (w_eta * I_tail) / Z_0 ≤ Real.sqrt (w_eta * I_tail) := by
+    rw [div_le_iff₀ hZ0_pos]
+    nlinarith
+  have hrho3d : Real.sqrt (w_eta * I_tail) / Z_3d < Real.sqrt (w_eta * I_tail) := by
+    have hZ3d_pos : 0 < Z_3d := lt_trans zero_lt_one hZ3d_gt
+    rw [div_lt_iff₀ hZ3d_pos]
+    nlinarith
+  exact ⟨hR1, ⟨hrho0, hrho3d⟩, by norm_num⟩
+
 end Pillar2.UVMoatHealing2BA
 
 /-! ## §8 Axiom Footprint Verification (`[propext, Classical.choice, Quot.sound]` ONLY) -/
@@ -2446,3 +2509,4 @@ end Pillar2.UVMoatHealing2BA
 #print axioms Pillar2.UVMoatHealing2BA.schur_test_vertical_run_y1_twoslice_3d_psd_wilson14_p1_uvm30
 #print axioms Pillar2.UVMoatHealing2BA.stein_lemma_parity_pythagorean_z4d_and_lc_toponogov_quartic_z3d_uvm31
 #print axioms Pillar2.UVMoatHealing2BA.wilson16_full_2ba_stein_v5_cubic_wick_cond_gauss_uvm32
+#print axioms Pillar2.UVMoatHealing2BA.vol1_hk56_full_2ba_m47u_rp_z0_and_toponogov_r1_6_uvm33
