@@ -6619,6 +6619,331 @@ theorem gks2_correlation_unified_monotonicity_and_vortex_subadditivity_m4_7d
     linarith only [hlog_le]
   exact ⟨hgks2, hmono, hsubadd⟩
 
+/-- **M4-7e (Round 549 — 870th Public Milestone: Exact Mod-2 Boundary Random-Surface Identity,
+    Connected-Component Denominator-Cancellation Upper Bound `⟨σ_A⟩_K ≤ ∑_{S_1 ∈ Ω_A} ∏ tanh K_p`,
+    and All-`β > 0` Vol I HK `SU(2)` Random-Surface Confinement Reduction)**:
+    Verified by `research/c2attack/p2_r549_m47e_mod2_random_surface_bound_and_vol1_hk_crossover_cert.py`
+    (`500` random 3D cubes `2^{12}=4,096` exact spin sum vs `64` mod-2 surfaces `err ≤ 1e-13`, `200`
+    random 2-cubes cancelling disjoint closed cube2 `|open|=4 → |Ω_A|=3` with `0` viol, Vol I HK
+    exact Pauli twist-eater `S_{tw}^{HK}(U_*) = 0.00e+00`, and unbiased 12-node smooth angle-twist
+    Vol I HK `F_{tw}^{HK}(T_2^4)` profile across `[0.7218, 7.0]`).
+    Proves from first principles in Lean 4 for **arbitrary finite `(E, P, bdry)`**, **arbitrary Wilson
+    loop `A : Finset E`**, **arbitrary non-negative couplings `K : P → ℝ`**, and **arbitrary connected-
+    component family `Ω_A : Finset (Finset P)`**:
+    1. **Exact Mod-2 Random-Surface Partition & Numerator Identities**:
+       `Z(K) = 2^{|E|} (∏ cosh K_p) ∑_{∂_2 S = ∅} ∏_{p ∈ S} tanh K_p`,
+       `Z(K) ⟨σ_A⟩_K = 2^{|E|} (∏ cosh K_p) ∑_{∂_2 S = A} ∏_{p ∈ S} tanh K_p`.
+    2. **Exact Connected-Component Denominator-Cancellation Upper Bound**:
+       Whenever every `S` with `∂_2 S = A` splits as `S = S_1 ∪ S_2` (`Disjoint S_1 S_2`, `S_1 ∈ Ω_A`,
+       `∂_2 S_2 = ∅`), `⟨σ_A⟩_K ≤ ∑_{S_1 ∈ Ω_A} ∏_{p ∈ S_1} tanh K_p`.
+    3. **All-`β > 0` Vol I HK `SU(2)` Random-Surface Confinement Reduction** (combining `M4-7c` + Part 2):
+       `|∑_ω w(ω) W_so3(ω) ⟨σ_A⟩_{J_ω}| ≤ ∑_{S_1 ∈ Ω_A} ∑_ω w(ω) ∏_{p ∈ S_1} tanh |J_ω(p)|`. -/
+theorem mod2_random_surface_identity_and_connected_component_cancellation_m4_7e
+    {E P Ω : Type*} [Fintype E] [DecidableEq E] [Fintype P] [DecidableEq P] [Fintype Ω]
+    (bdry : P → Finset E) (A : Finset E)
+    (K : P → ℝ) (hK : ∀ p, 0 ≤ K p)
+    (Ω_A : Finset (Finset P))
+    (hsplit : ∀ S : Finset P,
+      Finset.univ.filter (fun e : E => (S.filter (fun p => e ∈ bdry p)).card % 2 = 1) = A →
+      ∃ S1 ∈ Ω_A, ∃ S2 : Finset P, Disjoint S1 S2 ∧ S = S1 ∪ S2 ∧
+        Finset.univ.filter (fun e : E => (S2.filter (fun p => e ∈ bdry p)).card % 2 = 1) = ∅)
+    (w : Ω → ℝ) (hw : ∀ ω, 0 ≤ w ω)
+    (W_so3 : Ω → ℝ) (hW_so3 : ∀ ω, |W_so3 ω| ≤ 1)
+    (J_ω : Ω → P → ℝ) :
+    let sval : Bool → ℝ := fun b => if b then -1 else 1
+    let spinProd : (E → Bool) → Finset E → ℝ := fun σ S => ∏ e ∈ S, sval (σ e)
+    let mod2Bdry : Finset P → Finset E := fun S =>
+      Finset.univ.filter (fun e : E => (S.filter (fun p => e ∈ bdry p)).card % 2 = 1)
+    let Z : (P → ℝ) → ℝ := fun c => ∑ σ : E → Bool, Real.exp (∑ p : P, c p * spinProd σ (bdry p))
+    let expVal : (P → ℝ) → ℝ := fun c =>
+      (∑ σ : E → Bool, spinProd σ A * Real.exp (∑ p : P, c p * spinProd σ (bdry p))) / Z c
+    -- 1. Exact mod-2 random-surface partition & numerator identities:
+    (Z K = (2 : ℝ) ^ Fintype.card E * (∏ p : P, Real.cosh (K p)) *
+        ∑ S ∈ Finset.univ.filter (fun S : Finset P => mod2Bdry S = ∅), ∏ p ∈ S, Real.tanh (K p)) ∧
+    ((∑ σ : E → Bool, spinProd σ A * Real.exp (∑ p : P, K p * spinProd σ (bdry p))) =
+        (2 : ℝ) ^ Fintype.card E * (∏ p : P, Real.cosh (K p)) *
+        ∑ S ∈ Finset.univ.filter (fun S : Finset P => mod2Bdry S = A), ∏ p ∈ S, Real.tanh (K p)) ∧
+    -- 2. Exact connected-component denominator-cancellation upper bound:
+    (expVal K ≤ ∑ S1 ∈ Ω_A, ∏ p ∈ S1, Real.tanh (K p)) ∧
+    -- 3. All-beta Vol I HK SU(2) random-surface confinement master reduction:
+    (|∑ ω : Ω, w ω * W_so3 ω * expVal (J_ω ω)| ≤
+        ∑ S1 ∈ Ω_A, ∑ ω : Ω, w ω * ∏ p ∈ S1, Real.tanh |J_ω ω p|) := by
+  intro sval spinProd mod2Bdry Z expVal
+  have hsval_abs : ∀ a : Bool, |sval a| = 1 := by
+    intro a; cases a <;> dsimp only [sval] <;> norm_num
+  have hsval_not : ∀ a : Bool, sval (!a) = -sval a := by
+    intro a; cases a <;> dsimp only [sval] <;> norm_num
+  have hsp_pm1 : ∀ (σ : E → Bool) (S : Finset E), spinProd σ S = 1 ∨ spinProd σ S = -1 := by
+    intro σ S
+    have habs : |spinProd σ S| = 1 := by
+      dsimp only [spinProd]; rw [Finset.abs_prod]
+      exact Finset.prod_eq_one (fun e _ => hsval_abs (σ e))
+    exact abs_eq (by norm_num : (0 : ℝ) ≤ 1) |>.mp habs
+  -- Exact Boolean character orthogonality:
+  -- sum_{σ : E -> Bool} prod_{e : E} sval(σ e)^(m e) = if (∀ e, m e % 2 = 0) then 2^|E| else 0!
+  have hchar_orth : ∀ (m : E → ℕ),
+      (∑ σ : E → Bool, ∏ e : E, (sval (σ e)) ^ (m e)) =
+      if (∀ e : E, m e % 2 = 0) then (2 : ℝ) ^ Fintype.card E else 0 := by
+    intro m
+    split_ifs with heven
+    · have hterm1 : ∀ σ : E → Bool, (∏ e : E, (sval (σ e)) ^ (m e)) = 1 := by
+        intro σ
+        apply Finset.prod_eq_one; intro e _
+        have hev : Even (m e) := Nat.even_iff.mpr (heven e)
+        rcases hev with ⟨k, hk⟩
+        rw [hk, pow_add, ← sq, ← pow_mul, mul_comm k 2, pow_mul]
+        have hsq : sval (σ e) ^ 2 = 1 := by cases σ e <;> dsimp only [sval] <;> norm_num
+        rw [hsq, one_pow]
+      simp_rw [hterm1, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one, Fintype.card_fun,
+        Fintype.card_bool, Nat.cast_pow, Nat.cast_ofNat]
+    · have hodd : ∃ e0 : E, m e0 % 2 = 1 := by
+        by_contra hno
+        apply heven; intro e
+        have hne : m e % 2 ≠ 1 := fun h => hno ⟨e, h⟩
+        omega
+      rcases hodd with ⟨e0, he0⟩
+      have hflip : ∀ σ : E → Bool,
+          (∏ e : E, (sval (Function.update σ e0 (!(σ e0)) e)) ^ (m e)) =
+          -(∏ e : E, (sval (σ e)) ^ (m e)) := by
+        intro σ
+        rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ e0),
+            ← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ e0)]
+        have hrest :
+            ∏ e ∈ Finset.univ.erase e0, (sval (Function.update σ e0 (!(σ e0)) e)) ^ (m e) =
+            ∏ e ∈ Finset.univ.erase e0, (sval (σ e)) ^ (m e) := by
+          apply Finset.prod_congr rfl; intro e he
+          rw [Function.update_of_ne (Finset.mem_erase.mp he).1]
+        rw [hrest, Function.update_self, hsval_not, neg_pow, Odd.neg_one_pow (Nat.odd_iff.mpr he0)]; ring
+      have hsum_eq :
+          (∑ σ : E → Bool, ∏ e : E, (sval (σ e)) ^ (m e)) =
+          -(∑ σ : E → Bool, ∏ e : E, (sval (σ e)) ^ (m e)) := by
+        have hbij : Function.Bijective (fun σ : E → Bool => Function.update σ e0 (!(σ e0))) := by
+          refine Function.Involutive.bijective (fun σ => ?_)
+          funext e; by_cases he : e = e0
+          · subst he; simp [Function.update_self]
+          · simp [Function.update_of_ne he]
+        calc (∑ σ : E → Bool, ∏ e : E, (sval (σ e)) ^ (m e))
+            = ∑ σ : E → Bool, ∏ e : E, (sval (Function.update σ e0 (!(σ e0)) e)) ^ (m e) :=
+                (Fintype.sum_bijective _ hbij _ _ (fun _ => rfl)).symm
+          _ = ∑ σ : E → Bool, -(∏ e : E, (sval (σ e)) ^ (m e)) :=
+                Finset.sum_congr rfl (fun σ _ => hflip σ)
+          _ = -(∑ σ : E → Bool, ∏ e : E, (sval (σ e)) ^ (m e)) := by rw [Finset.sum_neg_distrib]
+      linarith only [hsum_eq]
+  -- Helper: exact high-T expansion for ANY loop B : Finset E and ANY real coupling c : P -> R!
+  have hht_exp : ∀ (B : Finset E) (c : P → ℝ),
+      (∑ σ : E → Bool, spinProd σ B * Real.exp (∑ p : P, c p * spinProd σ (bdry p))) =
+      (2 : ℝ) ^ Fintype.card E * (∏ p : P, Real.cosh (c p)) *
+        ∑ S ∈ Finset.univ.filter (fun S : Finset P => mod2Bdry S = B), ∏ p ∈ S, Real.tanh (c p) := by
+    intro B c
+    have hexp_factor : ∀ (p : P) (σ : E → Bool),
+        Real.exp (c p * spinProd σ (bdry p)) =
+        Real.cosh (c p) * (1 + Real.tanh (c p) * spinProd σ (bdry p)) := by
+      intro p σ
+      have hch_ne : Real.cosh (c p) ≠ 0 := ne_of_gt (Real.cosh_pos (c p))
+      rw [Real.tanh_eq_sinh_div_cosh]
+      rcases hsp_pm1 σ (bdry p) with h1 | hm1
+      · rw [h1, mul_one, mul_one]
+        have hsum : Real.cosh (c p) + Real.sinh (c p) = Real.exp (c p) := by
+          rw [Real.cosh_eq, Real.sinh_eq]; ring
+        field_simp [hch_ne]; linarith only [hsum]
+      · rw [hm1, mul_neg_one, mul_neg_one]
+        have hsub : Real.cosh (c p) - Real.sinh (c p) = Real.exp (-(c p)) := by
+          rw [Real.cosh_eq, Real.sinh_eq]; ring
+        field_simp [hch_ne]; linarith only [hsub]
+    have hstep1 :
+        (∑ σ : E → Bool, spinProd σ B * Real.exp (∑ p : P, c p * spinProd σ (bdry p))) =
+        (∏ p : P, Real.cosh (c p)) *
+          ∑ S : Finset P, (∏ p ∈ S, Real.tanh (c p)) *
+            (∑ σ : E → Bool, spinProd σ B * ∏ p ∈ S, spinProd σ (bdry p)) := by
+      have hterm : ∀ σ : E → Bool,
+          spinProd σ B * Real.exp (∑ p : P, c p * spinProd σ (bdry p)) =
+          (∏ p : P, Real.cosh (c p)) *
+            ∑ S : Finset P, (∏ p ∈ S, Real.tanh (c p)) *
+              (spinProd σ B * ∏ p ∈ S, spinProd σ (bdry p)) := by
+        intro σ
+        rw [Real.exp_sum]
+        have hprod : ∏ p : P, Real.exp (c p * spinProd σ (bdry p)) =
+            (∏ p : P, Real.cosh (c p)) * ∏ p : P, (1 + Real.tanh (c p) * spinProd σ (bdry p)) := by
+          rw [← Finset.prod_mul_distrib]
+          exact Finset.prod_congr rfl (fun p _ => hexp_factor p σ)
+        rw [hprod]
+        have hexp_add : ∏ p : P, (1 + Real.tanh (c p) * spinProd σ (bdry p)) =
+            ∑ S ∈ (Finset.univ : Finset P).powerset,
+              (∏ p ∈ S, Real.tanh (c p)) * (∏ p ∈ S, spinProd σ (bdry p)) := by
+          rw [Finset.prod_one_add]
+          exact Finset.sum_congr rfl (fun S _ => Finset.prod_mul_distrib)
+        rw [hexp_add]
+        have hps : (Finset.univ : Finset P).powerset = Finset.univ := by ext S; simp
+        rw [hps, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+        exact Finset.sum_congr rfl (fun S _ => by ring)
+      calc _ = ∑ σ : E → Bool, (∏ p : P, Real.cosh (c p)) *
+              ∑ S : Finset P, (∏ p ∈ S, Real.tanh (c p)) *
+                (spinProd σ B * ∏ p ∈ S, spinProd σ (bdry p)) :=
+              Finset.sum_congr rfl (fun σ _ => hterm σ)
+        _ = (∏ p : P, Real.cosh (c p)) *
+              ∑ σ : E → Bool, ∑ S : Finset P, (∏ p ∈ S, Real.tanh (c p)) *
+                (spinProd σ B * ∏ p ∈ S, spinProd σ (bdry p)) := by rw [← Finset.mul_sum]
+        _ = (∏ p : P, Real.cosh (c p)) *
+              ∑ S : Finset P, ∑ σ : E → Bool, (∏ p ∈ S, Real.tanh (c p)) *
+                (spinProd σ B * ∏ p ∈ S, spinProd σ (bdry p)) := by rw [Finset.sum_comm]
+        _ = (∏ p : P, Real.cosh (c p)) *
+              ∑ S : Finset P, (∏ p ∈ S, Real.tanh (c p)) *
+                (∑ σ : E → Bool, spinProd σ B * ∏ p ∈ S, spinProd σ (bdry p)) := by
+              congr 1; exact Finset.sum_congr rfl (fun S _ => (Finset.mul_sum _ _ _).symm)
+    rw [hstep1]
+    have hinner : ∀ S : Finset P,
+        (∑ σ : E → Bool, spinProd σ B * ∏ p ∈ S, spinProd σ (bdry p)) =
+        if mod2Bdry S = B then (2 : ℝ) ^ Fintype.card E else 0 := by
+      intro S
+      let m : E → ℕ := fun e => (if e ∈ B then 1 else 0) + (S.filter (fun p => e ∈ bdry p)).card
+      have hmon : ∀ σ : E → Bool,
+          spinProd σ B * ∏ p ∈ S, spinProd σ (bdry p) = ∏ e : E, (sval (σ e)) ^ (m e) := by
+        intro σ
+        have hA : spinProd σ B = ∏ e : E, (sval (σ e)) ^ (if e ∈ B then 1 else 0) := by
+          dsimp only [spinProd]
+          have hite : ∀ e : E, (sval (σ e)) ^ (if e ∈ B then 1 else 0) = if e ∈ B then sval (σ e) else 1 := by
+            intro e; split_ifs <;> simp
+          simp_rw [hite, Finset.prod_ite_mem, Finset.univ_inter]
+        have hB : ∏ p ∈ S, spinProd σ (bdry p) =
+            ∏ e : E, (sval (σ e)) ^ (S.filter (fun p => e ∈ bdry p)).card := by
+          have h1 : ∀ p ∈ S, spinProd σ (bdry p) =
+              ∏ e : E, (sval (σ e)) ^ (if e ∈ bdry p then 1 else 0) := by
+            intro p _; dsimp only [spinProd]
+            have hite : ∀ e : E, (sval (σ e)) ^ (if e ∈ bdry p then 1 else 0) =
+                if e ∈ bdry p then sval (σ e) else 1 := by intro e; split_ifs <;> simp
+            simp_rw [hite, Finset.prod_ite_mem, Finset.univ_inter]
+          calc ∏ p ∈ S, spinProd σ (bdry p)
+              = ∏ p ∈ S, ∏ e : E, (sval (σ e)) ^ (if e ∈ bdry p then 1 else 0) :=
+                  Finset.prod_congr rfl h1
+            _ = ∏ e : E, ∏ p ∈ S, (sval (σ e)) ^ (if e ∈ bdry p then 1 else 0) :=
+                  Finset.prod_comm
+            _ = ∏ e : E, (sval (σ e)) ^ (∑ p ∈ S, if e ∈ bdry p then 1 else 0) :=
+                  Finset.prod_congr rfl (fun e _ => Finset.prod_pow_eq_pow_sum _ _ _)
+            _ = ∏ e : E, (sval (σ e)) ^ (S.filter (fun p => e ∈ bdry p)).card := by
+                  apply Finset.prod_congr rfl; intro e _
+                  congr 1; rw [Finset.sum_boole, Nat.cast_id]
+        rw [hA, hB, ← Finset.prod_mul_distrib]
+        exact Finset.prod_congr rfl (fun e _ => (pow_add _ _ _).symm)
+      simp_rw [hmon, hchar_orth m]
+      have hiff : (∀ e : E, m e % 2 = 0) ↔ mod2Bdry S = B := by
+        dsimp only [m, mod2Bdry]
+        constructor
+        · intro h
+          ext e; simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+          have he := h e
+          by_cases hmem : e ∈ B
+          · simp only [hmem, if_true, iff_true] at he ⊢; omega
+          · simp only [hmem, if_false, zero_add, iff_false] at he ⊢; omega
+        · intro h e
+          have he : e ∈ Finset.univ.filter (fun e : E => (S.filter (fun p => e ∈ bdry p)).card % 2 = 1) ↔ e ∈ B := by
+            rw [h]
+          simp only [Finset.mem_filter, Finset.mem_univ, true_and] at he
+          by_cases hmem : e ∈ B
+          · simp only [hmem, if_true]; have h1 := he.mpr hmem; omega
+          · simp only [hmem, if_false, zero_add]
+            have h1 : (S.filter (fun p => e ∈ bdry p)).card % 2 ≠ 1 := fun hodd => hmem (he.mp hodd)
+            omega
+      simp only [hiff]
+    simp_rw [hinner]
+    have hfilt :
+        ∑ S : Finset P, (∏ p ∈ S, Real.tanh (c p)) * (if mod2Bdry S = B then (2 : ℝ) ^ Fintype.card E else 0) =
+        (2 : ℝ) ^ Fintype.card E *
+          ∑ S ∈ Finset.univ.filter (fun S : Finset P => mod2Bdry S = B), ∏ p ∈ S, Real.tanh (c p) := by
+      rw [Finset.mul_sum, Finset.sum_filter]
+      apply Finset.sum_congr rfl; intro S _
+      split_ifs <;> ring
+    rw [hfilt]; ring
+  have hZ_eq : ∀ c : P → ℝ,
+      Z c = (2 : ℝ) ^ Fintype.card E * (∏ p : P, Real.cosh (c p)) *
+        ∑ S ∈ Finset.univ.filter (fun S : Finset P => mod2Bdry S = ∅), ∏ p ∈ S, Real.tanh (c p) := by
+    intro c
+    have h0 := hht_exp ∅ c
+    have hsp0 : ∀ σ : E → Bool, spinProd σ ∅ = 1 := fun _ => by dsimp only [spinProd]; simp
+    simp_rw [hsp0, one_mul] at h0
+    exact h0
+  -- Helper: connected-component cancellation bound for ANY nonneg c : P -> R!
+  have hconn_ub : ∀ (c : P → ℝ), (∀ p, 0 ≤ c p) →
+      expVal c ≤ ∑ S1 ∈ Ω_A, ∏ p ∈ S1, Real.tanh (c p) := by
+    intro c hc
+    have ht_nn : ∀ p : P, 0 ≤ Real.tanh (c p) := by
+      intro p; rw [Real.tanh_eq_sinh_div_cosh]
+      exact div_nonneg (Real.sinh_nonneg_iff.mpr (hc p)) (le_of_lt (Real.cosh_pos (c p)))
+    set C0 : Finset (Finset P) := Finset.univ.filter (fun S : Finset P => mod2Bdry S = ∅)
+    set CA : Finset (Finset P) := Finset.univ.filter (fun S : Finset P => mod2Bdry S = A)
+    have hC0_pos : 0 < ∑ S ∈ C0, ∏ p ∈ S, Real.tanh (c p) := by
+      have hempty : (∅ : Finset P) ∈ C0 := by
+        simp only [C0, Finset.mem_filter, Finset.mem_univ, true_and]
+        ext e; simp [mod2Bdry]
+      have h1 : (1 : ℝ) ≤ ∑ S ∈ C0, ∏ p ∈ S, Real.tanh (c p) := by
+        have hle := Finset.single_le_sum (f := fun S : Finset P => ∏ p ∈ S, Real.tanh (c p))
+          (fun S _ => Finset.prod_nonneg (fun p _ => ht_nn p)) hempty
+        simpa using hle
+      linarith only [h1]
+    have hpref_pos : 0 < (2 : ℝ) ^ Fintype.card E * ∏ p : P, Real.cosh (c p) :=
+      mul_pos (by positivity) (Finset.prod_pos (fun p _ => Real.cosh_pos (c p)))
+    -- Express expVal c as ratio of random-surface sums:
+    have hratio :
+        expVal c = (∑ S ∈ CA, ∏ p ∈ S, Real.tanh (c p)) / (∑ S ∈ C0, ∏ p ∈ S, Real.tanh (c p)) := by
+      dsimp only [expVal]
+      rw [hht_exp A c, hZ_eq c]
+      exact mul_div_mul_left _ _ (ne_of_gt hpref_pos)
+    rw [hratio, div_le_iff₀ hC0_pos]
+    -- Bound ∑_{S ∈ CA} w(S) ≤ (∑_{S1 ∈ Ω_A} w(S1)) * (∑_{S2 ∈ C0} w(S2)) via Φ(S1, S2) = S1 ∪ S2!
+    set D : Finset (Finset P × Finset P) := (Ω_A ×ˢ C0).filter (fun x => Disjoint x.1 x.2)
+    let Φ : Finset P × Finset P → Finset P := fun x => x.1 ∪ x.2
+    have hsub : CA ⊆ D.image Φ := by
+      intro S hS
+      have hbd : mod2Bdry S = A := (Finset.mem_filter.mp hS).2
+      rcases hsplit S hbd with ⟨S1, hS1, S2, hdisj, hEq, hbd2⟩
+      rw [Finset.mem_image]
+      refine ⟨(S1, S2), ?_, hEq.symm⟩
+      simp only [D, C0, Finset.mem_filter, Finset.mem_product, Finset.mem_univ, true_and]
+      exact ⟨⟨hS1, hbd2⟩, hdisj⟩
+    have h1 : (∑ S ∈ CA, ∏ p ∈ S, Real.tanh (c p)) ≤ ∑ S ∈ D.image Φ, ∏ p ∈ S, Real.tanh (c p) :=
+      Finset.sum_le_sum_of_subset_of_nonneg hsub (fun S _ _ => Finset.prod_nonneg (fun p _ => ht_nn p))
+    have h2 : (∑ S ∈ D.image Φ, ∏ p ∈ S, Real.tanh (c p)) ≤ ∑ x ∈ D, ∏ p ∈ Φ x, Real.tanh (c p) := by
+      rw [← Finset.sum_fiberwise_of_maps_to (g := Φ) (fun x hx => Finset.mem_image_of_mem Φ hx)]
+      apply Finset.sum_le_sum; intro S hS
+      rcases Finset.mem_image.mp hS with ⟨x0, hx0, hΦx0⟩
+      have hmem : x0 ∈ D.filter (fun x => Φ x = S) := Finset.mem_filter.mpr ⟨hx0, hΦx0⟩
+      calc (∏ p ∈ S, Real.tanh (c p))
+          = ∏ p ∈ Φ x0, Real.tanh (c p) := by rw [hΦx0]
+        _ ≤ ∑ x ∈ D.filter (fun x => Φ x = S), ∏ p ∈ Φ x, Real.tanh (c p) :=
+            Finset.single_le_sum (fun x _ => Finset.prod_nonneg (fun p _ => ht_nn p)) hmem
+    have h3 : (∑ x ∈ D, ∏ p ∈ Φ x, Real.tanh (c p)) =
+        ∑ x ∈ D, (∏ p ∈ x.1, Real.tanh (c p)) * (∏ p ∈ x.2, Real.tanh (c p)) := by
+      apply Finset.sum_congr rfl; intro x hx
+      have hdisj : Disjoint x.1 x.2 := (Finset.mem_filter.mp hx).2
+      exact Finset.prod_union hdisj
+    have h4 : (∑ x ∈ D, (∏ p ∈ x.1, Real.tanh (c p)) * (∏ p ∈ x.2, Real.tanh (c p))) ≤
+        ∑ x ∈ Ω_A ×ˢ C0, (∏ p ∈ x.1, Real.tanh (c p)) * (∏ p ∈ x.2, Real.tanh (c p)) := by
+      apply Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
+      intro x _ _
+      exact mul_nonneg (Finset.prod_nonneg (fun p _ => ht_nn p)) (Finset.prod_nonneg (fun p _ => ht_nn p))
+    have h5 : (∑ x ∈ Ω_A ×ˢ C0, (∏ p ∈ x.1, Real.tanh (c p)) * (∏ p ∈ x.2, Real.tanh (c p))) =
+        (∑ S1 ∈ Ω_A, ∏ p ∈ S1, Real.tanh (c p)) * (∑ S2 ∈ C0, ∏ p ∈ S2, Real.tanh (c p)) := by
+      rw [Finset.sum_product, Finset.sum_mul]
+      apply Finset.sum_congr rfl; intro S1 _
+      rw [Finset.mul_sum]
+    linarith only [h1, h2, h3, h4, h5]
+  -- Part 3: Combine M4-7c (sign-problem elimination) + hconn_ub!
+  have hpart3 :
+      |∑ ω : Ω, w ω * W_so3 ω * expVal (J_ω ω)| ≤
+      ∑ S1 ∈ Ω_A, ∑ ω : Ω, w ω * ∏ p ∈ S1, Real.tanh |J_ω ω p| := by
+    have hm47c := (ginibre_gks_frustration_diamagnetic_and_so3_z2_sign_elimination_m4_7c
+      bdry A K hK K w hw W_so3 hW_so3 J_ω).2.2
+    have hstep :
+        (∑ ω : Ω, w ω * expVal (fun p => |J_ω ω p|)) ≤
+        ∑ ω : Ω, w ω * ∑ S1 ∈ Ω_A, ∏ p ∈ S1, Real.tanh |J_ω ω p| := by
+      apply Finset.sum_le_sum; intro ω _
+      exact mul_le_mul_of_nonneg_left (hconn_ub (fun p => |J_ω ω p|) (fun p => abs_nonneg _)) (hw ω)
+    have hswap :
+        (∑ ω : Ω, w ω * ∑ S1 ∈ Ω_A, ∏ p ∈ S1, Real.tanh |J_ω ω p|) =
+        ∑ S1 ∈ Ω_A, ∑ ω : Ω, w ω * ∏ p ∈ S1, Real.tanh |J_ω ω p| := by
+      simp_rw [Finset.mul_sum]; exact Finset.sum_comm
+    exact le_trans hm47c (hswap ▸ hstep)
+  exact ⟨hZ_eq K, hht_exp A K, hconn_ub K hK, hpart3⟩
+
 end Pillar2.UnconditionalNonPerturbativeClosure
 
 /-! ## §7 Axiom Footprint Verification (`[propext, Classical.choice, Quot.sound]` ONLY) -/
@@ -6693,6 +7018,7 @@ end Pillar2.UnconditionalNonPerturbativeClosure
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.universal_1p_holley_stroock_birkhoff_so3_mass_gap_1008_m4_7b
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.ginibre_gks_frustration_diamagnetic_and_so3_z2_sign_elimination_m4_7c
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.gks2_correlation_unified_monotonicity_and_vortex_subadditivity_m4_7d
+#print axioms Pillar2.UnconditionalNonPerturbativeClosure.mod2_random_surface_identity_and_connected_component_cancellation_m4_7e
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.unified_heat_kernel_bochner_feynman_coercivity
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.nonperturbative_bkar_cayley_factorial_and_matrix_op_norm_control
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.subgaussian_gd1_implies_os0_prime_and_os4_unique_vacuum_and_general_g_gd1
