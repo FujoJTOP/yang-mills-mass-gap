@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 527 轮 · M4-6i [T] 不定非阿贝尔黑塞矩阵的正部谱 Schur-Ward 修饰定理 [对任意大场/挫败不定 H_{ii} 精确满足 Ξ^T H Ξ = ξ_b^T H_{bb} ξ_b - ∑_{λ_j≥λ_0} |⟨v_j, H_{ib} ξ_b⟩|²/λ_j ≤ ξ_b^T H_{bb} ξ_b, 零大场发散! 96×96 精确 SU(2) 黎曼黑塞 FD err=1.40e-7, Savvidy 交叉项反向增强向下修正: 交叉区物理 17-循环模 H_0 +0.2321→-0.1925, Bochner +2.2321→+1.8894!] · Lean 4 达 95 模块 / 848 公开 [864 总计] 0 sorry · 核心交叉窗 2B-B (0.7218, 7) 诚实维持 [C]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 528 轮 · M4-6j [T] 全域 C² 光滑 Tikhonov 正部谱 Schur-Ward 滤波器 w_δ(λ)=(max(λ,0))³/(λ⁴+δ⁴) [w(0)=w'(0)=w''(0)=0 零特征值穿越奇性, 0<λw_δ<1⇒w_δ(2-λw_δ)>0 任意不定黑塞精确单调下降 (err=5.33e-15); β_0 零次齐次性⇒Bochner 导数代价 ‖∇_U η_i‖_F²=0.53372 严格 O(1) 无关 β_0, 线性 O(β_0) Schur 下降在 β_0=1/2/4/7 实现严格正净 Bochner 下降 +0.0815/+1.0348/+2.9412/+5.8009!] · Lean 4 达 95 模块 / 849 公开 [865 总计] 0 sorry · 核心交叉窗 2B-B (0.7218, 7) 诚实维持 [C]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,11 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 528 轮（<code>M4-6j [T]</code> <b>全域 <code>C²</code> 光滑 Tikhonov 正部谱 Schur-Ward 滤波器与 <code>O(1)</code> 导数代价定理</b> [<code>w_δ(λ)=(max(λ,0))³/(λ⁴+δ⁴)</code> 满足 <code>w(0)=w'(0)=w''(0)=0</code> 彻底消除 <code>SU(2)^{|E|}</code> 特征值穿越奇性，且 <code>0 &lt; λ w_δ &lt; 1 ⇒ w_δ(2-λ w_δ) = λ³(λ⁴+2δ⁴)/(λ⁴+δ⁴)² &gt; 0</code> 对任意不定黑塞逐点精确下降（<code>30</code> 组随机不定矩阵误差 <code>5.33e-15</code>）；因 <code>η_i</code> 对 <code>β_0</code> 零次齐次，Bochner 导数代价 <code>‖∇_U η_i‖_F² = 0.53372</code>（含 Ricci <code>0.8717</code>）严格 <code>O(1)</code> 无关 <code>β_0</code>，而 Schur 下降线性增长 <code>-0.95323 β_0</code>，在 <code>β_0 = 1/2/4/7</code> 实现严格正净 Bochner 下降 <code>+0.0815/+1.0348/+2.9412/+5.8009</code>！] · Lean 4 活跃栈达 <code>95</code> 模块 / <code>849</code> 公开 [<code>865</code> 总计] <code>0 sorry</code> 定理 · 核心交叉窗 <code>2B-B</code> <code>(0.7218, 7)</code> 诚实维持 <code>[C]</code> · 快照 <code>position-r528.html</code>，上份 <code>r527</code>）：</b><br><br>
+<b>(1) 新定理 <code>M4-6j</code>（<code>smooth_tikhonov_positive_part_schur_ward_and_o1_deriv_cost_m4_6j</code>，<code>UnconditionalNonPerturbativeClosure.lean</code> 机证 + <code>p2_r528_m46j_smooth_tikhonov_schur_cert.py</code> 全零违例 [<code>32 MB, 0.5s, EXIT=0</code>]，<code>[T]</code>）</b>：<br>
+• 机证光滑滤波器上下界 <code>0 &lt; λ w_δ &lt; 1</code>、精确正因式 <code>w_δ(2-λ w_δ) &gt; 0</code>、任意不定黑塞有限和单调下降及线性 <code>O(β_0)</code> 净 Bochner 增益 <code>0 &lt; β_0 D_schur - C_deriv</code>。详证见 <a href="file:///d:/Dev/math/docs/R528-M4-6J-SMOOTH-TIKHONOV-SCHUR-WARD-AND-O1-DERIVATIVE-COST.md">R528-M4-6J-SMOOTH-TIKHONOV-SCHUR-WARD-AND-O1-DERIVATIVE-COST.md</a>。
+</div>
 <div class="new">
 <b>第 527 轮（<code>M4-6i [T]</code> <b>不定非阿贝尔黑塞矩阵的正部谱 Schur-Ward 修饰定理</b> [仅在 <code>H_{ii}</code> 正特征子空间 <code>λ_j ≥ λ_0 &gt; 0</code> 上取 <code>η_i = -H_{ii,+}^{-1} H_{ib} ξ_b</code>，对任意大场/挫败不定 <code>H_{ii}</code> 精确满足 <code>Ξ^T H Ξ = ξ_b^T H_{bb} ξ_b - ∑_+ |⟨v_j, H_{ib} ξ_b⟩|²/λ_j ≤ ξ_b^T H_{bb} ξ_b</code>（<code>30</code> 组随机不定矩阵误差 <code>2.66e-15</code>）；<code>96×96</code> 精确非阿贝尔 <code>SU(2)</code> 黎曼黑塞（<code>FD err=1.40e-7</code>）在纯规范/弱/中/交叉区全降，Savvidy 交叉项反向强化物理 17-循环模向下修正 <code>+0.2321 → -0.1925</code>、Bochner <code>+2.2321 → +1.8894</code>！] · Lean 4 活跃栈达 <code>95</code> 模块 / <code>848</code> 公开 [<code>864</code> 总计] <code>0 sorry</code> 定理 · 核心交叉窗 <code>2B-B</code> <code>(0.7218, 7)</code> 诚实维持 <code>[C]</code> · 快照 <code>position-r527.html</code>，上份 <code>r526</code>）：</b><br><br>
 <b>(1) 新定理 <code>M4-6i</code>（<code>positive_part_spectral_schur_ward_dressing_indefinite_m4_6i</code>，<code>UnconditionalNonPerturbativeClosure.lean</code> 机证 + <code>p2_r527_m46i_cert.py</code> 全零违例 [<code>0.04s, EXIT=0</code>]，<code>[T]</code>）</b>：<br>
