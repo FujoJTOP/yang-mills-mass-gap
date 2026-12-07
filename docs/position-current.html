@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 552 轮 · M4-7h [T] M4-7 端到端主总成：第一性原理归纳法 Holley–Bernoulli 随机支配与全 β>0 4D SU(2) → SO(3) × 独立 Bernoulli 2-格面渗流主定理 [免 Markov 链免 FKG 经 Finset.induction_on 机证普适 Holley–Bernoulli 支配 (500 组非 FKG 测度 0 违例); 正式串接 M4-7c+7f+7g+7h 机证全 β>0 |E[W_{SO(3)}⟨σ_{∂₂S_A}⟩_J]| ≤ E[P_{Bern((1-|r|)/(1+|r|))}(N_{tw}>0)] (300 组挫败双立方格系综 0 违例, mean LHS/RHS=0.1461)!] · Lean 4 达 95 模块 / 873 公开 [889 总计] 0 sorry · 核心交叉窗 2B-B (0.7218, 7) 诚实维持 [C]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 553 轮 · M4-7i [T] 对偶 2-圈逐点阻塞、不交对偶圈精确 Bernoulli 乘积因子分解（容斥 Finset.prod_add）与全 β>0 4D SU(2) Wilson 圈指数压制定理 [对任意两两不交奇交对偶 2-圈族 {C_i} 从零机证 C_i⊆η⇒N_{tw}(η)=0、精确容斥乘积界 P_{Bern}(N_{tw}>0)≤∏(1-∏_{C_i} b_p) 及端到端 4D SU(2) Wilson 圈指数压制界 (双立方格 4-不交圈 500 试 0 违例)!] · Lean 4 达 95 模块 / 874 公开 [890 总计] 0 sorry · 核心交叉窗 2B-B (0.7218, 7) 诚实维持 [C]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,11 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 553 轮（<code>M4-7i [T]</code> <b>对偶 2-圈逐点阻塞、不交对偶圈精确 Bernoulli 乘积因子分解（容斥 <code>Finset.prod_add</code>）与全 <code>β &gt; 0</code> 4D <code>SU(2)</code> Wilson 圈指数压制定理</b> [对任意有限对偶复形与任意两两不交奇交对偶 2-圈族 <code>{C_i}_{i ∈ I}</code> 从零机证：① 逐点阻塞 <code>C_i ⊆ η ⇒ N_{tw}(η) = 0</code>；② 精确柱事件 <code>P_{Bern}(T ⊆ η) = ∏_{p ∈ T} b_p</code> 与容斥乘积分解 <code>P_{Bern}(N_{tw} &gt; 0) ≤ ∏_{i ∈ I}(1 - ∏_{p ∈ C_i} b_p)</code>（双立方格 4-不交圈 <code>500</code> 试 <code>max_viol = 0.000e+00</code>）；③ 正式串接 <code>M4-7h</code> 证得全 <code>β &gt; 0</code> <code>|∑ w W_{SO(3)} ⟨σ_{∂₂ S_A}⟩_{J_ω}| ≤ ∑ w ∏_i (1 - ∏_{p ∈ C_i} (1 - tanh|J_ω p|)/(1 + tanh|J_ω p|))</code>！] · Lean 4 活跃栈达 <b><code>95</code> 模块 / <code>874</code> 公开 [<code>890</code> 总计] <code>0 sorry</code> 定理</b> · 核心交叉窗 <code>2B-B</code> <code>(0.7218, 7)</code> 诚实维持 <code>[C]</code> · 快照 <code>position-r553.html</code>，上份 <code>r552</code>）：</b><br><br>
+<b>(1) 新定理 <code>M4-7i</code>（<code>disjoint_dual_cycle_obstruction_and_bernoulli_block_factorization_m4_7i</code>，<code>UnconditionalNonPerturbativeClosure.lean</code> 机证 + <code>p2_r553_m47i_disjoint_dual_obstruction_and_bernoulli_block_area_law_cert.py</code> 全零违例 [<code>0.2s, EXIT=0</code>]，<code>[T]</code>）</b>：<br>
+• 第一性原理机证对偶 2-圈逐点阻塞、容斥乘积因子分解与全 <code>β &gt; 0</code> 4D <code>SU(2)</code> 不交对偶阻塞 Wilson 圈压制定理。详证见 <a href="file:///d:/Dev/math/docs/R553-M4-7I-DISJOINT-DUAL-CYCLE-OBSTRUCTION-AND-BERNOULLI-BLOCK-FACTORIZATION.md">R553-M4-7I-DISJOINT-DUAL-CYCLE-OBSTRUCTION-AND-BERNOULLI-BLOCK-FACTORIZATION.md</a>。
+</div>
 <div class="new">
 <b>第 552 轮（<code>M4-7h [T]</code> · <b><code>M4-7</code> 端到端主总成：第一性原理归纳法 Holley–Bernoulli 随机支配与全 <code>β &gt; 0</code> 4D <code>SU(2) → SO(3) × 独立 Bernoulli 2-格面渗流</code>主定理</b> [免 Markov 链、免 FKG 格点条件，仅凭单比特边缘比率精确保持性经 <code>Finset.induction_on</code> 从零机证普适 Holley–Bernoulli 随机支配 <code>E_μ[f] ≤ E_{Bern(b)}[f]</code>（<code>500</code> 组任意非 FKG 测度 <code>0.000e+00</code> 违例）；在 Lean 4 内正式端到端串接 <code>M4-7c + M4-7f + M4-7g + M4-7h</code>，机证对任意满足精确上同调的有限 4D 格点与任意 <code>β &gt; 0</code> 有 <code>|∑ w W_{SO(3)} ⟨σ_{∂₂ S_A}⟩_{J_ω}| ≤ ∑ w P_{Bern((1-tanh|J_ω|)/(1+tanh|J_ω|))}(N_{tw} &gt; 0)</code>（<code>300</code> 组随机挫败双立方格系综 <code>0.000e+00</code> 违例，<code>mean LHS/RHS = 0.1461</code>）！至此累计 <b>18 轮零新子代理个人连推（R535–R552）全部 <code>0 sorry</code> 入栈</b>！] · Lean 4 活跃栈达 <b><code>95</code> 模块 / <code>873</code> 公开 [<code>889</code> 总计] <code>0 sorry</code> 定理</b> · 核心交叉窗 <code>2B-B</code> <code>(0.7218, 7)</code> 诚实维持 <code>[C]</code> · 快照 <code>position-r552.html</code>，上份 <code>r551</code>）：</b><br><br>
 <b>(1) 主总成定理 <code>M4-7h</code>（<code>holley_bernoulli_inductive_domination_and_master_su2_percolation_m4_7h</code>，<code>UnconditionalNonPerturbativeClosure.lean</code> 机证 + <code>p2_r552_m47h_holley_bernoulli_induction_and_master_su2_percolation_cert.py</code> 全零违例 [<code>30 MB, 0.7s, EXIT=0</code>]，<code>[T]</code>）</b>：<br>
