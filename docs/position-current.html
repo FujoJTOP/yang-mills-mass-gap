@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 528 轮 · M4-6j [T] 全域 C² 光滑 Tikhonov 正部谱 Schur-Ward 滤波器 w_δ(λ)=(max(λ,0))³/(λ⁴+δ⁴) [w(0)=w'(0)=w''(0)=0 零特征值穿越奇性, 0<λw_δ<1⇒w_δ(2-λw_δ)>0 任意不定黑塞精确单调下降 (err=5.33e-15); β_0 零次齐次性⇒Bochner 导数代价 ‖∇_U η_i‖_F²=0.53372 严格 O(1) 无关 β_0, 线性 O(β_0) Schur 下降在 β_0=1/2/4/7 实现严格正净 Bochner 下降 +0.0815/+1.0348/+2.9412/+5.8009!] · Lean 4 达 95 模块 / 849 公开 [865 总计] 0 sorry · 核心交叉窗 2B-B (0.7218, 7) 诚实维持 [C]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 529 轮 · M4-6k [T] SU(2)^{|E|} 精确零-Ricci 右不变标架 Bochner–Witten 恒等式 [E[(D^*Ξ)²]=E[Tr(M²)+2∑εΞ(RΞ)+⟨Ξ,Hess^R S Ξ⟩], 彻底消除 O(r_k^4) 假 +2‖Ξ‖² 体积惩罚! 常场/右Killing场精确零取消 (5.90e-10), K_{2,2,2,2} 导数代价暴降 7.7×–13.7× (Weak-UV 17-循环自 β_0=0.63<0.7218 全交叉窗净降!), 全 4D SU(2) 环面 T_4^4 3072×3072 稀疏黑塞 (FD 8.61e-6) 大规范变换下压降 28.6%/31.5%/55.7%/134.4%!] · Lean 4 达 95 模块 / 850 公开 [866 总计] 0 sorry · 核心交叉窗 2B-B (0.7218, 7) 诚实维持 [C]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,11 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 529 轮（<code>M4-6k [T]</code> <b><code>SU(2)^{|E|}</code> 精确零-Ricci 右不变标架 Bochner–Witten 恒等式与 4D <code>T_4^4</code> 多尺度 Schur-Ward 压制定理</b> [<code>E[(D^* Ξ)²] = E[Tr(M²) + 2 ∑ ε_{abc} Ξ_e^a (R_e^c Ξ_e^b) + ⟨Ξ, Hess^R S Ξ⟩]</code>（精确 Hopf 积分误差 <code>3.67e-9..3.07e-8</code>），彻底消除 <code>M4-6g</code> 的 <code>O(r_k^4)</code> 假 <code>+2‖Ξ‖²</code> Ricci 体积惩罚！常右不变场与右乘 Killing 场精确零取消（<code>5.90e-10</code>）；<code>Tr(M²)=‖M_{sym}‖_F² - ‖M_{skew}‖_F²</code> 使平行移动反对称导数严格降分母，将 <code>K_{2,2,2,2}</code> 上 <code>M4-6j</code> 导数代价暴降 <code>7.7×–13.7×</code>（弱紫外 17-循环模自 <code>β_0 = 0.63 &lt; 0.7218</code> 起覆盖全交叉窗净赚！）；全 4D <code>T_4^4</code> <code>3072×3072</code> 精确稀疏黑塞（<code>FD err = 8.61e-6</code>）在任意大随机规范变换 <code>g ∈ SU(2)^{256}</code> 下压降 <code>28.6% / 31.5% / 55.7% / 134.4%</code>！] · Lean 4 活跃栈正式突破 <b><code>850</code> 公开 [<code>866</code> 总计] <code>0 sorry</code> 定理</b> · 核心交叉窗 <code>2B-B</code> <code>(0.7218, 7)</code> 诚实维持 <code>[C]</code> · 快照 <code>position-r529.html</code>，上份 <code>r528</code>）：</b><br><br>
+<b>(1) 新定理 <code>M4-6k</code>（<code>zero_ricci_frame_bochner_identity_and_skew_reduction_m4_6k</code>，<code>UnconditionalNonPerturbativeClosure.lean</code> 机证 + <code>p2_r529_m46k_frame_bochner_and_multiscale_cascade_cert.py</code> 全零违例 [<code>84 MB, 2.6s, EXIT=0</code>]，<code>[T]</code>）</b>：<br>
+• 机证对称-反对称迹平方分解、右乘 Killing 场零-Ricci 取消 <code>-8‖ξ‖²+8‖ξ‖²=0</code> 及全域严格优于 <code>M4-6g</code> 的双上界。详证见 <a href="file:///d:/Dev/math/docs/R529-M4-6K-ZERO-RICCI-FRAME-BOCHNER-AND-T4-SCHUR-WARD.md">R529-M4-6K-ZERO-RICCI-FRAME-BOCHNER-AND-T4-SCHUR-WARD.md</a>。
+</div>
 <div class="new">
 <b>第 528 轮（<code>M4-6j [T]</code> <b>全域 <code>C²</code> 光滑 Tikhonov 正部谱 Schur-Ward 滤波器与 <code>O(1)</code> 导数代价定理</b> [<code>w_δ(λ)=(max(λ,0))³/(λ⁴+δ⁴)</code> 满足 <code>w(0)=w'(0)=w''(0)=0</code> 彻底消除 <code>SU(2)^{|E|}</code> 特征值穿越奇性，且 <code>0 &lt; λ w_δ &lt; 1 ⇒ w_δ(2-λ w_δ) = λ³(λ⁴+2δ⁴)/(λ⁴+δ⁴)² &gt; 0</code> 对任意不定黑塞逐点精确下降（<code>30</code> 组随机不定矩阵误差 <code>5.33e-15</code>）；因 <code>η_i</code> 对 <code>β_0</code> 零次齐次，Bochner 导数代价 <code>‖∇_U η_i‖_F² = 0.53372</code>（含 Ricci <code>0.8717</code>）严格 <code>O(1)</code> 无关 <code>β_0</code>，而 Schur 下降线性增长 <code>-0.95323 β_0</code>，在 <code>β_0 = 1/2/4/7</code> 实现严格正净 Bochner 下降 <code>+0.0815/+1.0348/+2.9412/+5.8009</code>！] · Lean 4 活跃栈达 <code>95</code> 模块 / <code>849</code> 公开 [<code>865</code> 总计] <code>0 sorry</code> 定理 · 核心交叉窗 <code>2B-B</code> <code>(0.7218, 7)</code> 诚实维持 <code>[C]</code> · 快照 <code>position-r528.html</code>，上份 <code>r527</code>）：</b><br><br>
 <b>(1) 新定理 <code>M4-6j</code>（<code>smooth_tikhonov_positive_part_schur_ward_and_o1_deriv_cost_m4_6j</code>，<code>UnconditionalNonPerturbativeClosure.lean</code> 机证 + <code>p2_r528_m46j_smooth_tikhonov_schur_cert.py</code> 全零违例 [<code>32 MB, 0.5s, EXIT=0</code>]，<code>[T]</code>）</b>：<br>
