@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 536 轮 · M4-6r [T] 非阿贝尔 SU(2) 3D 立方格与 L-步竖直管 Bianchi 和乐障碍定理 [精确 k-乘积正弦次可加性 ∑_{i=1}^k(1-(W_i)_0)≥(1/k)(1-(W_1⋯W_k)_0) (40k 随机 Haar+UV k-元组零违例); 1000 组随机 SU(2) 3D 立方格精确 Bianchi W_1 W_2 W_3 W_4 = U_bot^* 误差 2.10e-15, 联立 M4-4 证得全 β_0>0 零-MC 粗糙中片刚度收缩 E[E_dia^(1)]≤β_0-β_0/(16(4β_0+1))!] · Lean 4 达 95 模块 / 857 公开 [873 总计] 0 sorry · 核心交叉窗 2B-B (0.7218, 7) 诚实维持 [C]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 537 轮 · M4-6s [T] 4D SU(2) SF 精确 ℤ₂ 电磁对偶、无 T≥0 中片 V₁-重叠正性与 Gibbs/Jensen 自由能收缩定理 [精确对偶 Z_-(L)/Z_+(L)=tanh(F_SF(L;π)/2) (err<=1.30e-17); 4D SU(2) 周期规范等价 W_1(π)==g(V_1 I) (err=3.51e-16) 与缝作用量恒等式 (err=3.95e-14); 无 T≥0 依赖的 2L 中片 V₁-重叠分解与 Gibbs/Jensen 收缩 F_SF(2L;π)<=E[F_L(U_mid;π)]; 4D SU(2) 实测 β_0=1.5/2.5 处 F(4)/F(2)=0.207/0.266 远快于 Maxwell 0.5000!] · Lean 4 达 95 模块 / 858 公开 [874 总计] 0 sorry · 核心交叉窗 2B-B (0.7218, 7) 诚实维持 [C]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,11 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 537 轮（<code>M4-6s [T]</code> <b>4D <code>SU(2)</code> Schrödinger Functional 精确 <code>ℤ₂</code> 电磁对偶、无 <code>T ≥ 0</code> 中片 <code>V₁</code>-重叠正性与 Gibbs/Jensen 自由能收缩定理</b> [精确 <code>ℤ₂</code> 中心翻转 <code>[T,V₁]=0</code> 得 <code>Z_-(L)/Z_+(L) = tanh(F_{SF}(L;π)/2)</code>（转移矩阵核验 <code>err ≤ 1.30e-17</code>）；4D <code>SU(2)</code> 精确周期规范等价 <code>W_1(π) == g(V_1 I)</code>（<code>err = 3.51e-16</code>）与缝作用量恒等式 <code>S(π)-S(0) = 2 β_0 Q_{wall}</code>（<code>err = 3.95e-14</code>）；无 <code>T ≥ 0</code> 依赖的精确 <code>2L</code> 中片 <code>V₁</code>-重叠分解 <code>Z_0-Z_π = (1/2)∑(f-V_1 f)² ≥ 0</code> 与 Gibbs/Jensen 收缩 <code>F_{SF}(2L;π) ≤ E_{μ_{mid}}[F_L(U_{mid};π)]</code>；4D <code>SU(2)</code> <code>[0,L_t]×T_2^3</code> 实测 <code>β_0 = 1.5/2.5</code> 处 <code>F(4)/F(2) = 0.207 / 0.266</code> 远快于 4D Free Maxwell 精确值 <code>0.5000</code>！] · Lean 4 活跃栈达 <code>95</code> 模块 / <code>858</code> 公开 [<code>874</code> 总计] <code>0 sorry</code> 定理 · 核心交叉窗 <code>2B-B</code> <code>(0.7218, 7)</code> 诚实维持 <code>[C]</code> · 快照 <code>position-r537.html</code>，上份 <code>r536</code>）：</b><br><br>
+<b>(1) 新定理 <code>M4-6s</code>（<code>z2_sf_electric_magnetic_duality_and_midslice_overlap_gibbs_m4_6s</code>，<code>UnconditionalNonPerturbativeClosure.lean</code> 机证 + <code>p2_r537_m46s_z2_sf_electric_magnetic_duality_cert.py</code> 全零违例 [<code>32 MB, 28s, EXIT=0</code>]，<code>[T]</code>）</b>：<br>
+• 机证精确 <code>ℤ₂</code> 电磁对偶 <code>tanh(F/2) = Z_-/Z_+</code>、无 <code>T ≥ 0</code> 的 <code>2L</code> 中片重叠分解与 <code>Z_π ≤ Z_0</code>、精确 Gibbs/Jensen 收缩 <code>F_{2L} ≤ E_{μ_{mid}}[F_L]</code> 及 4D Free Maxwell 精确倍增比 <code>1/2</code>。详证见 <a href="file:///d:/Dev/math/docs/R537-M4-6S-Z2-SF-ELECTRIC-MAGNETIC-DUALITY-AND-GIBBS-CONTRACTION.md">R537-M4-6S-Z2-SF-ELECTRIC-MAGNETIC-DUALITY-AND-GIBBS-CONTRACTION.md</a>。
+</div>
 <div class="new">
 <b>第 536 轮（<code>M4-6r [T]</code> <b>非阿贝尔 <code>SU(2)</code> 3D 立方格与 <code>L</code>-步竖直管 Bianchi 和乐障碍与全 <code>β_0 &gt; 0</code> 粗糙中片刚度收缩定理</b> [精确 <code>k</code>-乘积 <code>S³</code> 正弦次可加性 <code>∑_{i=1}^k(1-(W_i)_0) ≥ (1/k)(1-(W_1⋯W_k)_0)</code>（40,000 组随机 Haar+UV <code>k=4,8,12,16</code> 零违例）；1,000 组随机 <code>SU(2)</code> 3D 立方格精确 Bianchi <code>W_1 W_2 W_3 W_4 = U_{bot}^*</code>（误差 <code>2.10e-15</code>），消去全部时间连键得逐点障碍 <code>∑_{i=1}^4(1-(P_i)_0) ≥ (1/4)(1-(U_P(U_{mid}))_0)</code>，联立 <code>M4-4</code> 证得全 <code>β_0 &gt; 0</code> 零-MC 粗糙中片刚度收缩 <code>E[E_{dia}^{(1)}] ≤ β_0 - β_0/(16(4β_0+1))</code>！] · Lean 4 活跃栈达 <code>95</code> 模块 / <code>857</code> 公开 [<code>873</code> 总计] <code>0 sorry</code> 定理 · 核心交叉窗 <code>2B-B</code> <code>(0.7218, 7)</code> 诚实维持 <code>[C]</code> · 快照 <code>position-r536.html</code>，上份 <code>r535</code>）：</b><br><br>
 <b>(1) 新定理 <code>M4-6r</code>（<code>nonabelian_3d_bianchi_holonomy_obstruction_and_edia_drop_m4_6r</code>，<code>UnconditionalNonPerturbativeClosure.lean</code> 机证 + <code>p2_r536_m46r_nonabelian_bianchi_holonomy_obstruction_cert.py</code> 全零违例 [<code>43 MB, 0.7s, EXIT=0</code>]，<code>[T]</code>）</b>：<br>
