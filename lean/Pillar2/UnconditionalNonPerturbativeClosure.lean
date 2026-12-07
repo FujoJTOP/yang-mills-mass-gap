@@ -6944,6 +6944,959 @@ theorem mod2_random_surface_identity_and_connected_component_cancellation_m4_7e
     exact le_trans hm47c (hswap ▸ hstep)
   exact ⟨hZ_eq K, hht_exp A K, hconn_ub K hK, hpart3⟩
 
+/-- **M4-7f (Round 550 — Exact Inhomogeneous Kramers–Wannier Duality `Z_primal(K) ↔ Z_dual(K^*)`,
+    Exact Wilson-Loop ↔ 't Hooft Disorder-Operator Identity `⟨σ_{∂_2 S_A}⟩_K = Z_dual^{tw(S_A)}(K^*) / Z_dual(K^*)`,
+    and Exact Dual-Coupling Monotonicity)**:
+    Verified by `research/c2attack/p2_r550_m47f_inhomogeneous_4d_kw_duality_and_rigid_wall_cert.py`
+    (`0.2s, EXIT=0, VIOLATIONS=0`: `500` random inhomogeneous 3D cubes `Z` err `1.17e-15`, `⟨W_A⟩` err
+    `6.66e-16`; `300` random inhomogeneous 2-cubes `Z` err `1.92e-15`, `⟨W_A⟩` err `1.11e-15`, dual
+    `F_{tw}` monotonicity viol `0.000e+00`; Vol I HK rigid-wall statistics under `K_β^+` show `92.66%`
+    of plaquettes satisfy `K^* > J_c` [`42.12% > 2 J_c`, `E[K^*] = 2.133 J_c`] at `β = 0.7218` and
+    `53.75% > J_c` [`E[K^*] = 1.431 J_c`] at `β = 1.0085`).
+    Proves from first principles in Lean 4 for **arbitrary finite primal/dual chain complex**
+    `(E, P, bdry, V_star, cobdry)` with exact cohomology `ker ∂_2 = im d^*` (constant fiber `kerCard > 0`),
+    **arbitrary strictly positive inhomogeneous couplings `K_1, K_2 : P → ℝ`** (`0 < K_2 p ≤ K_1 p`),
+    and **arbitrary spanning surface `S_A : Finset P`**:
+    1. **Exact Inhomogeneous Kramers–Wannier Partition-Function Identity** (combining `M4-7e` with
+       `e^{-2 K^*(p)} = tanh K(p)`):
+       `Z_primal(K_1) * kerCard * (∏ p, e^{K^*_1 p}) = 2^{|E|} * (∏ p, cosh (K_1 p)) * Z_dual(K^*_1)`.
+    2. **Exact Inhomogeneous Wilson-Loop ↔ 't Hooft Disorder-Operator Identity**:
+       `⟨σ_{∂_2 S_A}⟩_{K_1} = Z_dual^{tw(S_A)}(K^*_1) / Z_dual(K^*_1)`.
+    3. **Exact Dual Disorder Monotonicity** (higher dual couplings `K^*_1 ≤ K^*_2` ⇔ `K_2 ≤ K_1` strictly
+       suppress disorder `Z_dual^{tw(S_A)}(K^*_2) / Z_dual(K^*_2) ≤ Z_dual^{tw(S_A)}(K^*_1) / Z_dual(K^*_1)`). -/
+theorem inhomogeneous_4d_kw_duality_wilson_disorder_and_dual_monotonicity_m4_7f
+    {E P V_star : Type*} [Fintype E] [DecidableEq E] [Fintype P] [DecidableEq P]
+    [Fintype V_star] [DecidableEq V_star]
+    (bdry : P → Finset E) (cobdry : P → Finset V_star)
+    (kerCard : ℕ) (hker_pos : 0 < kerCard)
+    (hcohom : ∀ S : Finset P,
+      (Finset.univ.filter (fun τ : V_star → Bool =>
+        Finset.univ.filter (fun p : P => (∏ v ∈ cobdry p, (if τ v then (-1 : ℝ) else 1)) = -1) = S)).card =
+      if Finset.univ.filter (fun e : E => (S.filter (fun p => e ∈ bdry p)).card % 2 = 1) = ∅
+      then kerCard else 0)
+    (S_A : Finset P)
+    (K1 K2 : P → ℝ)
+    (hK2_pos : ∀ p, 0 < K2 p)
+    (hK21 : ∀ p, K2 p ≤ K1 p) :
+    let sval : Bool → ℝ := fun b => if b then -1 else 1
+    let spinProd : (E → Bool) → Finset E → ℝ := fun σ S => ∏ e ∈ S, sval (σ e)
+    let dualSpin : (V_star → Bool) → P → ℝ := fun τ p => ∏ v ∈ cobdry p, sval (τ v)
+    let mod2Bdry : Finset P → Finset E := fun S =>
+      Finset.univ.filter (fun e : E => (S.filter (fun p => e ∈ bdry p)).card % 2 = 1)
+    let Z_primal : (P → ℝ) → ℝ := fun c => ∑ σ : E → Bool, Real.exp (∑ p : P, c p * spinProd σ (bdry p))
+    let expVal : (P → ℝ) → ℝ := fun c =>
+      (∑ σ : E → Bool, spinProd σ (mod2Bdry S_A) * Real.exp (∑ p : P, c p * spinProd σ (bdry p))) / Z_primal c
+    let Kstar : (P → ℝ) → P → ℝ := fun c p => -(1 / 2 : ℝ) * Real.log (Real.tanh (c p))
+    let Z_dual : (P → ℝ) → ℝ := fun ks => ∑ τ : V_star → Bool, Real.exp (∑ p : P, ks p * dualSpin τ p)
+    let Z_dual_tw : (P → ℝ) → ℝ := fun ks =>
+      ∑ τ : V_star → Bool, Real.exp (∑ p : P, (if p ∈ S_A then -ks p else ks p) * dualSpin τ p)
+    -- 1. Exact inhomogeneous Kramers-Wannier partition-function identity:
+    (Z_primal K1 * (kerCard : ℝ) * (∏ p : P, Real.exp (Kstar K1 p)) =
+      (2 : ℝ) ^ Fintype.card E * (∏ p : P, Real.cosh (K1 p)) * Z_dual (Kstar K1)) ∧
+    -- 2. Exact inhomogeneous Wilson-loop <-> 't Hooft disorder-operator identity:
+    (expVal K1 = Z_dual_tw (Kstar K1) / Z_dual (Kstar K1)) ∧
+    -- 3. Exact dual disorder monotonicity (K2 <= K1 <=> K*_1 <= K*_2 => Z_tw(K*_2)/Z(K*_2) <= Z_tw(K*_1)/Z(K*_1)):
+    ((∀ p, Kstar K1 p ≤ Kstar K2 p) ∧
+     Z_dual_tw (Kstar K2) / Z_dual (Kstar K2) ≤ Z_dual_tw (Kstar K1) / Z_dual (Kstar K1)) := by
+  intro sval spinProd dualSpin mod2Bdry Z_primal expVal Kstar Z_dual Z_dual_tw
+  have hK1_pos : ∀ p, 0 < K1 p := fun p => lt_of_lt_of_le (hK2_pos p) (hK21 p)
+  have htanh_pos : ∀ x : ℝ, 0 < x → 0 < Real.tanh x := by
+    intro x hx; rw [Real.tanh_eq_sinh_div_cosh]
+    exact div_pos (Real.sinh_pos_iff.mpr hx) (Real.cosh_pos x)
+  have hexp_m2Kstar : ∀ (c : P → ℝ) (p : P), 0 < c p → Real.exp (-2 * Kstar c p) = Real.tanh (c p) := by
+    intro c p hcp
+    dsimp only [Kstar]
+    have harg : -2 * (-(1 / 2 : ℝ) * Real.log (Real.tanh (c p))) = Real.log (Real.tanh (c p)) := by ring
+    rw [harg, Real.exp_log (htanh_pos (c p) hcp)]
+  have hds_pm1 : ∀ (τ : V_star → Bool) (p : P), dualSpin τ p = 1 ∨ dualSpin τ p = -1 := by
+    intro τ p
+    have habs : |dualSpin τ p| = 1 := by
+      dsimp only [dualSpin]; rw [Finset.abs_prod]
+      apply Finset.prod_eq_one; intro v _
+      cases τ v <;> dsimp only [sval] <;> norm_num
+    exact (abs_eq (by norm_num : (0 : ℝ) ≤ 1)).mp habs
+  let vortexSet : (V_star → Bool) → Finset P := fun τ =>
+    Finset.univ.filter (fun p : P => dualSpin τ p = -1)
+  -- Helper: exact low-T expansion of Z_dual and Z_dual_tw for ANY strictly positive c : P -> R!
+  have hZ_dual_exp : ∀ (c : P → ℝ), (∀ p, 0 < c p) →
+      Z_dual (Kstar c) = (∏ p : P, Real.exp (Kstar c p)) * (kerCard : ℝ) *
+        ∑ S ∈ Finset.univ.filter (fun S : Finset P => mod2Bdry S = ∅), ∏ p ∈ S, Real.tanh (c p) := by
+    intro c hc
+    have hterm : ∀ τ : V_star → Bool,
+        Real.exp (∑ p : P, Kstar c p * dualSpin τ p) =
+        (∏ p : P, Real.exp (Kstar c p)) * ∏ p ∈ vortexSet τ, Real.tanh (c p) := by
+      intro τ
+      rw [Real.exp_sum]
+      have hfactor : ∀ p : P,
+          Real.exp (Kstar c p * dualSpin τ p) =
+          Real.exp (Kstar c p) * (if p ∈ vortexSet τ then Real.tanh (c p) else 1) := by
+        intro p
+        rcases hds_pm1 τ p with h1 | hm1
+        · have hnot : p ∉ vortexSet τ := by simp [vortexSet, h1]; norm_num
+          rw [h1, mul_one, if_neg hnot, mul_one]
+        · have hmem : p ∈ vortexSet τ := by simp [vortexSet, hm1]
+          rw [hm1, if_pos hmem, ← hexp_m2Kstar c p (hc p), ← Real.exp_add]
+          congr 1; ring
+      simp_rw [hfactor, Finset.prod_mul_distrib, Finset.prod_ite_mem, Finset.univ_inter]
+    calc Z_dual (Kstar c)
+        = ∑ τ : V_star → Bool, (∏ p : P, Real.exp (Kstar c p)) * ∏ p ∈ vortexSet τ, Real.tanh (c p) :=
+            Finset.sum_congr rfl (fun τ _ => hterm τ)
+      _ = (∏ p : P, Real.exp (Kstar c p)) * ∑ τ : V_star → Bool, ∏ p ∈ vortexSet τ, Real.tanh (c p) := by
+            rw [← Finset.mul_sum]
+      _ = (∏ p : P, Real.exp (Kstar c p)) *
+            ∑ S : Finset P, ∑ τ ∈ Finset.univ.filter (fun τ : V_star → Bool => vortexSet τ = S),
+              ∏ p ∈ vortexSet τ, Real.tanh (c p) := by
+            congr 1
+            exact (Finset.sum_fiberwise_of_maps_to (g := vortexSet) (fun _ _ => Finset.mem_univ _) _).symm
+      _ = (∏ p : P, Real.exp (Kstar c p)) *
+            ∑ S : Finset P, ((if mod2Bdry S = ∅ then kerCard else 0 : ℕ) : ℝ) * ∏ p ∈ S, Real.tanh (c p) := by
+            congr 1; apply Finset.sum_congr rfl; intro S _
+            have hcongr :
+                (∑ τ ∈ Finset.univ.filter (fun τ : V_star → Bool => vortexSet τ = S), ∏ p ∈ vortexSet τ, Real.tanh (c p)) =
+                (∑ _τ ∈ Finset.univ.filter (fun τ : V_star → Bool => vortexSet τ = S), ∏ p ∈ S, Real.tanh (c p)) := by
+              apply Finset.sum_congr rfl; intro τ hτ
+              rw [(Finset.mem_filter.mp hτ).2]
+            rw [hcongr, Finset.sum_const, nsmul_eq_mul, hcohom S]
+      _ = (∏ p : P, Real.exp (Kstar c p)) * (kerCard : ℝ) *
+            ∑ S ∈ Finset.univ.filter (fun S : Finset P => mod2Bdry S = ∅), ∏ p ∈ S, Real.tanh (c p) := by
+            rw [mul_assoc]; congr 1
+            rw [Finset.mul_sum, Finset.sum_filter]
+            apply Finset.sum_congr rfl; intro S _
+            split_ifs <;> simp
+  have hZ_dual_tw_exp : ∀ (c : P → ℝ), (∀ p, 0 < c p) →
+      Z_dual_tw (Kstar c) = (∏ p : P, Real.exp (Kstar c p)) * (kerCard : ℝ) *
+        ∑ S ∈ Finset.univ.filter (fun S : Finset P => mod2Bdry S = mod2Bdry S_A), ∏ p ∈ S, Real.tanh (c p) := by
+    intro c hc
+    have hterm_tw : ∀ τ : V_star → Bool,
+        Real.exp (∑ p : P, (if p ∈ S_A then -Kstar c p else Kstar c p) * dualSpin τ p) =
+        (∏ p : P, Real.exp (Kstar c p)) * ∏ p ∈ symmDiff (vortexSet τ) S_A, Real.tanh (c p) := by
+      intro τ
+      rw [Real.exp_sum]
+      have hfactor : ∀ p : P,
+          Real.exp ((if p ∈ S_A then -Kstar c p else Kstar c p) * dualSpin τ p) =
+          Real.exp (Kstar c p) * (if p ∈ symmDiff (vortexSet τ) S_A then Real.tanh (c p) else 1) := by
+        intro p
+        rcases hds_pm1 τ p with h1 | hm1
+        · have hnot : p ∉ vortexSet τ := by simp [vortexSet, h1]; norm_num
+          by_cases hSA : p ∈ S_A
+          · have hmem : p ∈ symmDiff (vortexSet τ) S_A := Finset.mem_symmDiff.mpr (Or.inr ⟨hSA, hnot⟩)
+            rw [if_pos hSA, h1, if_pos hmem, ← hexp_m2Kstar c p (hc p), ← Real.exp_add]; congr 1; ring
+          · have hno : p ∉ symmDiff (vortexSet τ) S_A := by
+              rw [Finset.mem_symmDiff]; tauto
+            rw [if_neg hSA, h1, if_neg hno, mul_one, mul_one]
+        · have hmemV : p ∈ vortexSet τ := by simp [vortexSet, hm1]
+          by_cases hSA : p ∈ S_A
+          · have hno : p ∉ symmDiff (vortexSet τ) S_A := by
+              rw [Finset.mem_symmDiff]; tauto
+            rw [if_pos hSA, hm1, if_neg hno, mul_one]; congr 1; ring
+          · have hmem : p ∈ symmDiff (vortexSet τ) S_A := Finset.mem_symmDiff.mpr (Or.inl ⟨hmemV, hSA⟩)
+            rw [if_neg hSA, hm1, if_pos hmem, ← hexp_m2Kstar c p (hc p), ← Real.exp_add]; congr 1; ring
+      simp_rw [hfactor, Finset.prod_mul_distrib, Finset.prod_ite_mem, Finset.univ_inter]
+    -- Bijection S ↦ symmDiff S S_A between {mod2Bdry S = ∅} and {mod2Bdry S = mod2Bdry S_A}!
+    have hbdry_symm : ∀ S : Finset P,
+        mod2Bdry (symmDiff S S_A) = mod2Bdry S_A ↔ mod2Bdry S = ∅ := by
+      intro S
+      have hcard_parity : ∀ e : E,
+          ((symmDiff S S_A).filter (fun p => e ∈ bdry p)).card +
+            2 * ((S ∩ S_A).filter (fun p => e ∈ bdry p)).card =
+          (S.filter (fun p => e ∈ bdry p)).card + (S_A.filter (fun p => e ∈ bdry p)).card := by
+        intro e
+        set fS := S.filter (fun p => e ∈ bdry p)
+        set fA := S_A.filter (fun p => e ∈ bdry p)
+        have hsd : (symmDiff S S_A).filter (fun p => e ∈ bdry p) = (fS \ fA) ∪ (fA \ fS) := by
+          ext p; simp [fS, fA, Finset.mem_symmDiff]; tauto
+        have hinter : (S ∩ S_A).filter (fun p => e ∈ bdry p) = fS ∩ fA := by
+          ext p; simp [fS, fA]; tauto
+        rw [hsd, hinter]
+        have hdisj : Disjoint (fS \ fA) (fA \ fS) :=
+          Finset.disjoint_left.mpr (fun p hp1 hp2 => (Finset.mem_sdiff.mp hp1).2 (Finset.mem_sdiff.mp hp2).1)
+        rw [Finset.card_union_of_disjoint hdisj]
+        have h1 : (fS \ fA).card + (fS ∩ fA).card = fS.card := Finset.card_sdiff_add_card_inter fS fA
+        have h2 : (fA \ fS).card + (fA ∩ fS).card = fA.card := Finset.card_sdiff_add_card_inter fA fS
+        rw [Finset.inter_comm] at h2
+        omega
+      constructor
+      · intro h
+        ext e; simp only [mod2Bdry, Finset.mem_filter, Finset.mem_univ, true_and, Finset.notMem_empty, iff_false]
+        have he : e ∈ mod2Bdry (symmDiff S S_A) ↔ e ∈ mod2Bdry S_A := by rw [h]
+        simp only [mod2Bdry, Finset.mem_filter, Finset.mem_univ, true_and] at he
+        have hc := hcard_parity e
+        omega
+      · intro h
+        ext e; simp only [mod2Bdry, Finset.mem_filter, Finset.mem_univ, true_and]
+        have he : e ∉ mod2Bdry S := by rw [h]; simp
+        simp only [mod2Bdry, Finset.mem_filter, Finset.mem_univ, true_and] at he
+        have hc := hcard_parity e
+        omega
+    have hsum_bij :
+        (∑ S ∈ Finset.univ.filter (fun S : Finset P => mod2Bdry S = ∅),
+            ∏ p ∈ symmDiff S S_A, Real.tanh (c p)) =
+        ∑ S ∈ Finset.univ.filter (fun S : Finset P => mod2Bdry S = mod2Bdry S_A),
+            ∏ p ∈ S, Real.tanh (c p) := by
+      refine Finset.sum_bij (fun S _ => symmDiff S S_A) ?_ ?_ ?_ ?_
+      · intro S hS
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hS ⊢
+        exact (hbdry_symm S).mpr hS
+      · intro S1 _ S2 _ hEq
+        have h := congrArg (fun X => symmDiff X S_A) hEq
+        simpa [symmDiff_symmDiff_cancel_right] using h
+      · intro T hT
+        refine ⟨symmDiff T S_A, ?_, by simp [symmDiff_symmDiff_cancel_right]⟩
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hT ⊢
+        exact (hbdry_symm (symmDiff T S_A)).mp (by simpa [symmDiff_symmDiff_cancel_right] using hT)
+      · intro _ _; rfl
+    calc Z_dual_tw (Kstar c)
+        = ∑ τ : V_star → Bool, (∏ p : P, Real.exp (Kstar c p)) *
+            ∏ p ∈ symmDiff (vortexSet τ) S_A, Real.tanh (c p) :=
+            Finset.sum_congr rfl (fun τ _ => hterm_tw τ)
+      _ = (∏ p : P, Real.exp (Kstar c p)) *
+            ∑ τ : V_star → Bool, ∏ p ∈ symmDiff (vortexSet τ) S_A, Real.tanh (c p) := by rw [← Finset.mul_sum]
+      _ = (∏ p : P, Real.exp (Kstar c p)) *
+            ∑ S : Finset P, ∑ τ ∈ Finset.univ.filter (fun τ : V_star → Bool => vortexSet τ = S),
+              ∏ p ∈ symmDiff (vortexSet τ) S_A, Real.tanh (c p) := by
+            congr 1
+            exact (Finset.sum_fiberwise_of_maps_to (g := vortexSet) (fun _ _ => Finset.mem_univ _) _).symm
+      _ = (∏ p : P, Real.exp (Kstar c p)) *
+            ∑ S : Finset P, ((if mod2Bdry S = ∅ then kerCard else 0 : ℕ) : ℝ) *
+              ∏ p ∈ symmDiff S S_A, Real.tanh (c p) := by
+            congr 1; apply Finset.sum_congr rfl; intro S _
+            have hcongr :
+                (∑ τ ∈ Finset.univ.filter (fun τ : V_star → Bool => vortexSet τ = S),
+                  ∏ p ∈ symmDiff (vortexSet τ) S_A, Real.tanh (c p)) =
+                (∑ _τ ∈ Finset.univ.filter (fun τ : V_star → Bool => vortexSet τ = S),
+                  ∏ p ∈ symmDiff S S_A, Real.tanh (c p)) := by
+              apply Finset.sum_congr rfl; intro τ hτ; rw [(Finset.mem_filter.mp hτ).2]
+            rw [hcongr, Finset.sum_const, nsmul_eq_mul, hcohom S]
+      _ = (∏ p : P, Real.exp (Kstar c p)) * (kerCard : ℝ) *
+            ∑ S ∈ Finset.univ.filter (fun S : Finset P => mod2Bdry S = ∅),
+              ∏ p ∈ symmDiff S S_A, Real.tanh (c p) := by
+            rw [mul_assoc]; congr 1
+            rw [Finset.mul_sum, Finset.sum_filter]
+            apply Finset.sum_congr rfl; intro S _
+            split_ifs <;> simp
+      _ = (∏ p : P, Real.exp (Kstar c p)) * (kerCard : ℝ) *
+            ∑ S ∈ Finset.univ.filter (fun S : Finset P => mod2Bdry S = mod2Bdry S_A),
+              ∏ p ∈ S, Real.tanh (c p) := by rw [hsum_bij]
+  -- Pull primal random-surface identities from M4-7e (with dummy Ω = PUnit, Ω_A = Finset.univ):
+  have hprimal : ∀ (c : P → ℝ), (∀ p, 0 < c p) →
+      Z_primal c = (2 : ℝ) ^ Fintype.card E * (∏ p : P, Real.cosh (c p)) *
+        ∑ S ∈ Finset.univ.filter (fun S : Finset P => mod2Bdry S = ∅), ∏ p ∈ S, Real.tanh (c p) ∧
+      (∑ σ : E → Bool, spinProd σ (mod2Bdry S_A) * Real.exp (∑ p : P, c p * spinProd σ (bdry p))) =
+        (2 : ℝ) ^ Fintype.card E * (∏ p : P, Real.cosh (c p)) *
+        ∑ S ∈ Finset.univ.filter (fun S : Finset P => mod2Bdry S = mod2Bdry S_A), ∏ p ∈ S, Real.tanh (c p) := by
+    intro c hc
+    have hsplit_triv : ∀ S : Finset P,
+        Finset.univ.filter (fun e : E => (S.filter (fun p => e ∈ bdry p)).card % 2 = 1) = mod2Bdry S_A →
+        ∃ S1 ∈ (Finset.univ : Finset (Finset P)), ∃ S2 : Finset P, Disjoint S1 S2 ∧ S = S1 ∪ S2 ∧
+          Finset.univ.filter (fun e : E => (S2.filter (fun p => e ∈ bdry p)).card % 2 = 1) = ∅ := by
+      intro S _
+      refine ⟨S, Finset.mem_univ S, ∅, Finset.disjoint_empty_right S, (Finset.union_empty S).symm, ?_⟩
+      ext e; simp
+    have hm47e := mod2_random_surface_identity_and_connected_component_cancellation_m4_7e
+      bdry (mod2Bdry S_A) c (fun p => le_of_lt (hc p)) Finset.univ hsplit_triv
+      (fun _ : Unit => (1 : ℝ)) (fun _ => by norm_num)
+      (fun _ : Unit => (1 : ℝ)) (fun _ => by norm_num) (fun _ => c)
+    exact ⟨hm47e.1, hm47e.2.1⟩
+  -- Part 1: Exact Z_primal <-> Z_dual identity
+  have hpart1 :
+      Z_primal K1 * (kerCard : ℝ) * (∏ p : P, Real.exp (Kstar K1 p)) =
+      (2 : ℝ) ^ Fintype.card E * (∏ p : P, Real.cosh (K1 p)) * Z_dual (Kstar K1) := by
+    rw [(hprimal K1 hK1_pos).1, hZ_dual_exp K1 hK1_pos]; ring
+  -- Helper: expVal c = Z_dual_tw (Kstar c) / Z_dual (Kstar c) for any positive c
+  have hduality_ratio : ∀ (c : P → ℝ), (∀ p, 0 < c p) →
+      expVal c = Z_dual_tw (Kstar c) / Z_dual (Kstar c) := by
+    intro c hc
+    dsimp only [expVal]
+    rw [(hprimal c hc).1, (hprimal c hc).2, hZ_dual_exp c hc, hZ_dual_tw_exp c hc]
+    have hpref1 : (2 : ℝ) ^ Fintype.card E * (∏ p : P, Real.cosh (c p)) ≠ 0 :=
+      ne_of_gt (mul_pos (by positivity) (Finset.prod_pos (fun p _ => Real.cosh_pos (c p))))
+    have hpref2 : (∏ p : P, Real.exp (Kstar c p)) * (kerCard : ℝ) ≠ 0 :=
+      ne_of_gt (mul_pos (Finset.prod_pos (fun p _ => Real.exp_pos _)) (by exact_mod_cast hker_pos))
+    rw [mul_div_mul_left _ _ hpref1, mul_div_mul_left _ _ hpref2]
+  -- Part 3: K*_1 <= K*_2 and dual disorder monotonicity via M4-7d!
+  have hKs_le : ∀ p, Kstar K1 p ≤ Kstar K2 p := by
+    intro p
+    dsimp only [Kstar]
+    -- tanh is strictly increasing on R, so 0 < tanh(K2 p) <= tanh(K1 p):
+    have ht_le : Real.tanh (K2 p) ≤ Real.tanh (K1 p) := by
+      rw [Real.tanh_eq_sinh_div_cosh, Real.tanh_eq_sinh_div_cosh]
+      rw [div_le_div_iff₀ (Real.cosh_pos _) (Real.cosh_pos _)]
+      have hsub : Real.sinh (K1 p) * Real.cosh (K2 p) - Real.sinh (K2 p) * Real.cosh (K1 p) =
+          Real.sinh (K1 p - K2 p) := by
+        rw [Real.sinh_sub]; ring
+      have hnn : 0 ≤ Real.sinh (K1 p - K2 p) := Real.sinh_nonneg_iff.mpr (by linarith only [hK21 p])
+      linarith only [hsub, hnn]
+    have hlog : Real.log (Real.tanh (K2 p)) ≤ Real.log (Real.tanh (K1 p)) :=
+      Real.log_le_log (htanh_pos (K2 p) (hK2_pos p)) ht_le
+    linarith only [hlog]
+  have hmono_dual : Z_dual_tw (Kstar K2) / Z_dual (Kstar K2) ≤ Z_dual_tw (Kstar K1) / Z_dual (Kstar K1) := by
+    rw [← hduality_ratio K2 hK2_pos, ← hduality_ratio K1 hK1_pos]
+    have hm47d := (gks2_correlation_unified_monotonicity_and_vortex_subadditivity_m4_7d
+      bdry (mod2Bdry S_A) (mod2Bdry S_A) K1 K2 K1
+      (fun p => le_of_lt (hK1_pos p))
+      (fun p => by rw [abs_of_pos (hK2_pos p)]; exact hK21 p)).2.1
+    exact le_trans (le_abs_self _) hm47d
+  exact ⟨hpart1, hduality_ratio K1 hK1_pos, ⟨hKs_le, hmono_dual⟩⟩
+
+/-- **M4-7g (Round 551 — Exact 4D `ℤ₂` Dual Fortuin–Kasteleyn Random-Cluster Representation,
+    Affine-Coset Dichotomy `N_{tw}(ω) ∈ {0, N_0(ω)}`, Factor-2 Halving Bound, and Conditional
+    Holley–Bernoulli Domination `P_{FK}(p | ω_{-p}) ∈ [(1 - q^*)/(1 + q^*), 1 - q^*]`)**:
+    Verified by `research/c2attack/p2_r551_m47g_fk_dual_random_cluster_and_bernoulli_domination_cert.py`
+    (`0.3s, EXIT=0, VIOLATIONS=0`: `11,264` 2-cube pairs exact halving `0` viol, affine-coset dichotomy
+    `0` viol, decreasing-event monotonicity `0` viol, `400` random inhomogeneous 2-cubes `Z_FK` rel err
+    `1.24e-15`, `P_FK(N_{tw}>0)` err `7.77e-16`, Holley–Bernoulli domination viol `0.000e+00`; Vol I HK
+    `E_{K^+}[(1-|r_β|)/(1+|r_β|)] = 0.6685 (0.7218) / 0.6119 (0.80) / 0.5465 (0.90) / 0.5166 (0.95) > 1/2`!).
+    Proves from first principles in Lean 4 for **arbitrary finite dual complex `(V_star, P, cobdry)`**,
+    **arbitrary spanning surface `S_A : Finset P`**, and **arbitrary positive dual couplings `K^* > 0`**
+    (`q^*(p) := e^{-2 K^*(p)} ∈ (0, 1)`, `p^*(p) := 1 - q^*(p)`):
+    1. **Affine-Coset Dichotomy & Decreasing Event**: `N_{tw}(ω) = 0 ∨ N_{tw}(ω) = N_0(ω)`, and
+       `ω_1 ⊆ ω_2 → 0 < N_{tw}(ω_2) → 0 < N_{tw}(ω_1)`.
+    2. **Exact Single-Plaquette Factor-2 Halving**: `N_0(ω) = N_0(insert p ω) ∨ N_0(ω) = 2 * N_0(insert p ω)`.
+    3. **Exact Fortuin–Kasteleyn Dual Partition & Twisted Identities**:
+       `Z_dual(K^*) = (∏ e^{K^*}) ∑_ω N_0(ω) (∏_{ω} p^*) (∏_{ωᶜ} q^*)`,
+       `Z_dual^{tw(S_A)}(K^*) = (∏ e^{K^*}) ∑_ω (if 0 < N_{tw}(ω) then N_0(ω) else 0) (∏_{ω} p^*) (∏_{ωᶜ} q^*)`.
+    4. **Exact Conditional Holley–Bernoulli Bounds**: For every `ω : Finset P` and `p : P`,
+       `(1 - q^*(p)) / (1 + q^*(p)) ≤ P_FK(p | ω) ≤ 1 - q^*(p)`! -/
+theorem fk_dual_random_cluster_affine_dichotomy_and_bernoulli_bounds_m4_7g
+    {V_star P : Type*} [Fintype V_star] [DecidableEq V_star] [Fintype P] [DecidableEq P]
+    (cobdry : P → Finset V_star) (S_A : Finset P)
+    (Kstar : P → ℝ) (hKs : ∀ p, 0 < Kstar p) :
+    let sval : Bool → ℝ := fun b => if b then -1 else 1
+    let dualSpin : (V_star → Bool) → P → ℝ := fun τ p => ∏ v ∈ cobdry p, sval (τ v)
+    let N0 : Finset P → ℕ := fun ω =>
+      (Finset.univ.filter (fun τ : V_star → Bool => ∀ p ∈ ω, dualSpin τ p = 1)).card
+    let Ntw : Finset P → ℕ := fun ω =>
+      (Finset.univ.filter (fun τ : V_star → Bool => ∀ p ∈ ω, dualSpin τ p = if p ∈ S_A then -1 else 1)).card
+    let q : P → ℝ := fun p => Real.exp (-2 * Kstar p)
+    let pstar : P → ℝ := fun p => 1 - q p
+    -- 1. Exact affine-coset dichotomy & decreasing event {Ntw > 0}:
+    ((∀ ω : Finset P, Ntw ω = 0 ∨ Ntw ω = N0 ω) ∧
+     (∀ ω1 ω2 : Finset P, ω1 ⊆ ω2 → 0 < Ntw ω2 → 0 < Ntw ω1)) ∧
+    -- 2. Exact single-plaquette factor-2 halving:
+    (∀ (ω : Finset P) (p : P), N0 ω = N0 (insert p ω) ∨ N0 ω = 2 * N0 (insert p ω)) ∧
+    -- 3. Exact Fortuin-Kasteleyn dual partition & twisted identities:
+    ((∑ τ : V_star → Bool, Real.exp (∑ p : P, Kstar p * dualSpin τ p)) =
+        (∏ p : P, Real.exp (Kstar p)) *
+          ∑ ω : Finset P, (N0 ω : ℝ) * (∏ p ∈ ω, pstar p) * (∏ p ∈ ωᶜ, q p)) ∧
+    ((∑ τ : V_star → Bool, Real.exp (∑ p : P, (if p ∈ S_A then -Kstar p else Kstar p) * dualSpin τ p)) =
+        (∏ p : P, Real.exp (Kstar p)) *
+          ∑ ω : Finset P, (if 0 < Ntw ω then (N0 ω : ℝ) else 0) * (∏ p ∈ ω, pstar p) * (∏ p ∈ ωᶜ, q p)) ∧
+    -- 4. Exact conditional Holley-Bernoulli bounds P_FK(p | ω) in [(1 - q)/(1 + q), 1 - q]:
+    (∀ (ω : Finset P) (p : P),
+      (1 - q p) / (1 + q p) ≤
+        ((N0 (insert p ω) : ℝ) * pstar p) / ((N0 (insert p ω) : ℝ) * pstar p + (N0 ω : ℝ) * q p) ∧
+      ((N0 (insert p ω) : ℝ) * pstar p) / ((N0 (insert p ω) : ℝ) * pstar p + (N0 ω : ℝ) * q p) ≤
+        pstar p) := by
+  intro sval dualSpin N0 Ntw q pstar
+  have hsval_xor : ∀ a b : Bool, sval (xor a b) = sval a * sval b := by
+    intro a b; cases a <;> cases b <;> dsimp only [sval] <;> norm_num
+  have hds_xor : ∀ (τ1 τ2 : V_star → Bool) (p : P),
+      dualSpin (fun v => xor (τ1 v) (τ2 v)) p = dualSpin τ1 p * dualSpin τ2 p := by
+    intro τ1 τ2 p; dsimp only [dualSpin]
+    rw [← Finset.prod_mul_distrib]
+    exact Finset.prod_congr rfl (fun v _ => hsval_xor (τ1 v) (τ2 v))
+  have hds_pm1 : ∀ (τ : V_star → Bool) (p : P), dualSpin τ p = 1 ∨ dualSpin τ p = -1 := by
+    intro τ p
+    have habs : |dualSpin τ p| = 1 := by
+      dsimp only [dualSpin]; rw [Finset.abs_prod]
+      apply Finset.prod_eq_one; intro v _
+      cases τ v <;> dsimp only [sval] <;> norm_num
+    exact (abs_eq (by norm_num : (0 : ℝ) ≤ 1)).mp habs
+  have hq_pos : ∀ p, 0 < q p := fun p => Real.exp_pos _
+  have hq_lt1 : ∀ p, q p < 1 := by
+    intro p; dsimp only [q]
+    have hneg : -2 * Kstar p < 0 := by linarith only [hKs p]
+    exact Real.exp_lt_one_iff.mpr hneg
+  have hp_pos : ∀ p, 0 < pstar p := fun p => by dsimp only [pstar]; linarith only [hq_lt1 p]
+  -- Part 1a: Exact affine-coset dichotomy Ntw ω = 0 ∨ Ntw ω = N0 ω
+  have hdichot : ∀ ω : Finset P, Ntw ω = 0 ∨ Ntw ω = N0 ω := by
+    intro ω
+    set S0 := Finset.univ.filter (fun τ : V_star → Bool => ∀ p ∈ ω, dualSpin τ p = 1)
+    set Stw := Finset.univ.filter (fun τ : V_star → Bool => ∀ p ∈ ω, dualSpin τ p = if p ∈ S_A then -1 else 1)
+    by_cases hne : Stw.Nonempty
+    · right
+      rcases hne with ⟨τ0, hτ0⟩
+      have hτ0_prop : ∀ p ∈ ω, dualSpin τ0 p = if p ∈ S_A then -1 else 1 := (Finset.mem_filter.mp hτ0).2
+      refine Finset.card_bij (fun τ _ => fun v => xor (τ0 v) (τ v)) ?_ ?_ ?_
+      · intro τ hτ
+        have hτ_prop : ∀ p ∈ ω, dualSpin τ p = if p ∈ S_A then -1 else 1 := (Finset.mem_filter.mp hτ).2
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+        intro p hp
+        rw [hds_xor, hτ0_prop p hp, hτ_prop p hp]
+        split_ifs <;> norm_num
+      · intro τ1 _ τ2 _ hEq
+        funext v
+        have hv : xor (τ0 v) (τ1 v) = xor (τ0 v) (τ2 v) := congrFun hEq v
+        revert hv; cases τ0 v <;> cases τ1 v <;> cases τ2 v <;> decide
+      · intro σ hσ
+        have hσ_prop : ∀ p ∈ ω, dualSpin σ p = 1 := (Finset.mem_filter.mp hσ).2
+        refine ⟨fun v => xor (τ0 v) (σ v), ?_, ?_⟩
+        · simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+          intro p hp
+          rw [hds_xor, hτ0_prop p hp, hσ_prop p hp, mul_one]
+        · funext v; dsimp only; cases τ0 v <;> cases σ v <;> rfl
+    · left
+      rw [Finset.not_nonempty_iff_eq_empty] at hne
+      change Stw.card = 0
+      rw [hne, Finset.card_empty]
+  -- Part 1b: Decreasing event monotonicity
+  have hdec : ∀ ω1 ω2 : Finset P, ω1 ⊆ ω2 → 0 < Ntw ω2 → 0 < Ntw ω1 := by
+    intro ω1 ω2 hsub hpos
+    dsimp only [Ntw] at hpos ⊢
+    rw [Finset.card_pos] at hpos ⊢
+    rcases hpos with ⟨τ, hτ⟩
+    refine ⟨τ, ?_⟩
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hτ ⊢
+    exact fun p hp => hτ p (hsub hp)
+  -- Part 2: Exact single-plaquette factor-2 halving N0 ω = N0 (insert p ω) ∨ N0 ω = 2 * N0 (insert p ω)
+  have hhalve : ∀ (ω : Finset P) (p : P), N0 ω = N0 (insert p ω) ∨ N0 ω = 2 * N0 (insert p ω) := by
+    intro ω p
+    set G := Finset.univ.filter (fun τ : V_star → Bool => ∀ r ∈ ω, dualSpin τ r = 1)
+    set Gp := G.filter (fun τ : V_star → Bool => dualSpin τ p = 1)
+    set Gm := G.filter (fun τ : V_star → Bool => dualSpin τ p = -1)
+    have hGp_eq : Gp = Finset.univ.filter (fun τ : V_star → Bool => ∀ r ∈ insert p ω, dualSpin τ r = 1) := by
+      ext τ; simp only [Gp, G, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert]
+      constructor
+      · rintro ⟨hω, hp⟩ r (rfl | hr); exact hp; exact hω r hr
+      · intro h; exact ⟨fun r hr => h r (Or.inr hr), h p (Or.inl rfl)⟩
+    have hG_part : G = Gp ∪ Gm := by
+      ext τ; simp only [Gp, Gm, Finset.mem_union, Finset.mem_filter]
+      constructor
+      · intro hG; rcases hds_pm1 τ p with h1 | hm1
+        · exact Or.inl ⟨hG, h1⟩
+        · exact Or.inr ⟨hG, hm1⟩
+      · rintro (⟨hG, _⟩ | ⟨hG, _⟩) <;> exact hG
+    have hdisj : Disjoint Gp Gm := by
+      rw [Finset.disjoint_left]
+      intro τ h1 h2
+      have ha : dualSpin τ p = 1 := (Finset.mem_filter.mp h1).2
+      have hb : dualSpin τ p = -1 := (Finset.mem_filter.mp h2).2
+      linarith only [ha, hb]
+    have hcard_sum : G.card = Gp.card + Gm.card := by
+      rw [hG_part, Finset.card_union_of_disjoint hdisj]
+    by_cases hne : Gm.Nonempty
+    · right
+      rcases hne with ⟨τ1, hτ1⟩
+      have hτ1_G : ∀ r ∈ ω, dualSpin τ1 r = 1 := (Finset.mem_filter.mp (Finset.mem_filter.mp hτ1).1).2
+      have hτ1_p : dualSpin τ1 p = -1 := (Finset.mem_filter.mp hτ1).2
+      have hcard_eq : Gm.card = Gp.card := by
+        refine Finset.card_bij (fun τ _ => fun v => xor (τ1 v) (τ v)) ?_ ?_ ?_
+        · intro τ hτ
+          have hτ_G : ∀ r ∈ ω, dualSpin τ r = 1 := (Finset.mem_filter.mp (Finset.mem_filter.mp hτ).1).2
+          have hτ_p : dualSpin τ p = -1 := (Finset.mem_filter.mp hτ).2
+          simp only [Gp, G, Finset.mem_filter, Finset.mem_univ, true_and]
+          exact ⟨fun r hr => by rw [hds_xor, hτ1_G r hr, hτ_G r hr, mul_one],
+                 by rw [hds_xor, hτ1_p, hτ_p]; norm_num⟩
+        · intro a _ b _ hEq
+          funext v
+          have hv : xor (τ1 v) (a v) = xor (τ1 v) (b v) := congrFun hEq v
+          revert hv; cases τ1 v <;> cases a v <;> cases b v <;> decide
+        · intro σ hσ
+          have hσ_G : ∀ r ∈ ω, dualSpin σ r = 1 := (Finset.mem_filter.mp (Finset.mem_filter.mp hσ).1).2
+          have hσ_p : dualSpin σ p = 1 := (Finset.mem_filter.mp hσ).2
+          refine ⟨fun v => xor (τ1 v) (σ v), ?_, ?_⟩
+          · simp only [Gm, G, Finset.mem_filter, Finset.mem_univ, true_and]
+            exact ⟨fun r hr => by rw [hds_xor, hτ1_G r hr, hσ_G r hr, mul_one],
+                   by rw [hds_xor, hτ1_p, hσ_p, mul_one]⟩
+          · funext v; dsimp only; cases τ1 v <;> cases σ v <;> rfl
+      have hG_def : N0 ω = G.card := rfl
+      have hGp_def : N0 (insert p ω) = Gp.card := by dsimp only [N0]; rw [hGp_eq]
+      rw [hG_def, hGp_def]; omega
+    · left
+      rw [Finset.not_nonempty_iff_eq_empty] at hne
+      have hG_def : N0 ω = G.card := rfl
+      have hGp_def : N0 (insert p ω) = Gp.card := by dsimp only [N0]; rw [hGp_eq]
+      rw [hG_def, hGp_def, hcard_sum, hne, Finset.card_empty, add_zero]
+  -- Helper: general FK expansion for arbitrary target sign sgn : P -> R (with sgn p in {+-1})!
+  have hfk_gen : ∀ (sgn : P → ℝ), (∀ p, sgn p = 1 ∨ sgn p = -1) →
+      (∑ τ : V_star → Bool, Real.exp (∑ p : P, (sgn p * Kstar p) * dualSpin τ p)) =
+      (∏ p : P, Real.exp (Kstar p)) *
+        ∑ ω : Finset P,
+          ((Finset.univ.filter (fun τ : V_star → Bool => ∀ p ∈ ω, dualSpin τ p = sgn p)).card : ℝ) *
+            (∏ p ∈ ω, pstar p) * (∏ p ∈ ωᶜ, q p) := by
+    intro sgn hsgn
+    have hfactor : ∀ (τ : V_star → Bool) (p : P),
+        Real.exp ((sgn p * Kstar p) * dualSpin τ p) =
+        Real.exp (Kstar p) * ((if dualSpin τ p = sgn p then pstar p else 0) + q p) := by
+      intro τ p
+      dsimp only [pstar, q]
+      rcases hsgn p with hs | hs <;> rcases hds_pm1 τ p with hd | hd
+      · have heq : dualSpin τ p = sgn p := by rw [hd, hs]
+        rw [if_pos heq, hs, hd]; ring_nf
+      · have hne : dualSpin τ p ≠ sgn p := by rw [hd, hs]; norm_num
+        rw [if_neg hne, hs, hd, zero_add, ← Real.exp_add]; congr 1; ring
+      · have hne : dualSpin τ p ≠ sgn p := by rw [hd, hs]; norm_num
+        rw [if_neg hne, hs, hd, zero_add, ← Real.exp_add]; congr 1; ring
+      · have heq : dualSpin τ p = sgn p := by rw [hd, hs]
+        rw [if_pos heq, hs, hd]; ring_nf
+    have hterm : ∀ τ : V_star → Bool,
+        Real.exp (∑ p : P, (sgn p * Kstar p) * dualSpin τ p) =
+        (∏ p : P, Real.exp (Kstar p)) *
+          ∑ ω : Finset P,
+            (if ∀ p ∈ ω, dualSpin τ p = sgn p then (1 : ℝ) else 0) *
+              ((∏ p ∈ ω, pstar p) * (∏ p ∈ ωᶜ, q p)) := by
+      intro τ
+      rw [Real.exp_sum]
+      simp_rw [hfactor τ, Finset.prod_mul_distrib]
+      congr 1
+      rw [Finset.prod_add]
+      have hps : (Finset.univ : Finset P).powerset = Finset.univ := by ext ω; simp
+      rw [hps]
+      apply Finset.sum_congr rfl; intro ω _
+      have hcpl : Finset.univ \ ω = ωᶜ := by ext p; simp
+      rw [hcpl]
+      by_cases hall : ∀ p ∈ ω, dualSpin τ p = sgn p
+      · rw [if_pos hall, one_mul]
+        congr 1; exact Finset.prod_congr rfl (fun p hp => if_pos (hall p hp))
+      · rw [if_neg hall, zero_mul]
+        have hex : ∃ p ∈ ω, dualSpin τ p ≠ sgn p := by
+          by_contra hno; apply hall; intro p hp
+          by_contra hne; exact hno ⟨p, hp, hne⟩
+        rcases hex with ⟨p0, hp0, hne0⟩
+        have hzero : (∏ p ∈ ω, if dualSpin τ p = sgn p then pstar p else 0) = 0 :=
+          Finset.prod_eq_zero hp0 (if_neg hne0)
+        rw [hzero, zero_mul]
+    calc (∑ τ : V_star → Bool, Real.exp (∑ p : P, (sgn p * Kstar p) * dualSpin τ p))
+        = ∑ τ : V_star → Bool, (∏ p : P, Real.exp (Kstar p)) *
+            ∑ ω : Finset P,
+              (if ∀ p ∈ ω, dualSpin τ p = sgn p then (1 : ℝ) else 0) *
+                ((∏ p ∈ ω, pstar p) * (∏ p ∈ ωᶜ, q p)) :=
+            Finset.sum_congr rfl (fun τ _ => hterm τ)
+      _ = (∏ p : P, Real.exp (Kstar p)) *
+            ∑ τ : V_star → Bool, ∑ ω : Finset P,
+              (if ∀ p ∈ ω, dualSpin τ p = sgn p then (1 : ℝ) else 0) *
+                ((∏ p ∈ ω, pstar p) * (∏ p ∈ ωᶜ, q p)) := by rw [← Finset.mul_sum]
+      _ = (∏ p : P, Real.exp (Kstar p)) *
+            ∑ ω : Finset P, ∑ τ : V_star → Bool,
+              (if ∀ p ∈ ω, dualSpin τ p = sgn p then (1 : ℝ) else 0) *
+                ((∏ p ∈ ω, pstar p) * (∏ p ∈ ωᶜ, q p)) := by rw [Finset.sum_comm]
+      _ = (∏ p : P, Real.exp (Kstar p)) *
+            ∑ ω : Finset P,
+              ((Finset.univ.filter (fun τ : V_star → Bool => ∀ p ∈ ω, dualSpin τ p = sgn p)).card : ℝ) *
+                (∏ p ∈ ω, pstar p) * (∏ p ∈ ωᶜ, q p) := by
+            congr 1; apply Finset.sum_congr rfl; intro ω _
+            rw [← Finset.sum_mul, Finset.sum_boole, mul_assoc]
+  -- Part 3a: Untwisted FK identity
+  have hfk0 :
+      (∑ τ : V_star → Bool, Real.exp (∑ p : P, Kstar p * dualSpin τ p)) =
+      (∏ p : P, Real.exp (Kstar p)) *
+        ∑ ω : Finset P, (N0 ω : ℝ) * (∏ p ∈ ω, pstar p) * (∏ p ∈ ωᶜ, q p) := by
+    have h := hfk_gen (fun _ => (1 : ℝ)) (fun _ => Or.inl rfl)
+    simpa [N0] using h
+  -- Part 3b: Twisted FK identity (applying Part 1a dichotomy!)
+  have hfktw :
+      (∑ τ : V_star → Bool, Real.exp (∑ p : P, (if p ∈ S_A then -Kstar p else Kstar p) * dualSpin τ p)) =
+      (∏ p : P, Real.exp (Kstar p)) *
+        ∑ ω : Finset P, (if 0 < Ntw ω then (N0 ω : ℝ) else 0) * (∏ p ∈ ω, pstar p) * (∏ p ∈ ωᶜ, q p) := by
+    have h := hfk_gen (fun p => if p ∈ S_A then -1 else 1) (fun p => by split_ifs; exact Or.inr rfl; exact Or.inl rfl)
+    have hlhs :
+        (∑ τ : V_star → Bool, Real.exp (∑ p : P, (if p ∈ S_A then -Kstar p else Kstar p) * dualSpin τ p)) =
+        ∑ τ : V_star → Bool, Real.exp (∑ p : P, ((if p ∈ S_A then (-1 : ℝ) else 1) * Kstar p) * dualSpin τ p) := by
+      apply Finset.sum_congr rfl; intro τ _; congr 1
+      apply Finset.sum_congr rfl; intro p _; split_ifs <;> ring
+    rw [hlhs, h]
+    congr 1; apply Finset.sum_congr rfl; intro ω _
+    rcases hdichot ω with h0 | heq
+    · have hnot : ¬ (0 < Ntw ω) := by omega
+      rw [if_neg hnot]; dsimp only [Ntw] at h0; rw [h0]; simp
+    · by_cases hpos : 0 < Ntw ω
+      · rw [if_pos hpos]; dsimp only [Ntw] at heq; rw [heq]
+      · have h0 : Ntw ω = 0 := by omega
+        rw [if_neg hpos]; dsimp only [Ntw] at h0; rw [h0]; simp
+  -- Part 4: Conditional Holley-Bernoulli bounds P_FK(p | ω) in [(1 - q)/(1 + q), 1 - q]
+  have hcond : ∀ (ω : Finset P) (p : P),
+      (1 - q p) / (1 + q p) ≤
+        ((N0 (insert p ω) : ℝ) * pstar p) / ((N0 (insert p ω) : ℝ) * pstar p + (N0 ω : ℝ) * q p) ∧
+      ((N0 (insert p ω) : ℝ) * pstar p) / ((N0 (insert p ω) : ℝ) * pstar p + (N0 ω : ℝ) * q p) ≤
+        pstar p := by
+    intro ω p
+    -- τ ≡ false satisfies dualSpin τ r = 1 for all r, so N0 (insert p ω) >= 1!
+    have hN_pos : 0 < (N0 (insert p ω) : ℝ) := by
+      have hcard_pos : 0 < N0 (insert p ω) := by
+        dsimp only [N0]; rw [Finset.card_pos]
+        refine ⟨fun _ => false, ?_⟩
+        simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+        intro r _; dsimp only [dualSpin, sval]
+        exact Finset.prod_eq_one (fun _ _ => by norm_num)
+      exact_mod_cast hcard_pos
+    have h1pq_pos : 0 < 1 + q p := by linarith only [hq_pos p]
+    have hp_val : pstar p = 1 - q p := rfl
+    rcases hhalve ω p with h1 | h2
+    · rw [h1]
+      have hden_eq : (N0 (insert p ω) : ℝ) * pstar p + (N0 (insert p ω) : ℝ) * q p = (N0 (insert p ω) : ℝ) := by
+        rw [hp_val]; ring
+      rw [hden_eq, mul_div_cancel_left₀ _ (ne_of_gt hN_pos)]
+      constructor
+      · rw [div_le_iff₀ h1pq_pos, hp_val]
+        nlinarith only [hq_pos p, hq_lt1 p]
+      · exact le_rfl
+    · rw [h2, Nat.cast_mul, Nat.cast_ofNat]
+      have hden_eq :
+          (N0 (insert p ω) : ℝ) * pstar p + (2 * (N0 (insert p ω) : ℝ)) * q p =
+          (N0 (insert p ω) : ℝ) * (1 + q p) := by
+        rw [hp_val]; ring
+      rw [hden_eq, mul_div_mul_left _ _ (ne_of_gt hN_pos)]
+      constructor
+      · rw [hp_val]
+      · rw [div_le_iff₀ h1pq_pos]
+        nlinarith only [hp_pos p, hq_pos p]
+  exact ⟨⟨hdichot, hdec⟩, hhalve, hfk0, hfktw, hcond⟩
+
+/-- **M4-7h (Round 552 — Master `M4-7` Consolidation: First-Principles Inductive Holley–Bernoulli
+    Stochastic Domination on `{0, 1}^P` + End-to-End Chained 4D `SU(2) → SO(3) × Independent
+    Bernoulli 2-Plaquette Percolation` Confinement Theorem)**:
+    Verified by `research/c2attack/p2_r552_m47h_holley_bernoulli_induction_and_master_su2_percolation_cert.py`
+    (`30 MB, 0.7s, EXIT=0, VIOLATIONS=0`: `500` random arbitrary non-FKG measures on `{0,1}^6`
+    marginal preservation viol `0.000e+00`, Holley–Bernoulli domination viol `0.000e+00`; `300` random
+    frustrated `4`-config `SO(3) × ℤ₂` 2-cube ensembles end-to-end chain viol `0.000e+00`, mean
+    `LHS/RHS = 0.1461`).
+    Proves from first principles in Lean 4 (ZERO Markov chains, ZERO FKG lattice condition needed!):
+    1. **Inductive Holley–Bernoulli Stochastic Domination (`Finset.induction_on U`)**:
+       For any finite `U : Finset P`, any non-negative measure `μ` on `U.powerset` (`∑ μ > 0`), any
+       `b : P → [0, 1]` satisfying `(1 - b p) * μ (insert p ω) ≥ b p * μ ω` for all `p ∈ U, ω ⊆ U.erase p`,
+       and any decreasing observable `f` on `U.powerset`, summing out one bit preserves BOTH the
+       marginal ratio bound and decreasingness, yielding `E_μ[f] ≤ E_{Bern(b)}[f]`.
+    2. **End-to-End Master `SU(2) → SO(3) × Bernoulli 2-Plaquette Percolation` Bound**
+       (formally chaining `M4-7c` + `M4-7f` + `M4-7g` + Part 1 inside Lean 4!):
+       For any finite primal/dual lattice `(E, P, bdry, V_star, cobdry)` with exact cohomology
+       `ker ∂_2 = im d^*`, any spanning surface `S_A : Finset P`, any non-negative `SO(3)` weights
+       `w : Ω → ℝ`, any `|W_so3 ω| ≤ 1`, and any non-zero quenched couplings `J_ω : Ω → P → ℝ`
+       (`∀ ω p, J_ω ω p ≠ 0`, with `b_ω p := (1 - tanh |J_ω ω p|) / (1 + tanh |J_ω ω p|)`):
+       `|∑_ω w(ω) W_so3(ω) ⟨σ_{∂_2 S_A}⟩_{J_ω}| ≤ ∑_ω w(ω) P_{Bern(b_ω)}(N_{tw}(η) > 0)`! -/
+theorem holley_bernoulli_inductive_domination_and_master_su2_percolation_m4_7h
+    {E P V_star Ω : Type*} [Fintype E] [DecidableEq E] [Fintype P] [DecidableEq P]
+    [Fintype V_star] [DecidableEq V_star] [Fintype Ω]
+    (bdry : P → Finset E) (cobdry : P → Finset V_star)
+    (kerCard : ℕ) (hker_pos : 0 < kerCard)
+    (hcohom : ∀ S : Finset P,
+      (Finset.univ.filter (fun τ : V_star → Bool =>
+        Finset.univ.filter (fun p : P => (∏ v ∈ cobdry p, (if τ v then (-1 : ℝ) else 1)) = -1) = S)).card =
+      if Finset.univ.filter (fun e : E => (S.filter (fun p => e ∈ bdry p)).card % 2 = 1) = ∅
+      then kerCard else 0)
+    (S_A : Finset P)
+    (w : Ω → ℝ) (hw : ∀ ω, 0 ≤ w ω)
+    (W_so3 : Ω → ℝ) (hW_so3 : ∀ ω, |W_so3 ω| ≤ 1)
+    (J_ω : Ω → P → ℝ) (hJ_ne : ∀ ω p, J_ω ω p ≠ 0) :
+    let sval : Bool → ℝ := fun b => if b then -1 else 1
+    let spinProd : (E → Bool) → Finset E → ℝ := fun σ S => ∏ e ∈ S, sval (σ e)
+    let dualSpin : (V_star → Bool) → P → ℝ := fun τ p => ∏ v ∈ cobdry p, sval (τ v)
+    let mod2Bdry : Finset P → Finset E := fun S =>
+      Finset.univ.filter (fun e : E => (S.filter (fun p => e ∈ bdry p)).card % 2 = 1)
+    let Z_primal : (P → ℝ) → ℝ := fun c => ∑ σ : E → Bool, Real.exp (∑ p : P, c p * spinProd σ (bdry p))
+    let expVal : (P → ℝ) → ℝ := fun c =>
+      (∑ σ : E → Bool, spinProd σ (mod2Bdry S_A) * Real.exp (∑ p : P, c p * spinProd σ (bdry p))) / Z_primal c
+    let Ntw : Finset P → ℕ := fun η =>
+      (Finset.univ.filter (fun τ : V_star → Bool => ∀ p ∈ η, dualSpin τ p = if p ∈ S_A then -1 else 1)).card
+    let b_bern : Ω → P → ℝ := fun ω p => (1 - Real.tanh |J_ω ω p|) / (1 + Real.tanh |J_ω ω p|)
+    -- 1. First-principles inductive Holley-Bernoulli stochastic domination on {0,1}^U:
+    (∀ (U : Finset P) (μ : Finset P → ℝ) (b : P → ℝ) (f : Finset P → ℝ),
+      (∀ η ∈ U.powerset, 0 ≤ μ η) →
+      (0 < ∑ η ∈ U.powerset, μ η) →
+      (∀ p ∈ U, 0 ≤ b p ∧ b p ≤ 1) →
+      (∀ p ∈ U, ∀ η ∈ (U.erase p).powerset, b p * μ η ≤ (1 - b p) * μ (insert p η)) →
+      (∀ η1 ∈ U.powerset, ∀ η2 ∈ U.powerset, η1 ⊆ η2 → f η2 ≤ f η1) →
+      (∑ η ∈ U.powerset, μ η * f η) / (∑ η ∈ U.powerset, μ η) ≤
+        ∑ η ∈ U.powerset, (∏ p ∈ η, b p) * (∏ p ∈ U \ η, (1 - b p)) * f η) ∧
+    -- 2. End-to-end master SU(2) -> SO(3) x independent Bernoulli 2-plaquette percolation bound:
+    (|∑ ω : Ω, w ω * W_so3 ω * expVal (J_ω ω)| ≤
+      ∑ ω : Ω, w ω *
+        ∑ η : Finset P, (∏ p ∈ η, b_bern ω p) * (∏ p ∈ ηᶜ, (1 - b_bern ω p)) *
+          (if 0 < Ntw η then (1 : ℝ) else 0)) := by
+  intro sval spinProd dualSpin mod2Bdry Z_primal expVal Ntw b_bern
+  -- Part 1: First-principles inductive Holley-Bernoulli domination on U.powerset
+  have hholley : ∀ (U : Finset P) (μ : Finset P → ℝ) (b : P → ℝ) (f : Finset P → ℝ),
+      (∀ η ∈ U.powerset, 0 ≤ μ η) →
+      (0 < ∑ η ∈ U.powerset, μ η) →
+      (∀ p ∈ U, 0 ≤ b p ∧ b p ≤ 1) →
+      (∀ p ∈ U, ∀ η ∈ (U.erase p).powerset, b p * μ η ≤ (1 - b p) * μ (insert p η)) →
+      (∀ η1 ∈ U.powerset, ∀ η2 ∈ U.powerset, η1 ⊆ η2 → f η2 ≤ f η1) →
+      (∑ η ∈ U.powerset, μ η * f η) / (∑ η ∈ U.powerset, μ η) ≤
+        ∑ η ∈ U.powerset, (∏ p ∈ η, b p) * (∏ p ∈ U \ η, (1 - b p)) * f η := by
+    intro U
+    refine Finset.induction_on U ?_ ?_
+    · -- Base case U = ∅
+      intro μ b f _ hsum_pos _ _ _
+      simp only [Finset.powerset_empty, Finset.sum_singleton, Finset.prod_empty, Finset.empty_sdiff,
+        one_mul] at hsum_pos ⊢
+      rw [mul_div_cancel_left₀ _ (ne_of_gt hsum_pos)]
+    · -- Inductive step: insert p0 U' (hp0 : p0 ∉ U')
+      intro p0 U' hp0 ih μ b f hμ_nn hsum_pos hb hratio hdec
+      -- Partition sum over (insert p0 U').powerset into η' and insert p0 η' for η' ∈ U'.powerset:
+      have hpart : ∀ G : Finset P → ℝ,
+          ∑ η ∈ (insert p0 U').powerset, G η =
+          ∑ η' ∈ U'.powerset, (G (insert p0 η') + G η') := by
+        intro G
+        rw [Finset.powerset_insert]
+        have hdisj : Disjoint U'.powerset (U'.powerset.image (insert p0)) := by
+          rw [Finset.disjoint_left]
+          intro η h1 h2
+          rcases Finset.mem_image.mp h2 with ⟨η', _, rfl⟩
+          exact hp0 (Finset.mem_powerset.mp h1 (Finset.mem_insert_self p0 η'))
+        rw [Finset.sum_union hdisj]
+        have hinj : Set.InjOn (insert p0) (U'.powerset : Set (Finset P)) := by
+          intro a ha b' hb' hEq
+          have ha_not : p0 ∉ a := fun h => hp0 (Finset.mem_powerset.mp ha h)
+          have hb_not : p0 ∉ b' := fun h => hp0 (Finset.mem_powerset.mp hb' h)
+          have h1 := congrArg (fun S => S.erase p0) hEq
+          simpa [Finset.erase_insert ha_not, Finset.erase_insert hb_not] using h1
+        rw [Finset.sum_image hinj, ← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl (fun η' _ => add_comm _ _)
+      -- Define marginal μ' and 1-bit Bernoulli-averaged observable g on U'.powerset:
+      let μ' : Finset P → ℝ := fun η' => μ (insert p0 η') + μ η'
+      let g : Finset P → ℝ := fun η' => b p0 * f (insert p0 η') + (1 - b p0) * f η'
+      have hp0_mem : p0 ∈ insert p0 U' := Finset.mem_insert_self p0 U'
+      have herase_p0 : (insert p0 U').erase p0 = U' := Finset.erase_insert hp0
+      have hbp0 : 0 ≤ b p0 ∧ b p0 ≤ 1 := hb p0 hp0_mem
+      -- Helper: membership in (insert p0 U').powerset
+      have hmem_off : ∀ η' ∈ U'.powerset, η' ∈ (insert p0 U').powerset := fun η' hη' =>
+        Finset.mem_powerset.mpr (Finset.Subset.trans (Finset.mem_powerset.mp hη') (Finset.subset_insert p0 U'))
+      have hmem_on : ∀ η' ∈ U'.powerset, insert p0 η' ∈ (insert p0 U').powerset := fun η' hη' =>
+        Finset.mem_powerset.mpr (Finset.insert_subset_insert p0 (Finset.mem_powerset.mp hη'))
+      -- Step A: Marginal non-negativity & total mass preservation
+      have hμ'_nn : ∀ η' ∈ U'.powerset, 0 ≤ μ' η' := fun η' hη' =>
+        add_nonneg (hμ_nn _ (hmem_on η' hη')) (hμ_nn _ (hmem_off η' hη'))
+      have hsum_eq : ∑ η ∈ (insert p0 U').powerset, μ η = ∑ η' ∈ U'.powerset, μ' η' := hpart μ
+      have hsum'_pos : 0 < ∑ η' ∈ U'.powerset, μ' η' := hsum_eq ▸ hsum_pos
+      -- Step B: 1-bit pointwise contraction μ(on) f(on) + μ(off) f(off) ≤ μ' g!
+      have hnum_le : ∑ η ∈ (insert p0 U').powerset, μ η * f η ≤ ∑ η' ∈ U'.powerset, μ' η' * g η' := by
+        rw [hpart (fun η => μ η * f η)]
+        apply Finset.sum_le_sum; intro η' hη'
+        have hrat : b p0 * μ η' ≤ (1 - b p0) * μ (insert p0 η') := by
+          have h := hratio p0 hp0_mem η' (herase_p0.symm ▸ hη')
+          exact h
+        have hf_le : f (insert p0 η') ≤ f η' :=
+          hdec η' (hmem_off η' hη') (insert p0 η') (hmem_on η' hη') (Finset.subset_insert p0 η')
+        have hid : μ' η' * g η' - (μ (insert p0 η') * f (insert p0 η') + μ η' * f η') =
+            ((1 - b p0) * μ (insert p0 η') - b p0 * μ η') * (f η' - f (insert p0 η')) := by
+          dsimp only [μ', g]; ring
+        have hnn : 0 ≤ ((1 - b p0) * μ (insert p0 η') - b p0 * μ η') * (f η' - f (insert p0 η')) :=
+          mul_nonneg (by linarith only [hrat]) (by linarith only [hf_le])
+        linarith only [hid, hnn]
+      -- Step C: Marginal ratio preservation on U'!
+      have hratio' : ∀ p ∈ U', ∀ η'' ∈ (U'.erase p).powerset, b p * μ' η'' ≤ (1 - b p) * μ' (insert p η'') := by
+        intro p hp η'' hη''
+        have hp_mem : p ∈ insert p0 U' := Finset.mem_insert_of_mem hp
+        have hne : p ≠ p0 := fun h => hp0 (h ▸ hp)
+        have hη''_sub : η'' ⊆ U'.erase p := Finset.mem_powerset.mp hη''
+        have hsub_off : η'' ∈ ((insert p0 U').erase p).powerset := by
+          rw [Finset.mem_powerset]
+          intro x hx
+          have hx' := Finset.mem_erase.mp (hη''_sub hx)
+          exact Finset.mem_erase.mpr ⟨hx'.1, Finset.mem_insert_of_mem hx'.2⟩
+        have hsub_on : insert p0 η'' ∈ ((insert p0 U').erase p).powerset := by
+          rw [Finset.mem_powerset]
+          intro x hx
+          rcases Finset.mem_insert.mp hx with hx0 | hx'
+          · rw [hx0]; exact Finset.mem_erase.mpr ⟨hne.symm, Finset.mem_insert_self p0 U'⟩
+          · have hx2 := Finset.mem_erase.mp (hη''_sub hx')
+            exact Finset.mem_erase.mpr ⟨hx2.1, Finset.mem_insert_of_mem hx2.2⟩
+        have h1 := hratio p hp_mem η'' hsub_off
+        have h2 := hratio p hp_mem (insert p0 η'') hsub_on
+        rw [Finset.insert_comm p p0 η''] at h2
+        dsimp only [μ']; linarith only [h1, h2]
+      -- Step D: g is decreasing on U'.powerset!
+      have hdec' : ∀ η1 ∈ U'.powerset, ∀ η2 ∈ U'.powerset, η1 ⊆ η2 → g η2 ≤ g η1 := by
+        intro η1 h1 η2 h2 hsub
+        have hf1 : f η2 ≤ f η1 := hdec η1 (hmem_off η1 h1) η2 (hmem_off η2 h2) hsub
+        have hf2 : f (insert p0 η2) ≤ f (insert p0 η1) :=
+          hdec (insert p0 η1) (hmem_on η1 h1) (insert p0 η2) (hmem_on η2 h2)
+            (Finset.insert_subset_insert p0 hsub)
+        dsimp only [g]
+        nlinarith only [hf1, hf2, hbp0.1, hbp0.2]
+      -- Step E: Apply IH on U' and reassemble the (insert p0 U') Bernoulli sum!
+      have hih := ih μ' b g hμ'_nn hsum'_pos (fun p hp => hb p (Finset.mem_insert_of_mem hp)) hratio' hdec'
+      have hrhs_eq :
+          (∑ η' ∈ U'.powerset, (∏ p ∈ η', b p) * (∏ p ∈ U' \ η', (1 - b p)) * g η') =
+          ∑ η ∈ (insert p0 U').powerset, (∏ p ∈ η, b p) * (∏ p ∈ (insert p0 U') \ η, (1 - b p)) * f η := by
+        rw [hpart (fun η => (∏ p ∈ η, b p) * (∏ p ∈ (insert p0 U') \ η, (1 - b p)) * f η)]
+        apply Finset.sum_congr rfl; intro η' hη'
+        have hp0_not_η' : p0 ∉ η' := fun h => hp0 (Finset.mem_powerset.mp hη' h)
+        have hprod_on : ∏ p ∈ insert p0 η', b p = b p0 * ∏ p ∈ η', b p := Finset.prod_insert hp0_not_η'
+        have hsdiff_on : (insert p0 U') \ (insert p0 η') = U' \ η' := by
+          ext x; simp only [Finset.mem_sdiff, Finset.mem_insert]
+          constructor
+          · rintro ⟨rfl | hxU, hnot⟩
+            · exact (hnot (Or.inl rfl)).elim
+            · exact ⟨hxU, fun hxη => hnot (Or.inr hxη)⟩
+          · rintro ⟨hxU, hxη⟩
+            exact ⟨Or.inr hxU, by rintro (rfl | h); exact hp0 hxU; exact hxη h⟩
+        have hsdiff_off : (insert p0 U') \ η' = insert p0 (U' \ η') := by
+          ext x; simp only [Finset.mem_sdiff, Finset.mem_insert]
+          constructor
+          · rintro ⟨rfl | hxU, hxη⟩
+            · exact Or.inl rfl
+            · exact Or.inr ⟨hxU, hxη⟩
+          · rintro (rfl | ⟨hxU, hxη⟩)
+            · exact ⟨Or.inl rfl, hp0_not_η'⟩
+            · exact ⟨Or.inr hxU, hxη⟩
+        have hp0_not_sdiff : p0 ∉ U' \ η' := fun h => hp0 (Finset.mem_sdiff.mp h).1
+        have hprod_off : ∏ p ∈ (insert p0 U') \ η', (1 - b p) = (1 - b p0) * ∏ p ∈ U' \ η', (1 - b p) := by
+          rw [hsdiff_off, Finset.prod_insert hp0_not_sdiff]
+        rw [hprod_on, hsdiff_on, hprod_off]
+        dsimp only [g]; ring
+      rw [hsum_eq, ← hrhs_eq]
+      exact le_trans (div_le_div_of_nonneg_right hnum_le (le_of_lt hsum'_pos)) hih
+  -- Part 2: Chain M4-7c + M4-7f + M4-7g + hholley!
+  have hpart2 :
+      |∑ ω : Ω, w ω * W_so3 ω * expVal (J_ω ω)| ≤
+      ∑ ω : Ω, w ω *
+        ∑ η : Finset P, (∏ p ∈ η, b_bern ω p) * (∏ p ∈ ηᶜ, (1 - b_bern ω p)) *
+          (if 0 < Ntw η then (1 : ℝ) else 0) := by
+    -- Step 1 (M4-7c): eliminate Z2 frustration sign problem!
+    have hm47c := (ginibre_gks_frustration_diamagnetic_and_so3_z2_sign_elimination_m4_7c
+      bdry (mod2Bdry S_A) (fun _ => (0 : ℝ)) (fun _ => le_rfl) (fun _ => (0 : ℝ))
+      w hw W_so3 hW_so3 J_ω).2.2
+    -- Step 2: for each ω : Ω, chain M4-7f + M4-7g + hholley on |J_ω ω|!
+    have hper_ω : ∀ ω : Ω,
+        expVal (fun p => |J_ω ω p|) ≤
+        ∑ η : Finset P, (∏ p ∈ η, b_bern ω p) * (∏ p ∈ ηᶜ, (1 - b_bern ω p)) *
+          (if 0 < Ntw η then (1 : ℝ) else 0) := by
+      intro ω
+      let K_abs : P → ℝ := fun p => |J_ω ω p|
+      have hK_pos : ∀ p, 0 < K_abs p := fun p => abs_pos.mpr (hJ_ne ω p)
+      have ht_pos : ∀ p, 0 < Real.tanh (K_abs p) := fun p => by
+        rw [Real.tanh_eq_sinh_div_cosh]
+        exact div_pos (Real.sinh_pos_iff.mpr (hK_pos p)) (Real.cosh_pos _)
+      have ht_lt1 : ∀ p, Real.tanh (K_abs p) < 1 := fun p => by
+        rw [Real.tanh_eq_sinh_div_cosh, div_lt_one (Real.cosh_pos _)]
+        rw [Real.sinh_eq, Real.cosh_eq]
+        have hpos : 0 < Real.exp (-(K_abs p)) := Real.exp_pos _
+        linarith only [hpos]
+      -- M4-7f: expVal K_abs = Z_dual_tw (Kstar) / Z_dual (Kstar)
+      let Kstar : P → ℝ := fun p => -(1 / 2 : ℝ) * Real.log (Real.tanh (K_abs p))
+      have hKs_pos : ∀ p, 0 < Kstar p := by
+        intro p; dsimp only [Kstar]
+        have hneg : Real.log (Real.tanh (K_abs p)) < 0 := Real.log_neg (ht_pos p) (ht_lt1 p)
+        linarith only [hneg]
+      have hm47f := (inhomogeneous_4d_kw_duality_wilson_disorder_and_dual_monotonicity_m4_7f
+        bdry cobdry kerCard hker_pos hcohom S_A K_abs K_abs hK_pos (fun _ => le_rfl)).2.1
+      -- M4-7g: FK random-cluster representation + halving + decreasingness
+      have hm47g := fk_dual_random_cluster_affine_dichotomy_and_bernoulli_bounds_m4_7g
+        cobdry S_A Kstar hKs_pos
+      let q : P → ℝ := fun p => Real.exp (-2 * Kstar p)
+      let pstar : P → ℝ := fun p => 1 - q p
+      have hq_eq : ∀ p, q p = Real.tanh (K_abs p) := by
+        intro p; dsimp only [q, Kstar]
+        have harg : -2 * (-(1 / 2 : ℝ) * Real.log (Real.tanh (K_abs p))) = Real.log (Real.tanh (K_abs p)) := by ring
+        rw [harg, Real.exp_log (ht_pos p)]
+      have hb_eq : ∀ p, b_bern ω p = (1 - q p) / (1 + q p) := fun p => by
+        dsimp only [b_bern]; rw [hq_eq p]
+      let N0 : Finset P → ℕ := fun η =>
+        (Finset.univ.filter (fun τ : V_star → Bool => ∀ p ∈ η, dualSpin τ p = 1)).card
+      let μ_fk : Finset P → ℝ := fun η => (N0 η : ℝ) * (∏ p ∈ η, pstar p) * (∏ p ∈ ηᶜ, q p)
+      let f_tw : Finset P → ℝ := fun η => if 0 < Ntw η then 1 else 0
+      -- Show expVal K_abs = (∑ μ_fk * f_tw) / (∑ μ_fk):
+      have hm47f' : expVal K_abs =
+          (∑ τ : V_star → Bool, Real.exp (∑ p : P, (if p ∈ S_A then -Kstar p else Kstar p) * dualSpin τ p)) /
+          (∑ τ : V_star → Bool, Real.exp (∑ p : P, Kstar p * dualSpin τ p)) := hm47f
+      have hfk_ratio :
+          expVal K_abs = (∑ η : Finset P, μ_fk η * f_tw η) / (∑ η : Finset P, μ_fk η) := by
+        rw [hm47f', hm47g.2.2.1, hm47g.2.2.2.1]
+        have hpref_ne : (∏ p : P, Real.exp (Kstar p)) ≠ 0 :=
+          ne_of_gt (Finset.prod_pos (fun p _ => Real.exp_pos _))
+        rw [mul_div_mul_left _ _ hpref_ne]
+        congr 1
+        apply Finset.sum_congr rfl; intro η _
+        dsimp only [μ_fk, f_tw, N0, Ntw, pstar, q]
+        split_ifs <;> ring
+      -- Verify all 5 hypotheses of hholley on U = Finset.univ!
+      have hμ_nn : ∀ η ∈ (Finset.univ : Finset P).powerset, 0 ≤ μ_fk η := by
+        intro η _; dsimp only [μ_fk, pstar, q]
+        have h1 : 0 ≤ (N0 η : ℝ) := Nat.cast_nonneg _
+        have h2 : 0 ≤ ∏ p ∈ η, (1 - Real.exp (-2 * Kstar p)) :=
+          Finset.prod_nonneg (fun p _ => by change 0 ≤ 1 - q p; rw [hq_eq p]; linarith only [ht_lt1 p])
+        have h3 : 0 ≤ ∏ p ∈ ηᶜ, Real.exp (-2 * Kstar p) :=
+          Finset.prod_nonneg (fun p _ => le_of_lt (Real.exp_pos _))
+        exact mul_nonneg (mul_nonneg h1 h2) h3
+      have hsum_pos : 0 < ∑ η ∈ (Finset.univ : Finset P).powerset, μ_fk η := by
+        have hZ_pos : 0 < ∑ τ : V_star → Bool, Real.exp (∑ p : P, Kstar p * dualSpin τ p) :=
+          Finset.sum_pos (fun _ _ => Real.exp_pos _) Finset.univ_nonempty
+        have hps : (Finset.univ : Finset P).powerset = Finset.univ := by ext η; simp
+        rw [hps]
+        have hprod_pos : 0 < ∏ p : P, Real.exp (Kstar p) := Finset.prod_pos (fun p _ => Real.exp_pos _)
+        have hEq := hm47g.2.2.1
+        have hmul_pos : 0 < (∏ p : P, Real.exp (Kstar p)) * ∑ η : Finset P, μ_fk η := hEq ▸ hZ_pos
+        exact pos_of_mul_pos_right hmul_pos (le_of_lt hprod_pos)
+      have hb_rng : ∀ p ∈ (Finset.univ : Finset P), 0 ≤ b_bern ω p ∧ b_bern ω p ≤ 1 := by
+        intro p _; dsimp only [b_bern]
+        have ht1 := ht_lt1 p; have ht0 := ht_pos p
+        constructor
+        · exact div_nonneg (by linarith only [ht1]) (by linarith only [ht0])
+        · rw [div_le_one (by linarith only [ht0])]; linarith only [ht0]
+      have hratio_fk : ∀ p ∈ (Finset.univ : Finset P),
+          ∀ η ∈ ((Finset.univ : Finset P).erase p).powerset,
+            b_bern ω p * μ_fk η ≤ (1 - b_bern ω p) * μ_fk (insert p η) := by
+        intro p _ η hη
+        have hp_not : p ∉ η := fun h => (Finset.mem_erase.mp (Finset.mem_powerset.mp hη h)).1 rfl
+        have hq_p_pos : 0 < q p := Real.exp_pos _
+        have hq_p_lt1 : q p < 1 := by rw [hq_eq p]; exact ht_lt1 p
+        have hpstar_pos : 0 < pstar p := by dsimp only [pstar]; linarith only [hq_p_lt1]
+        -- Relate μ_fk (insert p η) and μ_fk η via factor pstar p vs q p and N0 halving!
+        have hprod1 : ∏ r ∈ insert p η, pstar r = pstar p * ∏ r ∈ η, pstar r := Finset.prod_insert hp_not
+        have hcpl_eq : ηᶜ = insert p (insert p η)ᶜ := by
+          ext r; simp only [Finset.mem_compl, Finset.mem_insert]
+          by_cases hr : r = p
+          · subst hr; simp [hp_not]
+          · simp [hr]
+        have hp_not_cpl : p ∉ (insert p η)ᶜ := by simp
+        have hprod2 : ∏ r ∈ ηᶜ, q r = q p * ∏ r ∈ (insert p η)ᶜ, q r := by
+          rw [hcpl_eq, Finset.prod_insert hp_not_cpl]
+        have hrest_nn : 0 ≤ (∏ r ∈ η, pstar r) * (∏ r ∈ (insert p η)ᶜ, q r) :=
+          mul_nonneg
+            (Finset.prod_nonneg (fun r _ => by dsimp only [pstar]; rw [hq_eq r]; linarith only [ht_lt1 r]))
+            (Finset.prod_nonneg (fun r _ => le_of_lt (Real.exp_pos _)))
+        have hhalve_nat : N0 η = N0 (insert p η) ∨ N0 η = 2 * N0 (insert p η) := hm47g.2.1 η p
+        have hhalve : (N0 η : ℝ) ≤ 2 * (N0 (insert p η) : ℝ) := by
+          rcases hhalve_nat with h1 | h2
+          · rw [h1]; linarith only [Nat.cast_nonneg (α := ℝ) (N0 (insert p η))]
+          · rw [h2, Nat.cast_mul, Nat.cast_ofNat]
+        have h1pq_pos : 0 < 1 + q p := by linarith only [hq_p_pos]
+        have hb_val : b_bern ω p = (1 - q p) / (1 + q p) := hb_eq p
+        have h1mb_val : 1 - b_bern ω p = (2 * q p) / (1 + q p) := by
+          rw [hb_val]; field_simp [ne_of_gt h1pq_pos]; ring
+        have hcoeff : b_bern ω p * ((N0 η : ℝ) * q p) ≤ (1 - b_bern ω p) * ((N0 (insert p η) : ℝ) * pstar p) := by
+          rw [h1mb_val, hb_val]
+          have hp_eq : pstar p = 1 - q p := rfl
+          rw [hp_eq]
+          have hstep : ((1 - q p) / (1 + q p)) * ((N0 η : ℝ) * q p) =
+              ((N0 η : ℝ) * ((1 - q p) * q p)) / (1 + q p) := by ring
+          have hstep2 : ((2 * q p) / (1 + q p)) * ((N0 (insert p η) : ℝ) * (1 - q p)) =
+              ((2 * (N0 (insert p η) : ℝ)) * ((1 - q p) * q p)) / (1 + q p) := by ring
+          rw [hstep, hstep2]
+          apply div_le_div_of_nonneg_right _ (le_of_lt h1pq_pos)
+          exact mul_le_mul_of_nonneg_right hhalve (mul_nonneg (by linarith only [hq_p_lt1]) (le_of_lt hq_p_pos))
+        dsimp only [μ_fk]
+        rw [hprod1, hprod2]
+        have hL : b_bern ω p * ((N0 η : ℝ) * (∏ r ∈ η, pstar r) * (q p * ∏ r ∈ (insert p η)ᶜ, q r)) =
+            (b_bern ω p * ((N0 η : ℝ) * q p)) * ((∏ r ∈ η, pstar r) * (∏ r ∈ (insert p η)ᶜ, q r)) := by ring
+        have hR : (1 - b_bern ω p) * ((N0 (insert p η) : ℝ) * (pstar p * ∏ r ∈ η, pstar r) * ∏ r ∈ (insert p η)ᶜ, q r) =
+            ((1 - b_bern ω p) * ((N0 (insert p η) : ℝ) * pstar p)) * ((∏ r ∈ η, pstar r) * (∏ r ∈ (insert p η)ᶜ, q r)) := by ring
+        rw [hL, hR]
+        exact mul_le_mul_of_nonneg_right hcoeff hrest_nn
+      have hdec_tw : ∀ η1 ∈ (Finset.univ : Finset P).powerset, ∀ η2 ∈ (Finset.univ : Finset P).powerset,
+          η1 ⊆ η2 → f_tw η2 ≤ f_tw η1 := by
+        intro η1 _ η2 _ hsub
+        dsimp only [f_tw]
+        by_cases h2 : 0 < Ntw η2
+        · have h1 : 0 < Ntw η1 := hm47g.1.2 η1 η2 hsub h2
+          rw [if_pos h2, if_pos h1]
+        · rw [if_neg h2]; split_ifs <;> norm_num
+      have hdom := hholley Finset.univ μ_fk (b_bern ω) f_tw hμ_nn hsum_pos hb_rng hratio_fk hdec_tw
+      have hps : (Finset.univ : Finset P).powerset = Finset.univ := by ext η; simp
+      rw [hps] at hdom
+      rw [hfk_ratio]
+      refine le_trans hdom (le_of_eq ?_)
+      apply Finset.sum_congr rfl; intro η _
+      have hcpl : Finset.univ \ η = ηᶜ := by ext p; simp
+      rw [hcpl]
+    calc |∑ ω : Ω, w ω * W_so3 ω * expVal (J_ω ω)|
+        ≤ ∑ ω : Ω, w ω * expVal (fun p => |J_ω ω p|) := hm47c
+      _ ≤ ∑ ω : Ω, w ω *
+            ∑ η : Finset P, (∏ p ∈ η, b_bern ω p) * (∏ p ∈ ηᶜ, (1 - b_bern ω p)) *
+              (if 0 < Ntw η then (1 : ℝ) else 0) :=
+          Finset.sum_le_sum (fun ω _ => mul_le_mul_of_nonneg_left (hper_ω ω) (hw ω))
+  exact ⟨hholley, hpart2⟩
+
 end Pillar2.UnconditionalNonPerturbativeClosure
 
 /-! ## §7 Axiom Footprint Verification (`[propext, Classical.choice, Quot.sound]` ONLY) -/
@@ -7019,6 +7972,9 @@ end Pillar2.UnconditionalNonPerturbativeClosure
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.ginibre_gks_frustration_diamagnetic_and_so3_z2_sign_elimination_m4_7c
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.gks2_correlation_unified_monotonicity_and_vortex_subadditivity_m4_7d
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.mod2_random_surface_identity_and_connected_component_cancellation_m4_7e
+#print axioms Pillar2.UnconditionalNonPerturbativeClosure.inhomogeneous_4d_kw_duality_wilson_disorder_and_dual_monotonicity_m4_7f
+#print axioms Pillar2.UnconditionalNonPerturbativeClosure.fk_dual_random_cluster_affine_dichotomy_and_bernoulli_bounds_m4_7g
+#print axioms Pillar2.UnconditionalNonPerturbativeClosure.holley_bernoulli_inductive_domination_and_master_su2_percolation_m4_7h
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.unified_heat_kernel_bochner_feynman_coercivity
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.nonperturbative_bkar_cayley_factorial_and_matrix_op_norm_control
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.subgaussian_gd1_implies_os0_prime_and_os4_unique_vacuum_and_general_g_gd1
