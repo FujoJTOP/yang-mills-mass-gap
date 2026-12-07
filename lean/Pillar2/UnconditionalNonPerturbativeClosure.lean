@@ -6196,6 +6196,429 @@ theorem ginibre_gks_frustration_diamagnetic_and_so3_z2_sign_elimination_m4_7c
           linarith only [h2]
   exact ⟨hgks1 K_pos hK_pos, hdiamag J, hpart3⟩
 
+/-- **M4-7d (Round 548 — Exact First-Principles GKS-II Positive Correlation `⟨σ_A⟩⟨σ_B⟩ ≤ ⟨σ_A σ_B⟩`,
+    Unified Derivative-Free Coupling Monotonicity `|K_1| ≤ K_2 ⇒ |⟨σ_A⟩_{K_1}| ≤ ⟨σ_A⟩_{K_2}`, and
+    Exact Dual-Vortex Free-Energy Subadditivity `F_{tw}(T_1 ∪ T_2) ≤ F_{tw}(T_1) + F_{tw}(T_2)`)**:
+    Verified by `research/c2attack/p2_r548_m47d_gks2_monotonicity_vortex_subadditivity_and_vol1_hk_ftw_cert.py`
+    (`300` random 11-plaquette 512-state 2-cube lattices: `0` violations on GKS-II covariance,
+    unified `|K_1| ≤ K_2` monotonicity, and vortex subadditivity; plus live 4D `SU(2)` Vol I Unified
+    Heat-Kernel `F_{tw}^{HK}(T_2^4)` & `F_{tw}^{HK}(T_3^4)` crossover scan).
+    Proves from first principles in Lean 4 for **arbitrary finite edge set `E`**, **arbitrary finite
+    plaquette set `P` with incidence `bdry : P → Finset E`**, **arbitrary loops `A, B : Finset E`**,
+    and **arbitrary couplings `K, K_1, K_2 : P → ℝ`**:
+    1. **Exact GKS-II Positive Correlation**: For `∀ p, 0 ≤ K p`, `⟨σ_A⟩_K * ⟨σ_B⟩_K ≤ ⟨σ_A σ_B⟩_K`
+       (via `2 Z² (⟨σ_A σ_B⟩ - ⟨σ_A⟩⟨σ_B⟩) = ∑_τ (1 - τ_A)(1 - τ_B) ∑_s s_A s_B exp(∑ K_p (1 + τ_{∂p}) s_{∂p}) ≥ 0`).
+    2. **Unified Derivative-Free Monotonicity + Frustration Bound**:
+       Whenever `∀ p, |K_1 p| ≤ K_2 p`, `|⟨σ_A⟩_{K_1}| ≤ ⟨σ_A⟩_{K_2}` (generalizing both GKS-II coupling
+       monotonicity and `M4-7c` frustration diamagnetism in one algebraic duplicate-variable identity!).
+    3. **Exact Dual-Vortex Free-Energy Subadditivity**:
+       Whenever `0 < ⟨σ_A⟩_K` and `0 < ⟨σ_B⟩_K`, `-ln ⟨σ_A σ_B⟩_K ≤ -ln ⟨σ_A⟩_K + (-ln ⟨σ_B⟩_K)`. -/
+theorem gks2_correlation_unified_monotonicity_and_vortex_subadditivity_m4_7d
+    {E P : Type*} [Fintype E] [DecidableEq E] [Fintype P] [DecidableEq P]
+    (bdry : P → Finset E) (A B : Finset E)
+    (K K1 K2 : P → ℝ)
+    (hK : ∀ p, 0 ≤ K p)
+    (hK12 : ∀ p, |K1 p| ≤ K2 p) :
+    let sval : Bool → ℝ := fun b => if b then -1 else 1
+    let spinProd : (E → Bool) → Finset E → ℝ := fun σ S => ∏ e ∈ S, sval (σ e)
+    let Z : (P → ℝ) → ℝ := fun c => ∑ σ : E → Bool, Real.exp (∑ p : P, c p * spinProd σ (bdry p))
+    let expVal : (P → ℝ) → Finset E → ℝ := fun c S =>
+      (∑ σ : E → Bool, spinProd σ S * Real.exp (∑ p : P, c p * spinProd σ (bdry p))) / Z c
+    let expValProd : (P → ℝ) → Finset E → Finset E → ℝ := fun c S1 S2 =>
+      (∑ σ : E → Bool, (spinProd σ S1 * spinProd σ S2) * Real.exp (∑ p : P, c p * spinProd σ (bdry p))) / Z c
+    -- 1. Exact GKS-II positive correlation: <sigma_A>_K * <sigma_B>_K <= <sigma_A sigma_B>_K:
+    (expVal K A * expVal K B ≤ expValProd K A B) ∧
+    -- 2. Unified derivative-free monotonicity + frustration bound: |K1| <= K2 => |<sigma_A>_{K1}| <= <sigma_A>_{K2}:
+    (|expVal K1 A| ≤ expVal K2 A) ∧
+    -- 3. Exact dual-vortex free-energy subadditivity:
+    ((0 < expVal K A → 0 < expVal K B →
+        -Real.log (expValProd K A B) ≤ (-Real.log (expVal K A)) + (-Real.log (expVal K B)))) := by
+  intro sval spinProd Z expVal expValProd
+  have hsval_xor : ∀ a b : Bool, sval (xor a b) = sval a * sval b := by
+    intro a b; cases a <;> cases b <;> dsimp only [sval] <;> norm_num
+  have hsval_abs : ∀ a : Bool, |sval a| = 1 := by
+    intro a; cases a <;> dsimp only [sval] <;> norm_num
+  have hsval_not : ∀ a : Bool, sval (!a) = -sval a := by
+    intro a; cases a <;> dsimp only [sval] <;> norm_num
+  have hsp_xor : ∀ (τ s : E → Bool) (S : Finset E),
+      spinProd (fun e => xor (τ e) (s e)) S = spinProd τ S * spinProd s S := by
+    intro τ s S
+    dsimp only [spinProd]
+    rw [← Finset.prod_mul_distrib]
+    exact Finset.prod_congr rfl (fun e _ => hsval_xor (τ e) (s e))
+  have hsp_pm1 : ∀ (σ : E → Bool) (S : Finset E), spinProd σ S = 1 ∨ spinProd σ S = -1 := by
+    intro σ S
+    have habs : |spinProd σ S| = 1 := by
+      dsimp only [spinProd]
+      rw [Finset.abs_prod]
+      exact Finset.prod_eq_one (fun e _ => hsval_abs (σ e))
+    exact abs_eq (by norm_num : (0 : ℝ) ≤ 1) |>.mp habs
+  have hchar_sum_nonneg : ∀ (m : E → ℕ), 0 ≤ ∑ σ : E → Bool, ∏ e : E, (sval (σ e)) ^ (m e) := by
+    intro m
+    by_cases hodd : ∃ e0 : E, m e0 % 2 = 1
+    · rcases hodd with ⟨e0, he0⟩
+      have hflip : ∀ σ : E → Bool,
+          (∏ e : E, (sval (Function.update σ e0 (!(σ e0)) e)) ^ (m e)) =
+          -(∏ e : E, (sval (σ e)) ^ (m e)) := by
+        intro σ
+        rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ e0),
+            ← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ e0)]
+        have hrest :
+            ∏ e ∈ Finset.univ.erase e0, (sval (Function.update σ e0 (!(σ e0)) e)) ^ (m e) =
+            ∏ e ∈ Finset.univ.erase e0, (sval (σ e)) ^ (m e) := by
+          apply Finset.prod_congr rfl
+          intro e he
+          rw [Function.update_of_ne (Finset.mem_erase.mp he).1]
+        rw [hrest, Function.update_self, hsval_not]
+        have hodd_pow : (-sval (σ e0)) ^ (m e0) = -((sval (σ e0)) ^ (m e0)) := by
+          rw [neg_pow, Odd.neg_one_pow (Nat.odd_iff.mpr he0)]; ring
+        rw [hodd_pow]; ring
+      have hsum_eq :
+          (∑ σ : E → Bool, ∏ e : E, (sval (σ e)) ^ (m e)) =
+          -(∑ σ : E → Bool, ∏ e : E, (sval (σ e)) ^ (m e)) := by
+        have hbij : Function.Bijective (fun σ : E → Bool => Function.update σ e0 (!(σ e0))) := by
+          refine Function.Involutive.bijective (fun σ => ?_)
+          funext e
+          by_cases he : e = e0
+          · subst he; simp [Function.update_self]
+          · simp [Function.update_of_ne he]
+        calc (∑ σ : E → Bool, ∏ e : E, (sval (σ e)) ^ (m e))
+            = ∑ σ : E → Bool, ∏ e : E, (sval (Function.update σ e0 (!(σ e0)) e)) ^ (m e) :=
+                (Fintype.sum_bijective _ hbij _ _ (fun _ => rfl)).symm
+          _ = ∑ σ : E → Bool, -(∏ e : E, (sval (σ e)) ^ (m e)) :=
+                Finset.sum_congr rfl (fun σ _ => hflip σ)
+          _ = -(∑ σ : E → Bool, ∏ e : E, (sval (σ e)) ^ (m e)) := by rw [Finset.sum_neg_distrib]
+      linarith only [hsum_eq]
+    · apply Finset.sum_nonneg; intro σ _
+      apply Finset.prod_nonneg; intro e _
+      have hev : Even (m e) := by
+        rw [Nat.even_iff]
+        have hne : m e % 2 ≠ 1 := fun h => hodd ⟨e, h⟩
+        omega
+      rcases hev with ⟨k, hk⟩
+      rw [hk, pow_add, ← sq]
+      exact sq_nonneg _
+  -- Generalized GKS-I for any monomial weight (m0 : E -> N) and nonneg couplings c : P -> R:
+  have hgks1_mon : ∀ (m0 : E → ℕ) (c : P → ℝ), (∀ p, 0 ≤ c p) →
+      0 ≤ ∑ σ : E → Bool, (∏ e : E, (sval (σ e)) ^ (m0 e)) *
+            Real.exp (∑ p : P, c p * spinProd σ (bdry p)) := by
+    intro m0 c hc
+    have hexp_factor : ∀ (p : P) (σ : E → Bool),
+        Real.exp (c p * spinProd σ (bdry p)) =
+        Real.cosh (c p) * (1 + Real.tanh (c p) * spinProd σ (bdry p)) := by
+      intro p σ
+      have hch_ne : Real.cosh (c p) ≠ 0 := ne_of_gt (Real.cosh_pos (c p))
+      rw [Real.tanh_eq_sinh_div_cosh]
+      rcases hsp_pm1 σ (bdry p) with h1 | hm1
+      · rw [h1, mul_one, mul_one]
+        have hsum : Real.cosh (c p) + Real.sinh (c p) = Real.exp (c p) := by
+          rw [Real.cosh_eq, Real.sinh_eq]; ring
+        field_simp [hch_ne]; linarith only [hsum]
+      · rw [hm1, mul_neg_one, mul_neg_one]
+        have hsub : Real.cosh (c p) - Real.sinh (c p) = Real.exp (-(c p)) := by
+          rw [Real.cosh_eq, Real.sinh_eq]; ring
+        field_simp [hch_ne]; linarith only [hsub]
+    have hrewrite :
+        (∑ σ : E → Bool, (∏ e : E, (sval (σ e)) ^ (m0 e)) *
+            Real.exp (∑ p : P, c p * spinProd σ (bdry p))) =
+        (∏ p : P, Real.cosh (c p)) *
+          ∑ S : Finset P, (∏ p ∈ S, Real.tanh (c p)) *
+            (∑ σ : E → Bool, (∏ e : E, (sval (σ e)) ^ (m0 e)) * ∏ p ∈ S, spinProd σ (bdry p)) := by
+      have hterm : ∀ σ : E → Bool,
+          (∏ e : E, (sval (σ e)) ^ (m0 e)) * Real.exp (∑ p : P, c p * spinProd σ (bdry p)) =
+          (∏ p : P, Real.cosh (c p)) *
+            ∑ S : Finset P, (∏ p ∈ S, Real.tanh (c p)) *
+              ((∏ e : E, (sval (σ e)) ^ (m0 e)) * ∏ p ∈ S, spinProd σ (bdry p)) := by
+        intro σ
+        rw [Real.exp_sum]
+        have hprod : ∏ p : P, Real.exp (c p * spinProd σ (bdry p)) =
+            (∏ p : P, Real.cosh (c p)) * ∏ p : P, (1 + Real.tanh (c p) * spinProd σ (bdry p)) := by
+          rw [← Finset.prod_mul_distrib]
+          exact Finset.prod_congr rfl (fun p _ => hexp_factor p σ)
+        rw [hprod]
+        have hexp_add : ∏ p : P, (1 + Real.tanh (c p) * spinProd σ (bdry p)) =
+            ∑ S ∈ (Finset.univ : Finset P).powerset,
+              (∏ p ∈ S, Real.tanh (c p)) * (∏ p ∈ S, spinProd σ (bdry p)) := by
+          rw [Finset.prod_one_add]
+          exact Finset.sum_congr rfl (fun S _ => Finset.prod_mul_distrib)
+        rw [hexp_add]
+        have hps : (Finset.univ : Finset P).powerset = Finset.univ := by ext S; simp
+        rw [hps, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+        exact Finset.sum_congr rfl (fun S _ => by ring)
+      calc _ = ∑ σ : E → Bool, (∏ p : P, Real.cosh (c p)) *
+              ∑ S : Finset P, (∏ p ∈ S, Real.tanh (c p)) *
+                ((∏ e : E, (sval (σ e)) ^ (m0 e)) * ∏ p ∈ S, spinProd σ (bdry p)) :=
+              Finset.sum_congr rfl (fun σ _ => hterm σ)
+        _ = (∏ p : P, Real.cosh (c p)) *
+              ∑ σ : E → Bool, ∑ S : Finset P, (∏ p ∈ S, Real.tanh (c p)) *
+                ((∏ e : E, (sval (σ e)) ^ (m0 e)) * ∏ p ∈ S, spinProd σ (bdry p)) := by rw [← Finset.mul_sum]
+        _ = (∏ p : P, Real.cosh (c p)) *
+              ∑ S : Finset P, ∑ σ : E → Bool, (∏ p ∈ S, Real.tanh (c p)) *
+                ((∏ e : E, (sval (σ e)) ^ (m0 e)) * ∏ p ∈ S, spinProd σ (bdry p)) := by rw [Finset.sum_comm]
+        _ = (∏ p : P, Real.cosh (c p)) *
+              ∑ S : Finset P, (∏ p ∈ S, Real.tanh (c p)) *
+                (∑ σ : E → Bool, (∏ e : E, (sval (σ e)) ^ (m0 e)) * ∏ p ∈ S, spinProd σ (bdry p)) := by
+              congr 1; exact Finset.sum_congr rfl (fun S _ => (Finset.mul_sum _ _ _).symm)
+    rw [hrewrite]
+    apply mul_nonneg
+    · exact Finset.prod_nonneg (fun p _ => le_of_lt (Real.cosh_pos (c p)))
+    · apply Finset.sum_nonneg; intro S _
+      apply mul_nonneg
+      · apply Finset.prod_nonneg; intro p _
+        rw [Real.tanh_eq_sinh_div_cosh]
+        exact div_nonneg (Real.sinh_nonneg_iff.mpr (hc p)) (le_of_lt (Real.cosh_pos (c p)))
+      · let m : E → ℕ := fun e => m0 e + ∑ p ∈ S, (if e ∈ bdry p then 1 else 0)
+        have hmon : ∀ σ : E → Bool,
+            (∏ e : E, (sval (σ e)) ^ (m0 e)) * ∏ p ∈ S, spinProd σ (bdry p) =
+            ∏ e : E, (sval (σ e)) ^ (m e) := by
+          intro σ
+          have hB : ∏ p ∈ S, spinProd σ (bdry p) =
+              ∏ e : E, (sval (σ e)) ^ (∑ p ∈ S, if e ∈ bdry p then 1 else 0) := by
+            have h1 : ∀ p ∈ S, spinProd σ (bdry p) =
+                ∏ e : E, (sval (σ e)) ^ (if e ∈ bdry p then 1 else 0) := by
+              intro p _; dsimp only [spinProd]
+              have hite : ∀ e : E, (sval (σ e)) ^ (if e ∈ bdry p then 1 else 0) =
+                  if e ∈ bdry p then sval (σ e) else 1 := by intro e; split_ifs <;> simp
+              simp_rw [hite, Finset.prod_ite_mem, Finset.univ_inter]
+            calc ∏ p ∈ S, spinProd σ (bdry p)
+                = ∏ p ∈ S, ∏ e : E, (sval (σ e)) ^ (if e ∈ bdry p then 1 else 0) :=
+                    Finset.prod_congr rfl h1
+              _ = ∏ e : E, ∏ p ∈ S, (sval (σ e)) ^ (if e ∈ bdry p then 1 else 0) :=
+                    Finset.prod_comm
+              _ = ∏ e : E, (sval (σ e)) ^ (∑ p ∈ S, if e ∈ bdry p then 1 else 0) :=
+                    Finset.prod_congr rfl (fun e _ => Finset.prod_pow_eq_pow_sum _ _ _)
+          rw [hB, ← Finset.prod_mul_distrib]
+          exact Finset.prod_congr rfl (fun e _ => (pow_add _ _ _).symm)
+        simp_rw [hmon]
+        exact hchar_sum_nonneg m
+  -- Convert spinProd σ S and spinProd σ A * spinProd σ B into monomial form:
+  have hsp_mon : ∀ (S : Finset E) (σ : E → Bool),
+      spinProd σ S = ∏ e : E, (sval (σ e)) ^ (if e ∈ S then 1 else 0) := by
+    intro S σ; dsimp only [spinProd]
+    have hite : ∀ e : E, (sval (σ e)) ^ (if e ∈ S then 1 else 0) = if e ∈ S then sval (σ e) else 1 := by
+      intro e; split_ifs <;> simp
+    simp_rw [hite, Finset.prod_ite_mem, Finset.univ_inter]
+  have hZ_pos : ∀ c : P → ℝ, 0 < Z c := fun c =>
+    Finset.sum_pos (fun _ _ => Real.exp_pos _) Finset.univ_nonempty
+  -- Part 1: Exact GKS-II positive correlation <sigma_A>_K * <sigma_B>_K <= <sigma_A sigma_B>_K
+  have hgks2 : expVal K A * expVal K B ≤ expValProd K A B := by
+    have hZK_pos : 0 < Z K := hZ_pos K
+    have hnum_nonneg :
+        0 ≤ 2 * ((∑ s : E → Bool, (spinProd s A * spinProd s B) * Real.exp (∑ p : P, K p * spinProd s (bdry p))) * Z K -
+                 (∑ s : E → Bool, spinProd s A * Real.exp (∑ p : P, K p * spinProd s (bdry p))) *
+                 (∑ σ : E → Bool, spinProd σ B * Real.exp (∑ p : P, K p * spinProd σ (bdry p)))) := by
+      have hid :
+          2 * ((∑ s : E → Bool, (spinProd s A * spinProd s B) * Real.exp (∑ p : P, K p * spinProd s (bdry p))) * Z K -
+               (∑ s : E → Bool, spinProd s A * Real.exp (∑ p : P, K p * spinProd s (bdry p))) *
+               (∑ σ : E → Bool, spinProd σ B * Real.exp (∑ p : P, K p * spinProd σ (bdry p)))) =
+          ∑ τ : E → Bool, (1 - spinProd τ A) * (1 - spinProd τ B) *
+            ∑ s : E → Bool, (spinProd s A * spinProd s B) *
+              Real.exp (∑ p : P, (K p * (1 + spinProd τ (bdry p))) * spinProd s (bdry p)) := by
+        -- Expand LHS symmetrically over (s, σ):
+        have ht1 :
+            (∑ s : E → Bool, (spinProd s A * spinProd s B) * Real.exp (∑ p : P, K p * spinProd s (bdry p))) * Z K =
+            ∑ s : E → Bool, ∑ σ : E → Bool,
+              (spinProd s A * spinProd s B) * Real.exp (∑ p : P, (K p * spinProd s (bdry p) + K p * spinProd σ (bdry p))) := by
+          dsimp only [Z]; rw [Finset.sum_mul]
+          apply Finset.sum_congr rfl; intro s _
+          rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro σ _
+          rw [Finset.sum_add_distrib, Real.exp_add]; ring
+        have ht1_sym :
+            (∑ s : E → Bool, (spinProd s A * spinProd s B) * Real.exp (∑ p : P, K p * spinProd s (bdry p))) * Z K =
+            ∑ s : E → Bool, ∑ σ : E → Bool,
+              (spinProd σ A * spinProd σ B) * Real.exp (∑ p : P, (K p * spinProd s (bdry p) + K p * spinProd σ (bdry p))) := by
+          rw [ht1, Finset.sum_comm]
+          apply Finset.sum_congr rfl; intro s _
+          apply Finset.sum_congr rfl; intro σ _
+          congr 1; congr 1; apply Finset.sum_congr rfl; intro p _; ring
+        have ht2 :
+            (∑ s : E → Bool, spinProd s A * Real.exp (∑ p : P, K p * spinProd s (bdry p))) *
+            (∑ σ : E → Bool, spinProd σ B * Real.exp (∑ p : P, K p * spinProd σ (bdry p))) =
+            ∑ s : E → Bool, ∑ σ : E → Bool,
+              (spinProd s A * spinProd σ B) * Real.exp (∑ p : P, (K p * spinProd s (bdry p) + K p * spinProd σ (bdry p))) := by
+          rw [Finset.sum_mul]; apply Finset.sum_congr rfl; intro s _
+          rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro σ _
+          rw [Finset.sum_add_distrib, Real.exp_add]; ring
+        have ht2_sym :
+            (∑ s : E → Bool, spinProd s A * Real.exp (∑ p : P, K p * spinProd s (bdry p))) *
+            (∑ σ : E → Bool, spinProd σ B * Real.exp (∑ p : P, K p * spinProd σ (bdry p))) =
+            ∑ s : E → Bool, ∑ σ : E → Bool,
+              (spinProd σ A * spinProd s B) * Real.exp (∑ p : P, (K p * spinProd s (bdry p) + K p * spinProd σ (bdry p))) := by
+          rw [ht2, Finset.sum_comm]
+          apply Finset.sum_congr rfl; intro s _
+          apply Finset.sum_congr rfl; intro σ _
+          have hexp : ∑ p : P, (K p * spinProd σ (bdry p) + K p * spinProd s (bdry p)) =
+              ∑ p : P, (K p * spinProd s (bdry p) + K p * spinProd σ (bdry p)) :=
+            Finset.sum_congr rfl (fun p _ => by ring)
+          rw [hexp]
+        have hcomb :
+            2 * ((∑ s : E → Bool, (spinProd s A * spinProd s B) * Real.exp (∑ p : P, K p * spinProd s (bdry p))) * Z K -
+                 (∑ s : E → Bool, spinProd s A * Real.exp (∑ p : P, K p * spinProd s (bdry p))) *
+                 (∑ σ : E → Bool, spinProd σ B * Real.exp (∑ p : P, K p * spinProd σ (bdry p)))) =
+            ∑ s : E → Bool, ∑ σ : E → Bool,
+              (spinProd s A * spinProd s B + spinProd σ A * spinProd σ B -
+                spinProd s A * spinProd σ B - spinProd σ A * spinProd s B) *
+                Real.exp (∑ p : P, (K p * spinProd s (bdry p) + K p * spinProd σ (bdry p))) := by
+          have h2 : ∀ a b : ℝ, 2 * (a - b) = (a + a) - (b + b) := fun a b => by ring
+          rw [h2]
+          conv_lhs =>
+            arg 1
+            rw [ht1]
+            arg 2
+            rw [← ht1, ht1_sym]
+          conv_lhs =>
+            arg 2
+            rw [ht2]
+            arg 2
+            rw [← ht2, ht2_sym]
+          rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+          apply Finset.sum_congr rfl; intro s _
+          rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+          apply Finset.sum_congr rfl; intro σ _; ring
+        rw [hcomb]
+        have hsub : ∀ s : E → Bool,
+            ∑ σ : E → Bool,
+              (spinProd s A * spinProd s B + spinProd σ A * spinProd σ B -
+                spinProd s A * spinProd σ B - spinProd σ A * spinProd s B) *
+                Real.exp (∑ p : P, (K p * spinProd s (bdry p) + K p * spinProd σ (bdry p))) =
+            ∑ τ : E → Bool, (1 - spinProd τ A) * (1 - spinProd τ B) *
+              ((spinProd s A * spinProd s B) *
+                Real.exp (∑ p : P, (K p * (1 + spinProd τ (bdry p))) * spinProd s (bdry p))) := by
+          intro s
+          have hbij : Function.Bijective (fun τ : E → Bool => fun e => xor (τ e) (s e)) := by
+            refine Function.Involutive.bijective (fun τ => ?_)
+            funext e; dsimp only; cases τ e <;> cases s e <;> rfl
+          rw [(Fintype.sum_bijective _ hbij _ _ (fun _ => rfl)).symm]
+          apply Finset.sum_congr rfl; intro τ _
+          rw [hsp_xor τ s A, hsp_xor τ s B]
+          have hexp : ∑ p : P, (K p * spinProd s (bdry p) + K p * spinProd (fun e => xor (τ e) (s e)) (bdry p)) =
+              ∑ p : P, (K p * (1 + spinProd τ (bdry p))) * spinProd s (bdry p) := by
+            apply Finset.sum_congr rfl; intro p _; rw [hsp_xor τ s (bdry p)]; ring
+          rw [hexp]; ring
+        simp_rw [hsub]
+        rw [Finset.sum_comm]
+        exact Finset.sum_congr rfl (fun τ _ => (Finset.mul_sum _ _ _).symm)
+      rw [hid]
+      apply Finset.sum_nonneg; intro τ _
+      apply mul_nonneg
+      · apply mul_nonneg
+        · rcases hsp_pm1 τ A with h1 | h1 <;> rw [h1] <;> norm_num
+        · rcases hsp_pm1 τ B with h1 | h1 <;> rw [h1] <;> norm_num
+      · let mAB : E → ℕ := fun e => (if e ∈ A then 1 else 0) + (if e ∈ B then 1 else 0)
+        have hAB : ∀ s : E → Bool, spinProd s A * spinProd s B = ∏ e : E, (sval (s e)) ^ (mAB e) := by
+          intro s; rw [hsp_mon A s, hsp_mon B s, ← Finset.prod_mul_distrib]
+          exact Finset.prod_congr rfl (fun e _ => (pow_add _ _ _).symm)
+        simp_rw [hAB]
+        apply hgks1_mon mAB
+        intro p
+        have h1pt : 0 ≤ 1 + spinProd τ (bdry p) := by
+          rcases hsp_pm1 τ (bdry p) with h1 | h1 <;> rw [h1] <;> norm_num
+        exact mul_nonneg (hK p) h1pt
+    have hdiff : 0 ≤ expValProd K A B - expVal K A * expVal K B := by
+      dsimp only [expVal, expValProd]
+      have hdiv :
+          (∑ s : E → Bool, (spinProd s A * spinProd s B) * Real.exp (∑ p : P, K p * spinProd s (bdry p))) / Z K -
+          ((∑ s : E → Bool, spinProd s A * Real.exp (∑ p : P, K p * spinProd s (bdry p))) / Z K) *
+          ((∑ σ : E → Bool, spinProd σ B * Real.exp (∑ p : P, K p * spinProd σ (bdry p))) / Z K) =
+          (2 * ((∑ s : E → Bool, (spinProd s A * spinProd s B) * Real.exp (∑ p : P, K p * spinProd s (bdry p))) * Z K -
+                (∑ s : E → Bool, spinProd s A * Real.exp (∑ p : P, K p * spinProd s (bdry p))) *
+                (∑ σ : E → Bool, spinProd σ B * Real.exp (∑ p : P, K p * spinProd σ (bdry p))))) /
+            (2 * (Z K * Z K)) := by
+        field_simp [ne_of_gt hZK_pos]
+      rw [hdiv]
+      exact div_nonneg hnum_nonneg (by positivity)
+    linarith only [hdiff]
+  -- Part 2: Unified derivative-free monotonicity + frustration bound: |K1| <= K2 => |<sigma_A>_{K1}| <= <sigma_A>_{K2}
+  have hmono : |expVal K1 A| ≤ expVal K2 A := by
+    have hZ1_pos : 0 < Z K1 := hZ_pos K1
+    have hZ2_pos : 0 < Z K2 := hZ_pos K2
+    have hboth : ∀ sgn : ℝ, (sgn = 1 ∨ sgn = -1) → 0 ≤ expVal K2 A - sgn * expVal K1 A := by
+      intro sgn hsgn
+      have hnum :
+          0 ≤ (∑ s : E → Bool, spinProd s A * Real.exp (∑ p : P, K2 p * spinProd s (bdry p))) * Z K1 -
+              sgn * (∑ σ : E → Bool, spinProd σ A * Real.exp (∑ p : P, K1 p * spinProd σ (bdry p))) * Z K2 := by
+        have hdouble :
+            (∑ s : E → Bool, spinProd s A * Real.exp (∑ p : P, K2 p * spinProd s (bdry p))) * Z K1 -
+            sgn * (∑ σ : E → Bool, spinProd σ A * Real.exp (∑ p : P, K1 p * spinProd σ (bdry p))) * Z K2 =
+            ∑ τ : E → Bool, (1 - sgn * spinProd τ A) *
+              ∑ s : E → Bool, spinProd s A *
+                Real.exp (∑ p : P, (K2 p + K1 p * spinProd τ (bdry p)) * spinProd s (bdry p)) := by
+          have ht1 :
+              (∑ s : E → Bool, spinProd s A * Real.exp (∑ p : P, K2 p * spinProd s (bdry p))) * Z K1 =
+              ∑ s : E → Bool, ∑ σ : E → Bool,
+                spinProd s A * Real.exp (∑ p : P, (K2 p * spinProd s (bdry p) + K1 p * spinProd σ (bdry p))) := by
+            dsimp only [Z]; rw [Finset.sum_mul]
+            apply Finset.sum_congr rfl; intro s _
+            rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro σ _
+            rw [Finset.sum_add_distrib, Real.exp_add]; ring
+          have ht2 :
+              sgn * (∑ σ : E → Bool, spinProd σ A * Real.exp (∑ p : P, K1 p * spinProd σ (bdry p))) * Z K2 =
+              ∑ s : E → Bool, ∑ σ : E → Bool,
+                sgn * spinProd σ A * Real.exp (∑ p : P, (K2 p * spinProd s (bdry p) + K1 p * spinProd σ (bdry p))) := by
+            dsimp only [Z]
+            rw [mul_assoc, Finset.mul_sum, Finset.mul_sum]
+            apply Finset.sum_congr rfl; intro s _
+            rw [Finset.sum_mul, Finset.mul_sum]
+            apply Finset.sum_congr rfl; intro σ _
+            rw [Finset.sum_add_distrib, Real.exp_add]; ring
+          rw [ht1, ht2, ← Finset.sum_sub_distrib]
+          have hsub : ∀ s : E → Bool,
+              (∑ σ : E → Bool, spinProd s A *
+                  Real.exp (∑ p : P, (K2 p * spinProd s (bdry p) + K1 p * spinProd σ (bdry p)))) -
+              (∑ σ : E → Bool, sgn * spinProd σ A *
+                  Real.exp (∑ p : P, (K2 p * spinProd s (bdry p) + K1 p * spinProd σ (bdry p)))) =
+              ∑ τ : E → Bool, (1 - sgn * spinProd τ A) *
+                (spinProd s A *
+                  Real.exp (∑ p : P, (K2 p + K1 p * spinProd τ (bdry p)) * spinProd s (bdry p))) := by
+            intro s
+            rw [← Finset.sum_sub_distrib]
+            have hbij : Function.Bijective (fun τ : E → Bool => fun e => xor (τ e) (s e)) := by
+              refine Function.Involutive.bijective (fun τ => ?_)
+              funext e; dsimp only; cases τ e <;> cases s e <;> rfl
+            rw [(Fintype.sum_bijective _ hbij _ _ (fun _ => rfl)).symm]
+            apply Finset.sum_congr rfl; intro τ _
+            have hexp : ∑ p : P, (K2 p * spinProd s (bdry p) + K1 p * spinProd (fun e => xor (τ e) (s e)) (bdry p)) =
+                ∑ p : P, (K2 p + K1 p * spinProd τ (bdry p)) * spinProd s (bdry p) := by
+              apply Finset.sum_congr rfl; intro p _; rw [hsp_xor τ s (bdry p)]; ring
+            rw [hsp_xor τ s A, hexp]; ring
+          simp_rw [hsub]
+          rw [Finset.sum_comm]
+          exact Finset.sum_congr rfl (fun τ _ => (Finset.mul_sum _ _ _).symm)
+        rw [hdouble]
+        apply Finset.sum_nonneg; intro τ _
+        apply mul_nonneg
+        · rcases hsgn with h1 | h1 <;> rcases hsp_pm1 τ A with h2 | h2 <;> rw [h1, h2] <;> norm_num
+        · simp_rw [hsp_mon A]
+          apply hgks1_mon (fun e => if e ∈ A then 1 else 0)
+          intro p
+          have hle := hK12 p
+          rcases hsp_pm1 τ (bdry p) with h2 | h2
+          · rw [h2, mul_one]; linarith only [hle, le_abs_self (K1 p), neg_le_abs (K1 p)]
+          · rw [h2, mul_neg_one]; linarith only [hle, le_abs_self (K1 p), neg_le_abs (K1 p)]
+      dsimp only [expVal]
+      have hdiv :
+          (∑ s : E → Bool, spinProd s A * Real.exp (∑ p : P, K2 p * spinProd s (bdry p))) / Z K2 -
+          sgn * ((∑ σ : E → Bool, spinProd σ A * Real.exp (∑ p : P, K1 p * spinProd σ (bdry p))) / Z K1) =
+          ((∑ s : E → Bool, spinProd s A * Real.exp (∑ p : P, K2 p * spinProd s (bdry p))) * Z K1 -
+            sgn * (∑ σ : E → Bool, spinProd σ A * Real.exp (∑ p : P, K1 p * spinProd σ (bdry p))) * Z K2) /
+            (Z K2 * Z K1) := by
+        field_simp [ne_of_gt hZ2_pos, ne_of_gt hZ1_pos]
+      rw [hdiv]
+      exact div_nonneg hnum (le_of_lt (mul_pos hZ2_pos hZ1_pos))
+    have h1 := hboth 1 (Or.inl rfl)
+    have h2 := hboth (-1) (Or.inr rfl)
+    rw [abs_le]; constructor <;> linarith only [h1, h2]
+  -- Part 3: Exact dual-vortex free-energy subadditivity
+  have hsubadd : 0 < expVal K A → 0 < expVal K B →
+      -Real.log (expValProd K A B) ≤ (-Real.log (expVal K A)) + (-Real.log (expVal K B)) := by
+    intro hA hB
+    have hprod_pos : 0 < expVal K A * expVal K B := mul_pos hA hB
+    have hlog_le : Real.log (expVal K A * expVal K B) ≤ Real.log (expValProd K A B) :=
+      Real.log_le_log hprod_pos hgks2
+    rw [Real.log_mul (ne_of_gt hA) (ne_of_gt hB)] at hlog_le
+    linarith only [hlog_le]
+  exact ⟨hgks2, hmono, hsubadd⟩
+
 end Pillar2.UnconditionalNonPerturbativeClosure
 
 /-! ## §7 Axiom Footprint Verification (`[propext, Classical.choice, Quot.sound]` ONLY) -/
@@ -6269,6 +6692,7 @@ end Pillar2.UnconditionalNonPerturbativeClosure
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.georgii_tv_tanh_d4_so3_dobrushin_and_kw_self_duality_m4_7a
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.universal_1p_holley_stroock_birkhoff_so3_mass_gap_1008_m4_7b
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.ginibre_gks_frustration_diamagnetic_and_so3_z2_sign_elimination_m4_7c
+#print axioms Pillar2.UnconditionalNonPerturbativeClosure.gks2_correlation_unified_monotonicity_and_vortex_subadditivity_m4_7d
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.unified_heat_kernel_bochner_feynman_coercivity
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.nonperturbative_bkar_cayley_factorial_and_matrix_op_norm_control
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.subgaussian_gd1_implies_os0_prime_and_os4_unique_vacuum_and_general_g_gd1
