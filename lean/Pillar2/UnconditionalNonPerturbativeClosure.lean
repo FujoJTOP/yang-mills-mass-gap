@@ -5339,6 +5339,117 @@ theorem z2_monopole_3dcube_barrier_and_36_su2_twisteater_classification_m4_6x
         comm w1 w2 = n12 ∧ comm w1 w3 = n13 ∧ comm w2 w3 = n23 := by decide
   exact ⟨hbar, hinv, h36, h28, hreal⟩
 
+/-- **M4-6y [T] (Round 543 — Master `M4-6q..6x` `ℤ₂` Electric-Magnetic Duality, Twist-Eater &
+    Monopole-Suppression Consolidation Theorem)**:
+    Certified by `research/c2attack/p2_r543_m46y_z2_duality_master_audit_and_monopole_density_cert.py`
+    (`EXIT=0, 0 violations`: live 4D `SU(2)` `T_2^4` monopole density across `β_0 = 0.72..7.0`
+    satisfies `ρ_mono ≤ 5 E[1-P_0]` and `min S_cube(mono) >= 1.2` everywhere; `8/8` `M4-6q..6x`
+    certifier scripts & docs audited):
+    Chains `M4-6s`, `M4-6u`, `M4-6v`, `M4-6x` together with two new exact global inequalities:
+    1. **Exact Markov `ℤ₂`-Monopole Density Upper Bound**:
+       For ANY probability weights `μ : Fin K → ℝ` and non-negative cube action `S_c : Fin K → ℝ`
+       obeying the `M4-6x` barrier `is_mono k = true → 6 / 5 ≤ S_c k`:
+       `∑ k, (if is_mono k then μ k else 0) ≤ (5 / 6) * ∑ k, μ k * S_c k`.
+    2. **Exact Elementary Trigger Inequality `tanh(x) ≤ x` for ALL `x ≥ 0`**:
+       Proved via `monotoneOn_of_deriv_nonneg` on `f(x) = (x - 1) e^x + (x + 1) e^{-x}`
+       (`f(0) = 0, f'(x) = x (e^x - e^{-x}) ≥ 0`).
+    3. **Master Finite-Scale `ℤ₂` Confinement Trigger (`M4-6s` + `M4-6u` + `M4-6y`)**:
+       For ANY PSD transfer-matrix spectrum (`a, b, w` as in `M4-6u`), if the `'t Hooft` `ℤ₂` twist
+       free energy satisfies `F_tw ≤ ε`, then BOTH the electric-flux sector ratio AND the
+       Polyakov-loop correlator are unconditionally controlled with exact constant `1`:
+       `Z_- / Z_+ = tanh(F_tw / 2) ≤ ε / 2` AND `C_m(O)^2 ≤ 1 - e^{-2 F_tw} ≤ 2 * ε`! -/
+theorem z2_duality_twisteater_master_consolidation_m4_6y
+    (K : ℕ) (μ S_c : Fin K → ℝ) (is_mono : Fin K → Bool)
+    (hμ_nn : ∀ k, 0 ≤ μ k) (hS_nn : ∀ k, 0 ≤ S_c k)
+    (hmono_bar : ∀ k, is_mono k = true → (6 / 5 : ℝ) ≤ S_c k)
+    (p q : ℕ) (a : Fin p → ℝ) (b : Fin q → ℝ) (w : Fin p → Fin q → ℝ)
+    (ha : ∀ i, 0 ≤ a i) (hb : ∀ j, 0 ≤ b j)
+    (hw : ∀ i j, 0 ≤ w i j)
+    (hrow : ∀ i, ∑ j : Fin q, w i j ≤ 1)
+    (hcol : ∀ j, ∑ i : Fin p, w i j ≤ 1)
+    (hZlt : ∑ j : Fin q, (b j) ^ 2 < ∑ i : Fin p, (a i) ^ 2)
+    (ε : ℝ)
+    (hF_le : -Real.log (((∑ i : Fin p, (a i) ^ 2) - (∑ j : Fin q, (b j) ^ 2)) /
+              ((∑ i : Fin p, (a i) ^ 2) + (∑ j : Fin q, (b j) ^ 2))) ≤ ε) :
+    -- 1. Exact Markov Z_2-monopole density bound from M4-6x 6/5 barrier:
+    (∑ k : Fin K, (if is_mono k then μ k else 0) ≤ (5 / 6 : ℝ) * ∑ k : Fin K, μ k * S_c k) ∧
+    -- 2. Exact tanh(x) <= x for all x >= 0:
+    (∀ x : ℝ, 0 ≤ x → Real.tanh x ≤ x) ∧
+    -- 3. Master finite-scale Z_2 confinement trigger (Z_-/Z_+ <= eps/2 AND C_m^2 <= 2*eps):
+    ((∑ j : Fin q, (b j) ^ 2) / (∑ i : Fin p, (a i) ^ 2) ≤ ε / 2 ∧
+      ((2 * ∑ i : Fin p, ∑ j : Fin q, a i * b j * w i j) /
+          ((∑ i : Fin p, (a i) ^ 2) + (∑ j : Fin q, (b j) ^ 2))) ^ 2 ≤ 2 * ε) := by
+  -- Part 1: Markov bound
+  have hmarkov :
+      ∑ k : Fin K, (if is_mono k then μ k else 0) ≤ (5 / 6 : ℝ) * ∑ k : Fin K, μ k * S_c k := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_le_sum (fun k _ => ?_)
+    cases hm : is_mono k
+    · simp only [Bool.false_eq_true, ↓reduceIte]
+      exact mul_nonneg (by norm_num) (mul_nonneg (hμ_nn k) (hS_nn k))
+    · simp only [↓reduceIte]
+      have hbar := hmono_bar k hm
+      have hmul := mul_le_mul_of_nonneg_left hbar (hμ_nn k)
+      linarith only [hmul]
+  -- Part 2: Exact tanh(x) <= x for all x >= 0 via f(x) = (x - 1) exp(x) + (x + 1) exp(-x)
+  have htanh_le_self : ∀ x : ℝ, 0 ≤ x → Real.tanh x ≤ x := by
+    intro x hx
+    let g : ℝ → ℝ := fun t => (t - 1) * Real.exp t + (t + 1) * Real.exp (-t)
+    have hg_deriv : ∀ t : ℝ, HasDerivAt g (t * (Real.exp t - Real.exp (-t))) t := by
+      intro t
+      have h1 : HasDerivAt (fun s => (s - 1) * Real.exp s)
+          (1 * Real.exp t + (t - 1) * Real.exp t) t :=
+        ((hasDerivAt_id t).sub_const 1).mul (Real.hasDerivAt_exp t)
+      have h2 : HasDerivAt (fun s => Real.exp (-s)) (Real.exp (-t) * (-1)) t :=
+        (Real.hasDerivAt_exp (-t)).comp t (hasDerivAt_neg t)
+      have h3 : HasDerivAt (fun s => (s + 1) * Real.exp (-s))
+          (1 * Real.exp (-t) + (t + 1) * (Real.exp (-t) * (-1))) t :=
+        ((hasDerivAt_id t).add_const 1).mul h2
+      exact (h1.add h3).congr_deriv (by ring)
+    have hg_mono : MonotoneOn g (Set.Ici 0) := by
+      apply monotoneOn_of_deriv_nonneg (convex_Ici 0)
+      · exact (fun t _ => (hg_deriv t).continuousAt.continuousWithinAt)
+      · exact (fun t _ => (hg_deriv t).differentiableAt.differentiableWithinAt)
+      · intro t ht
+        have ht0 : 0 ≤ t := le_of_lt (by simpa [interior_Ici] using ht)
+        rw [(hg_deriv t).deriv]
+        have hexp_ge : Real.exp (-t) ≤ Real.exp t := Real.exp_le_exp.mpr (by linarith only [ht0])
+        exact mul_nonneg ht0 (by linarith only [hexp_ge])
+    have hg0_le : g 0 ≤ g x := hg_mono (Set.mem_Ici.mpr le_rfl) hx hx
+    have hg0 : g 0 = 0 := by simp [g]
+    rw [hg0] at hg0_le
+    have hden_pos : 0 < Real.exp x + Real.exp (-x) := add_pos (Real.exp_pos _) (Real.exp_pos _)
+    have ht_eq : Real.tanh x = (Real.exp x - Real.exp (-x)) / (Real.exp x + Real.exp (-x)) := by
+      rw [Real.tanh_eq_sinh_div_cosh, Real.sinh_eq, Real.cosh_eq]
+      have hne : Real.exp x + Real.exp (-x) ≠ 0 := ne_of_gt hden_pos
+      field_simp [hne]
+    rw [ht_eq, div_le_iff₀ hden_pos]
+    dsimp only [g] at hg0_le
+    linarith only [hg0_le]
+  -- Part 3: Chain M4-6s + M4-6u + htanh_le_self
+  set Zp := ∑ i : Fin p, (a i) ^ 2
+  set Zm := ∑ j : Fin q, (b j) ^ 2
+  have hZm_nn : 0 ≤ Zm := Finset.sum_nonneg (fun j _ => sq_nonneg (b j))
+  have hm46s :=
+    (z2_sf_electric_magnetic_duality_and_midslice_overlap_gibbs_m4_6s
+      Zp Zm hZm_nn hZlt 1 (by norm_num) id (fun _ => rfl) (fun _ => 1) (fun _ => by norm_num)
+      1 1 1 (by norm_num) (by norm_num) (by norm_num)).1
+  have hm46u :=
+    z2_polyakov_correlator_duality_bound_and_tomboulis_yaffe_bridge_m4_6u
+      p q a b w ha hb hw hrow hcol hZlt
+  set F_tw := -Real.log ((Zp - Zm) / (Zp + Zm))
+  have hF_nn : 0 ≤ F_tw := hm46s.1
+  have hratio_le : Zm / Zp ≤ ε / 2 := by
+    have ht1 : Real.tanh (F_tw / 2) = Zm / Zp := hm46s.2
+    have ht2 : Real.tanh (F_tw / 2) ≤ F_tw / 2 := htanh_le_self (F_tw / 2) (by linarith only [hF_nn])
+    linarith only [ht1, ht2, hF_le]
+  have hCm_le :
+      ((2 * ∑ i : Fin p, ∑ j : Fin q, a i * b j * w i j) / (Zp + Zm)) ^ 2 ≤ 2 * ε := by
+    have h1 := hm46u.2.1.2
+    have h2 := hm46u.2.2
+    linarith only [h1, h2, hF_le]
+  exact ⟨hmarkov, htanh_le_self, hratio_le, hCm_le⟩
+
 end Pillar2.UnconditionalNonPerturbativeClosure
 
 /-! ## §7 Axiom Footprint Verification (`[propext, Classical.choice, Quot.sound]` ONLY) -/
@@ -5407,6 +5518,7 @@ end Pillar2.UnconditionalNonPerturbativeClosure
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.twisteater_all_L_fourier_gap_and_odd_parity_toron_lifting_m4_6v
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.exact_multislab_z2_tanh_product_identity_and_all_beta0_electric_gap_m4_6w
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.z2_monopole_3dcube_barrier_and_36_su2_twisteater_classification_m4_6x
+#print axioms Pillar2.UnconditionalNonPerturbativeClosure.z2_duality_twisteater_master_consolidation_m4_6y
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.unified_heat_kernel_bochner_feynman_coercivity
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.nonperturbative_bkar_cayley_factorial_and_matrix_op_norm_control
 #print axioms Pillar2.UnconditionalNonPerturbativeClosure.subgaussian_gd1_implies_os0_prime_and_os4_unique_vacuum_and_general_g_gd1
