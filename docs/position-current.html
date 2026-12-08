@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 583–591 轮 · 原创公理化理论 HURT / TV-HURT / OS-HURT：零有效作用精确超平面解钉倍增恒等式 β_box(2L)=β_box(L)+Δβ_wall(L) 过全四试金石 + 全交叉窗 β∈[1.0,5.0] 实测 L=1→2→4 塌缩 + OS-HURT 对称轨道空间零凸性/零LSI/零MK 严格上界于 L=2→4 全线压低 β_box(2) [7/7 全负，β≤6.0] + 诚实 L≥3 标度审计定位锐壁 O(L/a) O'Neill 水平倾角壁垒 [NG@L≥3纯Jensen] · Lean 4 按令冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 592–593 轮 · 原创无锐壁理论 FCRT [梯度流曲率重整化理论]：彻底消除 OS-HURT 锐壁 O(L/a) 表面发散 + 精确 M4-10d 三阶流矩分裂 M_2 = M_2^{orb} + M_2^{spin} [误差 2.83e-10] 在 T_6^4 &amp; T_10^4 全部 60/60 组 4D SU(2) 点上严格为负 [-M_2^{spin}/M_2^{orb} 达 37%–63%，β∈[2.0,4.0] 随流时间单调回升；U(1) 恒 0.00%] + 精确 Liouville 相对熵比热自旋-1 不等式 · Lean 4 按令冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,12 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 592–593 轮（原创无锐壁理论 <code>FCRT</code> [梯度流曲率重整化理论] · <b>遵用户硬指令继续暂停 Lean 4 形式化，零触碰 <code>lean/</code>！</b> · 快照 <code>position-r593.html</code>，上份 <code>r591</code>）：</b><br><br>
+• <b>消除 <code>OS-HURT</code> 的 <code>O(L/a)</code> 锐壁发散</b>：转向周期环面 <code>T_L^4</code>（无限体平移不变、零锐壁、零规范固定、零 Gribov 拷贝）上的精确 Lüscher 梯度流相图 <code>(Λ(t)=t² M_0, γ(t)=t M_1/M_0, κ(t)=t M_2/M_1)</code>。<br>
+• <b>新定理 <code>FCRT-1 [T]</code>（精确 <code>M4-10d</code> 梯度流自旋-1 立方曲率分裂）</b>：<code>M_2(t) = M_2^{orb}(t) + M_2^{spin}(t)</code>（随机非阿贝尔核验 <code>rel_err = 2.83e-10</code>；试金石 1/2/3 逐构型恒为 <code>0.00%</code>）。在 <code>T_6^4</code> 与 <code>T_10^4</code> 全部 <b><code>60/60</code></b> 组 4D <code>SU(2)</code> Vol I HK 数据点上 <code>M_2^{spin}(t) &lt; 0</code> 严格为负，<code>-M_2^{spin}/M_2^{orb}</code> 于 <code>β=2.0</code> 达 <code>37.04%</code>、<code>β=1.5</code> 达 <code>63.3%</code>，并在 <code>T_10^4</code>（消除有限体截断）上于 <code>β ∈ [2.0, 4.0]</code> 脱离 UV 瞬态后随流时间 <code>t</code> <b>单调回升</b>，归一化跑动耦合 <code>Λ_{SU(2)}/Λ_{U(1)}</code> 全线单调增长（<code>β=4.0: +24%</code>、<code>3.0: +37%</code>、<code>2.5: +83%</code>、<code>2.0: 6.15×</code>）。<br>
+• <b>新定理 <code>FCRT-2 [T]</code>（精确 Liouville 相对熵–自旋-1 比热不等式）</b>：由 <code>Δ_{Haar} S_W ≡ 12 N_p - 12 S_W</code> 得任意时刻精确有效作用 <code>S_eff(t; U_t) = const(t) + β S_W(U_0) + 12 ∫_0^t S_W(U(s)) ds</code>，推出零凸性比热下界 <code>C_V(β) ≥ M_1(0)² / [β(M_2^{orb}(0)+M_2^{spin}(0)) + 12 M_1(0)]</code>。详账见 <a href="file:///d:/Dev/math/docs/R592-R593-FCRT-FLOW-CURVATURE-AND-SPIN1-CUBIC-INVARIANT.md">R592-R593-FCRT-FLOW-CURVATURE-AND-SPIN1-CUBIC-INVARIANT.md</a>；全谱交叉窗 <code>(0.7420, 5.4)</code> 诚实维持 <b><code>[C]/[U]</code></b>，第 594 轮起主攻结合纯 YM 独有 Schwinger–Dyson 方程证明无壁反屏蔽单调不等式（严过试金石 4 <code>𝒩=4</code> SYM）。
+</div>
 <div class="new">
 <b>第 583–591 轮（原创公理化理论 <code>HURT / TV-HURT / OS-HURT</code> · <b>遵用户硬指令继续全面暂停 Lean 4 形式化，零触碰 <code>lean/</code>，从第一公理自创理论并严酷审计！</b> · 快照 <code>position-r591.html</code>，上份 <code>r582</code>）：</b><br><br>
 • <b>原创理论 1 — <code>HURT [T]/[E]</code>（精确超平面解钉重整化理论）</b>：在 4D Dirichlet 磁场立方盒 <code>B_L = [0, L]^4</code> 上以精确平铺权重 <code>w_p = 2^{-#{ν∉{a,b}: x_ν∈{0,L}}}</code> 建立<b>零有效作用精确倍增恒等式</b> <code>β_box(2L) = β_box(L) + Δβ_wall(L)</code>（随机非阿贝尔导数误差 <code>4.94e-8~1.08e-5</code>；过全四试金石：<code>cU(1)</code> HK <code>1→2</code> 精确 <code>0.000±0.000</code>，<code>2→4</code> 统计兼容 <code>0</code>）。实测 4D <code>SU(2)</code> Vol I HK 全交叉窗 <code>L=1→2→4</code> 显著塌缩：<code>β=1.0: 0.667→0.585→0.337</code>（<code>6.0σ</code>）、<code>β=1.5: 1.167→1.105→0.691</code>（<code>6.7σ</code>）、<code>β=2.0: 1.667→1.610→1.191</code>（<code>5.2σ</code>）、<code>β=3.0: 2.667→2.602→2.147</code>（<code>4.0σ</code>）、<code>β=4.0: 3.667→3.594→3.268</code>（<code>2.6σ</code>）。<br>
