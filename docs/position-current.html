@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 695–699 轮 · 新定理 FCRT-32-Hess/32d [T] 50 位证毕 Vol I HK 全局无割迹 S^3 黎曼 Hessian 上界 Hess_S3 phi_beta <= phi''(0) I_3 (phi'''<0 13/13 全过！) + 3 行紧致 Cramér-Rao FCRT-32-CR [T] + 100% C^inf 零割迹 2 色棋盘格 FCRT-32c [T]/[E] + FCRT-33b [T]/[E] 零 S_gf 零鬼精确 15-边块树规范 RG（误差 0.000e+00，β=1.0 一步坍缩 1.38x，全 8/8 含极大 HaarPi 单调收缩！） · 累计 117 轮原创理论 R583-R699 且零触碰 lean/ · Lean 4 冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 700–703 轮 · 新定理 FCRT-35/35b [T] 1 行精确 S^3 球面均值曲率软化恒等式 Soft_geo === 2(1-th0 cot th0)(1-r cot r) >= (2/9)r^2 th0^2 > 0 [误差 1.78e-15，Vol I HK 全 14,400/14,400 严格正且全 11,664/11,664 梯度收缩，较 U(1) Villain 分离 2.7e10..3.4e14×！] + FCRT-34c [T]/[E] 1 行纯线性弦向量 Zeeman 平移场 (R(P_p)-I)q [U(1) 逐点精确归零 0.0σ，SU(2) 捕获 95.7% 全非线性界、+30..+72σ、LB_glob=+1.12..+27.96] · 累计 121 轮原创理论 R583-R703 且零触碰 lean/ · Lean 4 冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,11 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 700–703 轮（新定理 <code>FCRT-35 / 35b [T]</code>：1 行精确 $S^3$ 球面均值曲率软化恒等式 $\mathrm{Soft}_{\mathrm{geo}} \equiv 2(1-\theta_0\cot\theta_0)(1-r\cot r) \ge \frac{2}{9}r^2\theta_0^2 &gt; 0$ + Vol I 热核全 <code>14,400/14,400</code> 严格正与全 <code>11,664/11,664</code> 梯度收缩 [较 `U(1)` 分离 **`2.7×10^{10}×..3.4×10^{14}×`**！] + <code>FCRT-34c [T]/[E]</code> 1 行纯线性弦向量 Zeeman 平移场 `(R(P_p)-I)q` 捕获 `95.7%` 全非线性下界！ · <b>累计 121 轮原创理论 R583–R703，零触碰 <code>lean/</code>！</b> · 快照 <code>position-r703.html</code>，上份 <code>r699</code>）：</b><br><br>
+• <b>新定理 <code>FCRT-35 / 35b [T]</code>（<code>p2_r701</code> `7.3s` &amp; <code>p2_r703</code> `2.9s`, `EXIT=0`）</b>：由精确 $S^3$ 球面均值原函数 1 行证毕 $\mathrm{Soft}_{\mathrm{geo}}(\theta_0, r) \equiv 2(1-\theta_0\cot\theta_0)(1-r\cot r) \ge \frac{2}{9}r^2\theta_0^2 &gt; 0$（误差 **`1.776e-15`**，试金石 2 `U(1)` 恒等于 `0`）；全字面平滑 Vol I HK 跨 $\beta \in [0.20, 10.0]$ 全 `14,400/14,400` 格点严格为正且全 `11,664/11,664` 格点满足严格梯度收缩 $\partial_{\theta_0} M_r[\phi_\beta] &lt; \phi_\beta'$（极大 $\pi$-涡旋处达 `+0.68 / +3.60 / +13.28`），3 行手算渐近系数 $\frac{2}{9}\beta - \frac{1}{54}$ 吻合 5 位有效数字，较试金石 2 `U(1)` Villain HK 分离高达 **`2.7×10^{10}×`（$\beta=2.0$）至 `3.4×10^{14}×`（$\beta=5.4$）**！<br>
+• <b>1 行纯线性弦向量 Zeeman 场突破 <code>FCRT-34c [T]/[E]</code> &amp; 对齐解剖 <code>FCRT-34a [E]</code>（<code>p2_r700 / r702</code>, `EXIT=0`）</b>：证实对齐比 $\rho$ 精准追踪精确四元数因子 $\langle\cos\|u\|\rangle$；导出纯线性单链弦向量 Zeeman 场 $g^{\mathrm{1LINE}} = \sum \pm\frac{\phi'(\theta_p)}{\theta_p}(R(P_p)-I)a_{\mathrm{corner}}$ 与 `g_LINEAR(q_perp)`——试金石 2 `U(1)` 逐点精确归零 **`+0.0 ± 0.0 (0.0σ)`**，字面平滑 Vol I HK（$m_0^2 \equiv 0$，零鬼，零割迹）上捕获 **`95.7%`** 全非线性界（`cos = 0.988`），全构型达 **`+30.3σ..+71.9σ`**，全局无割迹闭式界 **`LB_glob = +1.12 (Wave) / +27.96 (NonAb) / +19.75 (极大 HaarPi)`**！详账见 <a href="file:///d:/Dev/math/docs/R700-R703-FCRT34C-1LINE-LINEAR-ZEEMAN-AND-FCRT35-EXACT-S3-SOFTENING.md">R700-R703-FCRT34C-1LINE-LINEAR-ZEEMAN-AND-FCRT35-EXACT-S3-SOFTENING.md</a>；全谱交叉窗 <code>(0.7420, 5.4)</code> 诚实维持 <b><code>[C]/[U]</code></b>。
+</div>
 <div class="new">
 <b>第 695–699 轮（新定理 <code>FCRT-32-Hess / 32d [T]</code> 50 位证毕字面 Vol I 热核全局无割迹 $S^3$ 黎曼 Hessian 上界 $\mathrm{Hess}_{S^3}\phi_\beta \preceq \phi_\beta''(0)I_3$ + 3 行紧致 Cramér–Rao <code>FCRT-32-CR [T]</code> + 100% $C^\infty$ 零割迹 2 色横截棋盘格 <code>FCRT-32c [T]/[E]</code> + <code>FCRT-33b [T]/[E]</code> 零 <code>S_gf</code> 零鬼 15-边块树规范 RG 全 <code>8/8</code> 单调收缩！ · <b>累计 117 轮原创理论 R583–R699，零触碰 <code>lean/</code>！</b> · 快照 <code>position-r699.html</code>，上份 <code>r694</code>）：</b><br><br>
 • <b>全局 $S^3$ 黎曼 Hessian 上界 <code>FCRT-32-Hess / 32d [T]</code>（<code>p2_r695</code> &amp; <code>p2_r698</code>, 50 位 Poisson 求和, `EXIT=0`）</b>：跨 $\beta \in [0.05, 50.0]$ 全 `13/13` 核验 $\phi_\beta'''(\theta) < 0$ 严格成立，2 行即证径向与横截黎曼 Hessian 特征值全域满足 $\mathrm{Hess}_{S^3}\,\phi_\beta(P) \preceq \phi_\beta''(0)\,I_3$（`10/10` 精确 `diff_to_0 = +0.0000e+00`，割迹 $\theta=\pi$ 处凹性达 `-5197` 严格助益 Jensen 下界！）。<br>
