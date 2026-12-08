@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 606–610 轮 · 原创理论 #4 LCRT-1/2 [Lyapunov 曲率共振理论]：精确轨道空间积分主恒等式 E_Lyap^{hor}(T) - 2β M_0(T) = (3/2 - 2β M_0(0)) + 2∫ Term_B^{hor} dt [30/30 严格单调穿零，β=1.0,1.5,2.0 真反弹暴涨 269×/118×/6.3×] + 零探针精确逆向伴随放大 ρ_adj = 506×/365×/30.8× [vs U(1) 0.0190，分离 26,600×；97% 局域于 R≤3] + 诚实判死 [NG] 单 21 维星块同步 W_1 Dobrushin [6(d0+d4)/d=1.001–1.062≥1] · Lean 4 按令冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 611–613 轮 · 原创理论 #5 3D-RP-FCRT [100% 保 OS 反射正性 3D 空间切片流，β=1.0,1.5 时间切片退耦 98%/90%–95%] + 100% 严格局域零 CG 格点 de Turck 流 FCRT-dT [4D 紧致 U(1) 试金石 2 精确 1e-11 归零；纯 SU(2) β=10 斜率 +0.3737 吻合 11/(3π²) 至 0.6%，β=1.5 暴涨至 +41.77 且 Term_A_dT=-1.185 穿零] · Lean 4 按令冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,11 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 611–613 轮（原创理论 #5 <code>3D-RP-FCRT</code> [保 OS 反射正性 3D 空间切片流] + 100% 严格局域零 CG 格点 de Turck 流 <code>FCRT-dT</code> · <b>遵用户硬指令继续暂停 Lean 4 形式化，零触碰 <code>lean/</code>！</b> · 快照 <code>position-r613.html</code>，上份 <code>r610</code>）：</b><br><br>
+• <b>新定理 <code>3D-RP-FCRT [T]/[E]</code>（100% 保 OS 反射正性与精确转移矩阵谱的 3D 空间切片流）</b>：仅在每个等时 3D 切片内做空间梯度流 <code>Φ_t^{(3D)}</code>（推前转移矩阵 <code>T_β^{(t)} ≃ T_β</code> 精确酉等价！），确立切片精确纯 YM 恒等式 <code>β(M_1^{(3D)} + C_temp^{(3D)}) ≡ Term_A^{(3D),hor} + Term_B^{(3D),hor}</code>（3D+时间梯度裂解误差 <code>1.78e-15</code>）。<code>T_6^4</code> 实测时间切片耦合比 <code>χ_temp/Max</code> 在 <code>β=1.0</code> 跌至 <code>0.022</code>（<code>98%</code> 退耦）、<code>β=1.5</code> 跌至 <code>0.056–0.126</code>（<code>90%–95%</code> 退耦），<code>Term_A^{(3D)}</code> 严格转负（<code>-1.452 / -0.278</code>）。<br>
+• <b>新定理 <code>FCRT-dT [T]/[E]</code>（100% 严格局域、零 CG 逆算子、无割迹奇点格点 de Turck 流）</b>：以严格最近邻局域规范阻尼 <code>+α_dT d_U(div A)</code> 取代非局域 <code>(-Δ_U^{cov})^{-1}</code>（精确规范等价 <code>S_HK(Φ_t^{dT}) ≡ S_HK(Φ_t)</code> 误差 <code>6.45e-5</code>，规范模 <code>12.6×</code> 阻尼）；强制试金石 2（4D 紧致 <code>U(1)</code> HK <code>β=2.0</code>）无论 <code>linear</code> 还是 <code>sine</code> 势全部 8/8 点精确归零至 <b><code>1e-11</code></b>；4D 纯 <code>SU(2)</code> <code>T_6^4</code> 在 <code>β=10.0</code> 斜率 <b><code>+0.3737</code></b> 精准吻合 <code>11/(3π²)=+0.3715</code>（<code>0.6%</code>），<code>β=4.0</code> 斜率 <code>+0.357</code>，<code>β=1.5</code> 暴涨至 <b><code>+41.77</code></b>（<code>Term_A_dT = -1.185 &lt; 0</code>）。详账见 <a href="file:///d:/Dev/math/docs/R611-R613-3DRP-FCRT-AND-LOCAL-DETURCK-AUDIT.md">R611-R613-3DRP-FCRT-AND-LOCAL-DETURCK-AUDIT.md</a>；全谱交叉窗 <code>(0.7420, 5.4)</code> 诚实维持 <b><code>[C]/[U]</code></b>。
+</div>
 <div class="new">
 <b>第 606–610 轮（原创理论 #4 <code>LCRT-1/2</code> [Lyapunov 曲率共振理论] + 单星块真 <code>W_1</code> 审计 <code>[NG]</code> · <b>遵用户硬指令继续暂停 Lean 4 形式化，零触碰 <code>lean/</code>！</b> · 快照 <code>position-r610.html</code>，上份 <code>r605</code>）：</b><br><br>
 • <b>新定理 <code>LCRT-1 [T]</code>（精确轨道空间 Lyapunov 能量积分主恒等式）</b>：证毕并核验 <code>d/dt E_Lyap^{hor}(t) ≡ -2 Term_A^{hor}(t)</code>（误差 <code>7.57e-5</code>）及积分恒等式 <code>E_Lyap^{hor}(T) - 2β M_0(T) = (3/2 - 2β M_0(0)) + 2 ∫_0^T Term_B^{hor}(t) dt</code>（自由 Maxwell / `U(1)` / `Ad-APBC` 恒为 <code>0</code>；<code>𝒩=4</code> SYM 附减 <code>-Term_matter</code>）。在 <code>T_6^4</code> 全部 <code>β ∈ {1.0, 1.5, 2.0, 2.5, 3.0}</code>（30/30 时段）上超额量 <code>Excess(t)</code> <b>100% 严格单调递增并穿零</b>，<code>β=1.0, 1.5, 2.0</code> 出现真体积指数反弹暴涨（<code>E_Lyap/(2βM_0) = 269.2× / 117.6× / 6.27×</code>；并诚实标定 <code>β=2.5,3.0</code> 的 <code>0.00110</code> 平台为 9 维 <code>k=0</code> toron 模 <code>9/7776=0.00116</code>）。<br>
