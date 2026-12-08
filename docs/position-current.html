@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 625–629 轮 · 新定理 FCRT-7 [T] 全振幅无小场割 Schwinger–Savvidy 顺磁支配 [f'_YM(x) > 0 ∀ x > 0，严过四试金石] + T_4^4 大场对抗 14/14 全正反屏蔽地板 [最高 +53,991] + T_2^4 精确 66/66 零噪声热核支配 & T_3^4 无 S³ 紧致性 Anti-Kato 审计 · 累计 47 轮原创理论 R583-R629 且零触碰 lean/ · Lean 4 冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 630–632 轮 · 新定理 FCRT-8 [T] 16 元洛伦兹符号群普适非阿贝尔顺磁支配 [全 U,t,L 无条件 Tr(e^{-2t(L_U+V_F)}) ≥ 4 Tr(e^{-2t L_U})；T_3^4 geo 30/30 全过 G/L>1] + 新定理/发现 3DRP-2 [T]/[E] 3D 切片流时间撕裂反弹标尺 [U(1) 6/6 严格递减永不反弹；SU(2) β=1.5 +82σ / β=2.0 t*≈0.40 +13.8σ / β=2.5 t*≈1.92 +3.7σ，r*=√(8t*) 精准追踪关联长度 ξ(β)！] · 累计 50 轮原创理论 R583-R632 且零触碰 lean/ · Lean 4 冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,11 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 630–632 轮（新定理 <code>FCRT-8 [T]</code> 普适非阿贝尔顺磁支配 + 新定理/发现 <code>3DRP-2 [T]/[E]</code> 时间切片撕裂反弹标尺 · <b>累计 50 轮第一性原理原创理论 R583–R632，全程暂停 Lean 4 形式化零触碰 <code>lean/</code>！</b> · 快照 <code>position-r632.html</code>，上份 <code>r629</code>）：</b><br><br>
+• <b>新定理 <code>FCRT-8 [T]</code>（3 行 16 元洛伦兹符号群普适非阿贝尔顺磁支配定理，零小场割、全 <code>U ∈ G^E, t &gt; 0, L ≥ 2</code>）</b>：利用 $\{\pm 1\}^4 \subset \mathrm{O}(4)$ 对标量 Laplacian $L_U$ 不变而将自旋-1 磁矩 $V_F$ 精确平均归零及 $\mathrm{Tr}(e^X)$ 严格凸性，3 行证毕 $\mathrm{Gain}_{\mathrm{para}}(t;U) := \mathrm{Tr}_{\mathrm{link}}(e^{-2t(L_U+V_F)}) - 4\,\mathrm{Tr}_{\mathrm{site}}(e^{-2t L_U}) \ge 0$；<code>T_3^4</code> 测地 `geo` 精确谱审计（`2.1s, EXIT=0`）实现 **`30/30` 全过 `G/L > 1`（最高 `2,130×`）** 及 **`33/33` 超二次凸性 `supQ ≥ 1.000`**。<br>
+• <b>新定理/突破 <code>3DRP-2 [T]/[E]</code>（`Open Core II` 核心机制：3D 切片流时间撕裂反弹标尺！）</b>：在精确保谱 3D 空间切片流 $V_\tau = \Phi_t^{(3D)}(U_\tau)$（$T_\beta^{(t)} \simeq T_\beta$）下，规范不变时间格面距离 $S_{\mathrm{temp}}(t)$ 在自由 Maxwell / `Ad-APBC` 上精确恒满足 $\dot S_{\mathrm{temp}}(t) &lt; 0$（<code>T_6^4</code> 试金石 2 4D 紧致 `U(1)` HK 实测 `6/6` 严格递减永不反弹），而在 4D 纯 `SU(2)` Vol I HK 上于关联长度标尺 $r_*(\beta) = \sqrt{8t_*(\beta)} \sim \xi(\beta)$ 处发生<b>反号反弹（时间切片撕裂扩张！）</b>：<b><code>β=1.5</code> 全段正（<code>+82σ</code>）</b>、<b><code>β=2.0</code> 于 <code>t*≈0.40</code> 反弹（<code>+13.8σ</code>, <code>r*=1.79</code>）</b>、<b><code>β=2.5</code> 于 <code>t*≈1.92</code> 反弹（<code>+3.7σ</code>, <code>r*=3.92 = 2.19×</code>）</b>！详账见 <a href="file:///d:/Dev/math/docs/R630-R632-FCRT8-LORENTZ-SIGN-CONVEXITY-AND-3DRP2-TEMPORAL-TEARING.md">R630-R632-FCRT8-LORENTZ-SIGN-CONVEXITY-AND-3DRP2-TEMPORAL-TEARING.md</a>；全谱交叉窗 <code>(0.7420, 5.4)</code> 诚实维持 <b><code>[C]/[U]</code></b>。
+</div>
 <div class="new">
 <b>第 625–629 轮（新定理 <code>FCRT-7 [T]</code> 全振幅无小场割顺磁支配 + <code>14/14</code> 大场全正反屏蔽地板 + <code>66/66</code> 零噪声热核支配 · <b>遵用户硬指令继续暂停 Lean 4 形式化，零触碰 <code>lean/</code>！</b> · 快照 <code>position-r629.html</code>，上份 <code>r624</code>）：</b><br><br>
 • <b>新定理 <code>FCRT-7 [T]</code>（3 行全振幅无小场割 Schwinger–Savvidy 自旋-1 顺磁支配定理）</b>：对一切常磁场 $B \in (0, \infty)$（零小场截断！）证毕 $f_{\mathrm{YM}}(x) = \frac{2x\cosh^2 x}{\sinh x}$ 恒满足 $f_{\mathrm{YM}}(x) &gt; 2$ 且 $f'_{\mathrm{YM}}(x) &gt; 0$（$x=2tB$；物理双极化比 $\frac{x\cosh(2x)}{\sinh x} &gt; 1$，小 $x$ 精确复原渐近自由 $1+\frac{11}{6}x^2$，大 $x$ 指数暴涨；自旋-0 恒 $&lt;1$，4D $\mathcal{N}=4$ SYM 超迹 $O(x^4)$ 精确消去 $O(x^2)$）。<br>
