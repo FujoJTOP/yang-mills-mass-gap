@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 746–747 轮 · 新里程碑定理 FCRT-59d [T]：100% 严格零 MC 零小场割紧致 SU(2)^E 无限体积 L=∞ 4D→3-方向谱隙降维定理 [对一切 β_W∈(0,∞) 与一切 Haar V，sens_3_UB < √(2/3) = 0.8165 < 1，传递因子恒 > 0.600!] + FCRT-59c [T] L=∞ 四阶段定向 Schur 剥离级联 U_3→U_2→U_1→U_0 全四级严格正且捕获 25% 真谱隙！ · 累计 165 轮原创理论 R583-R747 且零触碰 lean/ · Lean 4 冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 748 轮 · 重磅约化定理 FCRT-60 [T]：全紧致 SU(2)^E 无限体积 L=∞ 32-边界链同步剥离定理——保 Haar 双射 (U_a,U_b)↦(U_a, W_ab=U_a U_b) 令全部 32/49 边界变量同步满足全 Haar 无小场割一致谱隙 λ_1 ≥ γ - 18β_W + 0.5 > 0 [d_W≡12，γ=40β_W 时全 β_W∈(0,∞) 灵敏度 < 0.996 < 1!]，一次消去 73.4% 自由度 [64→17 内部链/块]，17 链 L=∞ 谱隙反升 +56% 至 +0.60/+1.90/+5.42！ · 累计 166 轮原创理论 R583-R748 且零触碰 lean/ · Lean 4 冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,10 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 748 轮（<code>Open Core II</code> 重磅约化定理 <code>FCRT-60 [T]</code>：无限体积 $L=\infty$、零小场割、全 Haar 一致 **32-边界链同步剥离定理**——一次消去每 $2^4$-块 **`73.4%`** 自由度 [`64 → 17` 内部链/块]，对**一切 $\beta_W \in (0,\infty)$** 成立 $\lambda_1(dW\mid U_{\mathrm{int}},V) \ge \gamma - 18\beta_W + 0.5 &gt; 0$ 且 $\gamma=40\beta_W$ 时灵敏度 `&lt; 0.996 &lt; 1`，剩余 17 链 $L=\infty$ 谱隙反升 **`+56%`**！ · <b>累计 166 轮原创理论 R583–R748，零触碰 <code>lean/</code>！</b> · 快照 <code>position-r748.html</code>，上份 <code>r747</code>）：</b><br><br>
+• <b>32-边界链同步剥离定理 <code>FCRT-60 [T]</code>（<code>p2_r748</code>, `2.03s, EXIT=0`）</b>：在 15-边块树规范上实施精确保 Haar 双射 $(U_a, U_b)\mapsto (U_a, W_{ab}:=U_a U_b)$（Jacobian $\equiv 1$，零鬼），全部 `32` 条边界变量 $W_{ab}$ 直接受单链 $\mathrm{vMF}(\gamma)$ 钉扎且在边界子图中度精确恒为 **`d_W = 12`**（非 18！），与 `17` 条内部链二部范数 $\le \sqrt{24\times 20}\beta_W = 21.909\beta_W$；故对**一切 $\beta_W\in(0,\infty)$ 与一切 Haar $(U_{\mathrm{int}},V)$**，在 $\gamma = 40\beta_W$ 下全部 `32/49` 边界变量同步具一致谱隙 $\ge 22\beta_W + 0.5$ 与灵敏度 `&lt; 0.996 &lt; 1`，将整个 4D 条件谱隙严格约化至每块仅 `17` 条内部链（其 $L=\infty$ 精确谱隙跃升至 **`+0.5959 (0.742) / +1.8989 (2.0) / +5.4205 (5.4)`**，邻块 `20 → 14`）。详账见 <a href="file:///d:/Dev/math/docs/R748-FCRT60-SIMULTANEOUS-32LINK-BOUNDARY-PEELING-64-TO-17-REDUCTION.md">R748-FCRT60-SIMULTANEOUS-32LINK-BOUNDARY-PEELING-64-TO-17-REDUCTION.md</a>；全谱交叉窗 <code>(0.7420, 5.4)</code> 诚实维持 <b><code>[C]/[U]</code></b>。
+</div>
 <div class="new">
 <b>第 746–747 轮（<code>Open Core II</code> 新里程碑定理 <code>FCRT-59d [T]</code>：100% 严格零 MC 零小场割紧致 $\mathrm{SU}(2)^E$ 无限体积 $L=\infty$ 4D $\to$ 3-方向谱隙降维定理 [$\gamma=18\beta_W$ 时全 $\beta_W\in(0,\infty)$ 与全 Haar $V$ 恒有 `sens_3_UB < 0.8165 < 1`、传递因子 `&gt; 0.600`！] + <code>FCRT-59c [T]</code> $L=\infty$ 四阶段定向 Schur 剥离级联捕获真谱隙 `25%`！ · <b>累计 165 轮原创理论 R583–R747，零触碰 <code>lean/</code>！</b> · 快照 <code>position-r747.html</code>，上份 <code>r745</code>）：</b><br><br>
 • <b>紧致 $\mathrm{SU}(2)^E$ 无限体积 4D $\to$ 3-方向严格降维定理 <code>FCRT-59d [T]</code>（<code>p2_r747</code>, `0.54s, EXIT=0`）</b>：证毕 15-边块树规范下每条 $U_{012}$ 链恰碰 **`1`** 个含自由 $U_3$ 格面（行度 `2`、列度 `12`、二部 Schur 范数 $\le 2\sqrt{6}\beta_W$；2,000 Haar 格面精确跨链范数 `1.00000000`），联立 `FCRT-59b [T]` 3D 超平面一致全 Haar 谱隙，对**一切 $\beta_W\in(0,\infty)$ 与一切 Haar 背景 $V$** 严格证毕 $\mathrm{sens}_3 < \sqrt{2/3} = 0.8165 &lt; 1$（传递因子 **`&gt; 0.600`**），将整个 4D 紧致条件谱隙问题在 $L=\infty$ 无损降维至 3-方向边际 $\nu^{(012)}$！<br>
