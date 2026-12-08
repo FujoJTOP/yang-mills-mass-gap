@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 643–645 轮 · 新定理 FCRT-10-3D/4D [T] [3D 切片 r_0 = 1.5384 a / 4D 升至 1.5369 a, Δβ_UV = +0.1493] + 3DRP-3b 发现 3D 切片流水平 IR 切向量正 Lyapunov 扩张反弹 [β=1.5 破 1.006 达 U(1) 的 11.1×，β=2.0 达 5.28×，U(1) 4 位精准锁 e^{-t}] + FCRT-11b [T] 对称三明治非微扰 Cramér–Rao 上界 · 累计 63 轮原创理论 R583-R645 且零触碰 lean/ · Lean 4 冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 646–649 轮 · 新王牌定理 FCRT-14-4D/3D [T]：5 行手征-二分对合 Γ_j = Π·S_j 证毕精确谱对称 Z =^d -Z 与无小场割 cosh 指数增益，4D 半径 8.00× 跃升至 t_0 = 0.314460 [r_0 = 1.5861 a，Δβ_UV = +0.16476 = 63.98% 连续倍增步！]，3D 切片达 t_0 = 0.428053 [r_0 = 1.6026 a] + 零偏置 FCRT-13 更正 R645a/646a np.interp 偏置 [U(1) 精确 +2.000000] · 累计 67 轮原创理论 R583-R649 且零触碰 lean/ · Lean 4 冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,11 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 646–649 轮（新王牌定理 <code>FCRT-14-4D/3D [T]</code>：手征-二分对合 $\Gamma_j = \Pi\cdot S_j$ 推升全振幅无小场割 4D Anti-Kato 至 <code>8.00×</code> [<code>63.98%</code> 连续倍增步！] + 零偏置 <code>FCRT-13</code> 审计与 <code>np.interp</code> 偏置诚实更正 · <b>累计 67 轮原创理论 R583–R649，零触碰 <code>lean/</code>！</b> · 快照 <code>position-r649.html</code>，上份 <code>r645</code>）：</b><br><br>
+• <b>新王牌定理 <code>FCRT-14-4D / 14-3D [T]</code>（5 行纯数学证明 + 50 位零违例认证，`0.40s, EXIT=0`）</b>：组合二分格点棋盘宇称 $\Pi$ 与洛伦兹符号对合 $S_j$ 为手征-二分对合 $\Gamma_j = \Pi S_j$，精确满足 $\Gamma_j(H_j(\lambda)-2dI)\Gamma_j \equiv -(H_j(\lambda)-2dI)$（$T_2^4$ 矩阵核验 **`0.0e+00`**），推出精确谱对称 $Z \stackrel{d}{=} -Z$（$\mathbb{E}[Z], \mathbb{E}[Z^3] \sim 10^{-15}$），再由 $\cosh(2t\sqrt{x})$ 严格凸性与精确跃迁方差 $\mathbb{E}[Z^2] \ge 2d/3$ 获零截断指数增益 $\mathrm{Gain}_{\mathrm{para}} \ge \frac{128}{3}t^2 e^{-4dt}\cosh(2t\sqrt{2d/3})\sum_p\theta_p^2$：<b>4D 达 <code>t_0 = 0.314460</code>（`8.00×` over `FCRT-9`, `r_0 = 1.5861 a`, <code>Δβ_UV = +0.16476 = 63.98%</code> 连续倍增步！）</b>，<b>3D 切片达 <code>t_0^{(3D)} = 0.428053</code>（`r_0 = 1.6026 a`）</b>，全过四试金石！<br>
+• <b>零偏置审计与诚实更正（<code>AGENTS.md §8.3</code>，第 646–648b 轮）</b>：试金石 2 抓出 R645a/646a/648 中 `np.interp` 折线曲率 `3–5%` 偏置并已以 30 位 `mpmath` Poisson + 三次样条（`p2_r648b`, `151s, EXIT=0`）彻底修复（`U(1)` HK 四组全精确 **`+2.000000`**，`Var(S')=10^{-21}`；`FCRT-11b [T]` 变分公式本身仍精确）；同步完成 `3DRP-5` 3D O'Neill Ricci（`+3.08..+3.47` vs FP `-0.05`，诚实限定为强耦合）与 $T_2^4$ 全 192 维 $I_{\mathrm{hor}}(0)$ 零噪声分解（确认反屏蔽为纯动态 $s &gt; 0$ 效应）。详账见 <a href="file:///d:/Dev/math/docs/R646-R649-FCRT14-CHIRAL-BIPARTITE-ANTIKATO-AND-ZERO-BIAS-SIGMA-AUDIT.md">R646-R649-FCRT14-CHIRAL-BIPARTITE-ANTIKATO-AND-ZERO-BIAS-SIGMA-AUDIT.md</a>；全谱交叉窗 <code>(0.7420, 5.4)</code> 诚实维持 <b><code>[C]/[U]</code></b>。
+</div>
 <div class="new">
 <b>第 643–645 轮（新定理 <code>FCRT-10-3D/4D [T]</code> + 重大发现 <code>3DRP-3b [E]</code> 3D 切片水平 IR Lyapunov 反弹 + 新非微扰变分上界 <code>FCRT-11b [T]</code> · <b>累计 63 轮原创理论 R583–R645，零触碰 <code>lean/</code>！</b> · 快照 <code>position-r645.html</code>，上份 <code>r642</code>）：</b><br><br>
 • <b>新定理 <code>FCRT-10-3D / 10-4D [T]</code>（50 位零违例认证，`1.63s, EXIT=0`）</b>：证毕普适 $d$ 维 Parseval–IBP 精确恒等式（`3D n=4,6,8` 精确 `diff=0`）与置换平均 Cauchy–Schwarz 尾界 $\frac{d-1}{6}k^2(2k+1)W_d(2k)$，建立 3D 切片全振幅无小场割 Anti-Kato 定理 <b><code>t_0^{(3D)} = 0.394453</code>（<code>r_0 = 1.5384 a</code>）</b>，并将 4D `FCRT-9c` 推升至 <b><code>t_0^{(4D)} = 0.295265</code>（<code>r_0 = 1.5369 a</code>，<code>Δβ_UV = +0.149267 = 58.0%</code> 倍增步）</b>。<br>
