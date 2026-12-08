@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 581 轮 · 新定理 M4-10c [T] 21 维钉扎 2⁴ 星块精确协变图 Laplacian 黎曼 Hessian 分解恒等式 [误差 2.35e-9] + 真实热化 4D Vol I HK 星块 100% Bakry–Émery 对数凹相界下压至 β ≥ 2.5 [β=2.0 仍 87.5%!] & 135 维 Landau b=2 纤维含 Ric=+2 对数凹相界下压至 β ≥ 4.0 [100%!] · 严守 Litmus 1 诚实界定其作为单步消元引擎而非全局捷径 · Lean 4 按令冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 582 轮 · 新定理 M4-10d [T] 4-链 S³ 格面精确闭式黎曼顺磁 Hessian 恒等式 [224 四元组误差 9.21e-9]：一步导出精确自旋-1 顺磁 BCH 交换子 +2 V'(θ) n·(w₁×w₂ + w₃×w₄) 并量化 2-链星块 [1.335–1.375 rad, 超越 β≥3.0 热化极值!] vs 4-链 b=2 纤维 [0.485–0.525 rad] 的 2.75× 确定性凸半径落差 · Lean 4 按令冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,11 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="warn">
+<b>第 582 轮（<code>M4-10d [T]</code> 4-链 <code>S³</code> 格面精确闭式黎曼顺磁 Hessian 恒等式 · <b>继续遵令暂停 Lean 4 形式化，零触碰 <code>lean/</code>！</b> · 快照 <code>position-r582.html</code>，上份 <code>r581</code>）：</b><br><br>
+• <b>新定理 <code>M4-10d [T]</code></b>：在 <code>(S³)^4</code> 上证毕任意 4-链格面的精确闭式黎曼 Hessian 分解 <code>Hess V(P)[w] = V''(θ)(W_+^∥ - W_-^∥)² + φ(θ)|W_+^⊥ - R_{+θ} W_-^⊥|² - V'(θ)tan(θ/2)(|W_+^⊥|² + |W_-^⊥|²) + 2 V'(θ) n·(w̃₁×w̃₂ + w̃₃×w̃₄)</code>（<code>224</code> 组随机四元组 4 阶 Richardson 认证 <code>max_rel_err = 9.210e-09</code>，<code>0 VIOLATIONS</code>）。<br>
+• <b>精确确定性半径落差量化</b>：2-链钉扎 <code>2⁴</code> 星块（<code>M4-10c</code>，无顺磁项）确定性凸半径达 <b><code>1.335–1.375 rad</code></b>（在 <code>β ≥ 3.0</code> 直接超越热化极值！），而 4-链 <code>b=2</code> 纤维因精确自旋-1 顺磁线性项 <code>+2 V'(θ) n·(w̃₁×w̃₂ + w̃₃×w̃₄)</code> 逐项界被压缩至 <b><code>0.485–0.525 rad</code></b>（<code>2.75×</code> 落差）。详账见 <a href="file:///d:/Dev/math/docs/R582-M4-10D-EXACT-4LINK-S3-PARAMAGNETIC-HESSIAN.md">R582-M4-10D-EXACT-4LINK-S3-PARAMAGNETIC-HESSIAN.md</a>；全谱交叉窗 <code>(0.7420, 5.4)</code> 诚实维持 <b><code>[C]/[U]</code></b>。
+</div>
 <div class="warn">
 <b>第 581 轮（<code>M4-10c [T]</code> 21 维钉扎 <code>2⁴</code> 星块精确协变 Laplacian 黎曼 Hessian 分解定理 + 真实 4D 热化 Bakry–Émery 对数凹相界下压至 <code>β ≥ 2.5</code> [星块] / <code>β ≥ 4.0</code> [135 维 <code>b=2</code> 纤维] · <b>继续遵令暂停 Lean 4 形式化，零触碰 <code>lean/</code>！</b> · 快照 <code>position-r581.html</code>，上份 <code>r580</code>）：</b><br><br>
 • <b>新定理 <code>M4-10c [T]</code></b>：在 <code>(S³)^8/S³</code> 上证毕精确闭式分解 <code>Ric_eff + Hess V_HK = (5/2) I_21 + Δ_cov^{K_{2,2,2,2}} - Diag(∑ V'(θ_p) tan(θ_p/2) P_p^⊥)</code>（220 组随机三元组误差 <code>2.78e-9</code>，完整 21×21 矩阵误差 <code>2.35e-9</code>，<code>0 VIOLATIONS</code>），一阶解析解释负对角项常数值 <code>≈ 4.5</code> 被正部 <code>6β + 0.5</code> 压倒的机制。<br>
