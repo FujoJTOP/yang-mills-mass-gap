@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 582 轮 · 新定理 M4-10d [T] 4-链 S³ 格面精确闭式黎曼顺磁 Hessian 恒等式 [224 四元组误差 9.21e-9]：一步导出精确自旋-1 顺磁 BCH 交换子 +2 V'(θ) n·(w₁×w₂ + w₃×w₄) 并量化 2-链星块 [1.335–1.375 rad, 超越 β≥3.0 热化极值!] vs 4-链 b=2 纤维 [0.485–0.525 rad] 的 2.75× 确定性凸半径落差 · Lean 4 按令冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 583–591 轮 · 原创公理化理论 HURT / TV-HURT / OS-HURT：零有效作用精确超平面解钉倍增恒等式 β_box(2L)=β_box(L)+Δβ_wall(L) 过全四试金石 + 全交叉窗 β∈[1.0,5.0] 实测 L=1→2→4 塌缩 + OS-HURT 对称轨道空间零凸性/零LSI/零MK 严格上界于 L=2→4 全线压低 β_box(2) [7/7 全负，β≤6.0] + 诚实 L≥3 标度审计定位锐壁 O(L/a) O'Neill 水平倾角壁垒 [NG@L≥3纯Jensen] · Lean 4 按令冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,12 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 583–591 轮（原创公理化理论 <code>HURT / TV-HURT / OS-HURT</code> · <b>遵用户硬指令继续全面暂停 Lean 4 形式化，零触碰 <code>lean/</code>，从第一公理自创理论并严酷审计！</b> · 快照 <code>position-r591.html</code>，上份 <code>r582</code>）：</b><br><br>
+• <b>原创理论 1 — <code>HURT [T]/[E]</code>（精确超平面解钉重整化理论）</b>：在 4D Dirichlet 磁场立方盒 <code>B_L = [0, L]^4</code> 上以精确平铺权重 <code>w_p = 2^{-#{ν∉{a,b}: x_ν∈{0,L}}}</code> 建立<b>零有效作用精确倍增恒等式</b> <code>β_box(2L) = β_box(L) + Δβ_wall(L)</code>（随机非阿贝尔导数误差 <code>4.94e-8~1.08e-5</code>；过全四试金石：<code>cU(1)</code> HK <code>1→2</code> 精确 <code>0.000±0.000</code>，<code>2→4</code> 统计兼容 <code>0</code>）。实测 4D <code>SU(2)</code> Vol I HK 全交叉窗 <code>L=1→2→4</code> 显著塌缩：<code>β=1.0: 0.667→0.585→0.337</code>（<code>6.0σ</code>）、<code>β=1.5: 1.167→1.105→0.691</code>（<code>6.7σ</code>）、<code>β=2.0: 1.667→1.610→1.191</code>（<code>5.2σ</code>）、<code>β=3.0: 2.667→2.602→2.147</code>（<code>4.0σ</code>）、<code>β=4.0: 3.667→3.594→3.268</code>（<code>2.6σ</code>）。<br>
+• <b>原创理论 2 — <code>TV-HURT [T]</code> &amp; <code>OS-HURT [T]/[E]</code>（精确李群输运变分主恒等式与对称轨道空间上界）</b>：证毕并核验右不变李群 Gibbs–Bogoliubov 精确主恒等式（<code>[e_a,e_b]=-2ε_{abc}e_c</code>，RK2 误差 <code>0.04%</code>）；移至 3D Landau 壁轨道空间并采用对称 Haar 等距夹心位移 <code>W(Φ)=e^{i A^{cl}Φ/2} W e^{i A^{cl}Φ/2}</code>（<code>N@G==H_FP</code> 误差 <code>5.66e-15</code>，Cartan <code>U(1)</code> 通道 <code>ln J = -2.75e-14</code>，切片倾角精确归零 <code>+0.00000</code>），<b>首次实现零凸性、零 LSI、零有效作用、零 MK 的严格上界在 <code>L=2→4</code> 全交叉窗 <code>β ∈ {1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0}</code>（直至 <code>β ≈ 6.0</code>）全线严格低于 <code>β_box(2;I)</code></b>（<code>-0.074, -0.117 [6.9σ], -0.113 [4.7σ], -0.085, -0.158 [3.6σ], -0.012, -0.020</code>）。<br>
+• <b>两项诚实结构性 <code>[NG]</code> 边界判据（<code>AGENTS.md §2.1</code>）</b>：① 纯轨道协变调和 1-形式 <code>CHFT</code> 于 <code>B_4</code>（1296 维）给出 <code>2*Q_U = 1.092–1.334 &gt; 1</code>（4D 轨道抗磁 <code>+1/3</code>）；② 纯 Jensen 锐 3D 壁 <code>OS-HURT</code>（丢弃壁自旋-1 顺磁方差 <code>-Var(∂_Φ H_L)</code>）虽 O'Neill 轨道体积项严格为负（<code>B_4→B_6→B_8: -0.00049→-0.00154→-0.00259</code>），但其锐壁水平子空间倾角代价按 UV 表面发散 <code>O(L/a)</code> 增长（<code>B_4: +0.0763 → B_6: +0.2500</code>），致 <code>B_3→B_6</code> 上净上界转正（<code>+0.054 / +0.053 / +0.528</code>）。详账见 <a href="file:///d:/Dev/math/docs/R583-R591-HURT-AND-OSHURT-ORIGINAL-THEORY-AUDIT.md">R583-R591-HURT-AND-OSHURT-ORIGINAL-THEORY-AUDIT.md</a>；全谱交叉窗 <code>(0.7420, 5.4)</code> 诚实维持 <b><code>[C]/[U]</code></b>，下一阶段（第 592 轮起）转向无锐壁、显式保留自旋-1 顺磁性的原创理论（如 <code>FCRT</code> 梯度流曲率重整化理论）。
+</div>
 <div class="warn">
 <b>第 582 轮（<code>M4-10d [T]</code> 4-链 <code>S³</code> 格面精确闭式黎曼顺磁 Hessian 恒等式 · <b>继续遵令暂停 Lean 4 形式化，零触碰 <code>lean/</code>！</b> · 快照 <code>position-r582.html</code>，上份 <code>r581</code>）：</b><br><br>
 • <b>新定理 <code>M4-10d [T]</code></b>：在 <code>(S³)^4</code> 上证毕任意 4-链格面的精确闭式黎曼 Hessian 分解 <code>Hess V(P)[w] = V''(θ)(W_+^∥ - W_-^∥)² + φ(θ)|W_+^⊥ - R_{+θ} W_-^⊥|² - V'(θ)tan(θ/2)(|W_+^⊥|² + |W_-^⊥|²) + 2 V'(θ) n·(w̃₁×w̃₂ + w̃₃×w̃₄)</code>（<code>224</code> 组随机四元组 4 阶 Richardson 认证 <code>max_rel_err = 9.210e-09</code>，<code>0 VIOLATIONS</code>）。<br>
