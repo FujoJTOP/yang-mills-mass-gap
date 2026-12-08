@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 579 轮 · Landau 规范修正 b=2 纤维精确凸性相界 β_cvx ≈ 4.6–4.8 [β ≥ 5.0 达 100% 严格凸，3.5 跌至 5.6%，2.0 为 0%] + M4-10b [T] 21 维钉扎 2⁴ 星块纯非阿贝尔刚度分离 [4D U(1) HK === 0.0000 vs SU(2) HK = -0.58 ~ -0.66，M4-10a 1-行捕获 73%–95%+ 纯非阿贝尔方差！] · Lean 4 按指令暂停于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 580 轮 · 精确 Schwinger–Dyson 反演保 Bianchi b=2 有效作用量 S_eff^{(b=2)}(V)：发现 c_s=0.25 三算符完美作用量通道 [c_R/c_F ≈ -0.08~-0.10，全窗 2.0–5.0 高阶 chair 残差仅 0.70%–3.88%！] 与 c_s=0.06 零矩形直降通道 [5.0→2.94, 3.0→1.63, 2.0→0.85, 1.5→0.68] · 联立 R579 Landau 规范凸相界 β_cvx≈4.6–4.8 与 M4-10a/b · Lean 4 按令冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,11 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="warn">
+<b>第 580 轮（保 4D Bianchi 涂抹 <code>b=2</code> 有效作用量 <code>S_eff^{(b=2)}(V)</code> 精确 Schwinger–Dyson 算符谱实测 · <b>继续遵令暂停 Lean 4 形式化，零触碰 <code>lean/</code>！</b> · 快照 <code>position-r580.html</code>，上份 <code>r579</code>）：</b><br><br>
+• <b>精确 Schwinger–Dyson 反演（<code>T_6^4 → T_3^4</code>，裸 Wilson <code>2.50</code> 精确复原 <code>c_F=2.523, chair_res=0.26%</code>）</b>：在 Symanzik / Iwasaki 涂抹点 <b><code>c_s = 0.25</code></b> 处，跨全深交叉窗 <code>β_HK ∈ [2.0, 5.0]</code>，保 Bianchi <code>b=2</code> 有效作用量有 <b><code>96.1%–99.3%</code></b> 被仅 3 个局域算符 <code>(c_F, c_A, c_R)</code>（<code>c_R/c_F ≈ -0.08~-0.10</code>，<code>c_A ≈ 0</code>）精确刻画，未拟合 chair 圈残差仅 <b><code>0.70% (β=3.0) / 1.61% (β=5.0) / 3.88% (β=2.0)</code></b>；而在 <b><code>c_s = 0.06</code></b> 零矩形通道（<code>1op res_R = 0.73%–1.50%</code>）处单格面耦合单步直降 <code>5.0→2.94</code>、<code>3.0→1.63</code>、<code>2.0→0.85</code>、<code>1.5→0.68 &lt; 0.742</code>。<br>
+• <b>诚实状态</b>：全谱交叉窗 <code>(0.7420, 5.4)</code>、夸克窗 <code>(0.7900, 5.4)</code> 诚实维持 <b><code>[C]/[U]</code></b>；无凸性、零-MC 严格界定 <code>(0.742, 4.5)</code> 上单步 <code>S_eff^{(b=2)}(V)</code> 高阶残差仍为千禧年开放纯数学核心瓶颈。详账见 <a href="file:///d:/Dev/math/docs/R580-B2-SMEARED-EFFECTIVE-ACTION-SD-PERFECT-TRAJECTORY.md">R580-B2-SMEARED-EFFECTIVE-ACTION-SD-PERFECT-TRAJECTORY.md</a>。
+</div>
 <div class="warn">
 <b>第 579 轮（Landau 规范修正 <code>b=2</code> 纤维精确凸性相界 <code>β_cvx ≈ 4.6–4.8</code> + <code>M4-10b [T]</code> 21 维钉扎 <code>2⁴</code> 星块纯非阿贝尔刚度分离 · <b>继续遵令暂停全部 Lean 4 形式化，零触碰 <code>lean/</code>！</b> · 快照 <code>position-r579.html</code>，上份 <code>r578</code>）：</b><br><br>
 • <b>更正第 578 轮未规范固定伪影（<code>AGENTS.md §8.3</code>）</b>：对热化 <code>T_2^4</code> Vol I HK 构型先做精确 Landau 规范固定后，<code>β = 5.0, 5.4, 6.0</code> 处 <b><code>100.0%</code>（54/54）</b> 构型的 135 维物理 <code>b=2</code> 纤维均为严格正定凸纤维（<code>mean lam_min ≈ +1.0 β</code>，<code>min ≥ +0.14 β</code>，免 <code>βδ³ ≪ 1</code> 微扰墙！）；真正凸性相界陡峭落在 <b><code>β_cvx ≈ 4.6–4.8</code></b>（<code>β = 4.5 → 4.0 → 3.5 → 2.0</code>: <code>88.9% → 66.7% → 5.6% → 0.0%</code>），深交叉核心 <code>(1.0, 4.0)</code> 非凸 <code>[NG]</code> 裁定不变。<br>
