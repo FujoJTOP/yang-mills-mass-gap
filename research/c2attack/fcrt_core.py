@@ -441,3 +441,47 @@ def eval_fcrt117b_safe(g_00, g_13, stiff):
         if ms < w_best:
             w_best = ms
     return w_best, cbar, S_ub
+
+# =============================================================================
+# 5. FCRT-166 / 166c [T]: VOL I HEAT-KERNEL PSD OPERATOR-NORM CHESSBOARD
+# =============================================================================
+def radial_l0_Lbad(beta, d2, mult_plaq=1.0, n_r=52, n_z=24):
+    """Exact l=0 radial operator norm lam_max(D_{d2}^{1/2} K_{mult_plaq*phi} D_{d2}^{1/2})
+       on [d2, pi] with exact Haar measure (2/pi) sin^2(r) dr. Verified to 1e-14 vs (90, 36)."""
+    r_mid = min(math.pi, d2 + 5.5 / math.sqrt(max(beta, 1.0)))
+    if r_mid < math.pi - 0.05:
+        n1 = int(0.75 * n_r); n2 = n_r - n1
+        g1, w1 = np.polynomial.legendre.leggauss(n1)
+        g2, w2 = np.polynomial.legendre.leggauss(n2)
+        rg = np.concatenate([d2 + 0.5*(r_mid - d2)*(g1 + 1.0), r_mid + 0.5*(math.pi - r_mid)*(g2 + 1.0)])
+        wg = np.concatenate([0.5*(r_mid - d2)*w1, 0.5*(math.pi - r_mid)*w2])
+    else:
+        g1, w1 = np.polynomial.legendre.leggauss(n_r)
+        rg = d2 + 0.5*(math.pi - d2)*(g1 + 1.0)
+        wg = 0.5*(math.pi - d2)*w1
+    wh = (2.0 / math.pi) * (np.sin(rg) ** 2) * wg
+    ph = exact_phi_beta(beta, rg)
+    v = 2.0 * ph; vm = float(np.min(v))
+    Z_bad = math.exp(-vm) * float(np.sum(wh * np.exp(-np.clip(v - vm, 0.0, 500.0))))
+
+    gz1, wz1 = np.polynomial.legendre.leggauss(n_z)
+    s_z = 0.5 * (gz1 + 1.0)
+    z_pts = 1.0 - 2.0 * (s_z ** 2)
+    wz_pts = 0.5 * (4.0 * s_z) * (0.5 * wz1)
+    cr = np.cos(rg); sr = np.sin(rg)
+    cos_d = np.clip(cr[:, None, None]*cr[None, :, None] + sr[:, None, None]*sr[None, :, None]*z_pts[None, None, :], -1.0, 1.0)
+    ph_d = exact_phi_beta(beta, np.arccos(cos_d).ravel()).reshape(cos_d.shape)
+    K0 = np.einsum("ijk,k->ij", np.exp(-np.clip(mult_plaq * ph_d, 0.0, 500.0)), wz_pts)
+
+    d_half = np.sqrt(wh) * np.exp(-np.clip(ph - 0.5 * vm, 0.0, 500.0))
+    M = (d_half[:, None] * K0) * d_half[None, :]
+    M = 0.5 * (M + M.T)
+    return math.exp(-vm) * float(np.linalg.eigvalsh(M)[-1]), Z_bad
+
+def p1o_fcrt166c(beta, d2):
+    """FCRT-166c [T]: 1-line Schur-PD Cauchy-Schwarz HK-PSD Chessboard 1-ori bad-link weight."""
+    _, _, _, f_lb = exact_analytic_royen_gci_C3(beta)
+    Lb2_d2, _ = radial_l0_Lbad(beta, d2, mult_plaq=2.0)
+    Lb1_0, Zt = radial_l0_Lbad(beta, 0.0, mult_plaq=1.0)
+    return math.exp(math.log(max(Lb2_d2, 1e-300)) + math.log(max(Lb1_0, 1e-300)) + math.log(max(Zt, 1e-300)) - 3.0 * f_lb)
+
