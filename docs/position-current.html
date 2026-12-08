@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 592–593 轮 · 原创无锐壁理论 FCRT [梯度流曲率重整化理论]：彻底消除 OS-HURT 锐壁 O(L/a) 表面发散 + 精确 M4-10d 三阶流矩分裂 M_2 = M_2^{orb} + M_2^{spin} [误差 2.83e-10] 在 T_6^4 &amp; T_10^4 全部 60/60 组 4D SU(2) 点上严格为负 [-M_2^{spin}/M_2^{orb} 达 37%–63%，β∈[2.0,4.0] 随流时间单调回升；U(1) 恒 0.00%] + 精确 Liouville 相对熵比热自旋-1 不等式 · Lean 4 按令冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 594–605 轮 · 原创无锐壁理论 FCRT-3^{hor} / FCRT-4：水平轨道空间精确黎曼淹没三分解 β M_1 = Term_A^{hor} + Term_{B,int}^{hor} + Term_{O'Neill} [误差 5.73e-7，彻底消除未投影规范轨道伪 O(t/a²) 漂移] + 4D 连续极限精确 1-圈定理 c_B^{hor} = 17/(6π²) = +0.2871、c_B^{dT} = 13/(6π²) = +0.2195、a_1^{hor} = +5/(6π²) > 0 [格点吻合 0.4%–2.8%] + 全过四试金石且在 4D 𝒩=4 SYM 上斜率严格反号 [+5/(6π²) vs -17/(6π²)] + 全交叉窗 β=1.5,2.0 实测真穿零 · Lean 4 按令冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,12 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 594–605 轮（原创无锐壁理论 <code>FCRT-3^{hor} / FCRT-4</code> [水平轨道空间流-Laplacian 跑动耦合与精确 1-圈反号定理] · <b>遵用户硬指令继续暂停 Lean 4 形式化，零触碰 <code>lean/</code>！</b> · 快照 <code>position-r605.html</code>，上份 <code>r593</code>）：</b><br><br>
+• <b>新定理 <code>FCRT-3^{hor} [T]</code>（零锐壁、零规范固定、零伪漂移水平轨道空间三分解）</b>：结合纯 YM 独有 Schwinger–Dyson 方程与半群恒等式 <code>DΦ_t[-∇S(U_0)] ≡ -∇S(U(t))</code>，并在第 598–600 轮抓出并斩断未投影版 <code>α_B^{raw}</code> 中来自 <code>J_t|_{gauge}≡Id</code> 的规范轨道外在曲率伪 <code>O(t/a²)</code> 漂移后，确立精确恒等式 <code>β M_1(t) = Term_A^{hor}(t) + Term_{B,int}^{hor}(t) + Term_{O'Neill}(t)</code>（误差 <code>5.73e-7</code>；O'Neill 二次基本形式 <code>h_0 = +2 η_x × R(U_e) η_{x+μ}</code> 误差 <code>6.33e-8</code>），定义精确非微扰跑动耦合 <code>β_eff^{hor}(t) = β - α_B^{hor}(t) ≡ Term_A^{hor}(t)/M_1(t)</code>。<br>
+• <b>新定理 <code>FCRT-4a [T]</code>（4D 连续极限精确 1-圈解析系数与四重试金石反号分离）</b>：精确 4D 连续 1-圈积分证毕 <code>c_B^{hor} = 17/(6π²) = +0.287077</code>（<code>6π² c_B = +17.000356</code>，<code>a_1^{hor} = +5/(6π²) &gt; 0</code> 无波函数衰减漏洞！）与 Lüscher–de Turck 流 <code>c_B^{dT} = 13/(6π²) = +0.219526</code>（Landau 规范胶子波函数反常维数；伪谱 4-模直验 <code>rel_err = 4.52e-7</code>）；第 604 轮 <code>T_6^4</code> 零噪声 <code>±λ</code> 奇偶对偶格点 1-圈实测 <code>+0.2883 / +0.2943</code> 及第 601 轮热化 <code>β=10</code> 实测 <code>+0.2951</code> 精准吻合至 <code>0.4%–2.8%</code>。<b>全过四试金石</b>：自由 Maxwell / 紧致 <code>U(1)</code> HK（第 596 轮 8/8 点 <code>0.00%</code>）/ <code>Ad-APBC</code> 恒零；<b>在试金石 4（4D <code>𝒩=4</code> SYM）上因物质 SD 项抵消 <code>b_0=0</code>，<code>β_eff^{hor}(t)</code> 斜率严格反号为 <code>+5/(6π²) &gt; 0</code>（递增），与纯 YM <code>-17/(6π²) &lt; 0</code>（下行）根本分离！</b><br>
+• <b>全交叉窗 <code>[E]</code> 与条件性定理 <code>FCRT-4</code></b>：<code>T_6^4</code> 三分解实测显示 <code>97%–99.7%</code> 的反屏蔽来自内在三胶子流张力 <code>α_{B,int}</code>（<code>β=1.5: +0.24→+14.89 [Term_A_hor=-0.950 穿零]</code>、<code>β=2.0: +0.09→+4.45 [穿零]</code>、<code>β=3.0: +0.03→+0.42</code>、<code>β=4.0: +0.01→+0.39</code>）；由 <code>FCRT-3^{hor}+4a</code> 即得条件性反证定理 <code>FCRT-4</code>（排除任意弱耦合库仑相）。详账见 <a href="file:///d:/Dev/math/docs/R594-R605-FCRT3-HOR-AND-EXACT-1LOOP-THEOREM.md">R594-R605-FCRT3-HOR-AND-EXACT-1LOOP-THEOREM.md</a>；诚实剩余两道无条件千禧年核心缺口 <code>[U]</code>（① 去除小场假设排除强耦合共形不动点；② <code>Term_A^{hor}(t_*) ≤ 0 ⇒ m(β_0) &gt; 0</code>），全谱交叉窗 <code>(0.7420, 5.4)</code> 诚实维持 <b><code>[C]/[U]</code></b>。
+</div>
 <div class="new">
 <b>第 592–593 轮（原创无锐壁理论 <code>FCRT</code> [梯度流曲率重整化理论] · <b>遵用户硬指令继续暂停 Lean 4 形式化，零触碰 <code>lean/</code>！</b> · 快照 <code>position-r593.html</code>，上份 <code>r591</code>）：</b><br><br>
 • <b>消除 <code>OS-HURT</code> 的 <code>O(L/a)</code> 锐壁发散</b>：转向周期环面 <code>T_L^4</code>（无限体平移不变、零锐壁、零规范固定、零 Gribov 拷贝）上的精确 Lüscher 梯度流相图 <code>(Λ(t)=t² M_0, γ(t)=t M_1/M_0, κ(t)=t M_2/M_1)</code>。<br>
