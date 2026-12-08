@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 617 轮 · 定理 LCRT-3 [T]：5 行零 MC 零小场无条件能均分亏损定理深入交叉窗至 β ≤ 1.024357 [3/2 - 2 ln K_β(0) > 0，Z_4D ≥ Z_3D^L ≥ Z_2D^{L²} ≥ 1；U(1) 试金石 2 仅 0.2558，分离 4.00×] · 累计 35 轮原创理论 R583-R617 且零触碰 lean/ · Lean 4 冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 618–619 轮 · 正式提出旗舰原创猜想「FCRT 质量隙猜想 [C]」[猜想 I 水平轨道空间非微扰流张力发散 + 猜想 II 3D-RP-FCRT 谱隙桥，全过四试金石含 𝒩=4 SYM 反号] + R618–R619 对抗压力审计[抓出 RandGauge 对非规范不变 FCRT-dT 逐点反例 -1.85±0.48，锚定规范不变轨道空间表述] · 累计 37 轮原创理论 R583-R619 且零触碰 lean/ · Lean 4 冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,11 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="new">
+<b>第 618–619 轮（正式提出旗舰原创猜想「<code>FCRT 质量隙猜想 [C]</code>」+ 逐构型 <code>FCRT-dT</code> 对抗压力审计 · <b>遵用户硬指令继续暂停 Lean 4 形式化，零触碰 <code>lean/</code>！</b> · 快照 <code>position-r619.html</code>，上份 <code>r617</code>）：</b><br><br>
+• <b>旗舰猜想正式落盘</b>（<a href="file:///d:/Dev/math/docs/CONJECTURE-FCRT-YANG-MILLS-MASS-GAP.md">CONJECTURE-FCRT-YANG-MILLS-MASS-GAP.md</a>）：依托 12 条已证 <code>[T]</code> 定理底座，将深交叉窗 <code>(0.7420, 5.4)</code> 乃至全 <code>β &gt; 0</code> 的千禧年核心未解开放难点浓缩为一对完全规范不变、无锐壁、零小场截断且全过四试金石（含 4D <code>𝒩=4</code> SYM 反号与 <code>γ_3D → 2</code> 分离）的精确纯数学猜想：<b>猜想 I（<code>FCRT</code> 水平轨道空间非微扰流张力对数发散 <code>liminf_{L→∞} α_B^{hor}(β,L;t) ≥ c_*(G) ln(1+t/t_0)</code>，直接排除任意 4D 共形不动点并强制 <code>Term_A^{hor} &lt; 0</code> 与 Lyapunov 反弹）</b> + <b>猜想 II（<code>3D-RP-FCRT</code> 空间切片流反屏蔽穿零 / <code>γ_3D ≤ 2-ε</code> 经精确酉等价 <code>T_β^{(t)} ≃ T_β</code> 推出一致谱隙 <code>m(β_0) &gt; 0</code>）</b>。<br>
+• <b>第 618–619 轮对抗反例审计（<code>p2_r618</code> 32/32 全正后，<code>p2_r619</code> <code>33 MB, 89.7s, EXIT=0</code>）</b>：<code>Thin_Z2_Vortex</code> 暴涨至 <b><code>+112.52</code></b>、<code>BPST_Instanton</code> <code>+0.06→+0.54</code>、<code>UV_Checker</code> <code>+0.06→+0.60</code>、<code>Gauss_White</code> <code>+0.08→+31.41</code> 全正；同时诚实抓出 <b><code>RandGauge(SmoothWave)</code> 在非规范不变格点 <code>FCRT-dT</code> 下于 <code>t=0.72</code> 给出 <code>-1.85 ± 0.48 &lt; 0</code>（真反例 <code>[NG]</code>！）</b>，精准排除朴素逐构型 <code>FCRT-dT</code> 强表述，将猜想 I 严格锚定于 <b>100% 规范不变水平轨道空间 <code>ℳ = 𝒜/𝒢</code> 与 Gibbs 测度 <code>μ_{β,L}</code></b>。全谱交叉窗 <code>(0.7420, 5.4)</code> 诚实维持 <b><code>[C]/[U]</code></b>。
+</div>
 <div class="new">
 <b>第 617 轮（定理 <code>LCRT-3 [T]</code>：5 行无条件、零 MC、零小场截断能均分亏损定理深入交叉窗至 <code>β ≤ 1.024357</code> · <b>遵用户硬指令继续暂停 Lean 4 形式化，零触碰 <code>lean/</code>！</b> · 快照 <code>position-r617.html</code>，上份 <code>r616</code>）：</b><br><br>
 • <b>新定理 <code>LCRT-3 [T]</code>（40 位 <code>mpmath</code> 认证，<code>0.01s, EXIT=0</code>）</b>：由 Markov 热核正性 <code>e^{(1/2β)Δ_{3D}} ⪰ |1⟩⟨1|</code> 证毕精确配分函数递降界 <code>Z_{4D} ≥ Z_{3D}^L ≥ Z_{2D}^{L²} ≥ 1</code>，联立 Gibbs 相对熵 <code>D_{KL}(μ_β‖Haar) ≥ 0</code> 与 <code>LCRT-1</code> 得：对一切 <code>β ∈ (0, 1.024357]</code>、一切 <code>L ≥ 2</code> 与一切 <code>T ≥ 0</code> 严格成立 <b><code>E_Lyap^{hor}(T) - 2β M_0(T) - 2∫_0^T Term_B^{hor} dt ≥ 3/2 - 2 ln K_β(0) &gt; 0</code></b>（<code>β=1.000: +0.0484 &gt; 0</code>；试金石 2 4D 紧致 <code>U(1)</code> 仅至 <code>0.2558</code>，<code>β=1.011</code> 处为 <code>-1.349 ≪ 0</code>，分离 <b><code>4.0046×</code></b>！）。详账见 <a href="file:///d:/Dev/math/docs/R617-LCRT3-UNCONDITIONAL-EQUIPARTITION-DEFICIT-10243.md">R617-LCRT3-UNCONDITIONAL-EQUIPARTITION-DEFICIT-10243.md</a>；全谱质量隙交叉窗 <code>(0.7420, 5.4)</code> 诚实维持 <b><code>[C]/[U]</code></b>。
