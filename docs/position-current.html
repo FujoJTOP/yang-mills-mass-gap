@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Yang–Mills 质量隙 · 位置图（第 580 轮 · 精确 Schwinger–Dyson 反演保 Bianchi b=2 有效作用量 S_eff^{(b=2)}(V)：发现 c_s=0.25 三算符完美作用量通道 [c_R/c_F ≈ -0.08~-0.10，全窗 2.0–5.0 高阶 chair 残差仅 0.70%–3.88%！] 与 c_s=0.06 零矩形直降通道 [5.0→2.94, 3.0→1.63, 2.0→0.85, 1.5→0.68] · 联立 R579 Landau 规范凸相界 β_cvx≈4.6–4.8 与 M4-10a/b · Lean 4 按令冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
+<title>Yang–Mills 质量隙 · 位置图（第 581 轮 · 新定理 M4-10c [T] 21 维钉扎 2⁴ 星块精确协变图 Laplacian 黎曼 Hessian 分解恒等式 [误差 2.35e-9] + 真实热化 4D Vol I HK 星块 100% Bakry–Émery 对数凹相界下压至 β ≥ 2.5 [β=2.0 仍 87.5%!] & 135 维 Landau b=2 纤维含 Ric=+2 对数凹相界下压至 β ≥ 4.0 [100%!] · 严守 Litmus 1 诚实界定其作为单步消元引擎而非全局捷径 · Lean 4 按令冻结于 95 模块 / 894 公开 [910 总计] 0 sorry · 全谱交叉窗 (0.7420, 5.4) 诚实维持 [C]/[U]）</title>
 <style>
  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans CJK SC",sans-serif;
       max-width:1080px;margin:2rem auto;padding:0 1.2rem;line-height:1.65;color:#1a1a1a}
@@ -23,6 +23,12 @@
 <body>
 
 <h1>4D 纯 Yang–Mills 质量隙（全紧单李群 G）· 位置图</h1>
+<div class="warn">
+<b>第 581 轮（<code>M4-10c [T]</code> 21 维钉扎 <code>2⁴</code> 星块精确协变 Laplacian 黎曼 Hessian 分解定理 + 真实 4D 热化 Bakry–Émery 对数凹相界下压至 <code>β ≥ 2.5</code> [星块] / <code>β ≥ 4.0</code> [135 维 <code>b=2</code> 纤维] · <b>继续遵令暂停 Lean 4 形式化，零触碰 <code>lean/</code>！</b> · 快照 <code>position-r581.html</code>，上份 <code>r580</code>）：</b><br><br>
+• <b>新定理 <code>M4-10c [T]</code></b>：在 <code>(S³)^8/S³</code> 上证毕精确闭式分解 <code>Ric_eff + Hess V_HK = (5/2) I_21 + Δ_cov^{K_{2,2,2,2}} - Diag(∑ V'(θ_p) tan(θ_p/2) P_p^⊥)</code>（220 组随机三元组误差 <code>2.78e-9</code>，完整 21×21 矩阵误差 <code>2.35e-9</code>，<code>0 VIOLATIONS</code>），一阶解析解释负对角项常数值 <code>≈ 4.5</code> 被正部 <code>6β + 0.5</code> 压倒的机制。<br>
+• <b>真实 4D 热化相界实测（<code>[E]</code>）</b>：21 维 <code>2⁴</code> 星块（<code>L⁴/8</code> 颗两两不相交覆盖全格 <code>50%</code> 格面）在 <b><code>β ∈ [2.5, 5.4]</code> 达 <code>100.0%</code>（192/192）严格 Bakry–Émery 对数凹</b>（<code>β=2.5</code>: <code>min=+2.884</code>，<code>β=2.0</code> 仍 <code>87.5%</code>）；135 维 Landau 规范 <code>b=2</code> 纤维计入 <code>Ric_{S^3}=+2</code> 后在 <b><code>β ∈ [4.0, 5.0]</code> 达 <code>100.0%</code>（36/36）严格对数凹</b>（<code>β=4.0</code>: <code>min=+0.985</code>）。<br>
+• <b>Litmus 1 诚实限定</b>：自由 Maxwell 单星块亦有 <code>BE_star ≡ 6β &gt; 0</code>，故 <code>M4-10c</code> 系单步星块消元 / 上走廊 <code>β ≥ 4.0</code> 凸纤维 RG 引擎，而非全局质量隙捷径；核心交叉窗 <code>(0.7420, 5.4)</code> 诚实维持 <b><code>[C]/[U]</code></b>。详账见 <a href="file:///d:/Dev/math/docs/R581-M4-10C-EXACT-STAR-HESSIAN-AND-B2-BAKRY-EMERY.md">R581-M4-10C-EXACT-STAR-HESSIAN-AND-B2-BAKRY-EMERY.md</a>。
+</div>
 <div class="warn">
 <b>第 580 轮（保 4D Bianchi 涂抹 <code>b=2</code> 有效作用量 <code>S_eff^{(b=2)}(V)</code> 精确 Schwinger–Dyson 算符谱实测 · <b>继续遵令暂停 Lean 4 形式化，零触碰 <code>lean/</code>！</b> · 快照 <code>position-r580.html</code>，上份 <code>r579</code>）：</b><br><br>
 • <b>精确 Schwinger–Dyson 反演（<code>T_6^4 → T_3^4</code>，裸 Wilson <code>2.50</code> 精确复原 <code>c_F=2.523, chair_res=0.26%</code>）</b>：在 Symanzik / Iwasaki 涂抹点 <b><code>c_s = 0.25</code></b> 处，跨全深交叉窗 <code>β_HK ∈ [2.0, 5.0]</code>，保 Bianchi <code>b=2</code> 有效作用量有 <b><code>96.1%–99.3%</code></b> 被仅 3 个局域算符 <code>(c_F, c_A, c_R)</code>（<code>c_R/c_F ≈ -0.08~-0.10</code>，<code>c_A ≈ 0</code>）精确刻画，未拟合 chair 圈残差仅 <b><code>0.70% (β=3.0) / 1.61% (β=5.0) / 3.88% (β=2.0)</code></b>；而在 <b><code>c_s = 0.06</code></b> 零矩形通道（<code>1op res_R = 0.73%–1.50%</code>）处单格面耦合单步直降 <code>5.0→2.94</code>、<code>3.0→1.63</code>、<code>2.0→0.85</code>、<code>1.5→0.68 &lt; 0.742</code>。<br>
