@@ -485,3 +485,125 @@ def p1o_fcrt166c(beta, d2):
     Lb1_0, Zt = radial_l0_Lbad(beta, 0.0, mult_plaq=1.0)
     return math.exp(math.log(max(Lb2_d2, 1e-300)) + math.log(max(Lb1_0, 1e-300)) + math.log(max(Zt, 1e-300)) - 3.0 * f_lb)
 
+
+# =============================================================================
+# 6. WAVES 15-23 SHARED ZERO-SIDE-EFFECT HELPERS:
+#    radial_chart_q_JGH (tan/atan/tanh/exp), FCRT-177a L0(2*phi; 0),
+#    FCRT-172d tight zero-MC 3D-slab f_lb, & 4D 2^4 H_16(k; xi, kap)
+# =============================================================================
+def radial_chart_q_JGH(y, chart="tan", p=1.2):
+    """
+    Exact radial chart a(y) = f(||y||) * y_hat in R^3 -> SU(2) quaternion q = (cos r, sin r * y_hat),
+    with exact Jacobian J = (r/s)^2 * f'(s) * (sin r / r)^2? Returns (q, r, f'(s), f''(s), f'''(s), log_J)
+    where log_J = 2*ln(f(s)/s) + ln(f'(s)) + 2*ln(sin(r)/r) (exact Haar density in y-coords up to 2/pi^2).
+    Supported charts: 'exp' (f(s)=s), 'tan' (tan(p*s)/p), 'atan' (atan(p*s)/p), 'tanh' (tanh(p*s)/p).
+    """
+    y = np.asarray(y, dtype=np.float64)
+    s = float(np.linalg.norm(y))
+    if chart == "exp" or p == 0.0:
+        r, fp, fpp, fppp = s, 1.0, 0.0, 0.0
+    elif chart == "tan":
+        ps = p * s; t = math.tan(ps); sec2 = 1.0 + t * t
+        r = t / p if s > 1e-12 else s
+        fp = sec2
+        fpp = 2.0 * p * t * sec2
+        fppp = 2.0 * p * p * sec2 * (1.0 + 3.0 * t * t)
+    elif chart == "atan":
+        ps = p * s; d = 1.0 + ps * ps
+        r = math.atan(ps) / p if s > 1e-12 else s
+        fp = 1.0 / d
+        fpp = -2.0 * p * p * s / (d * d)
+        fppp = 2.0 * p * p * (3.0 * ps * ps - 1.0) / (d * d * d)
+    elif chart == "tanh":
+        ps = p * s; th = math.tanh(ps); sech2 = 1.0 - th * th
+        r = th / p if s > 1e-12 else s
+        fp = sech2
+        fpp = -2.0 * p * th * sech2
+        fppp = -2.0 * p * p * sech2 * (1.0 - 3.0 * th * th)
+    else:
+        raise ValueError("Unknown radial chart: %s" % chart)
+    if s > 1e-12:
+        u = y / s
+        q = np.array([math.cos(r), math.sin(r)*u[0], math.sin(r)*u[1], math.sin(r)*u[2]], dtype=np.float64)
+        log_J = 2.0 * math.log(max(r / s, 1e-300)) + math.log(max(fp, 1e-300)) + 2.0 * math.log(max(math.sin(r) / r, 1e-300))
+    else:
+        q = np.array([1.0, 0.0, 0.0, 0.0], dtype=np.float64)
+        log_J = 0.0
+    return q, r, fp, fpp, fppp, log_J
+
+
+def fcrt177a_L0_2phi(beta, d0=0.0, n_r=52, n_z=24):
+    """FCRT-177a [T]: Exact 2-way Cauchy-Schwarz radial l=0 operator norm L_0(2*phi; d0) and Z_1."""
+    return radial_l0_Lbad(beta, d0, mult_plaq=2.0, n_r=n_r, n_z=n_z)
+
+
+def fcrt172d_f_slab_lb(beta, n_k=24):
+    """
+    FCRT-172d [T] (p2_r996): Tight 100% zero-MC 3D-BZ Gaussian variational lower bound on
+    the 3D-slab free energy per spatial link f_slab(beta), combining:
+      - exact cubic envelope u + u^2/6 + C_3 u^3 on (r/sin r),
+      - exact 15-term 3D isotropic Wick c6_exact = 0.016225 + analytic K_8 = 0.74339,
+      - exact parity-quaternion E[u_P^2] bound.
+    """
+    st = exact_hk_stiff(beta)
+    ks = 2.0 * math.pi * np.arange(n_k) / n_k
+    K0, K1, K2 = np.meshgrid(ks, ks, ks, indexing="ij")
+    D0, D1, D2 = 1.0 - np.exp(1j * K0), 1.0 - np.exp(1j * K1), 1.0 - np.exp(1j * K2)
+    KSQ = np.abs(D0)**2 + np.abs(D1)**2 + np.abs(D2)**2
+    KSQS = np.where(KSQ > 1e-12, KSQ, 1.0)
+    PL00 = np.where(KSQ > 1e-12, np.abs(D0)**2 / KSQS, 1.0 / 3.0)
+    PL01 = np.where(KSQ > 1e-12, D0 * np.conj(D1) / KSQS, 0.0)
+    ug, wug = np.polynomial.legendre.leggauss(64)
+    upts = 0.5 * 8.0 * (ug + 1.0)
+    pdf_u = math.sqrt(2.0 / math.pi) * (upts**2) * np.exp(-0.5 * upts**2) * (0.5 * 8.0 * wug)
+    c6_ex = 0.016225; K8_an = 0.74339
+    best = -1e9
+    for sc_e in (1.02, 1.06, 1.12, 1.20):
+        for sc_p in (0.94, 0.98, 1.02):
+            ce = 2.0 * sc_e * st; cp = sc_p * st
+            mlh = (1.0 / 3.0) * float(np.mean(math.log(ce) + 2.0 * np.log(ce + cp * KSQ)))
+            invL = 1.0 / ce; invT = 1.0 / (ce + cp * KSQ)
+            G00 = invL * PL00 + invT * (1.0 - PL00); G01 = (invL - invT) * PL01
+            g00 = float(np.real(np.mean(G00)))
+            g13 = float(np.real(np.mean(G00 * np.exp(-1j * K1))))
+            g14 = float(np.real(np.mean(G01)))
+            gP = 4.0 * (g00 - g13) - 4.0 * g14  # exact linear plaquette variance / 3
+            s_l = math.sqrt(max(g00, 1e-15))
+            r0 = min(2.90, max(1.80, 4.2 * s_l))
+            # Chi-3 CDF via erfc:
+            x0 = r0 / s_l
+            p_b = math.erf(x0 / math.sqrt(2.0)) - math.sqrt(2.0 / math.pi) * x0 * math.exp(-0.5 * x0 * x0)
+            if p_b < 0.90: continue
+            ln_p = math.log(p_b)
+            ru = np.minimum(r0, upts * s_l)
+            ln_jac = float(np.sum(pdf_u * np.log(np.where(ru > 1e-6, ru / np.sin(ru), 1.0 + ru*ru/6.0))))
+            e_phi_l = float(np.sum(pdf_u * exact_phi_beta(beta, ru)))
+            # Exact 3D isotropic quadratic + c6 + K8 bound on E[r_P^2]:
+            e_r2 = (3.0 * gP + 9.0 * c6_ex * (g00**3) + K8_an * (g00**4)) / (p_b**4)
+            e_phi_p = float(exact_phi_beta(beta, math.sqrt(min(math.pi**2, max(0.0, e_r2)))))
+            e_quad_lb = max((1.5 * math.log(1.0 + d) + ln_p) / d for d in np.geomspace(1e-4, 1.0, 20))
+            fv = ln_p - math.log(2.0 * math.pi**2) + 1.5 * math.log(2.0 * math.pi) - 1.5 * mlh - 2.0 * ln_jac + e_quad_lb - 2.0 * e_phi_l - e_phi_p
+            if fv > best: best = fv
+    return best
+
+
+def build_4d_2x2x2x2_H16(k_vec, kappa=14.0):
+    """Exact 16x16 scalar-block operator H_16(k) of the 4D 2^4 Covariant Feynman fluctuation slice."""
+    sites = [(e0, e1, e2, e3) for e0 in (0, 1) for e1 in (0, 1) for e2 in (0, 1) for e3 in (0, 1)]
+    s_idx = {s: i for i, s in enumerate(sites)}
+    ep = np.exp(1j * np.asarray(k_vec, dtype=np.complex128))
+    em = np.exp(-1j * np.asarray(k_vec, dtype=np.complex128))
+    H = np.zeros((16, 16), dtype=np.complex128)
+    for i, s in enumerate(sites):
+        H[i, i] = 8.0
+        for mu in range(4):
+            lst = list(s)
+            if lst[mu] == 0:
+                lst[mu] = 1; sp = s_idx[tuple(lst)]
+                H[i, sp] -= 1.0; H[sp, i] -= 1.0
+            else:
+                lst[mu] = 0; sp = s_idx[tuple(lst)]
+                H[i, sp] -= ep[mu]; H[sp, i] -= em[mu]
+    return H + (kappa / 64.0) * np.ones((16, 16), dtype=np.complex128)
+
+
