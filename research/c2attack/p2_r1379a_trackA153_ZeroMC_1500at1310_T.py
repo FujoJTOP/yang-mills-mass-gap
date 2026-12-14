@@ -513,8 +513,10 @@ def assemble_ZeroMC_Scross_scalar_sectors(cf_list, M0, M_Ad, M_g, M_gg, cnd_use,
                 for ik in range(n_kr):
                     R_q = np.zeros((d, nn*d), dtype=np.complex128)
                     for r in range(3):
-                        m2s = M0_j[k2[:,None], k2[None,:]] @ Mg_j[r][k3[:,None], k3[None,:]]
-                        g3r = np.conj(np.swapaxes(m2s, -1, -2)).transpose(2,0,1,3).reshape(d, nn*d); del m2s
+                        m2s = np.zeros((n, n, d, d), dtype=np.complex128)
+                        for b in range(3):
+                            m2s += np.conj(np.swapaxes(MAd_j[r, b][k2[:,None], k2[None,:]], -1, -2)) @ np.conj(np.swapaxes(Mg_j[b][k3[:,None], k3[None,:]], -1, -2))
+                        g3r = m2s.transpose(2,0,1,3).reshape(d, nn*d); del m2s
                         R_q += T2_k[ik][q,r] @ g3r; del g3r
                     R_qf = R_q.reshape(d, nn, d).transpose(1,0,2).reshape(nn, d*d); del R_q
                     S2_k[ik] += (-2.0*np.sum(S01_f * R_qf, axis=1).reshape(n, n)); del R_qf

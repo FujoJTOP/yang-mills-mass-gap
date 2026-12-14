@@ -472,6 +472,7 @@ def assemble_ZeroMC_Scross_scalar_sectors(cf_list, M0, M_Ad, M_g, M_gg, cnd_use,
             d = j2 + 1; Js, Qs = spin_j_generators(j2) if j2 >= 1 else (None, None); has_w1 = (1 <= j2 <= j2_w1)
             M0_j = M0[j2]; MAd_j = M_Ad[j2]; Mg_j = M_g[j2]; Mgg_j = M_gg[j2]
             M0_d = np.conj(np.swapaxes(M0_j, -1, -2)); Mg_d = np.conj(np.swapaxes(Mg_j, -1, -2))
+            MAd_d = np.conj(np.swapaxes(MAd_j, -1, -2))
             M23_uT = np.swapaxes(M0_d[u23[0], u23[1]] @ M0_d[u23[2], u23[3]], -1, -2).reshape(-1, d*d)
             M30_uT = np.swapaxes(M0_d[u30[0], u30[1]] @ M0_j[u30[2], u30[3]], -1, -2).reshape(-1, d*d)
             A1_01 = M0_j[u01[2], u01[3]]; A2d_12 = M0_d[u12[2], u12[3]]
@@ -526,7 +527,7 @@ def assemble_ZeroMC_Scross_scalar_sectors(cf_list, M0, M_Ad, M_g, M_gg, cnd_use,
                 for a in range(3): sq += Mg_j[a][u01[0], u01[1]] @ MAd_j[q,a][u01[2], u01[3]]
                 S01_u.append(sq)
             G23_4 = [Mg_d[r][u23[0], u23[1]] @ M0_d[u23[2], u23[3]] for r in range(3)]
-            G23_5 = [np.conj(np.swapaxes(M0_j[u23[0], u23[1]] @ Mg_j[r][u23[2], u23[3]], -1, -2)) for r in range(3)]
+            G23_5 = [sum(MAd_d[q, r][u23[0], u23[1]] @ Mg_d[r][u23[2], u23[3]] for r in range(3)) for q in range(3)]
             v4_0 = np.zeros(nt, dtype=np.complex128); v5_0 = np.zeros(nt, dtype=np.complex128)
             v4_2 = np.zeros(nt, dtype=np.complex128) if j2 >= 2 else None
             v5_2 = np.zeros(nt, dtype=np.complex128) if j2 >= 2 else None
