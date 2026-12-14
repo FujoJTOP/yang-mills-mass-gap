@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ϟ · 4D 纯 Yang–Mills 2B-B 证明链 · 3D 交互式动画星图（第 288 轮 · R1343）</title>
+<style>
+  :root {
+    --bg: #040813;
+    --panel: rgba(11, 18, 36, 0.80);
+    --panel-hi: rgba(17, 28, 54, 0.90);
+    --border: rgba(148, 163, 184, 0.22);
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --green: #22c55e;
+    --cyan: #38bdf8;
+    --amber: #f59e0b;
+    --red: #f87171;
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    user-select: none;
+  }
+  canvas#scene {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    display: block; cursor: grab;
+  }
+  canvas#scene:active { cursor: grabbing; }
+
+  /* Top Glassmorphic HUD */
+  .hud-top {
+    position: fixed; top: 14px; left: 16px; right: 16px; z-index: 10;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 12px; pointer-events: none;
+  }
+  .title-card {
+    pointer-events: auto;
+    background: var(--panel); backdrop-filter: blur(14px);
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 11px 16px; display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+  }
+  .glyph {
+    width: 44px; height: 44px; border-radius: 11px; flex-shrink: 0;
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    color: #050c1d; font-size: 26px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 22px rgba(56,189,248,0.45);
+  }
+  .title-card h1 { font-size: 1.08rem; font-weight: 800; letter-spacing: 0.3px; }
+  .title-card .sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+  .pills {
+    pointer-events: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px;
+    max-width: 580px;
+  }
+  .pill {
+    font-size: 0.72rem; padding: 5px 10px; border-radius: 999px;
+    backdrop-filter: blur(12px); background: var(--panel);
+    border: 1px solid var(--border); color: var(--muted);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  }
+  .pill b { color: var(--text); }
+  .pill.g { border-color: rgba(34,197,94,0.45); color: #86efac; }
+  .pill.c { border-color: rgba(56,189,248,0.45); color: #bae6fd; }
+  .pill.r { border-color: rgba(248,113,113,0.50); color: #fecaca; }
+  .pill.a { border-color: rgba(245,158,11,0.45); color: #fde68a; }
+
+  /* Bottom Control Dock */
+  .dock {
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 10;
+    background: var(--panel); backdrop-filter: blur(16px);
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 8px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.55); max-width: calc(100vw - 32px);
+  }
+  .btn {
+    cursor: pointer; border: 1px solid var(--border); background: rgba(255,255,255,0.04);
+    color: var(--text); padding: 6px 11px; border-radius: 8px;
+    font-size: 0.76rem; font-weight: 600; transition: all 0.16s ease; white-space: nowrap;
+  }
+  .btn:hover { background: rgba(255,255,255,0.12); border-color: rgba(148,163,184,0.45); }
+  .btn.active { background: rgba(56,189,248,0.20); border-color: var(--cyan); color: #bae6fd; box-shadow: 0 0 12px rgba(56,189,248,0.25); }
+  .btn.tour { background: linear-gradient(135deg, rgba(34,197,94,0.25), rgba(56,189,248,0.25)); border-color: var(--green); color: #bbf7d0; }
+  .btn.tour.playing { background: linear-gradient(135deg, rgba(245,158,11,0.28), rgba(248,113,113,0.25)); border-color: var(--amber); color: #fde68a; }
+  .btn.danger.active { background: rgba(248,113,113,0.22); border-color: var(--red); color: #fecaca; }
+  .sep { width: 1px; height: 20px; background: var(--border); margin: 0 2px; }
+
+  /* Right Glassmorphic Inspector Drawer */
+  .inspector {
+    position: fixed; top: 84px; right: 16px; bottom: 78px; width: 356px; z-index: 10;
+    background: var(--panel); backdrop-filter: blur(16px);
+    border: 1px solid var(--border); border-radius: 15px;
+    padding: 15px; overflow-y: auto;
+    box-shadow: 0 16px 42px rgba(0,0,0,0.55);
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+  .inspector.hidden { transform: translateX(390px); opacity: 0; pointer-events: none; }
+  .insp-head { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; }
+  .insp-sym {
+    width: 44px; height: 44px; border-radius: 11px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 23px; font-weight: 900; background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+  }
+  .insp-title { font-size: 0.96rem; font-weight: 800; line-height: 1.25; }
+  .insp-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+  .badge {
+    display: inline-block; font-size: 0.70rem; font-weight: 700; padding: 2px 8px;
+    border-radius: 999px; margin: 0 5px 8px 0;
+  }
+  .b-t { background: rgba(34,197,94,0.16); color: #86efac; border: 1px solid rgba(34,197,94,0.45); }
+  .b-e2e { background: rgba(56,189,248,0.16); color: #bae6fd; border: 1px solid rgba(56,189,248,0.45); }
+  .b-run { background: rgba(245,158,11,0.18); color: #fde68a; border: 1px solid rgba(245,158,11,0.45); }
+  .b-open { background: rgba(248,113,113,0.18); color: #fecaca; border: 1px solid rgba(248,113,113,0.50); }
+  .b-next { background: rgba(167,139,250,0.18); color: #ddd6fe; border: 1px solid rgba(167,139,250,0.45); }
+
+  .iblock {
+    background: rgba(4, 8, 19, 0.56); border: 1px solid rgba(148,163,184,0.16);
+    border-radius: 10px; padding: 9px 11px; margin-bottom: 9px; font-size: 0.79rem;
+  }
+  .iblock h4 {
+    font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.6px;
+    color: var(--muted); margin-bottom: 5px;
+  }
+  .formula {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 0.74rem; color: #bae6fd; background: rgba(56,189,248,0.08);
+    padding: 6px 8px; border-radius: 7px; border-left: 3px solid var(--cyan);
+    word-break: break-word;
+  }
+  .ilist { padding-left: 15px; color: #cbd5e1; }
+  .ilist li { margin-bottom: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+  .chip {
+    font-size: 0.71rem; padding: 3px 8px; border-radius: 6px; cursor: pointer;
+    border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--text);
+  }
+  .chip:hover { border-color: var(--cyan); color: #bae6fd; background: rgba(56,189,248,0.14); }
+
+  /* Left Floating Legend + Tour Subtitle */
+  .hud-left {
+    position: fixed; left: 16px; bottom: 82px; z-index: 10;
+    display: flex; flex-direction: column; gap: 8px; max-width: 340px;
+    pointer-events: none;
+  }
+  .tour-banner {
+    display: none; pointer-events: auto;
+    background: linear-gradient(135deg, rgba(17,28,54,0.92), rgba(7,14,32,0.92));
+    backdrop-filter: blur(14px); border: 1px solid rgba(56,189,248,0.45);
+    border-radius: 12px; padding: 11px 14px; font-size: 0.80rem;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.5);
+  }
+  .tour-banner.show { display: block; }
+  .tour-step { font-size: 0.70rem; color: #38bdf8; font-weight: 800; letter-spacing: 0.6px; margin-bottom: 3px; }
+  .legend-card {
+    pointer-events: auto;
+    background: var(--panel); backdrop-filter: blur(12px);
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 9px 12px; font-size: 0.73rem; color: var(--muted);
+  }
+  .leg-row { display: flex; align-items: center; gap: 7px; margin: 3px 0; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .hint { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(148,163,184,0.15); font-size: 0.70rem; color: #64748b; }
+
+  /* NG Modal Overlay */
+  .ng-modal {
+    display: none; position: fixed; inset: 84px 388px 82px 16px; z-index: 20;
+    background: rgba(15, 10, 20, 0.92); backdrop-filter: blur(18px);
+    border: 1px solid rgba(248,113,113,0.45); border-radius: 16px;
+    padding: 18px 20px; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+  }
+  .ng-modal.show { display: block; }
+  .ng-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin-top: 12px; }
+  .ng-item { background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.28); border-radius: 10px; padding: 10px 12px; font-size: 0.79rem; }
+  .ng-item b { color: #fca5a5; }
+
+  @media (max-width: 960px) {
+    .inspector { width: 300px; }
+    .ng-modal { inset: 84px 16px 82px 16px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<!-- Top HUD -->
+<div class="hud-top">
+  <div class="title-card">
+    <div class="glyph">Ϟ</div>
+    <div>
+      <h1>4D 纯 Yang–Mills · <code>2B-B</code> 证明链 3D 交互式动画星图</h1>
+      <div class="sub">第 288 轮（<code>R1343</code> · 累计 761 轮）· <code>β_Vol1 ≡ 2 β_fcrt</code> · 拖拽 360° 旋转 · 滚轮缩放 · 点击 3D 节点飞掠聚焦</div>
+    </div>
+  </div>
+  <div class="pills">
+    <span class="pill g"><b>18/20 (90.0%)</b> BF 正式锁死</span>
+    <span class="pill c"><b>8 组</b> E2E 零-MC</span>
+    <span class="pill c"><b>W3y 63.4%</b> 全破 2.50_V1</span>
+    <span class="pill r"><b>仅余 1 个耦合：1.500_V1</b></span>
+    <span class="pill a"><b>SU(2) 92.3% · 2B-B 91.0%</b> [C]/[U]</span>
+  </div>
+</div>
+
+<!-- Left Legend & Tour Caption -->
+<div class="hud-left">
+  <div class="tour-banner" id="tour-banner">
+    <div class="tour-step" id="tour-step">3D 自动巡航 · 1 / 8</div>
+    <div id="tour-text" style="color:#e2e8f0;"></div>
+  </div>
+  <div class="legend-card">
+    <div class="leg-row"><i class="dot" style="background:#22c55e;box-shadow:0 0 8px #22c55e"></i><span><b>100% [T]</b> 已证闭合（超立方体 / 匹配晶格 / Bochner 环）</span></div>
+    <div class="leg-row"><i class="dot" style="background:#38bdf8;box-shadow:0 0 8px #38bdf8"></i><span><b>100% 零-MC</b> Peter–Weyl 引擎 &amp; 实轴 E2E 锚点</span></div>
+    <div class="leg-row"><i class="dot" style="background:#f59e0b;box-shadow:0 0 8px #f59e0b"></i><span><b>冲线中</b> A144 / B109 / C105 并行运行</span></div>
+    <div class="leg-row"><i class="dot" style="background:#f87171;box-shadow:0 0 8px #f87171"></i><span><b>残余 3 处缺口</b> 1.500_V1 / W3→0.742 / 全零-MC</span></div>
+    <div class="leg-row"><i class="dot" style="background:#a78bfa;box-shadow:0 0 8px #a78bfa"></i><span><b>下游阶段</b> S2 审计 → S3 Lean 4 → S4 论文</span></div>
+    <div class="hint">操作：左键拖拽旋转 · 滚轮缩放 · 点击任意 3D 几何体或底部 β 实轴灯柱</div>
+  </div>
+</div>
+
+<!-- Right Inspector -->
+<aside class="inspector" id="inspector">
+  <div class="insp-head">
+    <div class="insp-sym" id="i-sym" style="color:#f59e0b">Ϟ₄</div>
+    <div>
+      <div class="insp-title" id="i-title">阶段 1：2B-B [T]</div>
+      <div class="insp-sub" id="i-sub">m(β) > 0 ∀ β∈(0.742, 5.400)</div>
+    </div>
+  </div>
+  <div id="i-badges"></div>
+  <div class="iblock">
+    <h4>核心数学陈述 / 关键不等式</h4>
+    <div class="formula" id="i-formula"></div>
+  </div>
+  <div class="iblock">
+    <h4>实测战绩与红队校验</h4>
+    <ul class="ilist" id="i-metrics"></ul>
+  </div>
+  <div class="iblock">
+    <h4>脚本出处与当前推进</h4>
+    <div id="i-prov" style="color:#cbd5e1;font-size:0.75rem;"></div>
+  </div>
+  <div class="iblock">
+    <h4>上游前置（点击飞掠跳转）</h4>
+    <div class="chips" id="i-up"></div>
+    <h4 style="margin-top:8px;">下游导出（点击飞掠跳转）</h4>
+    <div class="chips" id="i-down"></div>
+  </div>
+</aside>
+
+<!-- Retired [NG] Overlay -->
+<div class="ng-modal" id="ng-modal">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <h2 style="color:#fca5a5;font-size:1.02rem;">已永久判死 <code>[NG]</code> 与红队清零台账（保障证明链零历史债务）</h2>
+    <button class="btn" id="close-ng">关闭 ✕</button>
+  </div>
+  <div class="ng-grid">
+    <div class="ng-item"><b>① 旧 S_sym(Q|V) 逐点海森路线 (`p2_r1152/r1172`)</b><br>在 Q=I 遇叉形鞍点（Adv 1-Link → -14.32）、+Q_* 遇 Goldstone 零模、1Plane_Anti_pi 爆至 +25.60 → 促成换轨<b>直接奇层抽样 Ϙ₀</b>。</div>
+    <div class="ng-item"><b>② 单格面谱天花板 (`A137`) &amp; 朴素 SU(2)⁷ Q-地板 (`A139–A142`)</b><br>单格面硬天花板 ≤22.6 (2.00) / ≤15.95 (1.50)；冻结 U₀ Fubini、全 τ 单 Q-地板与可加 Q₁+Q₂ 全判死 → 改用 <b>r_c 合法下压 + J1=5/J2=8</b> 破局。</div>
+    <div class="ng-item"><b>③ 平格面交换子障碍 `[U19-OBST]` (`B99`) &amp; 同时更新 Stout (`B106`)</b><br>r_crit = 1/√2 封死平极限高斯；同时 Stout 雅可比不精确 → 改用 <b>[U23-M4-EXACT] 1/4-匹配条件 Gibbs</b> 与 <b>BG-Cop(E\M4)+M4</b>。</div>
+    <div class="ng-item"><b>④ 四大历史红队自审永久修复（零撤回债务）</b><br>B92–B96 p_nu=cn0² → [U8-EX] (11/11)；B78–B95 漏 -gx → [U16]；p2_r1323 漏 /3 → [U12-EX]；A138/A141 高 D/N Gram 收缩 → <b>[A-DN-GUARD] D/N ≤ 0.48</b>。</div>
+  </div>
+</div>
+
+<!-- Bottom Control Dock -->
+<div class="dock">
+  <button class="btn tour" id="btn-tour">▶ 自动 3D 巡航导览</button>
+  <div class="sep"></div>
+  <button class="btn active" data-cam="iso">全景 3D</button>
+  <button class="btn" data-cam="top">俯视拓扑</button>
+  <button class="btn" data-cam="gap1500">聚焦 1.500 决战口</button>
+  <button class="btn" data-cam="axis">实轴 β_Vol1 桥</button>
+  <div class="sep"></div>
+  <button class="btn active" data-filter="all">全链</button>
+  <button class="btn" data-filter="t">仅 [T] 支柱</button>
+  <button class="btn" data-filter="gaps">聚焦 3 缺口</button>
+  <button class="btn" data-filter="trackA">Track A</button>
+  <button class="btn" data-filter="trackB">Track B</button>
+  <button class="btn" data-filter="trackC">Track C</button>
+  <div class="sep"></div>
+  <button class="btn active" id="btn-spin">自转: 开</button>
+  <button class="btn" id="btn-insp">面板: 开</button>
+  <button class="btn danger" id="btn-ng">[NG] 禁区</button>
+</div>
+
+<script>
+/* ============================================================================
+   1. 2B-B PROOF-CHAIN 3D GRAPH DATA (R1343 · Waves 285-288 · Exact Verified)
+   ============================================================================ */
+const NODES = [
+  // L0 (x = -460)
+  { id:"base_hk", x:-460, y:-165, z: 35, shape:"tesseract", track:"base", status:"t", sym:"Ͳ",
+    title:"Vol I 热核与精确 OS2", short:"T ≥ 0 · Lean 4 0 sorry", pct:"100% [T]",
+    formula:"dμ_β(U) ∝ Π_p K_β(U_p) dU,  T_4D ⪰ 0,  β_Vol1 ≡ 2 β_fcrt",
+    metrics:["热核势 φ_β(r) 严格凸、无 Wilson 双势阱；u_{1/2} = exp(-3/(2 β_Vol1))。","全套格点热核底座与精确 OS2 反射正性已在 Lean 4 0 sorry 认证。"],
+    prov:"Vol I + Lean 4 (117 模块基准，LEAN_DIFF_COUNT = 0)", up:[], down:["odd_decim","u23_m4","perc_u12"] },
+  { id:"ir_floor", x:-460, y:-40, z:-75, shape:"octa", track:"base", status:"t", sym:"Ϳ",
+    title:"IR 强耦合质量隙地板", short:"β_Vol1 ≤ 0.7420 (0.3710_f)", pct:"100% [T]",
+    formula:"∀ β_Vol1 ∈ (0, 0.7420],  m(β_Vol1) > 0  [OBS2-31, Lean 4 0 sorry]",
+    metrics:["OBS2-31 = 0.7420_Vol1 (0.3710_fcrt) 已 Lean 4 0 sorry 认证。","30 位 OBS2-34 达 0.7460；0.742@2.200 (L3 P=0.141) 与 @1.950 双 E2E 零-MC 闭。"],
+    prov:"Lean 4 OBS2-31 + B107/C104", up:[], down:["gap_w3","target_2bb"] },
+  { id:"uv_corr", x:-460, y: 85, z: 75, shape:"octa", track:"base", status:"t", sym:"Ϝ",
+    title:"UV 渐近自由走廊", short:"β_Vol1 ≥ 5.4000 (2.7000_f)", pct:"100% [T]",
+    formula:"∀ β_Vol1 ≥ 5.4000 (2.7000_fcrt),  UVM-35 + Wall 1 (0.68_V1) + Wall 2a [T]",
+    metrics:["Pillar 1（7 个 Lean 4 模块 0 sorry）封死 β_Vol1 ≥ 5.4000。","实跑 M=6 RG 流 W3 从 5.4000_Vol1 出发一路压向 ≤ 0.7420_Vol1。"],
+    prov:"Pillar 1 (Lean 4) + Wall 1 / Wall 2a 100% [T]", up:[], down:["liouville_u20","target_2bb"] },
+  { id:"litmus", x:-460, y: 195, z:-25, shape:"gyro", track:"base", status:"t", sym:"Ϸ",
+    title:"4/4 物理试金石与红队闸", short:"Maxwell·U(1)·SO(3)·N=4", pct:"强制 PASS",
+    formula:"L1 Free Maxwell · L2 U(1) Coulomb · L3 Ad-SO(3) · L4 N=4 SYM (b₀=0)",
+    metrics:["每波强制活测 4/4 试金石，排除一切误杀无质量相的虚假证明。","三大硬断言：[U8-EX] (11/11)、[U12-EX]、[U16]、[A-DN-GUARD] (D/N ≤ 0.48)。","双 MC 零违例：Track B 245/245，Track C 561/561。"],
+    prov:"全仓硬纪律 (AGENTS.md §1–§8)", up:[], down:["odd_decim","rotor_a","cone_b","flow_c"] },
+
+  // L1 (x = -235)
+  { id:"odd_decim", x:-235, y:-95, z: 20, shape:"slice", track:"core", status:"t", sym:"Ϙ₀",
+    title:"直接奇层抽样换轨", short:"T_coarse ≡ T² ⪰ 0 · η_EO ≡ 0", pct:"100% [T]",
+    formula:"μ_odd(U^(2t+1) | U^(2t), U^(2t+2)) ⇒ T_coarse = T² ⪰ 0 (1.85e-15), η_EO ≡ 0",
+    metrics:["精确保持时间+空间 OS2，彻底消灭旧 Q|V 路线的 H₆ 时间桥与 1Plane_Anti_pi 爆炸。","将 4D 质量隙归约为 3D 奇层一致谱隙 + 四轴 RG 收缩（预算暴涨 2×–3×）。"],
+    prov:"FCRT-265..273 (p2_r1175..r1183) [T]", up:["base_hk","litmus"], down:["pw_zmc","rotor_a","perc_u12","u23_m4","bochner_c","liouville_u20"] },
+  { id:"liouville_u20", x:-235, y: 95, z: 50, shape:"torus", track:"core", status:"t", sym:"Ϙ₁",
+    title:"Liouville 流与测地线 [U20]", short:"0/600 FD · dk 膨胀砍半", pct:"100% [T]",
+    formula:"Φ_ODE,ε* 全局 C^∞ 反屏蔽 + [U20/U20B] 1/4-速测地线 C_PERT_Q4^geo (0/600 FD)",
+    metrics:["全区间 [0.742, 100]_Vol1 9/9 严格反屏蔽（自由 Maxwell 精确 0.00000）。","[U18] 砍 V_sub6 dk 膨胀 87%；[U20] 再将逐步漂移 dk 膨胀砍半。"],
+    prov:"FCRT-267/270 + C96–C98 (p2_r1320, r1323, r1326) [T]", up:["uv_corr","odd_decim"], down:["boot_c","flow_c"] },
+
+  // L2 Track A (top-front orbital lane: y ~ -175, z > 0)
+  { id:"pw_zmc", x: -5, y:-215, z: 105, shape:"sphere", track:"trackA", status:"e2e", sym:"Ϻ",
+    title:"Z₂×V₄ 零-MC Peter–Weyl (J1=5/J2=8)", short:"0 MC · 8 组 E2E · 2.50=13.92!", pct:"100% [T]",
+    formula:"D_KB^ZMC (0 MC, 4 V₄ sectors) | J1=5/J2=8 cuts c_shft 5.1× (2.18→0.44)",
+    metrics:["已锁 8 组 100% E2E 零-MC：4 IR + 4 UV；A143 在 2.50@1.02 创 13.92 (+73.6%)！","0.860=0.80 仅差 +0.075 锁第 9 组；A144 正将 J1=5/J2=8 扫向 0.860 与 3.000。"],
+    prov:"A128–A143 (p2_r1290..r1340) · A144 (p2_r1345) 运行中", up:["odd_decim"], down:["cone_b","gap_zmc"] },
+  { id:"rotor_a", x: 110, y:-140, z: 145, shape:"icosa", track:"trackA", status:"run", sym:"Ͱ",
+    title:"SU(2)⁴ 无边界转子谱隙 [A-DN-GUARD]", short:"3-Seed 锁 1/2/2.5 · 1.50@1.31=12.95", pct:"98% [T]/[E]",
+    formula:"Tier 2 PureNeu + Tier 1.5a 1FormWall_1x | D_eff/N_eff ≤ 0.45 + 3-Seed D_3sig",
+    metrics:["A143 完成 1.00 (NA 8.53 零方差)、2.00 (NA 18.01 / VI 16.91)、2.50 (NA 33.33 零方差) 全锁死。","1.500@1.310 NA = 12.95，距 F_UB=0.995 闭合线仅 ~8%；A144 正攻 2.250 与 1.500！"],
+    prov:"A140–A143 (p2_r1329..r1340) · A144 运行中", up:["odd_decim","litmus"], down:["cone_b","flow_c","gap_1500"] },
+
+  // L2 Track B (center orbital lane: y ~ 0, z ~ -120..0)
+  { id:"perc_u12", x: -45, y:-25, z:-135, shape:"cube", track:"trackB", status:"t", sym:"Ϗ",
+    title:"[U12-EX] 渗流合法地板", short:"0.742 L3 (P=.141) · L2 M=2..4", pct:"100% [T]",
+    formula:"p_u12 = exp(-(t_c/3) φ(r_c)) + K=3 对称棋盘格 + [U17-Pout-6j]",
+    metrics:["B104 捕获并永久修复 1/3 Chernoff 因子，附 3-格面玩具硬断言。","0.742@2.200 严格 L3-PERC (P=0.1414<0.2488)；[0.78..5.40] 全部合法 L2-PEIER。"],
+    prov:"B91/B101/B104/B105 (p2_r1324, r1332, r1334)", up:["base_hk","odd_decim"], down:["cone_b","boot_c"] },
+  { id:"u23_m4", x: 55, y:-55, z:-10, shape:"lattice", track:"trackB", status:"t", sym:"Ͷ₁",
+    title:"[U23-M4-EXACT] 1/4-匹配 F_UB", short:"IR BG_slk -58%..-80% · 1.50破壁!", pct:"100% [T]",
+    formula:"M₄ ⊂ E(T_L³) 1/4-匹配条件 Gibbs (2D FFT×DST, 2.11e-15), ∀ even L≥2",
+    metrics:["100% 零-MC、全偶数 L≥2 一致；暴砍 IR BG_slk -58.2%..-80.4%。","B108 发现 BG-Cop(E\\M4)+M4 砍 1.500 F_UB 至 0.992–1.012；B109 正升为 100% 零-MC [T]！"],
+    prov:"B107/B108 (p2_r1339, r1342) · B109 (p2_r1344) 运行中", up:["base_hk","odd_decim"], down:["cone_b","boot_c","gap_1500"] },
+  { id:"cone_b", x: 135, y: 25, z:-75, shape:"dodeca", track:"trackB", status:"run", sym:"Ͷ₂",
+    title:"[U8-EX]+[U20-SCHUR-3] CapW-S3 锥", short:"18/20 (90.0%) BF 正式锁死! 仅余 1.500", pct:"96% [T]",
+    formula:"CapW-S3 + [U20-SCHUR-3] (SO(3) 非阿贝尔 Schur, 576×576 10/10) + [U20-JOINT-6j]",
+    metrics:["B108 正式锁死 18/20 = 90.0% 合法无边界闭合（11/20 纯 Neumann，单点亦全闭！）。","1.00=0.645*/0.466*, 2.00=0.871*/0.790*；同步锁 8 组 E2E 零-MC；245/245 MC 零违例！"],
+    prov:"B97–B108 (p2_r1321..r1342c) · B109 冲 20/20 运行中", up:["pw_zmc","rotor_a","perc_u12","u23_m4","litmus"], down:["gap_1500","gap_zmc","target_2bb"] },
+
+  // L2 Track C (bottom orbital lane: y ~ +150, z ~ +40..130)
+  { id:"bochner_c", x: -40, y: 120, z: 95, shape:"torus", track:"trackC", status:"t", sym:"Ϡ",
+    title:"[U21]+[U22] 4-链 Bochner", short:"s2E_LB 达 93–99% MC3", pct:"100% [T]",
+    formula:"(S³)⁴ Bochner–CR + [U22-4G-1L] c_1L: 6.0→4.0 + 10L dk>0 零交换子",
+    metrics:["零 F_UB/MC 下将 Var_LB 暴抬 +10^56×，[U22] 抬 s2E_LB 至真 MC3 之 93%–99%。","12k 点凹包硬断言 -1.15e-16，0/561 双 3D/4D MC 违例。"],
+    prov:"C89–C102 (p2_r1226..r1336) [T]", up:["odd_decim"], down:["boot_c","flow_c"] },
+  { id:"boot_c", x: 55, y: 165, z: -20, shape:"gyro", track:"trackC", status:"t", sym:"Ϛ",
+    title:"3-行无染色自举 C_g^ZMC", short:"4/4 直接 E2E · C105 攻 BL_ex", pct:"100% [T]",
+    formula:"3-Row No-Coloring Bootstrap + [U17-4S-6j] 倾斜凸性 (-15%..-29%)",
+    metrics:["已闭 4/4 直接 E2E；0.742@2.20 L3 仅差 +0.008 锁第 5 组。","C104 定位 2.00 缺口 100% 来自 BL_ex (3.78×)、s2_ub (1.36×)、Var_LB (1.36×)；C105 正破壁！"],
+    prov:"C85–C104 (p2_r1236..r1343) · C105 (p2_r1346) 运行中", up:["liouville_u20","perc_u12","u23_m4","bochner_c"], down:["flow_c","gap_w3","gap_zmc"] },
+  { id:"flow_c", x: 145, y: 155, z: 115, shape:"vortex", track:"trackC", status:"run", sym:"Ϙ₂",
+    title:"实跑离散 M=6 四轴 RG 流 W3", short:"14/20 逐点 · 全 3 条 W3 破 2.50 (63.4%)!", pct:"98% [T]/[C]",
+    formula:"β_{k+1} = β_k - Δβ_net(β_k, d_k),  K_tight ≡ 1.0,  零继承 C_g^ZMC",
+    metrics:["C103+C104 锁 14/20 逐点（1.00 NA=1.046 接 A143 8.53 即破 15/20！）。","全部 3 条实跑 W3 含纯 Neu 破 2.500_Vol1 达 2.446–2.481_Vol1 (62.7%–63.4%)！"],
+    prov:"C96–C104 (p2_r1320..r1343) · C105 运行中", up:["liouville_u20","rotor_a","bochner_c","boot_c","litmus"], down:["gap_w3","target_2bb"] },
+
+  // L3 Final 3 Open Portals (x = 325)
+  { id:"gap_1500", x: 325, y:-130, z: 50, shape:"portal", track:"gaps", status:"open", sym:"Ω₁",
+    title:"缺口 1：唯一未闭耦合 1.500", short:"仅余 2/20 行 · 距线 ~8%!", pct:"冲 20/20",
+    formula:"1.500_Vol1 (0.750_fcrt) @ 1.310: B109 零-MC F_UB≤1.00 + A144 D_KB ≥ 13.5",
+    metrics:["全窗 10 个耦合已闭 9 个 (18/20)，仅余 1.500_Vol1 (VI & NA)！","A143 已达 1.500@1.310 NA=12.95，距 B108 F_UB=0.995 仅差 ~8%。","B109 + A144 同步夹击，破线即达成 20/20 = 100.0% BF！"],
+    prov:"B109 (p2_r1344) + A144 (p2_r1345) 并行冲刺中", up:["rotor_a","u23_m4","cone_b"], down:["target_2bb"] },
+  { id:"gap_w3", x: 325, y: 15, z: -85, shape:"portal", track:"gaps", status:"open", sym:"Ω₂",
+    title:"缺口 2：W3 实跑至 ≤0.7420", short:"63.4% (2.446) → 100%", pct:"63.4%→100%",
+    formula:"W3_FULL: 5.4000_Vol1 ──(K_tight=1)──▶ ≤ 0.7420_Vol1 (OBS2-31)",
+    metrics:["W3y 已推进至 2.446_Vol1 (63.4%)；余 2.446 → 0.7420 走廊。","A144 2.250@1.085 + C105 砍 BL_ex 后将直穿 2.25 → 2.00_Vol1 (>73%)！"],
+    prov:"C105 (p2_r1346) + A144 (p2_r1345) 并行冲刺中", up:["ir_floor","boot_c","flow_c"], down:["target_2bb"] },
+  { id:"gap_zmc", x: 325, y: 150, z: 45, shape:"portal", track:"gaps", status:"open", sym:"Ω₃",
+    title:"缺口 3：全窗 100% 零-MC", short:"8 组 E2E → 全窗零-MC", pct:"8 组 E2E",
+    formula:"0 MC samples in Track A + B + C across [0.7420, 5.4000]_Vol1",
+    metrics:["已锁 8 组 100% E2E 零-MC；2.50 零-MC 刚飙至 13.92 (+73.6%)。","0.860 仅差 +0.075 锁第 9 组；A144 正用 J1=5/J2=8 冲 0.860 与 3.000。"],
+    prov:"A144 + B109 + C105 并行冲刺中", up:["pw_zmc","cone_b","boot_c"], down:["target_2bb"] },
+
+  // L4 Master Target & Ascension (x = 505)
+  { id:"target_2bb", x: 505, y:-25, z: 0, shape:"reactor", track:"target", status:"run", sym:"Ϟ₄",
+    title:"阶段 1：2B-B [T] 合龙总枢", short:"m(β) > 0 ∀ β∈(0.742, 5.400)", pct:"91.0% [C]/[U]",
+    formula:"∀ β_Vol1 ∈ (0.7420, 5.4000),  m_{0++}(β_Vol1) > 0 无条件成立",
+    metrics:["当前诚实进度 91.0%（保留 7.0% 终局合龙缓冲），SU(2) 主链 92.3%。","Ω₁ + Ω₂ + Ω₃ 全部 100% 零-MC 闭环后立即封卷 2B-B [T] 并自动触发阶段 2！"],
+    prov:"Stage 1 总目标 (docs/clay-progress-dashboard.html)", up:["ir_floor","uv_corr","cone_b","flow_c","gap_1500","gap_w3","gap_zmc"], down:["stage234"] },
+  { id:"stage234", x: 505, y: 155, z: -20, shape:"prism", track:"next", status:"next", sym:"ϒ·Ͽ",
+    title:"阶段 2 → 3 → 4 下游升维", short:"审计 → Lean 4 → 顶级论文", pct:"待自动触发",
+    formula:"S2: ϒ+ϼ+϶ (连续极限/OS4/一般群G) → S3: Ͽ (Lean4 0 sorry) → S4: 论文",
+    metrics:["阶段 2：全链 Clay 红队审计（Vol III C-3b 85% 现成）。","阶段 3（论文前强制）：解冻 Lean 4 全量 0 sorry + lake build。","阶段 4：复用 Vol III + Pillar 1，铸造完整顶级论文。"],
+    prov:"四阶段锁定总路线图", up:["target_2bb"], down:[] }
+];
+
+const EDGES = [
+  ["base_hk","odd_decim","g"], ["base_hk","u23_m4","g"], ["base_hk","perc_u12","g"],
+  ["uv_corr","liouville_u20","g"], ["uv_corr","target_2bb","g"],
+  ["ir_floor","gap_w3","g"], ["ir_floor","target_2bb","g"],
+  ["litmus","odd_decim","g"], ["litmus","rotor_a","g"], ["litmus","cone_b","g"], ["litmus","flow_c","g"],
+  ["odd_decim","pw_zmc","c"], ["odd_decim","rotor_a","c"], ["odd_decim","perc_u12","g"],
+  ["odd_decim","u23_m4","g"], ["odd_decim","bochner_c","g"], ["odd_decim","liouville_u20","g"],
+  ["liouville_u20","boot_c","a"], ["liouville_u20","flow_c","a"],
+  ["pw_zmc","cone_b","c"], ["pw_zmc","gap_zmc","c"],
+  ["rotor_a","cone_b","a"], ["rotor_a","flow_c","a"], ["rotor_a","gap_1500","r"],
+  ["perc_u12","cone_b","g"], ["perc_u12","boot_c","g"],
+  ["u23_m4","cone_b","g"], ["u23_m4","boot_c","g"], ["u23_m4","gap_1500","r"],
+  ["cone_b","gap_1500","r"], ["cone_b","gap_zmc","c"], ["cone_b","target_2bb","g"],
+  ["bochner_c","boot_c","g"], ["bochner_c","flow_c","g"],
+  ["boot_c","flow_c","a"], ["boot_c","gap_w3","r"], ["boot_c","gap_zmc","c"],
+  ["flow_c","gap_w3","r"], ["flow_c","target_2bb","a"],
+  ["gap_1500","target_2bb","r"], ["gap_w3","target_2bb","r"], ["gap_zmc","target_2bb","c"],
+  ["target_2bb","stage234","p"]
+];
+
+// 3D Real-Axis β_Vol1 Bridge Beacons floating at y = +275
+const ANCHORS = [
+  { b:"0.742", fc:"0.371", st:"e2e", label:"0.742 双E2E!", note:"L3-PERC P=.141 · B108=0.4005* / @1.95=0.0316*" },
+  { b:"0.780", fc:"0.390", st:"e2e", label:"0.780 E2E", note:"A139 零-MC 0.60 · B108=0.0986* / C104=0.287*" },
+  { b:"0.820", fc:"0.410", st:"e2e", label:"0.820 E2E", note:"A140 零-MC 0.82 · B108=0.2431* / C104=0.487*" },
+  { b:"0.860", fc:"0.430", st:"near",label:"0.860 冲第9", note:"A141=0.80 vs B108=0.875 (+0.075); A144 J5/8 冲线!" },
+  { b:"1.000", fc:"0.500", st:"bf",  label:"1.000 锁死", note:"B108=0.645* VI / 0.466* NA (A143 8.53 零方差!)" },
+  { b:"1.500", fc:"0.750", st:"open",label:"1.500 唯一缺口!", note:"全窗仅余 2/20 行! A143@1.31=12.95 距 B109 仅 ~8%!" },
+  { b:"2.000", fc:"1.000", st:"bf",  label:"2.000 锁死", note:"B108=0.871* VI / 0.790* NA (单点亦全闭!)" },
+  { b:"2.500", fc:"1.250", st:"bf",  label:"2.500 W3穿破!", note:"B=0.465* / C=0.681* · W3y 63.4% 破至 2.446 · ZMC 13.92!" },
+  { b:"2.750", fc:"1.375", st:"bf",  label:"2.750 双闭", note:"B=0.441*/0.427* · C=0.639*/0.611*" },
+  { b:"3.000", fc:"1.500", st:"bf",  label:"3.000 双闭", note:"B=0.479*/0.543* · ZMC 12.00 (A144 冲第 10 E2E!)" },
+  { b:"3.500", fc:"1.750", st:"e2e", label:"3.500 E2E", note:"A138 零-MC 21.84 · B108=0.9047* [第 5 E2E!]" },
+  { b:"4.500", fc:"2.250", st:"e2e", label:"4.500 E2E", note:"A132 零-MC 20.05 · B108=0.9056* [第 6 E2E!]" },
+  { b:"5.400", fc:"2.700", st:"e2e", label:"5.400 双E2E", note:"34.10 (0.210*/0.657*) & 24.37 (0.429*) [7/8 E2E!]" }
+];
+
+const COLORS = {
+  t:    { main:"#22c55e", glow:"rgba(34,197,94,0.45)",   txt:"#86efac", badge:"b-t",   btxt:"[T] 已证闭合" },
+  e2e:  { main:"#38bdf8", glow:"rgba(56,189,248,0.50)",  txt:"#bae6fd", badge:"b-e2e", btxt:"100% 零-MC" },
+  run:  { main:"#f59e0b", glow:"rgba(245,158,11,0.48)",  txt:"#fde68a", badge:"b-run", btxt:"冲线中" },
+  open: { main:"#f87171", glow:"rgba(248,113,113,0.58)", txt:"#fecaca", badge:"b-open",btxt:"待合龙 [C]/[U]" },
+  next: { main:"#a78bfa", glow:"rgba(167,139,250,0.45)", txt:"#ddd6fe", badge:"b-next",btxt:"下游阶段" }
+};
+const E_COL = { g:"#22c55e", c:"#38bdf8", a:"#f59e0b", r:"#f87171", p:"#a78bfa" };
+const nodeById = Object.fromEntries(NODES.map(n => [n.id, n]));
+
+/* ============================================================================
+   2. PROCEDURAL 3D WIREFRAME POLYHEDRA BUILDERS
+   ============================================================================ */
+function makeCube(r) {
+  const v = [];
+  for (const x of [-r,r]) for (const y of [-r,r]) for (const z of [-r,r]) v.push([x,y,z]);
+  const e = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+  return { v, e };
+}
+function makeTesseract(r) {
+  const a = makeCube(r), b = makeCube(r * 0.52);
+  const v = a.v.concat(b.v);
+  const e = a.e.concat(b.e.map(([i,j]) => [i+8, j+8]));
+  for (let i = 0; i < 8; i++) e.push([i, i+8]);
+  return { v, e };
+}
+function makeOcta(r) {
+  const v = [[r,0,0],[-r,0,0],[0,r,0],[0,-r,0],[0,0,r],[0,0,-r]];
+  const e = [[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[4,3],[3,5],[5,2]];
+  return { v, e };
+}
+function makeIcosa(r) {
+  const t = (1 + Math.sqrt(5)) / 2;
+  const raw = [
+    [-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],
+    [0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],
+    [t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]
+  ];
+  const s = r / Math.hypot(1, t);
+  const v = raw.map(([x,y,z]) => [x*s, y*s, z*s]);
+  const e = [];
+  for (let i = 0; i < v.length; i++) for (let j = i+1; j < v.length; j++) {
+    const d = Math.hypot(v[i][0]-v[j][0], v[i][1]-v[j][1], v[i][2]-v[j][2]);
+    if (d < r * 1.15) e.push([i, j]);
+  }
+  return { v, e };
+}
+function makeRing(r, segs, axis) {
+  const v = [], e = [];
+  for (let i = 0; i < segs; i++) {
+    const a = (i / segs) * Math.PI * 2;
+    const c = Math.cos(a) * r, s = Math.sin(a) * r;
+    if (axis === 0) v.push([0, c, s]);
+    else if (axis === 1) v.push([c, 0, s]);
+    else v.push([c, s, 0]);
+    e.push([i, (i+1) % segs]);
+  }
+  return { v, e };
+}
+function mergeMeshes(list) {
+  const v = [], e = [];
+  for (const m of list) {
+    const off = v.length;
+    for (const p of m.v) v.push(p);
+    for (const [i,j] of m.e) e.push([i+off, j+off]);
+  }
+  return { v, e };
+}
+function makeSphere(r) { return mergeMeshes([makeRing(r, 18, 0), makeRing(r, 18, 1), makeRing(r, 18, 2)]); }
+function makeGyro(r) { return mergeMeshes([makeRing(r, 20, 0), makeRing(r*0.80, 18, 1), makeRing(r*0.60, 16, 2), makeOcta(r*0.42)]); }
+function makeSlice(r) {
+  const v = [], e = [];
+  const g = [-r, 0, r];
+  for (const z of [-r*0.42, r*0.42]) {
+    const off = v.length;
+    for (const x of g) for (const y of g) v.push([x, y, z]);
+    for (let i=0;i<3;i++) for (let j=0;j<2;j++) {
+      e.push([off+i*3+j, off+i*3+j+1]);
+      e.push([off+j*3+i, off+(j+1)*3+i]);
+    }
+  }
+  for (let i=0;i<9;i+=2) e.push([i, i+9]);
+  return { v, e };
+}
+function makeTorus(r) {
+  const v = [], e = [], N = 22;
+  for (let i = 0; i < N; i++) {
+    const a = (i / N) * Math.PI * 2;
+    const rr = r * (0.76 + 0.24 * Math.cos(3 * a));
+    v.push([Math.cos(a)*rr, Math.sin(a)*rr, Math.sin(3*a)*r*0.36]);
+    e.push([i, (i+1)%N]);
+  }
+  return mergeMeshes([{ v, e }, makeRing(r*0.98, 18, 2)]);
+}
+function makeVortex(r) {
+  const v = [], e = [], N = 26;
+  for (let i = 0; i < N; i++) {
+    const t = i / (N - 1);
+    const ang = t * Math.PI * 4.5;
+    const rad = r * (0.28 + 0.78 * t);
+    v.push([Math.cos(ang)*rad, (t - 0.5)*r*1.5, Math.sin(ang)*rad]);
+    if (i > 0) e.push([i-1, i]);
+  }
+  return { v, e };
+}
+function makePortal(r) { return mergeMeshes([makeRing(r, 22, 0), makeRing(r*0.72, 16, 0), makeOcta(r*0.48)]); }
+function makeReactor(r) { return mergeMeshes([makeIcosa(r*1.12), makeRing(r*1.42, 24, 1), makeRing(r*1.26, 22, 0)]); }
+function makePrism(r) {
+  const v = [], e = [];
+  for (let i=0;i<6;i++) {
+    const a = i*Math.PI/3;
+    v.push([Math.cos(a)*r*0.82, -r*0.95, Math.sin(a)*r*0.82]);
+    v.push([Math.cos(a)*r*0.82,  r*0.95, Math.sin(a)*r*0.82]);
+    e.push([i*2, i*2+1], [i*2, ((i+1)%6)*2], [i*2+1, ((i+1)%6)*2+1]);
+  }
+  return { v, e };
+}
+
+const MESHES = {};
+for (const n of NODES) {
+  const r = n.id === "target_2bb" ? 34 : (n.status === "open" ? 27 : 24);
+  if (n.shape === "tesseract") MESHES[n.id] = makeTesseract(r);
+  else if (n.shape === "octa") MESHES[n.id] = makeOcta(r);
+  else if (n.shape === "gyro") MESHES[n.id] = makeGyro(r);
+  else if (n.shape === "slice") MESHES[n.id] = makeSlice(r*0.92);
+  else if (n.shape === "torus") MESHES[n.id] = makeTorus(r);
+  else if (n.shape === "sphere") MESHES[n.id] = makeSphere(r);
+  else if (n.shape === "icosa" || n.shape === "dodeca") MESHES[n.id] = makeIcosa(r*1.05);
+  else if (n.shape === "cube" || n.shape === "lattice") MESHES[n.id] = makeTesseract(r*0.92);
+  else if (n.shape === "vortex") MESHES[n.id] = makeVortex(r);
+  else if (n.shape === "portal") MESHES[n.id] = makePortal(r);
+  else if (n.shape === "reactor") MESHES[n.id] = makeReactor(r);
+  else MESHES[n.id] = makePrism(r);
+}
+
+/* ============================================================================
+   3. 3D CAMERA, PROJECTION, STARFIELD & PACKET PARTICLES
+   ============================================================================ */
+const canvas = document.getElementById("scene");
+const ctx = canvas.getContext("2d");
+let W = 0, H = 0, DPR = 1;
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = Math.floor(W * DPR); canvas.height = Math.floor(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+window.addEventListener("resize", resize);
+resize();
+
+// Smooth damped camera
+const cam = {
+  yaw: -0.34, pitch: 0.24, dist: 1220, tx: 45, ty: 20, tz: 0,
+  tYaw: -0.34, tPitch: 0.24, tDist: 1220, tTx: 45, tTy: 20, tTz: 0
+};
+let autoSpin = true;
+let activeFilter = "all";
+let selectedId = "target_2bb";
+let hoveredId = null;
+
+// Ambient 3D starfield
+const STARS = Array.from({ length: 220 }, () => ({
+  x: (Math.random() - 0.5) * 2600,
+  y: (Math.random() - 0.5) * 1800,
+  z: (Math.random() - 0.5) * 2200,
+  s: 0.6 + Math.random() * 1.5,
+  a: 0.15 + Math.random() * 0.45
+}));
+
+// Animated proof-packet pulses along edges
+const PACKETS = [];
+for (const [fi, ti, ck] of EDGES) {
+  const count = ck === "r" ? 3 : 2;
+  for (let k = 0; k < count; k++) {
+    PACKETS.push({ fi, ti, ck, u: k / count + Math.random() * 0.2, spd: 0.16 + Math.random() * 0.11 });
+  }
+}
+
+function project(x, y, z) {
+  const dx = x - cam.tx, dy = y - cam.ty, dz = z - cam.tz;
+  const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+  const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+  const x1 = dx * cy - dz * sy;
+  const z1 = dx * sy + dz * cy;
+  const y2 = dy * cp - z1 * sp;
+  const z2 = dy * sp + z1 * cp + cam.dist;
+  if (z2 < 60) return null;
+  const fov = Math.min(W, H) * 1.05;
+  const scale = fov / z2;
+  // Offset center slightly left when inspector is open
+  const inspOpen = !document.getElementById("inspector").classList.contains("hidden");
+  const cx = inspOpen && W > 960 ? (W - 340) * 0.5 : W * 0.5;
+  return { sx: cx + x1 * scale, sy: H * 0.5 + y2 * scale, scale, z: z2 };
+}
+
+function rotLocal(p, ax, ay, az) {
+  let [x, y, z] = p;
+  let c = Math.cos(ay), s = Math.sin(ay);
+  [x, z] = [x*c - z*s, x*s + z*c];
+  c = Math.cos(ax); s = Math.sin(ax);
+  [y, z] = [y*c - z*s, y*s + z*c];
+  c = Math.cos(az); s = Math.sin(az);
+  [x, y] = [x*c - y*s, x*s + y*c];
+  return [x, y, z];
+}
+
+function edgePoint(a, b, u) {
+  const mx = (a.x + b.x) * 0.5;
+  const my = (a.y + b.y) * 0.5;
+  const mz = (a.z + b.z) * 0.5 + ((a.z === b.z) ? 25 : 0);
+  const c1x = a.x + (b.x - a.x) * 0.42, c1y = a.y, c1z = a.z + (mz - a.z) * 0.4;
+  const c2x = b.x - (b.x - a.x) * 0.42, c2y = b.y, c2z = b.z + (mz - b.z) * 0.4;
+  const t = 1 - u;
+  return [
+    t*t*t*a.x + 3*t*t*u*c1x + 3*t*u*u*c2x + u*u*u*b.x,
+    t*t*t*a.y + 3*t*t*u*c1y + 3*t*u*u*c2y + u*u*u*b.y,
+    t*t*t*a.z + 3*t*t*u*c1z + 3*t*u*u*c2z + u*u*u*b.z
+  ];
+}
+
+/* ============================================================================
+   4. DEPENDENCY GRAPH & INSPECTOR UI
+   ============================================================================ */
+function getReachable(id, dir) {
+  const seen = new Set(), stack = [id];
+  while (stack.length) {
+    const u = stack.pop();
+    const arr = dir === "up" ? nodeById[u].up : nodeById[u].down;
+    for (const v of arr) if (!seen.has(v)) { seen.add(v); stack.push(v); }
+  }
+  return seen;
+}
+
+function isNodeHighlighted(n, upSet, downSet) {
+  if (activeFilter === "t") return n.status === "t" || n.status === "e2e";
+  if (activeFilter === "gaps") return n.status === "open" || ["target_2bb","rotor_a","u23_m4","cone_b","boot_c","flow_c","pw_zmc"].includes(n.id);
+  if (activeFilter === "trackA") return n.track === "trackA" || ["odd_decim","gap_1500","gap_zmc","target_2bb"].includes(n.id);
+  if (activeFilter === "trackB") return n.track === "trackB" || ["odd_decim","gap_1500","gap_zmc","target_2bb"].includes(n.id);
+  if (activeFilter === "trackC") return n.track === "trackC" || ["odd_decim","liouville_u20","gap_w3","target_2bb"].includes(n.id);
+  return n.id === selectedId || upSet.has(n.id) || downSet.has(n.id);
+}
+
+function selectNode(id, fly = true) {
+  selectedId = id;
+  const n = nodeById[id];
+  const cm = COLORS[n.status];
+  document.getElementById("i-sym").textContent = n.sym;
+  document.getElementById("i-sym").style.color = cm.main;
+  document.getElementById("i-title").textContent = n.title;
+  document.getElementById("i-sub").textContent = `${n.short} · ${n.pct}`;
+  document.getElementById("i-badges").innerHTML = `<span class="badge ${cm.badge}">${cm.btxt}</span><span class="badge b-e2e">${n.pct}</span>`;
+  document.getElementById("i-formula").textContent = n.formula;
+  document.getElementById("i-metrics").innerHTML = n.metrics.map(m => `<li>${m}</li>`).join("");
+  document.getElementById("i-prov").textContent = n.prov;
+
+  document.getElementById("i-up").innerHTML = n.up.length
+    ? n.up.map(u => `<span class="chip" data-j="${u}">${nodeById[u].sym} ${nodeById[u].title}</span>`).join("")
+    : `<span style="color:#64748b;font-size:0.72rem;">基础底座（无上游前置）</span>`;
+  document.getElementById("i-down").innerHTML = n.down.length
+    ? n.down.map(d => `<span class="chip" data-j="${d}">${nodeById[d].sym} ${nodeById[d].title}</span>`).join("")
+    : `<span style="color:#64748b;font-size:0.72rem;">终极交付（阶段 2–4）</span>`;
+
+  document.querySelectorAll(".chip[data-j]").forEach(el => {
+    el.addEventListener("click", () => selectNode(el.dataset.j, true));
+  });
+
+  if (fly) {
+    cam.tTx = n.x * 0.68;
+    cam.tTy = n.y * 0.68;
+    cam.tTz = n.z * 0.68;
+    cam.tDist = 880;
+  }
+}
+
+/* ============================================================================
+   5. CINEMATIC 3D GUIDED TOUR
+   ============================================================================ */
+const TOUR = [
+  { id:"base_hk", yaw:-0.45, pitch:0.22, dist:860, txt:"【1/8 底座与试金石】Vol I 热核 OS2 (Ͳ)、Lean 4 IR 地板 (Ϳ ≤0.742)、UV 走廊 (Ϝ ≥5.40) 与 4/4 物理试金石 (Ϸ) 构成零漏洞地基。" },
+  { id:"odd_decim", yaw:-0.25, pitch:0.20, dist:820, txt:"【2/8 奇层换轨 Ϙ₀】直接奇层抽样保持 T_coarse ≡ T² ⪰ 0，彻底消灭时间桥 H₆，并与 Liouville 测地线流 Ϙ₁ 打通全窗反屏蔽。" },
+  { id:"pw_zmc", yaw: 0.25, pitch:0.32, dist:820, txt:"【3/8 Track A 零-MC 引擎 Ϻ·Ͱ】J1=5/J2=8 零-MC PW 已锁 8 组 E2E 并将 2.50 飙至 13.92 (+73.6%)；A143 完成 1/2/2.5 全 3-Seed 锁死！" },
+  { id:"cone_b", yaw: 0.10, pitch:0.18, dist:800, txt:"【4/8 Track B 零-MC 锥 Ͷ·Ϗ】[U23-M4-EXACT] 暴砍 IR BG_slk -58%..-80%；B108 正式锁死 18/20 = 90.0% 无边界闭合（单点全闭！）！" },
+  { id:"flow_c", yaw:-0.30, pitch:0.30, dist:820, txt:"【5/8 Track C 实跑流 Ϙ·Ϡ·Ϛ】[U22] 将 s2E_LB 推至 93–99% MC3；全部 3 条实跑 M=6 W3 含纯 Neumann 轰穿 2.50_Vol1 达 63.4%！" },
+  { id:"gap_1500", yaw: 0.42, pitch:0.18, dist:760, txt:"【6/8 唯一未闭耦合 Ω₁: 1.500_Vol1】全窗 10 锚点仅余此 2/20 行！A143@1.31=12.95 距 B109 BG-Cop(E\\M4)+M4 仅 ~8%，正在最终夹击！" },
+  { id:"target_2bb", yaw: 0.35, pitch:0.25, dist:860, txt:"【7/8 2B-B [T] 合龙总枢 Ϟ₄】当前诚实 91.0%（SU(2) 92.3%）；一旦 Ω₁+Ω₂+Ω₃ 全零-MC 闭环，立即自动触发阶段 2→3→4！" },
+  { id:"target_2bb", yaw:-0.34, pitch:0.24, dist:1220, tx:45, ty:20, tz:0, txt:"【8/8 3D 全景总览】自由拖拽旋转或点击底部实轴 β_Vol1 灯柱，逐一检视 13 个耦合锚点的实时闭合状态！" }
+];
+let tourTimer = null, tourIdx = 0;
+
+function stopTour() {
+  if (tourTimer) { clearInterval(tourTimer); tourTimer = null; }
+  const btn = document.getElementById("btn-tour");
+  btn.classList.remove("playing");
+  btn.textContent = "▶ 自动 3D 巡航导览";
+  document.getElementById("tour-banner").classList.remove("show");
+}
+function runTourStep() {
+  const step = TOUR[tourIdx];
+  selectNode(step.id, true);
+  cam.tYaw = step.yaw; cam.tPitch = step.pitch; cam.tDist = step.dist;
+  if (step.tx !== undefined) { cam.tTx = step.tx; cam.tTy = step.ty; cam.tTz = step.tz; }
+  document.getElementById("tour-step").textContent = `3D 自动巡航 · ${tourIdx + 1} / ${TOUR.length}`;
+  document.getElementById("tour-text").textContent = step.txt;
+  document.getElementById("tour-banner").classList.add("show");
+  tourIdx = (tourIdx + 1) % TOUR.length;
+}
+document.getElementById("btn-tour").addEventListener("click", () => {
+  if (tourTimer) { stopTour(); return; }
+  autoSpin = false;
+  document.getElementById("btn-spin").classList.remove("active");
+  document.getElementById("btn-spin").textContent = "自转: 关";
+  const btn = document.getElementById("btn-tour");
+  btn.classList.add("playing");
+  btn.textContent = "⏸ 停止巡航";
+  tourIdx = 0;
+  runTourStep();
+  tourTimer = setInterval(runTourStep, 5200);
+});
+
+/* ============================================================================
+   6. MOUSE & BUTTON INTERACTIONS
+   ============================================================================ */
+let dragging = false, moved = false, lastX = 0, lastY = 0;
+let screenNodes = [], screenAnchors = [];
+
+canvas.addEventListener("mousedown", e => {
+  dragging = true; moved = false; lastX = e.clientX; lastY = e.clientY;
+  if (tourTimer) stopTour();
+});
+window.addEventListener("mousemove", e => {
+  if (dragging) {
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    if (Math.hypot(dx, dy) > 3) moved = true;
+    cam.tYaw -= dx * 0.0065;
+    cam.tPitch = Math.max(-1.25, Math.min(1.25, cam.tPitch + dy * 0.0065));
+    lastX = e.clientX; lastY = e.clientY;
+  } else {
+    let hit = null;
+    for (const sn of screenNodes) {
+      if (Math.hypot(e.clientX - sn.sx, e.clientY - sn.sy) < sn.rad) { hit = sn.id; break; }
+    }
+    hoveredId = hit;
+    canvas.style.cursor = hit ? "pointer" : "grab";
+  }
+});
+window.addEventListener("mouseup", e => {
+  if (dragging && !moved) {
+    // Check node hit
+    for (const sn of screenNodes) {
+      if (Math.hypot(e.clientX - sn.sx, e.clientY - sn.sy) < sn.rad) {
+        selectNode(sn.id, true);
+        dragging = false;
+        return;
+      }
+    }
+    // Check 3D real-axis anchor beacon hit
+    for (const sa of screenAnchors) {
+      if (Math.hypot(e.clientX - sa.sx, e.clientY - sa.sy) < 18) {
+        document.getElementById("tour-step").textContent = `实轴锚点 β_Vol1 = ${sa.a.b}（β_fcrt = ${sa.a.fc}）`;
+        document.getElementById("tour-text").textContent = `${sa.a.label} — ${sa.a.note}`;
+        document.getElementById("tour-banner").classList.add("show");
+        dragging = false;
+        return;
+      }
+    }
+  }
+  dragging = false;
+});
+canvas.addEventListener("wheel", e => {
+  e.preventDefault();
+  cam.tDist = Math.max(460, Math.min(2000, cam.tDist + e.deltaY * 0.85));
+}, { passive: false });
+
+document.querySelectorAll("button[data-cam]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    stopTour();
+    document.querySelectorAll("button[data-cam]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const c = btn.dataset.cam;
+    if (c === "iso") { cam.tYaw = -0.34; cam.tPitch = 0.24; cam.tDist = 1220; cam.tTx = 45; cam.tTy = 20; cam.tTz = 0; }
+    else if (c === "top") { cam.tYaw = 0; cam.tPitch = 1.18; cam.tDist = 1320; cam.tTx = 30; cam.tTy = 0; cam.tTz = 0; }
+    else if (c === "gap1500") { selectNode("gap_1500", true); cam.tYaw = 0.42; cam.tPitch = 0.18; cam.tDist = 740; }
+    else if (c === "axis") { cam.tYaw = -0.05; cam.tPitch = 0.34; cam.tDist = 960; cam.tTx = 25; cam.tTy = 235; cam.tTz = 0; }
+  });
+});
+
+document.querySelectorAll("button[data-filter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("button[data-filter]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+  });
+});
+
+document.getElementById("btn-spin").addEventListener("click", function() {
+  autoSpin = !autoSpin;
+  this.classList.toggle("active", autoSpin);
+  this.textContent = autoSpin ? "自转: 开" : "自转: 关";
+});
+document.getElementById("btn-insp").addEventListener("click", function() {
+  const hidden = document.getElementById("inspector").classList.toggle("hidden");
+  this.classList.toggle("active", !hidden);
+  this.textContent = hidden ? "面板: 关" : "面板: 开";
+});
+document.getElementById("btn-ng").addEventListener("click", function() {
+  const show = document.getElementById("ng-modal").classList.toggle("show");
+  this.classList.toggle("active", show);
+});
+document.getElementById("close-ng").addEventListener("click", () => {
+  document.getElementById("ng-modal").classList.remove("show");
+  document.getElementById("btn-ng").classList.remove("active");
+});
+
+/* ============================================================================
+   7. REAL-TIME 60FPS 3D RENDER LOOP
+   ============================================================================ */
+let lastT = performance.now();
+function render(now) {
+  const dt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now;
+  const t = now * 0.001;
+
+  if (autoSpin && !dragging) cam.tYaw += dt * 0.14;
+
+  // Damped camera interpolation
+  const k = 1 - Math.exp(-dt * 6.5);
+  cam.yaw += (cam.tYaw - cam.yaw) * k;
+  cam.pitch += (cam.tPitch - cam.pitch) * k;
+  cam.dist += (cam.tDist - cam.dist) * k;
+  cam.tx += (cam.tTx - cam.tx) * k;
+  cam.ty += (cam.tTy - cam.ty) * k;
+  cam.tz += (cam.tTz - cam.tz) * k;
+
+  // Deep cosmic gradient background
+  const bgGrad = ctx.createRadialGradient(W*0.35, H*0.25, 40, W*0.5, H*0.5, Math.max(W, H)*0.85);
+  bgGrad.addColorStop(0, "#0d1a38");
+  bgGrad.addColorStop(0.55, "#060b18");
+  bgGrad.addColorStop(1, "#03060f");
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, W, H);
+
+  // 1. 3D Starfield
+  for (const s of STARS) {
+    const p = project(s.x, s.y, s.z);
+    if (!p) continue;
+    ctx.fillStyle = `rgba(186, 230, 253, ${s.a * Math.min(1, p.scale * 1.4)})`;
+    ctx.beginPath();
+    ctx.arc(p.sx, p.sy, Math.max(0.6, s.s * p.scale * 1.2), 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 2. Subtle 3D Floor Reference Grid at y = 275
+  ctx.strokeStyle = "rgba(56, 189, 248, 0.075)";
+  ctx.lineWidth = 1;
+  for (let gx = -520; gx <= 520; gx += 130) {
+    const p1 = project(gx, 275, -220), p2 = project(gx, 275, 220);
+    if (p1 && p2) { ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke(); }
+  }
+  for (let gz = -220; gz <= 220; gz += 110) {
+    const p1 = project(-520, 275, gz), p2 = project(520, 275, gz);
+    if (p1 && p2) { ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke(); }
+  }
+
+  // 3. 3D Real-Axis β_Vol1 Bridge Ribbon at y = 275, z = 0
+  screenAnchors = [];
+  const aPts = ANCHORS.map((a, idx) => {
+    const x = -460 + (idx / (ANCHORS.length - 1)) * 960;
+    const p = project(x, 275, 0);
+    return { a, x, p };
+  });
+  // Ribbon spine
+  ctx.lineWidth = 3;
+  for (let i = 0; i < aPts.length - 1; i++) {
+    const p1 = aPts[i].p, p2 = aPts[i+1].p;
+    if (!p1 || !p2) continue;
+    const isOpen = aPts[i].a.st === "open" || aPts[i+1].a.st === "open";
+    ctx.strokeStyle = isOpen ? "rgba(248,113,113,0.75)" : "rgba(34,197,94,0.65)";
+    ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+  }
+  // Animated W3y = 63.4% sweeping energy pulse from 5.400 -> 2.446 (indices 12 -> 7)
+  const w3u = (t * 0.25) % 1;
+  const w3x = 500 - w3u * (500 - (-460 + (7 / 12) * 960));
+  const wp = project(w3x, 275, 0);
+  if (wp) {
+    const rg = ctx.createRadialGradient(wp.sx, wp.sy, 1, wp.sx, wp.sy, 18 * wp.scale + 4);
+    rg.addColorStop(0, "rgba(56,189,248,0.95)");
+    rg.addColorStop(1, "rgba(56,189,248,0)");
+    ctx.fillStyle = rg;
+    ctx.beginPath(); ctx.arc(wp.sx, wp.sy, 18 * wp.scale + 4, 0, Math.PI * 2); ctx.fill();
+  }
+  for (const item of aPts) {
+    if (!item.p) continue;
+    const col = item.a.st === "e2e" ? "#38bdf8" : item.a.st === "bf" ? "#22c55e" : item.a.st === "open" ? "#f87171" : "#f59e0b";
+    const hgt = item.a.st === "open" ? 44 + Math.sin(t * 5) * 8 : 26;
+    const topP = project(item.x, 275 - hgt, 0);
+    if (topP) {
+      ctx.strokeStyle = col;
+      ctx.lineWidth = item.a.st === "open" ? 3 : 2;
+      ctx.beginPath(); ctx.moveTo(item.p.sx, item.p.sy); ctx.lineTo(topP.sx, topP.sy); ctx.stroke();
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.arc(topP.sx, topP.sy, item.a.st === "open" ? 5.5 : 3.8, 0, Math.PI * 2); ctx.fill();
+      ctx.font = `700 ${Math.max(9, Math.round(10.5 * item.p.scale))}px ui-monospace, Consolas, monospace`;
+      ctx.textAlign = "center";
+      ctx.fillStyle = item.a.st === "open" ? "#fecaca" : "#cbd5e1";
+      ctx.fillText(item.a.b, item.p.sx, item.p.sy + 14);
+      screenAnchors.push({ sx: topP.sx, sy: topP.sy, a: item.a });
+    }
+  }
+
+  // 4. Compute Dependency Sets
+  const upSet = getReachable(selectedId, "up");
+  const downSet = getReachable(selectedId, "down");
+
+  // 5. Draw Curved 3D Energy Conduits & Flowing Proof Packets
+  for (const [fi, ti, ck] of EDGES) {
+    const a = nodeById[fi], b = nodeById[ti];
+    const aHi = isNodeHighlighted(a, upSet, downSet);
+    const bHi = isNodeHighlighted(b, upSet, downSet);
+    const isUp = (ti === selectedId || upSet.has(ti)) && (fi === selectedId || upSet.has(fi));
+    const isDown = (fi === selectedId || downSet.has(fi)) && (ti === selectedId || downSet.has(ti));
+
+    let alpha = (aHi && bHi) ? 0.62 : 0.08;
+    let stroke = E_COL[ck];
+    let width = 1.6;
+    if (activeFilter === "all") {
+      if (isUp && fi !== selectedId) { stroke = "#38bdf8"; alpha = 0.88; width = 2.4; }
+      else if (isDown && ti !== selectedId) { stroke = b.status === "open" ? "#f87171" : "#22c55e"; alpha = 0.88; width = 2.4; }
+      else { alpha = 0.11; width = 1.1; }
+    }
+
+    ctx.strokeStyle = stroke;
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    let started = false;
+    for (let s = 0; s <= 16; s++) {
+      const [px, py, pz] = edgePoint(a, b, s / 16);
+      const pr = project(px, py, pz);
+      if (!pr) continue;
+      if (!started) { ctx.moveTo(pr.sx, pr.sy); started = true; }
+      else ctx.lineTo(pr.sx, pr.sy);
+    }
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  // Flowing photon packets along 3D conduits
+  for (const pk of PACKETS) {
+    pk.u = (pk.u + dt * pk.spd) % 1;
+    const a = nodeById[pk.fi], b = nodeById[pk.ti];
+    if (!isNodeHighlighted(a, upSet, downSet) || !isNodeHighlighted(b, upSet, downSet)) continue;
+    const [px, py, pz] = edgePoint(a, b, pk.u);
+    const pr = project(px, py, pz);
+    if (!pr) continue;
+    const col = E_COL[pk.ck];
+    const rad = Math.max(2.2, 4.8 * pr.scale);
+    const g = ctx.createRadialGradient(pr.sx, pr.sy, 0.5, pr.sx, pr.sy, rad * 2.5);
+    g.addColorStop(0, "#ffffff");
+    g.addColorStop(0.35, col);
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(pr.sx, pr.sy, rad * 2.5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // 6. Depth-Sorted 3D Sculpture Nodes
+  const drawList = NODES.map((n, idx) => {
+    const p = project(n.x, n.y, n.z);
+    return { n, idx, p };
+  }).filter(item => item.p !== null).sort((a, b) => b.p.z - a.p.z);
+
+  screenNodes = [];
+  for (const { n, idx, p } of drawList) {
+    const cm = COLORS[n.status];
+    const hi = isNodeHighlighted(n, upSet, downSet);
+    const isSel = n.id === selectedId;
+    const isHov = n.id === hoveredId;
+    const alpha = hi ? 1.0 : 0.16;
+    const rad = (n.id === "target_2bb" ? 38 : (n.status === "open" ? 30 : 26)) * p.scale;
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // Volumetric glow halo
+    const pulse = (n.status === "open" || isSel) ? (1 + 0.14 * Math.sin(t * 4 + idx)) : 1;
+    const haloR = rad * (isSel ? 2.5 : (isHov ? 2.1 : 1.75)) * pulse;
+    const halo = ctx.createRadialGradient(p.sx, p.sy, rad * 0.15, p.sx, p.sy, haloR);
+    halo.addColorStop(0, cm.glow);
+    halo.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.arc(p.sx, p.sy, haloR, 0, Math.PI * 2); ctx.fill();
+
+    // Shockwave ring on open gaps / selected node
+    if (n.status === "open" || isSel) {
+      const wave = ((t * 0.75 + idx * 0.3) % 1);
+      ctx.strokeStyle = cm.main;
+      ctx.globalAlpha = alpha * (1 - wave) * 0.7;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(p.sx, p.sy, rad * (1.0 + wave * 1.15), 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = alpha;
+    }
+
+    // 3D Wireframe Sculpture
+    const mesh = MESHES[n.id];
+    const ax = t * (0.45 + (idx % 3) * 0.12) + idx;
+    const ay = t * (0.62 + (idx % 4) * 0.10) + idx * 0.7;
+    const az = t * 0.22;
+    const projV = mesh.v.map(v => {
+      const [rx, ry, rz] = rotLocal(v, ax, ay, az);
+      return project(n.x + rx, n.y + ry, n.z + rz);
+    });
+    ctx.strokeStyle = isSel ? "#ffffff" : cm.main;
+    ctx.lineWidth = isSel ? 1.8 : 1.25;
+    ctx.beginPath();
+    for (const [i, j] of mesh.e) {
+      const a = projV[i], b = projV[j];
+      if (!a || !b) continue;
+      ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy);
+    }
+    ctx.stroke();
+
+    // Glowing inner core + Greek Symbol
+    ctx.fillStyle = "rgba(6, 12, 26, 0.78)";
+    ctx.beginPath(); ctx.arc(p.sx, p.sy, Math.max(11, rad * 0.56), 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = cm.main;
+    ctx.lineWidth = isSel ? 2.4 : 1.3;
+    ctx.stroke();
+
+    ctx.fillStyle = cm.txt;
+    ctx.font = `900 ${Math.max(11, Math.round((n.sym.length > 2 ? 12 : 17) * p.scale))}px "Segoe UI", sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(n.sym, p.sx, p.sy + 1);
+
+    // Floating 3D Label underneath node
+    if (hi || isHov || isSel) {
+      const fSize = Math.max(10, Math.round(11.5 * p.scale));
+      ctx.font = `700 ${fSize}px "Segoe UI", "PingFang SC", sans-serif`;
+      ctx.textBaseline = "top";
+      const labelY = p.sy + rad + 6;
+      const tw = ctx.measureText(n.title).width;
+      ctx.fillStyle = "rgba(6, 11, 24, 0.78)";
+      ctx.fillRect(p.sx - tw/2 - 6, labelY - 2, tw + 12, fSize + 15);
+      ctx.fillStyle = "#f1f5f9";
+      ctx.fillText(n.title, p.sx, labelY);
+      ctx.font = `700 ${Math.max(9, Math.round(9.5 * p.scale))}px ui-monospace, Consolas, monospace`;
+      ctx.fillStyle = cm.main;
+      ctx.fillText(n.pct, p.sx, labelY + fSize + 2);
+    }
+    ctx.restore();
+
+    screenNodes.unshift({ id: n.id, sx: p.sx, sy: p.sy, rad: Math.max(22, rad * 1.15) });
+  }
+
+  requestAnimationFrame(render);
+}
+
+selectNode("target_2bb", false);
+requestAnimationFrame(render);
+</script>
+</body>
+</html>
