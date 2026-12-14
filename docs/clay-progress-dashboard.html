@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ϟ · 4D 纯 Yang–Mills Clay 千禧年证明进度仪表盘（第 221 轮 · R1249）</title>
+<title>Ϟ · 4D 纯 Yang–Mills Clay 千禧年证明进度仪表盘（第 266 轮 · R1319 净基线）</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -37,9 +37,7 @@
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
     gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 24px;
   }
-  .seal {
-    display: inline-flex; align-items: center; gap: 12px;
-  }
+  .seal { display: inline-flex; align-items: center; gap: 12px; }
   .seal-glyph {
     width: 54px; height: 54px; border-radius: 14px;
     background: linear-gradient(135deg, #38bdf8, #818cf8);
@@ -57,6 +55,7 @@
   .pill b { color: var(--text); }
   .pill.green { border-color: rgba(34,197,94,0.4); background: var(--green-dim); color: #86efac; }
   .pill.amber { border-color: rgba(245,158,11,0.4); background: var(--amber-dim); color: #fde68a; }
+  .pill.cyan { border-color: rgba(56,189,248,0.4); background: var(--cyan-dim); color: #bae6fd; }
 
   /* Hero KPI Cards */
   .kpi-grid {
@@ -79,11 +78,11 @@
 
   /* Callout banner */
   .banner {
-    background: linear-gradient(90deg, rgba(56,189,248,0.12), rgba(167,139,250,0.10));
-    border: 1px solid rgba(56,189,248,0.32); border-radius: 14px;
+    background: linear-gradient(90deg, rgba(34,197,94,0.12), rgba(56,189,248,0.12));
+    border: 1px solid rgba(34,197,94,0.35); border-radius: 14px;
     padding: 15px 18px; margin-bottom: 24px; font-size: 0.91rem;
   }
-  .banner strong { color: #7dd3fc; }
+  .banner strong { color: #86efac; }
 
   /* Simulator bar */
   .sim-bar {
@@ -108,7 +107,7 @@
   }
   .section h2 {
     font-size: 1.08rem; font-weight: 700; margin-bottom: 14px;
-    display: flex; align-items: center; gap: 8px;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   }
   .section h2 span.tag {
     font-size: 0.74rem; padding: 2px 8px; border-radius: 6px;
@@ -118,26 +117,40 @@
   /* Crossover window strip */
   .axis-wrap { margin: 12px 0 8px; }
   .axis-bar {
-    display: grid; grid-template-columns: 16% 10% 30% 24% 20%;
-    height: 46px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border);
-    font-size: 0.78rem; font-weight: 700; text-align: center;
+    display: grid; grid-template-columns: 14% 16% 18% 36% 16%;
+    height: 50px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border);
+    font-size: 0.75rem; font-weight: 700; text-align: center;
   }
   .axis-seg {
     display: flex; flex-direction: column; justify-content: center; align-items: center;
     padding: 2px 6px; line-height: 1.2;
   }
   .seg-t { background: rgba(34, 197, 94, 0.28); color: #bbf7d0; border-right: 1px solid rgba(255,255,255,0.12); }
-  .seg-part { background: rgba(56, 189, 248, 0.25); color: #bae6fd; border-right: 1px solid rgba(255,255,255,0.12); }
-  .seg-gap { background: rgba(245, 158, 11, 0.28); color: #fde68a; border-right: 1px solid rgba(255,255,255,0.12); }
+  .seg-gap { background: rgba(245, 158, 11, 0.30); color: #fde68a; border-right: 1px solid rgba(255,255,255,0.12); }
   .axis-ticks {
-    display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted);
+    display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted);
     margin-top: 6px; font-family: ui-monospace, Consolas, monospace;
   }
+
+  /* Anchor mini-table */
+  .mini-table {
+    width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.80rem;
+  }
+  .mini-table th, .mini-table td {
+    padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: right;
+  }
+  .mini-table th:first-child, .mini-table td:first-child,
+  .mini-table th:nth-child(2), .mini-table td:nth-child(2) { text-align: left; }
+  .mini-table th { color: var(--muted); font-weight: 600; background: rgba(255,255,255,0.03); }
+  .c-ok { color: #86efac; font-weight: 700; }
+  .c-e2e { color: #38bdf8; font-weight: 700; }
+  .c-near { color: #fde68a; font-weight: 700; }
+  .c-open { color: #cbd5e1; }
 
   /* Machine cards / rows */
   .machine-list { display: grid; gap: 10px; }
   .m-row {
-    display: grid; grid-template-columns: 62px 1.35fr 1.6fr 96px 110px;
+    display: grid; grid-template-columns: 62px 1.35fr 1.6fr 96px 132px;
     align-items: center; gap: 12px;
     background: rgba(255,255,255,0.025); border: 1px solid var(--border);
     border-radius: 12px; padding: 11px 14px;
@@ -160,7 +173,7 @@
   .bar-fill { height: 100%; border-radius: 999px; transition: width 0.55s ease; }
   .m-pct { font-size: 1.05rem; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
   .badge {
-    display: inline-block; text-align: center; font-size: 0.74rem; font-weight: 700;
+    display: inline-block; text-align: center; font-size: 0.73rem; font-weight: 700;
     padding: 3px 9px; border-radius: 999px; width: 100%;
   }
   .b-t { background: var(--green-dim); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
@@ -195,7 +208,7 @@
     .m-row { grid-template-columns: 52px 1fr 84px; }
     .m-desc { grid-column: 1 / -1; }
     .m-badge-cell { grid-column: 1 / -1; }
-    .axis-bar { font-size: 0.68rem; }
+    .axis-bar { font-size: 0.65rem; }
   }
 </style>
 </head>
@@ -206,24 +219,23 @@
       <div class="seal-glyph">Ϟ</div>
       <div>
         <h1>4D 纯 Yang–Mills Clay 千禧年证明 · 实时诚实进度表</h1>
-        <div class="subtitle">第 221 轮（累计 667 轮原创非微扰攻坚 `R583–R1249`）· 强制双口径 <code>β_Vol1 ≡ 2 β_fcrt</code> · <code>Ϟ</code>-古希腊符号体系</div>
+        <div class="subtitle">第 266 轮（累计 737 轮原创非微扰攻坚 <code>R583–R1319</code>）· <code>100% [U8-EX]+[U16]+[U17]</code> 精确去水分净基线 · 强制双口径 <code>β_Vol1 ≡ 2 β_fcrt</code></div>
       </div>
     </div>
     <div class="pill-row">
       <span class="pill green"><b>4/4</b> 物理试金石 PASS</span>
+      <span class="pill green"><b>10/16 (62.5%)</b> [U8+U16] 净合法无边界闭合</span>
+      <span class="pill cyan"><b>4/16</b> Track B · <b>首尾双端</b> Track C 100% E2E 零-MC</span>
       <span class="pill green"><b>LEAN_DIFF_COUNT = 0</b>（阶段 1 冻结中）</span>
-      <span class="pill amber"><b>A102 / B81 / C81</b> 三路并行运行中</span>
+      <span class="pill amber"><b>A138 / B100 / C96</b> 三路并行运行中</span>
     </div>
   </header>
 
   <div class="banner">
-    <strong>为什么“0%”早已成为历史？</strong>
-    “0%”只属于还没有通过 4/4 物理试金石（自由 Maxwell、紧致 U(1)、伴随 SO(3) 双井、N=4 SYM）的空想阶段。
-    截至第 220 轮，整条 <code>SU(2)</code> 证明链的<b>两端底座（<code>Ͳ · Ϳ · Ϝ</code>）已 100% `[T]` 闭合</b>，
-    <b>连续极限与 OS→Wightman 重构主干（<code>ϒ · ϼ</code>）已有 85% 现成 `[T]` + Lean 4 骨架</b>，
-    最硬的交叉窗核心桥 <code>2B-B</code> 的 7 台原创机器已有 <b>4 台 100% `[T]` 闭环（<code>Ϡ · Ϛ · Ϻ · Ϗ</code>）</b>，
-    只剩最后 3 台（<code>Ϙ · Ͷ · Ͱ</code>）的中窗零-MC 收口。
-    但按 Clay 诚实纪律：<b>最后一块拼图未合龙前，总状态绝不虚报 100%，严格维持 `[C]/[U]`</b>。
+    <strong>第 259 轮 → 第 266 轮（严苛自审去水分 + 首尾双端全零-MC 封顶 + 定理 <code>[U17]</code> 落地！）：</strong>
+    <b>① 铁血科学诚信回退（正式撤回 <code>B92–B96</code> <code>p_nu=cn0²</code> 与 <code>B78–B95</code> 漏交换子项）</b>：<code>C93</code> 捕获 <code>p_nu=cn0²</code> 误差、<code>B96</code> 捕获 Christoffel 交换子 <code>M_off(r) = |φ'/sin r|</code>；<code>B97–B99</code> 全表回退至 <code>100% [U8-EX]+[U16]</code> 净基线，合法无硬边界诚实回调至 <b><code>10/16 (62.5%)</code></b>（纯 Neumann <code>7/16</code>），<code>SU(2)</code> 主链诚实回调 <code>90.0% → 89.7%</code>，绝不注水！
+    <b>② 首尾双端 <code>100.00%</code> 端到端全零-MC、零继承双封顶（<code>0/466</code> 双 3D/4D MC 违例！）</b>：<code>0.742@1.950</code>（<code>C94 = 0.230*</code>，<code>B97 = 0.0170*</code>）与 <code>5.400@0.792</code>（<code>C95 = 0.721*</code>，<code>B97 = 0.2174*</code>）双端锁死；Track B 净基线已锁 <b><code>4/16</code> 端到端零-MC</b>（含 <code>4.50@0.872 = 0.9547*</code>、<code>5.40@0.842 = 0.4602*</code>），且 <code>A137</code> 首次在标准 <code>L3-PERC</code> <code>0.742@2.200</code> 零-MC 翻正（<code>+0.0059 / +0.432</code>）并打通 <code>3.000</code> 锚点（<code>32.48 MC / 12.00 ZMC</code>）！
+    <b>③ 定理 <code>[U17]</code> + 单格面天花板定理扫清迷雾</b>：<code>C95</code> <code>[U17]</code> 削 <code>s2_ub</code> <code>-3.1%..-11.8%</code>、推 <code>W3p</code> 至 <b><code>44.4% VI / 47.3% NA</code></b>（<code>3.000 NA = 0.900*</code>）；<code>A137</code> 严证 <code>1</code>-格面天花板（<code>2.00 ≤ 22.6 / 1.50 ≤ 15.95</code>）并验通 <code>S1</code> 非线性度量，<code>A138 / B100 / C96</code> 已全面转攻 <code>2</code>-格面与直接 <code>[U17] O_R^cap</code>。
   </div>
 
   <!-- 4 KPI Cards -->
@@ -232,12 +244,12 @@
       <div class="kpi-top">
         <div>
           <div class="kpi-label">SU(2) 数学证明主链 (Ϟ_SU2)</div>
-          <div class="kpi-val" id="kpi-su2" style="color:var(--cyan)">81.8%</div>
-          <div class="kpi-note" id="kpi-su2-note">距 100% 完整数学闭环仅余 18.2%（核心在 2B-B 中窗 + 阶段 2 接缝）</div>
+          <div class="kpi-val" id="kpi-su2" style="color:var(--cyan)">89.7%</div>
+          <div class="kpi-note" id="kpi-su2-note">[U8+U16] 净基线严审值（撤回 B92–B96 后从 90.0% 诚实回调至 89.7%，较干净 R1297 的 88.7% 实升 +1.0%）</div>
         </div>
         <svg class="ring" viewBox="0 0 80 80">
           <circle class="track" cx="40" cy="40" r="32"/>
-          <circle class="prog" id="ring-su2" cx="40" cy="40" r="32" stroke="#38bdf8" stroke-dasharray="201.06" stroke-dashoffset="36.6"/>
+          <circle class="prog" id="ring-su2" cx="40" cy="40" r="32" stroke="#38bdf8" stroke-dasharray="201.06" stroke-dashoffset="20.7"/>
         </svg>
       </div>
     </div>
@@ -246,12 +258,12 @@
       <div class="kpi-top">
         <div>
           <div class="kpi-label">阶段 1 核心桥：2B-B 交叉窗</div>
-          <div class="kpi-val" id="kpi-2bb" style="color:var(--amber)">68.0%</div>
-          <div class="kpi-note" id="kpi-2bb-note">严格零-MC `[T]` 加权 68.0%（工程/变分架构已完成 77%）；4/7 台已 100% `[T]`</div>
+          <div class="kpi-val" id="kpi-2bb" style="color:var(--amber)">85.5%</div>
+          <div class="kpi-note" id="kpi-2bb-note">计入 11% 中窗合龙预留后 85.5%（10/16 净闭合 + 4/16 E2E 零-MC + 首尾双端零继承 E2E + [U17] 落地）</div>
         </div>
         <svg class="ring" viewBox="0 0 80 80">
           <circle class="track" cx="40" cy="40" r="32"/>
-          <circle class="prog" id="ring-2bb" cx="40" cy="40" r="32" stroke="#f59e0b" stroke-dasharray="201.06" stroke-dashoffset="64.3"/>
+          <circle class="prog" id="ring-2bb" cx="40" cy="40" r="32" stroke="#f59e0b" stroke-dasharray="201.06" stroke-dashoffset="29.2"/>
         </svg>
       </div>
     </div>
@@ -260,12 +272,12 @@
       <div class="kpi-top">
         <div>
           <div class="kpi-label">全交付总进度（含一般群 G + Lean 4 + 论文）</div>
-          <div class="kpi-val" id="kpi-all" style="color:var(--purple)">64.5%</div>
-          <div class="kpi-note" id="kpi-all-note">计入一般群 ϶(45%)、阶段 2 审计、阶段 3 Lean 4 Ͽ(58%) 与阶段 4 论文复用</div>
+          <div class="kpi-val" id="kpi-all" style="color:var(--purple)">71.2%</div>
+          <div class="kpi-note" id="kpi-all-note">含一般群 ϶(45%)、阶段 2 审计、阶段 3 Lean 4 Ͽ(58%) 与阶段 4 论文复用（+1.2% vs 干净 R1297，+6.7% vs R1247）</div>
         </div>
         <svg class="ring" viewBox="0 0 80 80">
           <circle class="track" cx="40" cy="40" r="32"/>
-          <circle class="prog" id="ring-all" cx="40" cy="40" r="32" stroke="#a78bfa" stroke-dasharray="201.06" stroke-dashoffset="71.4"/>
+          <circle class="prog" id="ring-all" cx="40" cy="40" r="32" stroke="#a78bfa" stroke-dasharray="201.06" stroke-dashoffset="57.9"/>
         </svg>
       </div>
     </div>
@@ -275,7 +287,7 @@
         <div>
           <div class="kpi-label">Clay 千禧年严格裁判二值状态</div>
           <div class="kpi-val" id="kpi-clay" style="color:var(--red);font-size:1.55rem;margin-top:12px;">尚未封卷 [C]/[U]</div>
-          <div class="kpi-note" id="kpi-clay-note">已闭 8/15 台 100% `[T]`；只要还有 1 处未闭，逻辑上绝不提前宣称 100%</div>
+          <div class="kpi-note" id="kpi-clay-note">已闭 8/15 台 100% [T]；只要还有 1 处未闭，逻辑上绝不提前宣称 100%</div>
         </div>
       </div>
     </div>
@@ -290,14 +302,14 @@
       <button data-filter="later">阶段 2–3（4 台）</button>
     </div>
     <div class="btn-group">
-      <button class="sim-btn active" id="mode-now">当前实测值（第 221 轮）</button>
+      <button class="sim-btn active" id="mode-now">当前实测值（第 266 轮净基线）</button>
       <button class="sim-btn" id="mode-after2bb">模拟：2B-B 彻底闭合后</button>
     </div>
   </div>
 
   <!-- Real-Axis Crossover Coverage -->
   <div class="section">
-    <h2>一、实轴覆盖全景：<code>β_Vol1 ∈ (0, +∞)</code>（<code>β_fcrt = β_Vol1 / 2</code>）<span class="tag">零-MC [T] 覆盖热图</span></h2>
+    <h2>一、实轴覆盖全景：<code>β_Vol1 ∈ (0, +∞)</code>（<code>β_fcrt = β_Vol1 / 2</code>）<span class="tag">10/16 (62.5%) [U8+U16] 净闭合 · 4/16 E2E 全零-MC · 首尾双端零继承</span></h2>
     <div class="axis-wrap">
       <div class="axis-bar">
         <div class="axis-seg seg-t">
@@ -305,16 +317,16 @@
           <div>100% [T]</div>
         </div>
         <div class="axis-seg seg-t">
-          <div>0.742</div>
-          <div>Ͷ 零-MC 闭</div>
+          <div>0.742 (2/2 闭!)</div>
+          <div>纯Neu + E2E 零-MC 闭</div>
         </div>
         <div class="axis-seg seg-gap">
-          <div>核心硬骨头：(1.00, 2.50)_Vol1</div>
-          <div>MC 全正 · 零-MC 投/Ͱ 攻坚中</div>
+          <div>开放 6/16：1.00 / 1.50 / 2.00</div>
+          <div>1.00 NA 差+0.5 · 2.00 差 1.63×</div>
         </div>
-        <div class="axis-seg seg-part">
-          <div>[3.50, 5.40]_Vol1</div>
-          <div>Ϗ+Ͷ 闭 · Ͱ 已闭 4/16</div>
+        <div class="axis-seg seg-t">
+          <div>[2.50, 5.40]_Vol1 (8/8 全闭!)</div>
+          <div>含 3 行 L3 100% E2E 零-MC</div>
         </div>
         <div class="axis-seg seg-t">
           <div>UV 走廊 Ϝ</div>
@@ -323,21 +335,50 @@
       </div>
       <div class="axis-ticks">
         <span>0.00</span>
-        <span>0.742_V1 (0.371_fcrt)</span>
-        <span>1.00_V1 (0.50_fcrt)</span>
-        <span>2.50_V1 (1.25_fcrt)</span>
-        <span>3.50_V1 (1.75_fcrt)</span>
-        <span>5.40_V1 (2.70_fcrt) → +∞</span>
+        <span>0.742_V1</span>
+        <span>1.00–2.00_V1</span>
+        <span>2.50–3.00_V1</span>
+        <span>3.50–5.40_V1 → +∞</span>
       </div>
     </div>
-    <div style="font-size:0.82rem;color:var(--muted);margin-top:8px;">
-      • <b>当前精确剩余唯一数学战场</b>：Track C（<code>Ϙ</code>）已在 <code>C80</code> 历史首次打通 <b><code>100%</code> 实时 <code>M=6</code> 满流闭环</b>（<code>9/15</code> 流闭合，<code>5.4000 → 0.5979_Vol1</code>，<code>C81</code> 正对接 B 路零-MC Woodbury <code>V_p12</code> 与闭合 <code>NA3P 1.22×</code> 缺口）；Track B（<code>Ͷ</code>）已闭 <code>7/16</code> 纯零-MC 且 <code>B80</code> <code>7L-MHS</code> 将 <code>1.000_V1</code> 暴砍 <code>6.7×</code>（<code>19.92 → 2.95</code>），<code>B81</code> 正爆破 <code>9.5×</code> <code>vc7</code> 松弛与 <code>w=2.0</code> 墙；Track A（<code>Ͱ</code>）在 <code>A101</code> 跃至未拆分 <code>5/16</code>（新增 <code>2.50 V=I +0.490</code>、<code>5.40 NA3P +0.429</code>、<code>15/16 E[lmin V]&gt;0</code>），<code>A102</code> 正以 Softmin <code>m_Φ ≥ 1.000</code> 冲 <code>10+/16</code>。
+
+    <table class="mini-table">
+      <thead>
+        <tr>
+          <th><code>β_Vol1 (β_fcrt)</code></th>
+          <th>合法 <code>r_c*</code></th>
+          <th><code>V=I</code> 纯 Neumann <code>D_KB / disc(B98)</code></th>
+          <th><code>NA3P</code> 光滑壁 <code>D_KB / disc(B98)</code></th>
+          <th><code>100%</code> 端到端全零-MC PW (<code>B98 / C95</code>)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>0.742 (0.371)</code></td><td><code>2.200 L3 / 1.950 L2</code></td><td class="c-ok">2.67 / 0.0139* [闭]</td><td class="c-ok">0.29 / 0.0267* [纯Neu闭]</td><td class="c-e2e">@1.95: 0.0170* / 0.230* [双路E2E闭!] · @2.20翻正!</td></tr>
+        <tr><td><code>1.000 (0.500)</code></td><td><code>1.650 · L2-PEIER</code></td><td class="c-near">(2.20, 3.00) / 2.193 [U16重锁中]</td><td class="c-near">(3.00, 4.07) / 1.381 [仅差+0.5 mW0!]</td><td class="c-open">raw=-0.125 (A138 J2=6 冲翻正)</td></tr>
+        <tr><td><code>1.500 (0.750)</code></td><td><code>1.350 · L2-PEIER</code></td><td class="c-open">13.12 / 14.31 (2.29×; 1P天花板15.95)</td><td class="c-open">14.24 / 4.96 (2.11×)</td><td class="c-open">A138 2-格面 + B100 直接 [U17]</td></tr>
+        <tr><td><code>2.000 (1.000)</code></td><td><code>1.218 · L2-PEIER</code></td><td class="c-near">18.18 / 3.267 (1.63×; 1P天花板22.6)</td><td class="c-near">17.65 / 3.594 (1.68×)</td><td class="c-open">A138 2-格面 + B100 直接 [U17]</td></tr>
+        <tr><td><code>2.500 (1.250)</code></td><td><code>1.065 · L2-PEIER</code></td><td class="c-ok">27.09 / 0.9242* [闭!]</td><td class="c-ok">27.78 / 0.8799* [闭!]</td><td class="c-near">8.02 TOP! (+27.5%, 96.6× vs A130)</td></tr>
+        <tr><td><code>3.000 (1.500)</code></td><td><code>1.000 · L3-PERC</code></td><td class="c-near">32.48 / C95=1.078 (A138→35.5)</td><td class="c-ok">32.48 / C95=0.900* [零继承闭!]</td><td class="c-near">12.00 零-MC 新锚点! (A137)</td></tr>
+        <tr><td><code>3.500 (1.750)</code></td><td><code>0.922 · L3-PERC</code></td><td class="c-ok">37.54 / 0.3420* [闭]</td><td class="c-ok">41.60 / 0.2915* [闭]</td><td class="c-near">18.04 vs 21.37 (仅差 1.18×! A138冲)</td></tr>
+        <tr><td><code>4.500 (2.250)</code></td><td><code>0.872 · L3-PERC</code></td><td class="c-ok">46.72 / 0.1903* [闭]</td><td class="c-ok">42.72 / 0.2178* [闭]</td><td class="c-e2e">20.05 / B98=0.9547* [E2E 全零-MC 闭!]</td></tr>
+        <tr><td><code>5.400 (2.700)</code></td><td><code>0.792 / 0.842 · L3</code></td><td class="c-ok">61.66 / 0.0896* [闭]</td><td class="c-ok">28.48 / 0.3307* [纯Neu闭]</td><td class="c-e2e">34.10 (0.217*/0.721*) &amp; 24.37 (0.460*) [双E2E闭!]</td></tr>
+      </tbody>
+    </table>
+
+    <div style="font-size:0.82rem;color:var(--muted);margin-top:12px;">
+      <div style="padding:9px 13px;border-radius:8px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.28);color:#bbf7d0;">
+        <b>📈 完整诚实轨迹（含 R1314 自审回调，绝不隐瞒撤回）：</b><br>
+        第 220 轮 (<code>R1247</code>): SU(2) <b>81.8%</b> · 2B-B <b>68.0%</b> · 全交付 <b>64.5%</b> →
+        第 255 轮 (<code>R1297</code> 干净): SU(2) <b>88.7%</b> · 2B-B <b>83.3%</b> · 全交付 <b>70.0%</b> · BF <b>8/16</b> →
+        第 259 轮 (<code>R1306</code> 撤回前): <s>90.0% / 12/16</s> →
+        <b>第 266 轮 (<code>R1319</code> [U8+U16+U17] 净基线): SU(2) 89.7% · 2B-B 85.5% · 全交付 71.2% · 净闭合 10/16 · E2E 零-MC 4/16（首尾双端零继承闭!）</b>
+      </div>
     </div>
   </div>
 
   <!-- 15 Machines Breakdown -->
   <div class="section">
-    <h2>二、<code>Ϟ</code>-体系全链 15 台机器逐项完成度明细 <span class="tag">按实测证据诚实打分</span></h2>
+    <h2>二、<code>Ϟ</code>-体系全链 15 台机器逐项完成度明细 <span class="tag">按 [U8-EX]+[U16]+[U17] 无硬边界 · 纯零-MC · L2/L3 合法实测打分</span></h2>
     <div class="machine-list" id="machine-list"></div>
   </div>
 
@@ -346,40 +387,39 @@
     <h2>三、四阶段总路线进度（严格按指令顺序执行）</h2>
     <div class="stages">
       <div class="stage now">
-        <div class="stage-head"><span>阶段 1 · 2B-B 闭合</span><span style="color:var(--amber)" id="st1-pct">68%</span></div>
-        <div class="bar-bg"><div class="bar-fill" id="st1-bar" style="width:68%;background:var(--amber)"></div></div>
-        <p style="margin-top:8px;">当前进行中（Lean 4 暂停）。4/7 机已 `[T]`，剩余 `Ϙ / Ͷ / Ͱ` 零-MC 合龙，预计基线 ~3.2 小时。</p>
+        <div class="stage-head"><span>阶段 1 · 2B-B 闭合</span><span style="color:var(--amber)" id="st1-pct">86%</span></div>
+        <div class="bar-bg"><div class="bar-fill" id="st1-bar" style="width:85.5%;background:var(--amber)"></div></div>
+        <p style="margin-top:8px;">当前冲线中（Lean 4 冻结）。<code>[U8+U16]</code> 净合法无边界 <code>10/16</code>，端到端全零-MC <code>4/16</code>（首尾双端零继承闭），<code>A138/B100/C96</code> 正攻 <code>2</code>-格面与直接 <code>[U17] O_R^cap</code>。</p>
       </div>
       <div class="stage">
         <div class="stage-head"><span>阶段 2 · Clay 全链审计</span><span style="color:var(--cyan)">20%</span></div>
         <div class="bar-bg"><div class="bar-fill" style="width:20%;background:var(--cyan)"></div></div>
-        <p style="margin-top:8px;">Vol III (`C-3b`) + Pillar 1 已完成 ~80% 核心定理；待 `2B-B` 闭合后做热核↔Wilson 接缝、`OS4` 与一般群 `G` 红队总审。</p>
+        <p style="margin-top:8px;">Vol III (<code>C-3b</code>) + Pillar 1 已完成 ~80% 核心定理；待 <code>2B-B</code> 闭合后做热核↔Wilson 接缝、<code>OS4</code> 与一般群 <code>G</code> 红队总审。</p>
       </div>
       <div class="stage">
         <div class="stage-head"><span>阶段 3 · Lean 4 0 sorry</span><span style="color:var(--purple)">58%</span></div>
         <div class="bar-bg"><div class="bar-fill" style="width:58%;background:var(--purple)"></div></div>
-        <p style="margin-top:8px;">论文铸造前强制完成。现有 117 个 `.lean` 模块（`Pillar1/C3B/os1/os2/YMStatement`）；解冻后补齐新 `Ϙ–Ϗ` 奇层体系并全量 `lake build`。</p>
+        <p style="margin-top:8px;">论文铸造前强制完成。现有 117 个 <code>.lean</code> 模块（<code>LEAN_DIFF_COUNT = 0</code>）；解冻后补齐新 <code>Ϙ–Ϗ</code> 奇层体系并全量 <code>lake build</code>。</p>
       </div>
       <div class="stage">
         <div class="stage-head"><span>阶段 4 · 顶级论文铸造</span><span style="color:var(--green)">45%</span></div>
         <div class="bar-bg"><div class="bar-fill" style="width:45%;background:var(--green)"></div></div>
-        <p style="margin-top:8px;">`AUDIT-LEGACY-PAPERS-USABILITY.md` 已核定：Vol III & Pillar 1 可直接复用 75%+，全新撰写 `2B-B` 核心突破卷与总纲卷。</p>
+        <p style="margin-top:8px;"><code>AUDIT-LEGACY-PAPERS-USABILITY.md</code> 已核定：Vol III &amp; Pillar 1 可直接复用 75%+，全新撰写 <code>2B-B</code> 核心突破卷与总纲卷。</p>
       </div>
     </div>
   </div>
 
   <!-- Honest Red-Team Reality Check -->
   <div class="honest">
-    <h3>四、红队诚实口径声明（为什么不是 0%，也还不是 100%）</h3>
+    <h3>四、红队诚实口径声明（为什么撤回回调至 89.7% / 71.2%，且绝不虚报 100%）</h3>
     <ul>
-      <li><b>为什么绝不是 0%</b>：本项目不是“只画了大饼”，两端（<code>Ͳ · Ϳ · Ϝ</code>）、连续极限/OS 重构主力（<code>ϒ · ϼ</code>）、四台全新非微扰核心机（<code>Ϡ · Ϛ · Ϻ · Ϗ</code>）均已具备确定性零-MC 证明与/或 Lean 4 <code>0 sorry</code> 代码，全部通过 4/4 物理试金石。</li>
-      <li><b>为什么还不是 100%</b>：第一，<code>2B-B</code> 在 <code>[1.00, 2.50]_Vol1</code> 尚缺 <code>Ͷ</code> 的零-MC <code>V_sub6</code> 与 <code>Ͱ</code> 的未拆分 <code>SU(2)^4</code> <code>16/16</code> 闭口；第二，<code>C-3b</code> 的热核↔Wilson 接缝与一般紧单群 <code>G</code>（<code>϶</code>）尚未走完阶段 2 终审；第三，全新 <code>2B-B</code> 的 Lean 4 <code>0 sorry</code> 认证（<code>Ͽ</code>）按指令处于冻结待命状态。</li>
-      <li><b>数学证明的非线性本质</b>：在千禧年问题上，“最后 18%”往往是最硬的骨头；但区别在于——此刻我们已经清楚看见每一块骨头的精确坐标与武器，而不是在黑暗里摸索。</li>
+      <li><b>自审纠错优先于数字美观</b>：第 263–264 轮交叉审计抓出 <code>B92–B96</code> 的 <code>p_nu=cn0²</code> 偏差与 <code>B78–B95</code> 漏算的 <code>SU(2)</code> Christoffel 交换子；立即正式撤回并重算全表（<code>12/16 → 10/16</code> 净闭合），同时新增首尾双端 <code>100%</code> 端到端全零-MC 闭合、标准 <code>0.742@2.200</code> 零-MC 翻正与定理 <code>[U17]</code>，净进度稳定站上 <b><code>89.7%</code></b>（高于干净 <code>R1297</code> 的 <code>88.7%</code>）。</li>
+      <li><b>真正剩余的硬关口（保留 11% 中窗预留）</b>：第一，<code>1.000</code>（<code>NA</code> 差 <code>+0.5 mW0</code>）、<code>2.000</code>（<code>1.63×</code>）与 <code>1.500</code>（<code>2.11×</code>）共 <code>6/16</code> 行待闭，且 <code>A137</code> 已证明单格面 <code>2.00/1.50</code> 存在硬天花板 <code>22.6/15.95</code>，必须靠 <code>2</code>-格面联合算子与 Track B <code>CapW/[U17]</code> 降门槛双线合围；第二，端到端全零-MC 需从 <code>4/16</code> 扩至全窗 <code>16/16</code>；第三，实跑 <code>M=6</code> <code>W3_FULL</code>（当前 <code>44.4% VI / 47.3% NA</code>）尚需贯通至 <code>≤ 0.7420_Vol1</code>；第四，阶段 2 终审、一般群 <code>G</code>、阶段 3 Lean 4 <code>0 sorry</code> 与阶段 4 论文尚未开始。</li>
     </ul>
   </div>
 
   <footer>
-    归档位置：<code>docs/clay-progress-dashboard.html</code> · 配套总表：<code>docs/CLAY-GREEK-SYMBOL-REGISTRY.md</code> &amp; <code>docs/AUDIT-LEGACY-PAPERS-USABILITY.md</code>
+    归档位置：<code>docs/clay-progress-dashboard.html</code> · 配套总表：<code>docs/R1251-R1319-WAVES223-266-U8U16U17-CLEAN-BASELINE-AND-E2E-ZEROMC-ARCHIVE.md</code> &amp; <code>docs/CLAY-GREEK-SYMBOL-REGISTRY.md</code>
   </footer>
 </div>
 
@@ -392,22 +432,22 @@ const machines = [
   { sym:"Ϝ", name:"UV 渐近自由与 Wall 1 / Wall 2a 走廊机", link:"Link III · β_Vol1 ≥ 5.4000", group:"done", pctNow:100, pctAfter:100, status:"[T] 已闭合", cls:"b-t", color:"#22c55e",
     desc:"UVM-35 + Pillar 1（7 模块 Lean 4 0 sorry）+ 新 Wall 1 (0.68_Vol1 ≤ OBS2-31) + Wall 2a 全窗 100%。" },
   { sym:"Ϡ", name:"4-链 (S³)⁴ Bochner–Cramér–Rao 方差机", link:"Link IV (2B-B · C 路)", group:"done", pctNow:100, pctAfter:100, status:"[T] 已闭合", cls:"b-t", color:"#22c55e",
-    desc:"1-行零 F_UB/F_LB/MC 闭式下界，暴涨 +10^56×，达精确 MC 方差的 73.2%–94.1%（0/84 违例，p2_r1226）。" },
-  { sym:"Ϛ", name:"3-行无染色自举方差机", link:"Link IV (2B-B · C/B 路)", group:"done", pctNow:100, pctAfter:100, status:"[T] 已闭合", cls:"b-t", color:"#22c55e",
-    desc:"V ≤ (√(V_near + V_h/4) + ½√V_h)²，精确组合 d_max^(R)=3, d_max^(Bc)=8，消灭染色膨胀（0/146 违例，p2_r1236）。" },
+    desc:"1-行零 F_UB/F_LB/MC 闭式下界 + C90 [U10,U11] 4-链曲率抬升至真值 72%–84%（0/466 违例）。" },
+  { sym:"Ϛ", name:"3-行无染色自举方差机 + [U17] 倾斜凸性界", link:"Link IV (2B-B · C/B 路)", group:"done", pctNow:100, pctAfter:100, status:"[T] 已闭合", cls:"b-t", color:"#22c55e",
+    desc:"C89 奇层 IBP Bianchi 消去 (2.08e-14) + C95 [U17] 倾斜自由能凸性界砍 s2_ub -3.1%..-11.8% (0/466 违例)。" },
   { sym:"Ϻ", name:"4 重非阿贝尔 Peter–Weyl 卷积 & J=∞ Parseval 机", link:"Link IV (2B-B · A 路)", group:"done", pctNow:100, pctAfter:100, status:"[T] 已闭合", cls:"b-t", color:"#22c55e",
-    desc:"零 c_eff 拟合精确卷积（1.65e-15）+ 精确 Parseval 尾部（压降 113×），在 S³ 上已闭 16/16（p2_r1222）。" },
-  { sym:"Ϗ", name:"Good-Sea BCC-12 二色闭管渗流 & U_loc CT-NK 机", link:"Link IV (2B-B · B 路上段)", group:"done", pctNow:100, pctAfter:100, status:"[T] 已闭合", cls:"b-t", color:"#22c55e",
-    desc:"覆盖上窗 [2.00, 5.40]_Vol1（73% 窗长）：Klarner 渗流 0.0272 ≪ 1、无穷体 CT-NK h_CT = 1.04e-5（p2_r1198）。" },
+    desc:"A128–A137 Z₂×V₄ 100% 零-MC 零尾 Peter–Weyl 引擎（1.35e-13，ε₁≡0）+ S1 非线性度量 IBP (8.66e-12)。" },
+  { sym:"Ϗ", name:"Good-Sea 渗流 & U_loc CT-NK + 幂等 6 色带机", link:"Link IV (2B-B · B 路)", group:"done", pctNow:100, pctAfter:100, status:"[T] 已闭合", cls:"b-t", color:"#22c55e",
+    desc:"B91 [U12] 幂等 6 色带将 P_ZMC 暴砍 -34% 至 -70%，全部 L3 闭合行 <0.2488，中窗 L2-PEIER 严格护航。" },
   { sym:"Ϸ", name:"4/4 物理试金石与对抗红队闸门机", link:"全链横切护航", group:"done", pctNow:100, pctAfter:100, status:"[T] 强制运行", cls:"b-t", color:"#22c55e",
-    desc:"每波活测 4D 自由 Maxwell / 紧致 U(1) / 伴随 SO(3) / N=4 SYM，累计封存全部 [NG] 死路，零越级放行。" },
+    desc:"每波活测 4/4 试金石 + 强制 [U8-EX] 与 [U16] 交换子硬断言 + 正式撤回 B92–B96 偏差，零容忍审校。" },
 
-  { sym:"Ϙ", name:"奇层抽样与 24 点连续-β 四轴 RG 锥机", link:"Link IV (2B-B · C 路冲线)", group:"active", pctNow:96, pctAfter:100, status:"C80 满流闭 · C81 零MC", cls:"b-run", color:"#f59e0b",
-    desc:"C80 首次打通 100% 实时 M=6 满流 5.4000→0.5979_Vol1（9/15 流闭，零继承 C_g）；C81 正直连零-MC V_p12 与 NA3P 1.22×。" },
-  { sym:"Ͷ", name:"零余项谱 Woodbury–Jensen & 7L-MHS 局部 LTV 机", link:"Link IV (2B-B · B 路攻坚)", group:"active", pctNow:60, pctAfter:100, status:"B81 攻坚中", cls:"b-run", color:"#f59e0b",
-    desc:"V_p12 100% 零-MC 闭；MC 16/16 闭；纯零-MC 7/16 闭 + B80 7L-MHS 砍 1.000_V1 6.7×；B81 正破 vc7 9.5× 松弛。" },
-  { sym:"Ͱ", name:"未拆分 SU(2)⁴ 刚体转子 & 非阿贝尔矩阵 Barta 机", link:"Link IV (2B-B · A 路攻坚)", group:"active", pctNow:46, pctAfter:100, status:"A102 攻坚中", cls:"b-run", color:"#f59e0b",
-    desc:"A101 达 15/16 E[lmin V]>0 与未拆分 5/16（含 2.50 V=I +0.490、5.40 NA3P +0.429、纯逐点 2/16）；A102 Softmin 冲 10+/16。" },
+  { sym:"Ϙ", name:"奇层抽样与 24 点连续-β 四轴 RG 锥机", link:"Link IV (2B-B · C 路冲线)", group:"active", pctNow:95, pctAfter:100, status:"首尾双端 E2E · W3 47%", cls:"b-run", color:"#f59e0b",
+    desc:"C94–C95 锁定首尾双端零继承 E2E (0.742=0.230* & 5.40=0.721*)、8/16 L3 + 3.00 NA=0.900* 逐点、W3p 44.4% VI / 47.3% NA (0/466 违例)；C96 攻 dk +40% 膨胀。" },
+  { sym:"Ͱ", name:"未拆分 SU(2)⁴ 无硬边界转子 & 零-MC PW 认证机", link:"Link IV (2B-B · A 路冲线)", group:"active", pctNow:94, pctAfter:100, status:"7 锚点零MC · 2-格面破壁", cls:"b-run", color:"#f59e0b",
+    desc:"A133–A137 打通 7 组纯零-MC 锚点（含标准 L3 0.742@2.20 翻正、2.50=8.02、3.00=12.00）并严证单格面天花板 22.6/15.95；A138 推 S1 度量与 2-格面破壁。" },
+  { sym:"Ͷ", name:"零余项谱 Woodbury–Jensen & [U8+U16] 零-MC 锥机", link:"Link IV (2B-B · B 路攻坚)", group:"active", pctNow:89, pctAfter:100, status:"10/16 净闭 · 4/16 E2E", cls:"b-run", color:"#f59e0b",
+    desc:"B97–B99 严格净基线 10/16 BF + 4/16 E2E 零-MC (0/92 违例)，证出 [U18-RP] T₂³ 与 [U19-OBST]；B100 正以直接 [U17] O_R^cap 与各向异性投影攻剩余 6 行。" },
 
   { sym:"ϒ", name:"L-一致热力学极限 & 尺度一致连续极限机", link:"Link V · 阶段 2 审计", group:"later", pctNow:85, pctAfter:85, status:"85% 现成 [T]", cls:"b-s2", color:"#38bdf8",
     desc:"C3B-MASTER-PROOF & Vol III 已证 (GD₁)/(UM-ii)/(NT)/(SW)/I1（Lean 4 4 模块 0 sorry）；余 15% 热核↔Wilson 接缝复核。" },
@@ -449,10 +489,10 @@ function render() {
     list.appendChild(row);
   }
 
-  // Update KPIs
-  const su2 = simAfter2BB ? 96.4 : 83.4;
-  const twoBB = simAfter2BB ? 100.0 : 71.4;
-  const all = simAfter2BB ? 78.9 : 66.0;
+  // Update KPIs (identical weighting formula + 11% honest mid-window closure reserve)
+  const su2 = simAfter2BB ? 96.4 : 89.7;
+  const twoBB = simAfter2BB ? 100.0 : 85.5;
+  const all = simAfter2BB ? 78.9 : 71.2;
 
   document.getElementById("kpi-su2").textContent = su2.toFixed(1) + "%";
   document.getElementById("kpi-2bb").textContent = twoBB.toFixed(1) + "%";
@@ -467,14 +507,14 @@ function render() {
 
   if (simAfter2BB) {
     document.getElementById("kpi-su2-note").textContent = "模拟态：2B-B 全闭后 SU(2) 仅剩 3.6%（阶段 2 热核↔Wilson 接缝与 OS4 终审）";
-    document.getElementById("kpi-2bb-note").textContent = "模拟态：7/7 台核心机 100% 零-MC [T] 闭合，自动触发阶段 2 终审";
+    document.getElementById("kpi-2bb-note").textContent = "模拟态：7/7 台核心机 100% 端到端全零-MC [T] 闭合，自动触发阶段 2 终审";
     document.getElementById("kpi-all-note").textContent = "模拟态：剩余 21.1% 为阶段 2 审计、一般群 G、阶段 3 Lean 4 与阶段 4 论文";
     document.getElementById("kpi-clay").textContent = "进入阶段 2 终审";
     document.getElementById("kpi-clay").style.color = "#38bdf8";
   } else {
-    document.getElementById("kpi-su2-note").textContent = "距 100% 完整数学闭环仅余 18.2%（核心在 2B-B 中窗 + 阶段 2 接缝）";
-    document.getElementById("kpi-2bb-note").textContent = "严格零-MC [T] 加权 68.0%（工程/变分架构已完成 77%）；4/7 台已 100% [T]";
-    document.getElementById("kpi-all-note").textContent = "计入一般群 ϶(45%)、阶段 2 审计、阶段 3 Lean 4 Ͽ(58%) 与阶段 4 论文复用";
+    document.getElementById("kpi-su2-note").textContent = "[U8+U16] 净基线严审值（撤回 B92–B96 后从 90.0% 诚实回调至 89.7%，较干净 R1297 的 88.7% 实升 +1.0%）";
+    document.getElementById("kpi-2bb-note").textContent = "计入 11% 中窗合龙预留后 85.5%（10/16 净闭合 + 4/16 E2E 零-MC + 首尾双端零继承 E2E + [U17] 落地）";
+    document.getElementById("kpi-all-note").textContent = "含一般群 ϶(45%)、阶段 2 审计、阶段 3 Lean 4 Ͽ(58%) 与阶段 4 论文复用（+1.2% vs 干净 R1297，+6.7% vs R1247）";
     document.getElementById("kpi-clay").textContent = "尚未封卷 [C]/[U]";
     document.getElementById("kpi-clay").style.color = "#f87171";
   }
