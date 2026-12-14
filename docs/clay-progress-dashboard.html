@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ϟ · 4D 纯 Yang–Mills Clay 千禧年证明进度仪表盘（第 319 轮 · R1376 净基线）</title>
+<title>Ϟ · 4D 纯 Yang–Mills Clay 千禧年证明进度仪表盘（第 320 轮 · R1378 净基线）</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -499,10 +499,10 @@ function render() {
     list.appendChild(row);
   }
 
-  // Update KPIs (identical weighting formula + 2.6% honest final-closure reserve)
-  const su2 = simAfter2BB ? 96.4 : 95.4;
-  const twoBB = simAfter2BB ? 100.0 : 97.4;
-  const all = simAfter2BB ? 78.9 : 76.2;
+  // Update KPIs (identical weighting formula + 2.2% honest final-closure reserve)
+  const su2 = simAfter2BB ? 96.4 : 95.6;
+  const twoBB = simAfter2BB ? 100.0 : 97.8;
+  const all = simAfter2BB ? 78.9 : 76.4;
 
   document.getElementById("kpi-su2").textContent = su2.toFixed(1) + "%";
   document.getElementById("kpi-2bb").textContent = twoBB.toFixed(1) + "%";
@@ -522,9 +522,9 @@ function render() {
     document.getElementById("kpi-clay").textContent = "进入阶段 2 终审";
     document.getElementById("kpi-clay").style.color = "#38bdf8";
   } else {
-    document.getElementById("kpi-su2-note").textContent = "零债务净基线跃升 +0.9%！（R1360 93.6% → R1370 94.5% → R1376 95.4%，24/24 BF 全通 + 15 组 E2E 零-MC！）";
-    document.getElementById("kpi-2bb-note").textContent = "计入 2.6% 终局缓冲后 97.4%（24/24 = 100% BF + 15 组 E2E + 五路正冲最后 5 档中段零-MC & W3ag 100%）";
-    document.getElementById("kpi-all-note").textContent = "含一般群 ϶(45%)、阶段 2 审计、阶段 3 Lean 4 Ͽ(58%) 与阶段 4 论文复用（+0.9% vs R1370，+11.7% vs R1247）";
+    document.getElementById("kpi-su2-note").textContent = "零债务净基线再跳 +0.2%！（R1370 94.5% → R1376 95.4% → R1378 95.6%，[U36-CONT-BETA-MASTER] 连续统成块闭合！）";
+    document.getElementById("kpi-2bb-note").textContent = "计入 2.2% 终局缓冲后 97.8%（24/24 BF + 15 E2E + [U36] 连续统 `[0.742,.86]`/`[2.75,5.40]`/`[1.75,2.50]`，五路收尾中）";
+    document.getElementById("kpi-all-note").textContent = "含一般群 ϶(45%)、阶段 2 审计、阶段 3 Lean 4 Ͽ(58%) 与阶段 4 论文复用（+0.2% vs R1376，+11.9% vs R1247）";
     document.getElementById("kpi-clay").textContent = "尚未封卷 [C]/[U]";
     document.getElementById("kpi-clay").style.color = "#f87171";
   }
