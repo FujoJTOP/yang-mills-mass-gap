@@ -4375,9 +4375,9 @@ print("  [0.1a] BASE_24(29pt incl. B120 [U32-BCC-STAR-3EIG-S3] + A148-A152/E1 + 
 for bv, ntr_h, pcut_h, do_vox, do_g6j, keep_pk in (
     (1.250,  6, 2.0e-4, False, True,  True),
     (1.375,  6, 2.0e-4, False, True,  True),
-    (1.500,  6, 2.0e-4, False, True,  True),
-    (1.750,  6, 2.0e-4, False, True,  True),
-    (2.000,  6, 2.2e-4, False, True,  True),
+    (1.500,  7, 1.8e-4, False, True,  True),
+    (1.750,  7, 1.8e-4, False, True,  True),
+    (2.000,  7, 2.0e-4, False, True,  True),
 ):
     guard("6j_b86_ex %.3f" % bv)
     eng = get_2row_engine(bv); rb = BASE_24[bv]; F_ub0 = FLB_INFO[bv][0]
